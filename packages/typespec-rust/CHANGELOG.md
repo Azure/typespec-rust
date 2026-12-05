@@ -4,15 +4,18 @@
 
 ### Bugs Fixed
 
-- Long-running operations deserialize only applicable responses as the monitor
-  model. Unrelated initial
-  resource statuses are ignored, and unrecognized operation status values keep polling.
-  Initial monitor selection respects HTTP response variants. Missing or null
-  monitor status retains existing progress behavior; empty or malformed monitor
-  bodies remain decoding errors.
+- Data-plane long-running operations use declared polling metadata and read only
+  applicable operation-status fields, ignoring unrelated resource lifecycle and
+  monitor fields. Unrecognized statuses keep polling, including empty strings.
+  Initial Azure-AsyncOperation POST responses do not complete the action based
+  on the resource's provisioning state.
 
 ### Breaking Changes
 
+- Data-plane pollers now return an error when an applicable operation monitor has
+  a missing or null status, instead of continuing to poll. This applies to initial
+  and subsequent monitors, not unrelated initial resource responses. Invalid
+  monitor bodies report polling-specific context and preserve decoding errors.
 - Use dynamic dispatch for server traits that support subclients.
 
 ## 0.42.1 (2026-11-17)

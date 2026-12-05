@@ -23,6 +23,7 @@ model Snapshot {
   @key("id")
   id: string;
   status: SnapshotStatus;
+  lastOperation?: OperationDetails;
 }
 
 model OperationDetails {
@@ -30,6 +31,10 @@ model OperationDetails {
   operationId: string;
   status: Foundations.OperationState;
   requiredDetails: string;
+}
+
+model MinimalMonitor {
+  status?: Foundations.OperationState;
 }
 
 alias operations = ResourceOperations<NoClientRequestId & NoConditionalRequests & NoRepeatableRequests, Foundations.ErrorResponse>;
@@ -40,6 +45,58 @@ interface Snapshots {
   @route("/operations/{operationId}")
   @get
   op getOperation(@path operationId: string): OperationDetails;
+
+  @route("/minimal-operations/{operationId}")
+  @get
+  op getMinimalOperation(@path operationId: string): MinimalMonitor;
+
+  @route("/snapshots/minimal")
+  @post
+  @pollingOperation(Snapshots.getMinimalOperation)
+  @createsOrReplacesResource(Snapshot)
+  op minimal is Foundations.LongRunningOperation<
+    {},
+    MinimalMonitor,
+    {},
+    Foundations.ErrorResponse
+  >;
+
+  @route("/snapshots/collision")
+  @put
+  @pollingOperation(Snapshots.getOperation)
+  @createsOrReplacesResource(Snapshot)
+  op collision(
+    @header("x-poller-status") pollerStatus: string,
+    @header("x-is-initial") isInitial: string
+  ): {
+    @statusCode statusCode: 201;
+    @body body: Snapshot;
+    ...Foundations.LongRunningStatusLocation;
+  } | Foundations.ErrorResponse;
+
+  @route("/snapshots/async-action")
+  @post
+  @pollingOperation(Snapshots.getOperation)
+  @createsOrReplacesResource(Snapshot)
+  op asyncAction(): {
+    @statusCode statusCode: 202;
+    @body body: Snapshot;
+    @header("azure-asyncoperation")
+    @pollingLocation(StatusMonitorPollingOptions<OperationDetails>)
+    monitor: string;
+  } | Foundations.ErrorResponse;
+
+  @route("/snapshots/async-monitor")
+  @put
+  @pollingOperation(Snapshots.getOperation)
+  @createsOrReplacesResource(Snapshot)
+  op asyncMonitor(): {
+    @statusCode statusCode: 202;
+    @body body: OperationDetails;
+    @header("azure-asyncoperation")
+    @pollingLocation(StatusMonitorPollingOptions<OperationDetails>)
+    monitor: string;
+  } | Foundations.ErrorResponse;
 
   @route("/snapshots/status-flow")
   @put
