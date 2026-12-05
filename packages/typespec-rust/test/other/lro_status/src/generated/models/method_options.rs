@@ -8,6 +8,82 @@ use azure_core::{
     http::{poller::PollerOptions, ClientMethodOptions},
 };
 
+/// Options to be passed to [`LroStatusTestSnapshotsClient::begin_async_action()`](crate::generated::clients::LroStatusTestSnapshotsClient::begin_async_action())
+#[derive(Clone, Default, SafeDebug)]
+pub struct LroStatusTestSnapshotsClientBeginAsyncActionOptions<'a> {
+    /// Allows customization of the method call.
+    pub method_options: PollerOptions<'a>,
+}
+
+impl LroStatusTestSnapshotsClientBeginAsyncActionOptions<'_> {
+    /// Transforms this [`LroStatusTestSnapshotsClientBeginAsyncActionOptions`] into a new `LroStatusTestSnapshotsClientBeginAsyncActionOptions` that owns the underlying data, cloning it if necessary.
+    pub fn into_owned(self) -> LroStatusTestSnapshotsClientBeginAsyncActionOptions<'static> {
+        LroStatusTestSnapshotsClientBeginAsyncActionOptions {
+            method_options: PollerOptions {
+                context: self.method_options.context.into_owned(),
+                ..self.method_options
+            },
+        }
+    }
+}
+
+/// Options to be passed to [`LroStatusTestSnapshotsClient::begin_async_monitor()`](crate::generated::clients::LroStatusTestSnapshotsClient::begin_async_monitor())
+#[derive(Clone, Default, SafeDebug)]
+pub struct LroStatusTestSnapshotsClientBeginAsyncMonitorOptions<'a> {
+    /// Allows customization of the method call.
+    pub method_options: PollerOptions<'a>,
+}
+
+impl LroStatusTestSnapshotsClientBeginAsyncMonitorOptions<'_> {
+    /// Transforms this [`LroStatusTestSnapshotsClientBeginAsyncMonitorOptions`] into a new `LroStatusTestSnapshotsClientBeginAsyncMonitorOptions` that owns the underlying data, cloning it if necessary.
+    pub fn into_owned(self) -> LroStatusTestSnapshotsClientBeginAsyncMonitorOptions<'static> {
+        LroStatusTestSnapshotsClientBeginAsyncMonitorOptions {
+            method_options: PollerOptions {
+                context: self.method_options.context.into_owned(),
+                ..self.method_options
+            },
+        }
+    }
+}
+
+/// Options to be passed to [`LroStatusTestSnapshotsClient::begin_collision()`](crate::generated::clients::LroStatusTestSnapshotsClient::begin_collision())
+#[derive(Clone, Default, SafeDebug)]
+pub struct LroStatusTestSnapshotsClientBeginCollisionOptions<'a> {
+    /// Allows customization of the method call.
+    pub method_options: PollerOptions<'a>,
+}
+
+impl LroStatusTestSnapshotsClientBeginCollisionOptions<'_> {
+    /// Transforms this [`LroStatusTestSnapshotsClientBeginCollisionOptions`] into a new `LroStatusTestSnapshotsClientBeginCollisionOptions` that owns the underlying data, cloning it if necessary.
+    pub fn into_owned(self) -> LroStatusTestSnapshotsClientBeginCollisionOptions<'static> {
+        LroStatusTestSnapshotsClientBeginCollisionOptions {
+            method_options: PollerOptions {
+                context: self.method_options.context.into_owned(),
+                ..self.method_options
+            },
+        }
+    }
+}
+
+/// Options to be passed to [`LroStatusTestSnapshotsClient::begin_minimal()`](crate::generated::clients::LroStatusTestSnapshotsClient::begin_minimal())
+#[derive(Clone, Default, SafeDebug)]
+pub struct LroStatusTestSnapshotsClientBeginMinimalOptions<'a> {
+    /// Allows customization of the method call.
+    pub method_options: PollerOptions<'a>,
+}
+
+impl LroStatusTestSnapshotsClientBeginMinimalOptions<'_> {
+    /// Transforms this [`LroStatusTestSnapshotsClientBeginMinimalOptions`] into a new `LroStatusTestSnapshotsClientBeginMinimalOptions` that owns the underlying data, cloning it if necessary.
+    pub fn into_owned(self) -> LroStatusTestSnapshotsClientBeginMinimalOptions<'static> {
+        LroStatusTestSnapshotsClientBeginMinimalOptions {
+            method_options: PollerOptions {
+                context: self.method_options.context.into_owned(),
+                ..self.method_options
+            },
+        }
+    }
+}
+
 /// Options to be passed to [`LroStatusTestSnapshotsClient::begin_mixed()`](crate::generated::clients::LroStatusTestSnapshotsClient::begin_mixed())
 #[derive(Clone, Default, SafeDebug)]
 pub struct LroStatusTestSnapshotsClientBeginMixedOptions<'a> {
@@ -63,6 +139,13 @@ impl LroStatusTestSnapshotsClientBeginStatusFlowOptions<'_> {
             },
         }
     }
+}
+
+/// Options to be passed to [`LroStatusTestSnapshotsClient::get_minimal_operation()`](crate::generated::clients::LroStatusTestSnapshotsClient::get_minimal_operation())
+#[derive(Clone, Default, SafeDebug)]
+pub struct LroStatusTestSnapshotsClientGetMinimalOperationOptions<'a> {
+    /// Allows customization of the method call.
+    pub method_options: ClientMethodOptions<'a>,
 }
 
 /// Options to be passed to [`LroStatusTestSnapshotsClient::get_operation()`](crate::generated::clients::LroStatusTestSnapshotsClient::get_operation())

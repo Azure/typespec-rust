@@ -43,7 +43,7 @@ describe('operation status response sources', () => {
     if (method?.kind !== 'lro') {
       throw new Error('expected LRO');
     }
-    expect(method.initialMonitorStatusCodes).toEqual([]);
+    expect(method.polling?.initial).toEqual({ kind: 'resource' });
   });
 
   it('recognizes the actual monitor when returned by the initial operation', () => {
@@ -52,11 +52,12 @@ describe('operation status response sources', () => {
     if (method?.kind !== 'lro') {
       throw new Error('expected LRO');
     }
-    expect(method.initialMonitorStatusCodes).toEqual([200]);
+    expect(method.polling?.initial).toBeUndefined();
     const content = new CodeGenerator(crate).emitContent().find(file => file.name.endsWith('clients/lro_status_test_snapshots_client.rs'))!.content;
     expect(content).not.toContain('struct OperationStatus');
-    expect(content).toContain('let res: LroStatusTestSnapshotsClientBeginMonitorOperationStatus = body.json()?');
-    expect(content).toContain('res.status()');
+    expect(content).toContain('struct LroStatusTestSnapshotsClientBeginMonitorMonitor');
+    expect(content).toContain('invalid long-running operation status monitor');
+    expect(content).toContain('PollerStatus::from(v.as_ref())');
     expect(content).not.toContain('status_from_response');
     expect(content).toContain('PollerStatus::Failed | PollerStatus::Canceled');
     expect(content).toContain('_ => PollerResult::InProgress');
@@ -65,16 +66,95 @@ describe('operation status response sources', () => {
     expect(content).not.toContain('#[serde(rename = "status")]');
   });
 
+  it('does not classify a historical operation record as the enclosing resource monitor', () => {
+    const method = crate.clients.flatMap(client => client.methods).find(method => method.name === 'begin_status_flow');
+    if (method?.kind !== 'lro' || method.polling?.termination.kind !== 'model-property') {
+      throw new Error('expected LRO metadata');
+    }
+    expect(method.polling.initial).toEqual({ kind: 'resource' });
+    expect(method.polling.link).toEqual({ kind: 'header', name: 'operation-location' });
+    expect(method.polling.termination.source.path.map(field => field.name)).toEqual(['status']);
+  });
+
+  it('omits helper and phase selection when the declared monitor is already minimal', () => {
+    const content = new CodeGenerator(crate).emitContent().find(file => file.name.endsWith('clients/lro_status_test_snapshots_client.rs'))!.content;
+    const method = content.slice(content.indexOf('pub fn begin_minimal('), content.indexOf('pub fn begin_mixed('));
+    expect(method).not.toContain('matches!(&poller_state');
+    expect(method).not.toContain('struct ');
+    expect(method).toContain('body.json().map_err');
+    expect(method).toContain('missing an operation status');
+  });
+
+  it('specializes the Azure-AsyncOperation POST guard without applying it to PUT monitors', () => {
+    const methods = crate.clients.flatMap(client => client.methods);
+    const action = methods.find(method => method.name === 'begin_async_action');
+    const monitor = methods.find(method => method.name === 'begin_async_monitor');
+    if (action?.kind !== 'lro' || monitor?.kind !== 'lro') {
+      throw new Error('expected LRO metadata');
+    }
+    expect(action.polling?.link).toEqual({ kind: 'header', name: 'azure-asyncoperation' });
+    expect(action.polling?.initial).toEqual({ kind: 'resource' });
+    expect(monitor.polling?.initial).toBeUndefined();
+  });
+
+  it('uses HTTP termination without a JSON monitor or a phase flag', () => {
+    const method = crate.clients.flatMap(client => client.methods).find(method => method.name === 'begin_minimal');
+    if (method?.kind !== 'lro' || !method.polling) {
+      throw new Error('expected LRO metadata');
+    }
+    const previous = method.polling;
+    try {
+      method.polling = { link: previous.link, termination: { kind: 'status-code' } };
+      const content = new CodeGenerator(crate).emitContent().find(file => file.name.endsWith('clients/lro_status_test_snapshots_client.rs'))!.content;
+      const body = content.slice(content.indexOf('pub fn begin_minimal('), content.indexOf('pub fn begin_mixed('));
+      expect(body).not.toContain('body.json()');
+      expect(body).not.toContain('matches!(&poller_state');
+      expect(body).toContain('StatusCode::Accepted');
+    } finally {
+      method.polling = previous;
+    }
+  });
+
+  it('initializes a body polling link independently of monitor status classification', () => {
+    const method = crate.clients.flatMap(client => client.methods).find(method => method.name === 'begin_minimal');
+    if (method?.kind !== 'lro' || !method.polling) {
+      throw new Error('expected LRO metadata');
+    }
+    const previous = method.polling;
+    const previousFinal = method.finalResultStrategy;
+    try {
+      method.polling = {
+        ...previous,
+        link: { kind: 'body', field: new rust.ModelField('polling_url', 'location', 'pubCrate', new rust.Option(new rust.StringType()), true) },
+      };
+      method.finalResultStrategy = { kind: 'header', headerName: 'location', propertyName: 'result' };
+      const content = new CodeGenerator(crate).emitContent().find(file => file.name.endsWith('clients/lro_status_test_snapshots_client.rs'))!.content;
+      const body = content.slice(content.indexOf('pub fn begin_minimal('), content.indexOf('pub fn begin_mixed('));
+      expect(body).toContain('let is_initial = matches!(&poller_state, PollerState::Initial)');
+      expect(body).toContain('let continuation = if is_initial');
+      expect(body).toContain('#[serde(rename = "location")]');
+      expect(body).not.toContain('if false');
+      expect(body.match(/if is_initial/g)).toHaveLength(1);
+      expect(body).toContain('body.json::<azure_core::Value>()?["result"]');
+      expect(body).not.toContain('serde_json');
+      expect(body).not.toContain('HeaderName::from_static("location")');
+      expect(body).toContain('Ok(final_rsp.ok_or_else');
+    } finally {
+      method.polling = previous;
+      method.finalResultStrategy = previousFinal;
+    }
+  });
+
   it('selects only the modeled initial monitor and avoids shadowing operation inputs', () => {
     const method = crate.clients.flatMap(client => client.methods).find(method => method.name === 'begin_mixed');
     if (method?.kind !== 'lro') {
       throw new Error('expected LRO');
     }
-    expect(method.initialMonitorStatusCodes).toEqual([202]);
+    expect(method.polling?.initial?.kind).toBe('mixed');
     const content = new CodeGenerator(crate).emitContent().find(file => file.name.endsWith('clients/lro_status_test_snapshots_client.rs'))!.content;
     expect(content).toContain('let is_initial_response = matches!');
-    expect(content).toContain('if !is_initial_response ||');
-    expect(content).toContain('StatusCode::from(202)');
+    expect(content).toContain('if is_initial_response {');
+    expect(content).toContain('202 => {');
   });
 
   it('preserves TCGC status ranges and rejects overlapping incompatible response roles', async () => {
@@ -93,9 +173,20 @@ describe('operation status response sources', () => {
       ...monitor,
       operation: { ...monitor.operation, responses: [{ ...monitor.operation.responses[0], statusCodes: { start: 202, end: 203 } }] },
     };
-    expect(adapter['adaptInitialMonitorStatusCodes'](ranged)).toEqual([202, 203]);
+    const adapted = crate.clients.flatMap(client => client.methods).find(method => method.name === 'begin_monitor');
+    if (adapted?.kind !== 'lro' || adapted.polling?.termination.kind !== 'model-property') {
+      throw new Error('expected monitor source');
+    }
+    const model = adapted.polling.termination.source.model;
+    expect(adapter['adaptLroPollingStrategy'](ranged, model).initial).toBeUndefined();
     ranged.operation.responses.push({ ...resource.operation.responses[0], statusCodes: { start: 201, end: 202 } });
-    expect(() => adapter['adaptInitialMonitorStatusCodes'](ranged)).toThrow('ambiguous initial response roles for HTTP 202');
+    expect(() => adapter['adaptLroPollingStrategy'](ranged, model)).toThrow('ambiguous initial response roles for HTTP 202');
+    ranged.operation.responses[1].statusCodes = { start: 200, end: 201 };
+    const strategy = adapter['adaptLroPollingStrategy'](ranged, model);
+    expect(strategy.initial?.kind).toBe('mixed');
+    if (strategy.initial?.kind === 'mixed') {
+      expect(strategy.initial.responses.map(response => response.status)).toEqual([{ start: 200, end: 201 }, { start: 202, end: 203 }]);
+    }
   });
 });
 

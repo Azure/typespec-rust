@@ -8,16 +8,14 @@ use crate::generated::models::{
     NIClientBeginIncorrectCustomOpRefOperationStatus, NIClientBeginIncorrectCustomOpRefOptions,
     NIClientBeginPartialBodyOperationStatus, NIClientBeginPartialBodyOptions,
     NIClientGetStatusOptions, NIClientStartPartialBodyOperationStatus,
-    NIClientStartPartialBodyOptions, PartialBodyRequest, StartPartialBodyRequest, X,
+    NIClientStartPartialBodyOptions, OperationState, PartialBodyRequest, StartPartialBodyRequest,
+    S, X,
 };
 use azure_core::{
     error::{CheckSuccessOptions, Error, ErrorKind},
     http::{
         headers::{HeaderName, RETRY_AFTER, RETRY_AFTER_MS, X_MS_RETRY_AFTER_MS},
-        poller::{
-            get_retry_after, PollerContinuation, PollerResult, PollerState, PollerStatus,
-            StatusMonitor,
-        },
+        poller::{get_retry_after, PollerContinuation, PollerResult, PollerState, PollerStatus},
         Method, Pipeline, PipelineSendOptions, Poller, RawResponse, Request, RequestContent,
         Response, Url, UrlExt,
     },
@@ -50,6 +48,11 @@ impl NIClient {
         options: Option<NIClientBeginCustomLinkOptions<'_>>,
     ) -> Result<Poller<NIClientBeginCustomLinkOperationStatus>> {
         let options = options.unwrap_or_default().into_owned();
+        // Reads operation status without decoding unrelated response fields.
+        #[derive(serde::Deserialize)]
+        struct NIClientBeginCustomLinkMonitor {
+            status: Option<OperationState>,
+        }
         let pipeline = self.pipeline.clone();
         let mut url = self.endpoint.clone();
         url.append_path("/lro/customLink");
@@ -104,7 +107,6 @@ impl NIClient {
                 };
                 let ctx = poller_options.context.clone();
                 let pipeline = pipeline.clone();
-                let url = url.clone();
                 Box::pin(async move {
                     let (mut request, continuation) = poller_request?;
                     let rsp = pipeline
@@ -120,57 +122,71 @@ impl NIClient {
                         )
                         .await?;
                     let (status, headers, body) = rsp.deconstruct();
-                    let continuation = if let Some(final_link) =
-                        headers.get_optional_string(&HeaderName::from_static("location"))
-                    {
-                        let final_link = Url::parse(&final_link)?;
+                    let continuation = if is_initial {
+                        #[derive(serde::Deserialize)]
+                        struct NIClientBeginCustomLinkMonitorLink {
+                            location: Option<String>,
+                        }
+                        let polling_link: NIClientBeginCustomLinkMonitorLink = body.json()?;
+                        let next_link = Url::parse(
+                            (polling_link.location.ok_or_else(|| {
+                                azure_core::Error::with_message(
+                                    azure_core::error::ErrorKind::DataConversion,
+                                    "missing polling link",
+                                )
+                            })?)
+                            .as_ref(),
+                        )?;
                         match continuation {
-                            PollerContinuation::Links { next_link, .. } => {
+                            PollerContinuation::Links { final_link, .. } => {
                                 PollerContinuation::Links {
                                     next_link,
-                                    final_link: Some(final_link),
+                                    final_link,
                                 }
                             }
-                            _ => {
-                                unreachable!()
-                            }
+                            _ => unreachable!(),
                         }
                     } else {
                         continuation
-                    };
-                    let final_link = match &continuation {
-                        PollerContinuation::Links { final_link, .. } => {
-                            final_link.clone().unwrap_or_else(|| url.clone())
-                        }
-                        _ => {
-                            unreachable!()
-                        }
                     };
                     let retry_after = get_retry_after(
                         &headers,
                         &[X_MS_RETRY_AFTER_MS, RETRY_AFTER_MS, RETRY_AFTER],
                         &poller_options,
                     );
-                    let poller_status = if !is_initial {
-                        let res: NIClientBeginCustomLinkOperationStatus = body.json()?;
-                        res.status()
-                    } else {
-                        if status == azure_core::http::StatusCode::Accepted {
+                    let poller_status = {
+                        if is_initial {
                             PollerStatus::InProgress
                         } else {
-                            PollerStatus::Succeeded
+                            let res: NIClientBeginCustomLinkMonitor =
+                                body.json().map_err(|error| {
+                                    Error::with_error(
+                                        ErrorKind::DataConversion,
+                                        error,
+                                        "invalid long-running operation status monitor",
+                                    )
+                                })?;
+                            match &res.status { Some(v) => PollerStatus::from(v.as_ref()), None => return Err(Error::with_message(ErrorKind::DataConversion, "long-running operation status monitor is missing an operation status")) }
                         }
                     };
+                    let mut final_rsp: Option<RawResponse> = None;
+                    if poller_status == PollerStatus::Succeeded {
+                        let body = azure_core::http::response::ResponseBody::from_bytes(
+                            body.json::<azure_core::Value>()?["result"].to_string(),
+                        );
+                        final_rsp = Some(RawResponse::from_bytes(status, headers.clone(), body));
+                    }
                     let rsp = RawResponse::from_bytes(status, headers, body).into();
                     Ok(match poller_status {
                         PollerStatus::Succeeded => PollerResult::Succeeded {
                             response: rsp,
                             target: Box::new(move || {
                                 Box::pin(async move {
-                                    let mut request = Request::new(final_link, Method::Get);
-                                    request.insert_header("accept", "application/json");
-                                    request.insert_header("content-type", "application/json");
-                                    Ok(pipeline.send(&ctx, &mut request, None).await?.into())
+                                    Ok(final_rsp
+                                        .ok_or_else(|| {
+                                            Error::new(ErrorKind::Other, "missing final response")
+                                        })?
+                                        .into())
                                 })
                             }),
                         },
@@ -226,6 +242,11 @@ impl NIClient {
         options: Option<NIClientBeginIncorrectCustomOpRefOptions<'_>>,
     ) -> Result<Poller<NIClientBeginIncorrectCustomOpRefOperationStatus>> {
         let options = options.unwrap_or_default().into_owned();
+        // Reads operation status without decoding unrelated response fields.
+        #[derive(serde::Deserialize)]
+        struct NIClientBeginIncorrectCustomOpRefMonitor {
+            status: Option<S>,
+        }
         let pipeline = self.pipeline.clone();
         let mut url = self.endpoint.clone();
         let mut path = String::from("/lro/incorrect-custom-op-ref/{a}");
@@ -307,18 +328,29 @@ impl NIClient {
                         &[X_MS_RETRY_AFTER_MS, RETRY_AFTER_MS, RETRY_AFTER],
                         &poller_options,
                     );
-                    let poller_status = if !is_initial {
-                        let res: NIClientBeginIncorrectCustomOpRefOperationStatus = body.json()?;
-                        res.status()
-                    } else {
-                        if status == azure_core::http::StatusCode::Accepted
-                            || headers
-                                .get_optional_string(&HeaderName::from_static("operation-location"))
-                                .is_some()
-                        {
-                            PollerStatus::InProgress
+                    let poller_status = {
+                        if is_initial {
+                            if status == azure_core::http::StatusCode::Accepted
+                                || headers
+                                    .get_optional_string(&HeaderName::from_static(
+                                        "operation-location",
+                                    ))
+                                    .is_some()
+                            {
+                                PollerStatus::InProgress
+                            } else {
+                                PollerStatus::Succeeded
+                            }
                         } else {
-                            PollerStatus::Succeeded
+                            let res: NIClientBeginIncorrectCustomOpRefMonitor =
+                                body.json().map_err(|error| {
+                                    Error::with_error(
+                                        ErrorKind::DataConversion,
+                                        error,
+                                        "invalid long-running operation status monitor",
+                                    )
+                                })?;
+                            match &res.status { Some(v) => PollerStatus::from(v.as_ref()), None => return Err(Error::with_message(ErrorKind::DataConversion, "long-running operation status monitor is missing an operation status")) }
                         }
                     };
                     let mut final_rsp: Option<RawResponse> = None;
@@ -394,6 +426,11 @@ impl NIClient {
         options: Option<NIClientBeginPartialBodyOptions<'_>>,
     ) -> Result<Poller<NIClientBeginPartialBodyOperationStatus>> {
         let options = options.unwrap_or_default().into_owned();
+        // Reads operation status without decoding unrelated response fields.
+        #[derive(serde::Deserialize)]
+        struct NIClientBeginPartialBodyMonitor {
+            status: Option<S>,
+        }
         let pipeline = self.pipeline.clone();
         let mut url = self.endpoint.clone();
         url.append_path("/lro/partial-body");
@@ -487,18 +524,29 @@ impl NIClient {
                         &[X_MS_RETRY_AFTER_MS, RETRY_AFTER_MS, RETRY_AFTER],
                         &poller_options,
                     );
-                    let poller_status = if !is_initial {
-                        let res: NIClientBeginPartialBodyOperationStatus = body.json()?;
-                        res.status()
-                    } else {
-                        if status == azure_core::http::StatusCode::Accepted
-                            || headers
-                                .get_optional_string(&HeaderName::from_static("operation-location"))
-                                .is_some()
-                        {
-                            PollerStatus::InProgress
+                    let poller_status = {
+                        if is_initial {
+                            if status == azure_core::http::StatusCode::Accepted
+                                || headers
+                                    .get_optional_string(&HeaderName::from_static(
+                                        "operation-location",
+                                    ))
+                                    .is_some()
+                            {
+                                PollerStatus::InProgress
+                            } else {
+                                PollerStatus::Succeeded
+                            }
                         } else {
-                            PollerStatus::Succeeded
+                            let res: NIClientBeginPartialBodyMonitor =
+                                body.json().map_err(|error| {
+                                    Error::with_error(
+                                        ErrorKind::DataConversion,
+                                        error,
+                                        "invalid long-running operation status monitor",
+                                    )
+                                })?;
+                            match &res.status { Some(v) => PollerStatus::from(v.as_ref()), None => return Err(Error::with_message(ErrorKind::DataConversion, "long-running operation status monitor is missing an operation status")) }
                         }
                     };
                     let mut final_rsp: Option<RawResponse> = None;
@@ -620,6 +668,11 @@ impl NIClient {
         options: Option<NIClientStartPartialBodyOptions<'_>>,
     ) -> Result<Poller<NIClientStartPartialBodyOperationStatus>> {
         let options = options.unwrap_or_default().into_owned();
+        // Reads operation status without decoding unrelated response fields.
+        #[derive(serde::Deserialize)]
+        struct NIClientStartPartialBodyMonitor {
+            status: Option<S>,
+        }
         let pipeline = self.pipeline.clone();
         let mut url = self.endpoint.clone();
         url.append_path("/lro/client-name");
@@ -713,18 +766,29 @@ impl NIClient {
                         &[X_MS_RETRY_AFTER_MS, RETRY_AFTER_MS, RETRY_AFTER],
                         &poller_options,
                     );
-                    let poller_status = if !is_initial {
-                        let res: NIClientStartPartialBodyOperationStatus = body.json()?;
-                        res.status()
-                    } else {
-                        if status == azure_core::http::StatusCode::Accepted
-                            || headers
-                                .get_optional_string(&HeaderName::from_static("operation-location"))
-                                .is_some()
-                        {
-                            PollerStatus::InProgress
+                    let poller_status = {
+                        if is_initial {
+                            if status == azure_core::http::StatusCode::Accepted
+                                || headers
+                                    .get_optional_string(&HeaderName::from_static(
+                                        "operation-location",
+                                    ))
+                                    .is_some()
+                            {
+                                PollerStatus::InProgress
+                            } else {
+                                PollerStatus::Succeeded
+                            }
                         } else {
-                            PollerStatus::Succeeded
+                            let res: NIClientStartPartialBodyMonitor =
+                                body.json().map_err(|error| {
+                                    Error::with_error(
+                                        ErrorKind::DataConversion,
+                                        error,
+                                        "invalid long-running operation status monitor",
+                                    )
+                                })?;
+                            match &res.status { Some(v) => PollerStatus::from(v.as_ref()), None => return Err(Error::with_message(ErrorKind::DataConversion, "long-running operation status monitor is missing an operation status")) }
                         }
                     };
                     let mut final_rsp: Option<RawResponse> = None;

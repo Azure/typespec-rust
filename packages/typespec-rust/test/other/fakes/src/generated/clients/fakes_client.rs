@@ -11,7 +11,7 @@ use crate::generated::{
         FakesClientGetOptions, FakesClientGroupedOptions, FakesClientListOptionalOptions,
         FakesClientListOptions, FakesClientPutModelOptions, FakesClientPutNamedBodyOptions,
         FakesClientPutOptionalOptions, FakesClientPutOptions, FakesClientSpreadOptions,
-        GroupedInputs, Item, ItemPage, Mode, SpreadRequest, StartRequest,
+        GroupedInputs, Item, ItemPage, Mode, OperationState, SpreadRequest, StartRequest,
     },
 };
 use azure_core::{
@@ -20,10 +20,7 @@ use azure_core::{
     http::{
         headers::{HeaderName, RETRY_AFTER, RETRY_AFTER_MS, X_MS_RETRY_AFTER_MS},
         pager::{PagerContinuation, PagerResult, PagerState},
-        poller::{
-            get_retry_after, PollerContinuation, PollerResult, PollerState, PollerStatus,
-            StatusMonitor,
-        },
+        poller::{get_retry_after, PollerContinuation, PollerResult, PollerState, PollerStatus},
         ClientOptions, Method, NoFormat, Pager, Pipeline, PipelineSendOptions, Poller, RawResponse,
         Request, RequestContent, Response, Url, UrlExt,
     },
@@ -115,6 +112,11 @@ impl FakesClient {
         options: Option<FakesClientBeginStartOptions<'_>>,
     ) -> Result<Poller<FakesClientBeginStartOperationStatus>> {
         let options = options.unwrap_or_default().into_owned();
+        // Reads operation status without decoding unrelated response fields.
+        #[derive(serde::Deserialize)]
+        struct FakesClientBeginStartMonitor {
+            status: Option<OperationState>,
+        }
         #[cfg(all(feature = "test", feature = "unstable_fake"))]
         let options = {
             let mut options = options;
@@ -133,7 +135,6 @@ impl FakesClient {
         query_builder.build();
         Ok(Poller::new(
             move |poller_state: PollerState, poller_options| {
-                let is_initial = matches!(&poller_state, PollerState::Initial);
                 let poller_request: Result<(Request, PollerContinuation)> = match poller_state {
                     PollerState::More(continuation) => {
                         let (next_link, final_link) = match continuation {
@@ -217,27 +218,20 @@ impl FakesClient {
                         &[X_MS_RETRY_AFTER_MS, RETRY_AFTER_MS, RETRY_AFTER],
                         &poller_options,
                     );
-                    let poller_status = if !is_initial {
-                        let res: FakesClientBeginStartOperationStatus = body.json()?;
-                        res.status()
-                    } else {
-                        if status == azure_core::http::StatusCode::Accepted
-                            || headers
-                                .get_optional_string(&HeaderName::from_static("operation-location"))
-                                .is_some()
-                        {
-                            PollerStatus::InProgress
-                        } else {
-                            PollerStatus::Succeeded
-                        }
+                    let poller_status = {
+                        let res: FakesClientBeginStartMonitor = body.json().map_err(|error| {
+                            Error::with_error(
+                                ErrorKind::DataConversion,
+                                error,
+                                "invalid long-running operation status monitor",
+                            )
+                        })?;
+                        match &res.status { Some(v) => PollerStatus::from(v.as_ref()), None => return Err(Error::with_message(ErrorKind::DataConversion, "long-running operation status monitor is missing an operation status")) }
                     };
                     let mut final_rsp: Option<RawResponse> = None;
                     if poller_status == PollerStatus::Succeeded {
                         let body = azure_core::http::response::ResponseBody::from_bytes(
-                            serde_json::from_str::<azure_core::Value>(
-                                body.clone().into_string()?.as_str(),
-                            )?["result"]
-                                .to_string(),
+                            body.json::<azure_core::Value>()?["result"].to_string(),
                         );
                         final_rsp = Some(RawResponse::from_bytes(status, headers.clone(), body));
                     }
