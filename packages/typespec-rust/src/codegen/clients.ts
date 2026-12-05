@@ -14,6 +14,7 @@ import * as rust from '../codemodel/index.js';
 import * as utils from '../utils/utils.js';
 import { emitFakeCapture } from './fakes.js';
 import { methodParameters, requiredConstructorParameters, supplementalEndpoint } from './parameters.js';
+import { getFieldDeserializer, getSerDeRename } from './models.js';
 
 /** the client modules */
 export interface ClientModules {
@@ -1379,6 +1380,7 @@ interface HelperStructField {
   name: string;
   serdeName?: string;
   type: string;
+  attributes?: Array<string>;
 }
 
 /** describes a local helper struct emitted inside a generated method. */
@@ -1411,8 +1413,10 @@ function emitHelperStruct(indent: helpers.indentation, helperStruct: HelperStruc
   body += `${indent.get()}struct ${helperStruct.name} {\n`;
   indent.push();
   for (const field of helperStruct.fields) {
-    if (field.serdeName && field.serdeName !== field.name) {
-      body += `${indent.get()}#[serde(rename = "${field.serdeName}")]\n`;
+    const attributes = field.attributes ?? (field.serdeName !== undefined && field.serdeName !== field.name
+      ? [`rename = ${JSON.stringify(field.serdeName)}`] : []);
+    if (attributes.length > 0) {
+      body += `${indent.get()}#[serde(${attributes.join(', ')})]\n`;
     }
     body += `${indent.get()}${field.name}: ${field.type},\n`;
   }
@@ -1468,35 +1472,51 @@ function getPageableResponseHelperStruct(indent: helpers.indentation, client: ru
   };
 }
 
-// To add Monitor helpers for pollers, uncomment this helper and wire it into
-// getLroMethodBody.
-/*
-function getLroMonitorHelperStruct(indent: helpers.indentation, client: rust.Client, method: rust.LroMethod): { content: string; typeName: string; statusField: rust.ModelField } | undefined {
-  const statusModel = helpers.unwrapType(method.returns.type);
-  if (statusModel.kind !== 'model') {
-    return undefined;
+/** Projects the selected status path only when the response has unrelated fields. */
+function getLroMonitorHelperStruct(indent: helpers.indentation, use: Use, source: rust.LroMonitorSource, typeName: string): { content: string; typeName: string; names: string[] } {
+  const customizedParent = source.path.findIndex((field, index) =>
+    index < source.path.length - 1 && (field.customizations.some(custom => custom.kind === 'deserializeWith')
+      || (field.flags & rust.ModelFieldFlags.DeserializeEmptyStringAsNone) !== 0));
+  // A custom deserializer returns the original field type, not a projected envelope.
+  const path = customizedParent < 0 ? source.path : source.path.slice(0, customizedParent + 1);
+  let model = source.model;
+  let needsHelper = false;
+  for (const field of path) {
+    needsHelper ||= model.fields.length !== 1;
+    const nested = helpers.unwrapType(field.type);
+    if (nested.kind === 'model') {
+      model = nested;
+    }
   }
-
-  const statusField = helpers.getStatusField(statusModel);
-  if (!statusField) {
-    return undefined;
+  if (!needsHelper) {
+    use.addForType(source.model);
+    return { content: '', typeName: helpers.getTypeDeclaration(source.model), names: [] };
   }
-
-  const typeName = getMethodHelperTypeName(client, method, 'Monitor');
-  return {
-    content: `${emitHelperStruct(indent, {
-      name: typeName,
+  let content = `${indent.get()}// Reads operation status without decoding unrelated response fields.\n`;
+  const names = path.map((_, index) => typeName + path.slice(0, index).map(field => utils.pascalCase(field.name, false)).join(''));
+  for (let i = 0; i < path.length; ++i) {
+    const field = path[i];
+    if (i === path.length - 1) {
+      use.addForType(field.type);
+    }
+    const rename = getSerDeRename(field);
+    const deserialize = getFieldDeserializer(field, use);
+    const type = i === path.length - 1 ? helpers.getTypeDeclaration(field.type)
+      : field.type.kind === 'option' ? `Option<${names[i + 1]}>` : names[i + 1];
+    content += emitHelperStruct(indent, {
+      name: names[i],
       fields: [{
-        name: statusField.name,
-        serdeName: statusField.serde,
-        type: helpers.getTypeDeclaration(statusField.type),
+        name: field.name,
+        type,
+        attributes: [
+          ...(rename === undefined ? [] : [`rename = ${JSON.stringify(rename)}`]),
+          ...(deserialize === undefined ? [] : [`deserialize_with = "${deserialize}"`]),
+        ],
       }],
-    })}\n`,
-    typeName,
-    statusField,
-  };
+    });
+  }
+  return { content, typeName, names };
 }
-*/
 
 /**
  * constructs the body for a pageable client method
@@ -1798,20 +1818,29 @@ function getLroMethodBody(crate: rust.Crate, indent: helpers.indentation, use: U
   if (crate.type === 'azure-arm') {
     return getResourceManagerLroMethodBody(crate, indent, use, client, method);
   }
-  let pollingStepHeaderName = undefined;
-  for (const header of ['operation-location', 'azure-asyncoperation', 'location']) {
-    if (method.responseHeaders?.headers.some(h => h.header.toLowerCase() === header)) {
-      pollingStepHeaderName = header;
-      break;
+  let pollingStepHeaderName = method.polling?.link?.kind === 'header' ? method.polling.link.name : undefined;
+  if (!method.polling) {
+    for (const header of ['operation-location', 'azure-asyncoperation', 'location']) {
+      if (method.responseHeaders?.headers.some(h => h.header.toLowerCase() === header)) {
+        pollingStepHeaderName = header;
+        break;
+      }
     }
   }
 
   const bodyFormat = helpers.convertResponseFormat(method.returns.type.type.format);
+  const initial = method.polling?.initial;
+  const needsInitial = initial !== undefined || method.polling?.link?.kind === 'body';
+  const pollingLinkName = method.polling?.link?.kind === 'body' ? method.polling.link.field.serde : pollingStepHeaderName;
+  const inlineResult = method.finalResultStrategy.kind === 'header' && method.finalResultStrategy.headerName === pollingLinkName;
 
   use.add('azure_core::http', 'Method', 'RawResponse', 'Request', 'Url');
   use.add('azure_core::http::headers', 'RETRY_AFTER', 'X_MS_RETRY_AFTER_MS', 'RETRY_AFTER_MS');
-  use.add('azure_core::http::poller', 'get_retry_after', 'PollerContinuation', 'PollerResult', 'PollerState', 'PollerStatus', 'StatusMonitor');
-  if (pollingStepHeaderName !== undefined || method.finalResultStrategy.kind !== 'originalUri') {
+  use.add('azure_core::http::poller', 'get_retry_after', 'PollerContinuation', 'PollerResult', 'PollerState', 'PollerStatus');
+  if (!method.polling) {
+    use.add('azure_core::http::poller', 'StatusMonitor');
+  }
+  if (pollingStepHeaderName !== undefined || (method.finalResultStrategy.kind !== 'originalUri' && !inlineResult)) {
     use.add('azure_core::http::headers', 'HeaderName');
   }
 
@@ -1821,7 +1850,35 @@ function getLroMethodBody(crate: rust.Crate, indent: helpers.indentation, use: U
   const paramGroups = getMethodParamGroup(method);
   const urlVar = helpers.getUniqueVarName(method.params, ['url', 'url_var']);
 
+  const initialVar = needsInitial ? helpers.getUniqueVarName(method.params, ['is_initial', 'is_initial_response']) : '';
+  const statusVar = helpers.getUniqueVarName(method.params, ['poller_status', 'operation_status']);
+  const responseVar = helpers.getUniqueVarName(method.params, ['res', 'monitor_response']);
   let body = 'let options = options.unwrap_or_default().into_owned();\n';
+  const monitors = new Map<rust.LroMonitorSource, { typeName: string; content: string }>();
+  const monitorNames: Array<{ name: string }> = [];
+  const addMonitor = (source: rust.LroMonitorSource): void => {
+    if (monitors.has(source)) {
+      return;
+    }
+    const name = helpers.getUniqueVarName(monitorNames,
+      [getMethodHelperTypeName(client, method, 'Monitor'), `${getMethodHelperTypeName(client, method, 'Monitor')}Initial`]);
+    const helper = getLroMonitorHelperStruct(indent, use, source, name);
+    monitorNames.push(...helper.names.map(name => ({ name })));
+    monitors.set(source, helper);
+    body += helper.content;
+  };
+  if (method.polling?.termination.kind === 'model-property') {
+    addMonitor(method.polling.termination.source);
+  }
+  if (initial?.kind === 'monitor') {
+    addMonitor(initial.source);
+  } else if (initial?.kind === 'mixed') {
+    for (const response of initial.responses) {
+      if (response.source) {
+        addMonitor(response.source);
+      }
+    }
+  }
   body += emitFakeCapture(client, method);
   body += `${indent.get()}let pipeline = self.pipeline.clone();\n`;
   body += `${indent.get()}let ${urlVarNeedsMut(paramGroups, method)}${urlVar} = self.${client.endpoint.name}.clone();\n`;
@@ -1849,6 +1906,9 @@ function getLroMethodBody(crate: rust.Crate, indent: helpers.indentation, use: U
 
   body += `${indent.get()}Ok(${method.returns.type.name}::new(\n`
   body += `${indent.push().get()}move |poller_state: PollerState, poller_options| {\n`;
+  if (needsInitial) {
+    body += `${indent.get()}let ${initialVar} = matches!(&poller_state, PollerState::Initial);\n`;
+  }
   const fallibleInitialPollerRequest = paramGroups.partialBody.length > 0
     ? constructFallibleInitialPollerRequest(indent, use, method, paramGroups, initialRequestResult.requestVarName)
     : undefined;
@@ -1891,7 +1951,7 @@ function getLroMethodBody(crate: rust.Crate, indent: helpers.indentation, use: U
   body += `${indent.get()}let ctx = poller_options.context.clone();\n`
   body += `${indent.get()}let pipeline = pipeline.clone();\n`
 
-  if (method.finalResultStrategy.kind === 'header' && method.finalResultStrategy.headerName !== pollingStepHeaderName) {
+  if (method.finalResultStrategy.kind === 'header' && !inlineResult) {
     // Avoid moving the poller closure's captured `url` into the async block.
     // We shadow it with a per-iteration clone so the outer closure can remain `Fn`.
     body += `${indent.get()}let url = url.clone();\n`
@@ -1936,7 +1996,23 @@ function getLroMethodBody(crate: rust.Crate, indent: helpers.indentation, use: U
     })};\n`;
   }
 
-  if (method.finalResultStrategy.kind === 'header' && method.finalResultStrategy.headerName !== pollingStepHeaderName) { // separate link for picking up the result
+  if (method.polling?.link?.kind === 'body') {
+    const field = method.polling.link.field;
+    const linkVar = helpers.getUniqueVarName(method.params, ['polling_link']);
+    const linkType = `${getMethodHelperTypeName(client, method, 'Monitor')}Link`;
+    body += `${indent.get()}let continuation = if ${initialVar} {\n`;
+    indent.push();
+    body += emitHelperStruct(indent, { name: linkType, fields: [{
+      name: field.name, serdeName: field.serde, type: helpers.getTypeDeclaration(field.type),
+    }] });
+    body += `${indent.get()}let ${linkVar}: ${linkType} = body.${bodyFormat}()?;\n`;
+    const value = field.type.kind === 'option' ? `${linkVar}.${field.name}.ok_or_else(|| azure_core::Error::with_message(azure_core::error::ErrorKind::DataConversion, "missing polling link"))?` : `${linkVar}.${field.name}`;
+    body += `${indent.get()}let next_link = Url::parse((${value}).as_ref())?;\n`;
+    body += `${indent.get()}match continuation { PollerContinuation::Links { final_link, .. } => PollerContinuation::Links { next_link, final_link }, _ => unreachable!() }\n`;
+    body += `${indent.pop().get()}} else { continuation };\n`;
+  }
+
+  if (method.finalResultStrategy.kind === 'header' && !inlineResult) { // separate link for picking up the result
     body += `${indent.get()}let continuation = ${helpers.buildIfBlock(indent, {
       condition: `let Some(final_link) = headers.get_optional_string(&HeaderName::from_static("${method.finalResultStrategy.headerName}"))`,
       body: (indent) => {
@@ -1965,19 +2041,85 @@ function getLroMethodBody(crate: rust.Crate, indent: helpers.indentation, use: U
   body += `${indent.get()}let retry_after = get_retry_after(&headers, &[X_MS_RETRY_AFTER_MS, RETRY_AFTER_MS, RETRY_AFTER], &poller_options);\n`
 
   const deserialize = `${bodyFormat}::from_${bodyFormat}`;
-  use.add('azure_core', bodyFormat);
-  body += `${indent.push().get()}let res: ${helpers.getTypeDeclaration(helpers.unwrapType(method.returns.type))} = ${deserialize}(&body)?;\n`;
+  indent.push();
+  let statusExpression = 'res.status()';
+  if (method.polling) {
+    const decodeStatus = (source: rust.LroMonitorSource): string => {
+      use.add('azure_core::error', 'Error', 'ErrorKind');
+      const helper = monitors.get(source)!;
+      let content = `${indent.get()}let ${responseVar}: ${helper.typeName} = body.${bodyFormat}().map_err(|error| Error::with_error(ErrorKind::DataConversion, error, "invalid long-running operation status monitor"))?;\n`;
+      let receiver = responseVar;
+      for (let i = 0; i < source.path.length; ++i) {
+        const field = source.path[i];
+        const last = i === source.path.length - 1;
+        if (last) {
+          content += `${indent.get()}${helpers.getPollerStatusExpression(receiver, field, 'return Err(Error::with_message(ErrorKind::DataConversion, "long-running operation status monitor is missing an operation status"))')}\n`;
+          continue;
+        }
+        if (field.type.kind === 'option') {
+          content += `${indent.get()}let ${responseVar} = ${receiver}.${field.name}.as_ref().ok_or_else(|| Error::with_message(ErrorKind::DataConversion, "long-running operation status monitor is missing an operation status"))?;\n`;
+          receiver = responseVar;
+        } else {
+          receiver += `.${field.name}`;
+        }
+      }
+      return content;
+    };
+    const pollingHeader = pollingStepHeaderName
+      ? ` || headers.get_optional_string(&HeaderName::from_static("${pollingStepHeaderName}")).is_some()`
+      : '';
+    const resourceStatus = (): string => method.polling?.link?.kind === 'body'
+      || (method.httpMethod === 'post' && pollingStepHeaderName === 'azure-asyncoperation')
+      ? `${indent.get()}PollerStatus::InProgress\n`
+      : `${indent.get()}if status == azure_core::http::StatusCode::Accepted${pollingHeader} { PollerStatus::InProgress } else { PollerStatus::Succeeded }\n`;
+    const pollingStatus = (): string => method.polling?.termination.kind === 'model-property'
+      ? decodeStatus(method.polling.termination.source)
+      : `${indent.get()}if status == azure_core::http::StatusCode::Accepted { PollerStatus::InProgress } else { PollerStatus::Succeeded }\n`;
+    body += `${indent.get()}let ${statusVar} = {\n`;
+    indent.push();
+    if (initial) {
+      body += `${indent.get()}if ${initialVar} {\n`;
+      indent.push();
+      if (initial.kind === 'resource') {
+        body += resourceStatus();
+      } else if (initial.kind === 'monitor') {
+        body += decodeStatus(initial.source);
+      } else {
+        body += `${indent.get()}match u16::from(status) {\n`;
+        indent.push();
+        for (const response of initial.responses) {
+          const selector = typeof response.status === 'number' ? `${response.status}` : `${response.status.start}..=${response.status.end}`;
+          body += `${indent.get()}${selector} => {\n`;
+          indent.push();
+          body += response.source ? decodeStatus(response.source) : resourceStatus();
+          body += `${indent.pop().get()}},\n`;
+        }
+        body += `${indent.get()}_ => unreachable!(),\n`;
+        body += `${indent.pop().get()}}\n`;
+      }
+      body += `${indent.pop().get()}} else {\n`;
+      indent.push();
+      body += pollingStatus();
+      body += `${indent.pop().get()}}\n`;
+    } else {
+      body += pollingStatus();
+    }
+    body += `${indent.pop().get()}};\n`;
+    statusExpression = statusVar;
+  } else {
+    use.add('azure_core', bodyFormat);
+    body += `${indent.get()}let res: ${helpers.getTypeDeclaration(helpers.unwrapType(method.returns.type))} = ${deserialize}(&body)?;\n`;
+  }
 
-  if (method.finalResultStrategy.kind === 'header' && method.finalResultStrategy.headerName === pollingStepHeaderName) {
+  if (method.finalResultStrategy.kind === 'header' && inlineResult) {
     body += `${indent.get()}let mut final_rsp: Option<RawResponse> = None;\n`
-    body += `if res.status() == PollerStatus::Succeeded {\n`
+    body += `if ${statusExpression} == PollerStatus::Succeeded {\n`
     let responseBodyExpr = 'body.clone()';
     if (method.finalResultStrategy.propertyName !== undefined) {
       responseBodyExpr = 'body';
       if (bodyFormat === 'json') {
-        crate.addDependency(new rust.CrateDependency('serde_json'));
         body += `${indent.get()}let body = azure_core::http::response::ResponseBody::from_bytes(`
-          + `serde_json::from_str::<azure_core::Value>(body.clone().into_string()?.as_str())?["${method.finalResultStrategy.propertyName}"].to_string());\n`;
+          + `body.json::<azure_core::Value>()?[${JSON.stringify(method.finalResultStrategy.propertyName)}].to_string());\n`;
       }
     }
     body += `${indent.get()}final_rsp = Some(RawResponse::from_bytes(status, headers.clone(), ${responseBodyExpr}));\n`;
@@ -1986,13 +2128,7 @@ function getLroMethodBody(crate: rust.Crate, indent: helpers.indentation, use: U
 
   body += `${indent.get()}let rsp = RawResponse::from_bytes(status, headers, body).into();\n`
 
-  const arms: helpers.matchArm[] = [{
-    pattern: `PollerStatus::InProgress`,
-    body: (indent) => {
-      return `${indent.get()}response: rsp, retry_after, continuation\n`;
-    },
-    returns: 'PollerResult::InProgress'
-  }];
+  const arms: helpers.matchArm[] = [];
 
   arms.push({
     pattern: `PollerStatus::Succeeded`,
@@ -2003,7 +2139,7 @@ function getLroMethodBody(crate: rust.Crate, indent: helpers.indentation, use: U
         + `${indent.get()}target: Box::new(move || {\n`
         + `${indent.push().get()}Box::pin(async move {\n`;
 
-      if (method.finalResultStrategy.kind === 'header' && method.finalResultStrategy.headerName === pollingStepHeaderName) {
+      if (method.finalResultStrategy.kind === 'header' && inlineResult) {
         use.add('azure_core::error', 'Error', 'ErrorKind');
         body += `Ok(final_rsp.ok_or_else(|| { Error::new(ErrorKind::Other, "missing final response")})?.into())\n`
       } else {
@@ -2020,14 +2156,20 @@ function getLroMethodBody(crate: rust.Crate, indent: helpers.indentation, use: U
   });
 
   arms.push({
-    pattern: '_',
+    pattern: 'PollerStatus::Failed | PollerStatus::Canceled',
     body: (indent) => {
       return `${indent.get()}response: rsp`;
     },
     returns: 'PollerResult::Done'
   });
 
-  body += `${indent.get()}Ok(${helpers.buildMatch(indent, 'res.status()', arms)})\n`;
+  arms.push({
+    pattern: '_',
+    body: (indent) => `${indent.get()}response: rsp, retry_after, continuation\n`,
+    returns: 'PollerResult::InProgress',
+  });
+
+  body += `${indent.get()}Ok(${helpers.buildMatch(indent, statusExpression, arms)})\n`;
   body += `${indent.pop().get()}})\n`; // end async move
   body += `${indent.pop().get()}},\n`; // end move
   body += `${indent.pop().get()} Some(options.method_options),))`; // end Ok/Poller::new

@@ -200,11 +200,9 @@ function emitModelDefinitions(module: rust.ModuleContainer, context: Context): h
         use.add('super::xml_helpers', xmlListWrapper.name);
       } else {
         // this comes before DeserializeEmptyStringAsNone since it just replaces it
-        if (deserializeWith) {
-          serdeParams.add(`deserialize_with = "${deserializeWith.name}"`);
-        } else if ((field.flags & rust.ModelFieldFlags.DeserializeEmptyStringAsNone) !== 0) {
-          use.add('azure_core::fmt', 'empty_as_null');
-          serdeParams.add(`deserialize_with = "empty_as_null::deserialize"`);
+        const deserialize = getFieldDeserializer(field, use);
+        if (deserialize) {
+          serdeParams.add(`deserialize_with = "${deserialize}"`);
         }
         if (serializeWith) {
           serdeParams.add(`serialize_with = "${serializeWith.name}"`);
@@ -379,7 +377,7 @@ function xmlAttr(field: rust.ModelField): string {
  * @param field the field for which to emit a rename
  * @returns the value for the rename option or undefined
  */
-function getSerDeRename(field: rust.ModelField): string | undefined {
+export function getSerDeRename(field: rust.ModelField): string | undefined {
   if (field.name === field.serde && field.xmlKind !== 'attribute' && field.xmlKind !== 'text') {
     return undefined;
   } else if (field.xmlKind === 'text') {
@@ -389,6 +387,19 @@ function getSerDeRename(field: rust.ModelField): string | undefined {
   // build the potential attribute and renamed field
   const fieldName = field.name === field.serde ? field.name : field.serde;
   return `${xmlAttr(field)}${fieldName}`;
+}
+
+/** Returns the field's explicit deserializer, respecting customization precedence. */
+export function getFieldDeserializer(field: rust.ModelField, use: Use): string | undefined {
+  const custom = field.customizations.find(each => each.kind === 'deserializeWith');
+  if (custom) {
+    return custom.name;
+  }
+  if ((field.flags & rust.ModelFieldFlags.DeserializeEmptyStringAsNone) !== 0) {
+    use.add('azure_core::fmt', 'empty_as_null');
+    return 'empty_as_null::deserialize';
+  }
+  return undefined;
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
