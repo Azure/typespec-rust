@@ -73,33 +73,12 @@ steps:
   - pwsh: |
       $ErrorActionPreference = 'Stop'
 
-      # `rustup install` without a toolchain requires rustup 1.28.0 or newer. Check the version
-      # outside the working directory so older versions don't act on rust-toolchain.toml.
-      Push-Location ([System.IO.Path]::GetTempPath())
-      try {
-        $rustupVersion = rustup --version
-        Write-Host $rustupVersion
-        if ("$rustupVersion" -match 'rustup (\d+)\.(\d+)\.\d+') {
-          $major = [int] $Matches[1]
-          $minor = [int] $Matches[2]
-          if ($major -lt 1 -or ($major -eq 1 -and $minor -lt 28)) {
-            rustup self update
-            if ($LASTEXITCODE -ne 0) {
-              Write-Host "##vso[task.logissue type=error]Failed to update rustup."
-              exit 1
-            }
-          }
-        }
-      } finally {
-        Pop-Location
-      }
-
-      # Installs the toolchain and components pinned in rust-toolchain.toml.
+      # The redirected CARGO_HOME does not contain the agent's rustup executable.
       $attempts = 0
       while ($true) {
         $attempts++
-        Write-Host "rustup install"
-        rustup install
+        Write-Host "rustup install --no-self-update"
+        rustup install --no-self-update
         if ($LASTEXITCODE -eq 0) { break }
 
         if ($attempts -lt ${{ parameters.MaxAttempts }}) {
