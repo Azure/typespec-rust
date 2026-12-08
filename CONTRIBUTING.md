@@ -8,8 +8,81 @@ This guide explains how to contribute to the TypeSpec Rust emitter project, incl
 
 - **Node.js** (>=20.0.0) - Required for the TypeScript emitter
 - **pnpm** (10.10.0) - Package manager for Node.js dependencies  
-- **Rust** (1.80+) - Required for building and testing generated Rust code
+- **Rust** - Required for building and testing generated Rust code; [rustup](https://rustup.rs) installs the version pinned in [`rust-toolchain.toml`](rust-toolchain.toml).
+  CI installs the same toolchain, so `channel` must be an exact version (e.g., `1.89` or `1.89.0`), not `stable`, `beta`, or `nightly`.
 - **Git** - Version control
+
+### Microsoft developers
+
+<!-- cspell:ignore libsecret rustup USERPROFILE wincred -->
+
+Microsoft developers should resolve crates through the Azure SDK for Rust Azure Artifacts feed, which mirrors crates.io, instead of from crates.io directly.
+Other contributors don't need to do anything and can keep using crates.io; our pipelines always use the feed.
+
+Copy [`.cargo/config.template.toml`](.cargo/config.template.toml) to `$CARGO_HOME/config.toml`, which defaults to `~/.cargo/config.toml` on Linux and macOS, or `%USERPROFILE%\.cargo\config.toml` on Windows:
+
+```bash
+cp .cargo/config.template.toml ~/.cargo/config.toml
+```
+
+If you already have a `config.toml`, merge its tables instead of overwriting it. Its tables:
+
+- `[registries]` defines the `azure-sdk-for-rust-public` feed.
+- `[source.crates-io]` replaces crates.io with the feed.
+
+To stop using the feed, remove those tables.
+
+The feed is publicly readable, so you don't need to authenticate to use crates and versions it has already saved from crates.io.
+If you add or update a dependency to a crate or version the feed hasn't saved yet, cargo fails with HTTP 401 (Unauthorized).
+In most cases, just open a pull request: our pipelines authenticate to the feed and save new crates and versions as they build.
+
+#### Authenticating to the feed
+
+You only need to authenticate if you need to save new crates or versions to the feed yourself and have permission to do so, i.e., you're at least a Feed and Upstream Reader.
+See [Connect your Cargo project to an Azure Artifacts feed](https://learn.microsoft.com/azure/devops/artifacts/cargo/project-setup-cargo) and
+[Consume Cargo packages from Crates.io](https://learn.microsoft.com/azure/devops/artifacts/cargo/cargo-upstream-source) for more information.
+
+1. Configure credential providers in `$CARGO_HOME/config.toml` by merging the following into the `[registry]` table for your platform:
+
+   - Linux:
+
+     ```toml
+     [registry]
+     global-credential-providers = ["cargo:token", "cargo:libsecret"]
+     ```
+
+   - macOS:
+
+     ```toml
+     [registry]
+     global-credential-providers = ["cargo:token", "cargo:macos-keychain"]
+     ```
+
+   - Windows:
+
+     ```toml
+     [registry]
+     global-credential-providers = ["cargo:token", "cargo:wincred"]
+     ```
+
+2. Cargo only sends credentials if the feed requires them. Before logging in, set the following environment variable, which takes precedence over `config.toml`, so the feed requires authentication and saves new crates and versions from crates.io:
+
+   ```bash
+   export CARGO_REGISTRIES_AZURE_SDK_FOR_RUST_PUBLIC_INDEX="sparse+https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-rust-public~force-auth/Cargo/index/"
+   ```
+
+   ```powershell
+   $env:CARGO_REGISTRIES_AZURE_SDK_FOR_RUST_PUBLIC_INDEX = "sparse+https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-rust-public~force-auth/Cargo/index/"
+   ```
+
+3. Log in to the feed using the [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli):
+
+   ```bash
+   az login
+   az account get-access-token --query "join(' ', ['Bearer', accessToken])" --output tsv | cargo login --registry azure-sdk-for-rust-public
+   ```
+
+   Unset the index environment variable when you're done. Access tokens from the Azure CLI expire after about an hour, so you may need to log in again.
 
 ## Project Structure
 

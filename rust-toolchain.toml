@@ -1,2 +1,4 @@
 [toolchain]
+# Must be an exact version: CI installs this toolchain with `rustup install`. See CONTRIBUTING.md.
+channel = "1.89"
 components = ["cargo", "clippy", "rustfmt"]

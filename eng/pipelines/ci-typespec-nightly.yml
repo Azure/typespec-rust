@@ -15,6 +15,7 @@ jobs:
 
   variables:
     - template: /eng/pipelines/templates/variables/image.yml
+    - template: /eng/pipelines/templates/variables/rust.yml
     - name: TypeSpecRustPkgDir
       value: $(System.DefaultWorkingDirectory)/packages/typespec-rust
 
