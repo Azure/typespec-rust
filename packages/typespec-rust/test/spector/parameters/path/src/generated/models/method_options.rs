@@ -5,14 +5,14 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`PathClient::normal()`](crate::generated::clients::PathClient::normal())
+/// Options to be passed to [`PathClient::normal()`](crate::generated::clients::PathClient::normal)
 #[derive(Clone, Default, SafeDebug)]
 pub struct PathClientNormalOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`PathClient::optional()`](crate::generated::clients::PathClient::optional())
+/// Options to be passed to [`PathClient::optional()`](crate::generated::clients::PathClient::optional)
 #[derive(Clone, Default, SafeDebug)]
 pub struct PathClientOptionalOptions<'a> {
     /// Allows customization of the method call.

@@ -5,21 +5,21 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`IndividuallyNestedWithHeaderClient::delete_standalone()`](crate::generated::clients::IndividuallyNestedWithHeaderClient::delete_standalone())
+/// Options to be passed to [`IndividuallyNestedWithHeaderClient::delete_standalone()`](crate::generated::clients::IndividuallyNestedWithHeaderClient::delete_standalone)
 #[derive(Clone, Default, SafeDebug)]
 pub struct IndividuallyNestedWithHeaderClientDeleteStandaloneOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`IndividuallyNestedWithHeaderClient::get_standalone()`](crate::generated::clients::IndividuallyNestedWithHeaderClient::get_standalone())
+/// Options to be passed to [`IndividuallyNestedWithHeaderClient::get_standalone()`](crate::generated::clients::IndividuallyNestedWithHeaderClient::get_standalone)
 #[derive(Clone, Default, SafeDebug)]
 pub struct IndividuallyNestedWithHeaderClientGetStandaloneOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`IndividuallyNestedWithHeaderClient::with_query()`](crate::generated::clients::IndividuallyNestedWithHeaderClient::with_query())
+/// Options to be passed to [`IndividuallyNestedWithHeaderClient::with_query()`](crate::generated::clients::IndividuallyNestedWithHeaderClient::with_query)
 #[derive(Clone, Default, SafeDebug)]
 pub struct IndividuallyNestedWithHeaderClientWithQueryOptions<'a> {
     pub format: Option<String>,
@@ -28,21 +28,21 @@ pub struct IndividuallyNestedWithHeaderClientWithQueryOptions<'a> {
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`IndividuallyNestedWithMixedClient::delete_standalone()`](crate::generated::clients::IndividuallyNestedWithMixedClient::delete_standalone())
+/// Options to be passed to [`IndividuallyNestedWithMixedClient::delete_standalone()`](crate::generated::clients::IndividuallyNestedWithMixedClient::delete_standalone)
 #[derive(Clone, Default, SafeDebug)]
 pub struct IndividuallyNestedWithMixedClientDeleteStandaloneOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`IndividuallyNestedWithMixedClient::get_standalone()`](crate::generated::clients::IndividuallyNestedWithMixedClient::get_standalone())
+/// Options to be passed to [`IndividuallyNestedWithMixedClient::get_standalone()`](crate::generated::clients::IndividuallyNestedWithMixedClient::get_standalone)
 #[derive(Clone, Default, SafeDebug)]
 pub struct IndividuallyNestedWithMixedClientGetStandaloneOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`IndividuallyNestedWithMixedClient::with_query()`](crate::generated::clients::IndividuallyNestedWithMixedClient::with_query())
+/// Options to be passed to [`IndividuallyNestedWithMixedClient::with_query()`](crate::generated::clients::IndividuallyNestedWithMixedClient::with_query)
 #[derive(Clone, Default, SafeDebug)]
 pub struct IndividuallyNestedWithMixedClientWithQueryOptions<'a> {
     pub format: Option<String>,
@@ -51,21 +51,21 @@ pub struct IndividuallyNestedWithMixedClientWithQueryOptions<'a> {
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`IndividuallyNestedWithMultipleClient::delete_standalone()`](crate::generated::clients::IndividuallyNestedWithMultipleClient::delete_standalone())
+/// Options to be passed to [`IndividuallyNestedWithMultipleClient::delete_standalone()`](crate::generated::clients::IndividuallyNestedWithMultipleClient::delete_standalone)
 #[derive(Clone, Default, SafeDebug)]
 pub struct IndividuallyNestedWithMultipleClientDeleteStandaloneOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`IndividuallyNestedWithMultipleClient::get_standalone()`](crate::generated::clients::IndividuallyNestedWithMultipleClient::get_standalone())
+/// Options to be passed to [`IndividuallyNestedWithMultipleClient::get_standalone()`](crate::generated::clients::IndividuallyNestedWithMultipleClient::get_standalone)
 #[derive(Clone, Default, SafeDebug)]
 pub struct IndividuallyNestedWithMultipleClientGetStandaloneOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`IndividuallyNestedWithMultipleClient::with_query()`](crate::generated::clients::IndividuallyNestedWithMultipleClient::with_query())
+/// Options to be passed to [`IndividuallyNestedWithMultipleClient::with_query()`](crate::generated::clients::IndividuallyNestedWithMultipleClient::with_query)
 #[derive(Clone, Default, SafeDebug)]
 pub struct IndividuallyNestedWithMultipleClientWithQueryOptions<'a> {
     pub format: Option<String>,
@@ -74,35 +74,35 @@ pub struct IndividuallyNestedWithMultipleClientWithQueryOptions<'a> {
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`IndividuallyNestedWithParamAliasClient::with_aliased_name()`](crate::generated::clients::IndividuallyNestedWithParamAliasClient::with_aliased_name())
+/// Options to be passed to [`IndividuallyNestedWithParamAliasClient::with_aliased_name()`](crate::generated::clients::IndividuallyNestedWithParamAliasClient::with_aliased_name)
 #[derive(Clone, Default, SafeDebug)]
 pub struct IndividuallyNestedWithParamAliasClientWithAliasedNameOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`IndividuallyNestedWithParamAliasClient::with_original_name()`](crate::generated::clients::IndividuallyNestedWithParamAliasClient::with_original_name())
+/// Options to be passed to [`IndividuallyNestedWithParamAliasClient::with_original_name()`](crate::generated::clients::IndividuallyNestedWithParamAliasClient::with_original_name)
 #[derive(Clone, Default, SafeDebug)]
 pub struct IndividuallyNestedWithParamAliasClientWithOriginalNameOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`IndividuallyNestedWithPathClient::delete_standalone()`](crate::generated::clients::IndividuallyNestedWithPathClient::delete_standalone())
+/// Options to be passed to [`IndividuallyNestedWithPathClient::delete_standalone()`](crate::generated::clients::IndividuallyNestedWithPathClient::delete_standalone)
 #[derive(Clone, Default, SafeDebug)]
 pub struct IndividuallyNestedWithPathClientDeleteStandaloneOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`IndividuallyNestedWithPathClient::get_standalone()`](crate::generated::clients::IndividuallyNestedWithPathClient::get_standalone())
+/// Options to be passed to [`IndividuallyNestedWithPathClient::get_standalone()`](crate::generated::clients::IndividuallyNestedWithPathClient::get_standalone)
 #[derive(Clone, Default, SafeDebug)]
 pub struct IndividuallyNestedWithPathClientGetStandaloneOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`IndividuallyNestedWithPathClient::with_query()`](crate::generated::clients::IndividuallyNestedWithPathClient::with_query())
+/// Options to be passed to [`IndividuallyNestedWithPathClient::with_query()`](crate::generated::clients::IndividuallyNestedWithPathClient::with_query)
 #[derive(Clone, Default, SafeDebug)]
 pub struct IndividuallyNestedWithPathClientWithQueryOptions<'a> {
     pub format: Option<String>,
@@ -111,21 +111,21 @@ pub struct IndividuallyNestedWithPathClientWithQueryOptions<'a> {
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`IndividuallyNestedWithQueryClient::delete_standalone()`](crate::generated::clients::IndividuallyNestedWithQueryClient::delete_standalone())
+/// Options to be passed to [`IndividuallyNestedWithQueryClient::delete_standalone()`](crate::generated::clients::IndividuallyNestedWithQueryClient::delete_standalone)
 #[derive(Clone, Default, SafeDebug)]
 pub struct IndividuallyNestedWithQueryClientDeleteStandaloneOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`IndividuallyNestedWithQueryClient::get_standalone()`](crate::generated::clients::IndividuallyNestedWithQueryClient::get_standalone())
+/// Options to be passed to [`IndividuallyNestedWithQueryClient::get_standalone()`](crate::generated::clients::IndividuallyNestedWithQueryClient::get_standalone)
 #[derive(Clone, Default, SafeDebug)]
 pub struct IndividuallyNestedWithQueryClientGetStandaloneOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`IndividuallyNestedWithQueryClient::with_query()`](crate::generated::clients::IndividuallyNestedWithQueryClient::with_query())
+/// Options to be passed to [`IndividuallyNestedWithQueryClient::with_query()`](crate::generated::clients::IndividuallyNestedWithQueryClient::with_query)
 #[derive(Clone, Default, SafeDebug)]
 pub struct IndividuallyNestedWithQueryClientWithQueryOptions<'a> {
     pub format: Option<String>,

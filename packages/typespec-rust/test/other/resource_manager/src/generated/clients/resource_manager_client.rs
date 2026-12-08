@@ -46,7 +46,7 @@ pub struct ResourceManagerClient {
     pub(crate) subscription_id: String,
 }
 
-/// Options used when creating a [`ResourceManagerClient`](ResourceManagerClient)
+/// Options used when creating a [`ResourceManagerClient`]
 #[derive(Clone, SafeDebug)]
 pub struct ResourceManagerClientOptions {
     /// The API version to use for this operation.
@@ -56,7 +56,7 @@ pub struct ResourceManagerClientOptions {
 }
 
 impl ResourceManagerClient {
-    /// Creates a new ResourceManagerClient, using Entra ID authentication.
+    /// Creates a new [`ResourceManagerClient`], using Entra ID authentication.
     ///
     /// Public cloud is used when no cloud configuration is supplied. For a custom cloud,
     /// set [`CustomConfiguration::endpoint`](azure_core::cloud::CustomConfiguration::endpoint)
@@ -107,7 +107,7 @@ impl ResourceManagerClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
@@ -143,8 +143,8 @@ impl ResourceManagerClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`azure_async_operation`()](crate::generated::models::ResourceManagerClientBeginAsyncResultOperationStatusHeaders::azure_async_operation) - azure-asyncoperation
-    /// * [`retry_after`()](crate::generated::models::ResourceManagerClientBeginAsyncResultOperationStatusHeaders::retry_after) - retry-after
+    /// * [`azure_async_operation()`](crate::generated::models::ResourceManagerClientBeginAsyncResultOperationStatusHeaders::azure_async_operation) - azure-asyncoperation
+    /// * [`retry_after()`](crate::generated::models::ResourceManagerClientBeginAsyncResultOperationStatusHeaders::retry_after) - retry-after
     ///
     /// [`ResourceManagerClientBeginAsyncResultOperationStatusHeaders`]: crate::generated::models::ResourceManagerClientBeginAsyncResultOperationStatusHeaders
     #[tracing::function("ResourceManager.asyncResult")]
@@ -212,7 +212,7 @@ impl ResourceManagerClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`monitor`()](crate::generated::models::ResourceManagerClientBeginEmptyResultOperationStatusHeaders::monitor) - azure-asyncoperation
+    /// * [`monitor()`](crate::generated::models::ResourceManagerClientBeginEmptyResultOperationStatusHeaders::monitor) - azure-asyncoperation
     ///
     /// [`ResourceManagerClientBeginEmptyResultOperationStatusHeaders`]: crate::generated::models::ResourceManagerClientBeginEmptyResultOperationStatusHeaders
     #[tracing::function("ResourceManager.emptyResult")]
@@ -265,7 +265,7 @@ impl ResourceManagerClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`monitor`()](crate::generated::models::ResourceManagerClientBeginExplicitEmptyResultOperationStatusHeaders::monitor) - azure-asyncoperation
+    /// * [`monitor()`](crate::generated::models::ResourceManagerClientBeginExplicitEmptyResultOperationStatusHeaders::monitor) - azure-asyncoperation
     ///
     /// [`ResourceManagerClientBeginExplicitEmptyResultOperationStatusHeaders`]: crate::generated::models::ResourceManagerClientBeginExplicitEmptyResultOperationStatusHeaders
     #[tracing::function("ResourceManager.explicitEmptyResult")]
@@ -319,7 +319,7 @@ impl ResourceManagerClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`operation_location`()](crate::generated::models::ResourceManagerClientBeginInlineResultOperationStatusHeaders::operation_location) - operation-location
+    /// * [`operation_location()`](crate::generated::models::ResourceManagerClientBeginInlineResultOperationStatusHeaders::operation_location) - operation-location
     ///
     /// [`ResourceManagerClientBeginInlineResultOperationStatusHeaders`]: crate::generated::models::ResourceManagerClientBeginInlineResultOperationStatusHeaders
     #[tracing::function("ResourceManager.inlineResult")]
@@ -388,7 +388,7 @@ impl ResourceManagerClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`operation_location`()](crate::generated::models::ResourceManagerClientBeginOriginalResultOperationStatusHeaders::operation_location) - operation-location
+    /// * [`operation_location()`](crate::generated::models::ResourceManagerClientBeginOriginalResultOperationStatusHeaders::operation_location) - operation-location
     ///
     /// [`ResourceManagerClientBeginOriginalResultOperationStatusHeaders`]: crate::generated::models::ResourceManagerClientBeginOriginalResultOperationStatusHeaders
     #[tracing::function("ResourceManager.originalResult")]
@@ -445,7 +445,7 @@ impl ResourceManagerClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`monitor`()](crate::generated::models::ResourceManagerClientBeginSpreadOperationStatusHeaders::monitor) - azure-asyncoperation
+    /// * [`monitor()`](crate::generated::models::ResourceManagerClientBeginSpreadOperationStatusHeaders::monitor) - azure-asyncoperation
     ///
     /// [`ResourceManagerClientBeginSpreadOperationStatusHeaders`]: crate::generated::models::ResourceManagerClientBeginSpreadOperationStatusHeaders
     #[tracing::function("ResourceManager.spread")]
@@ -513,7 +513,7 @@ impl ResourceManagerClient {
         Ok(rsp.into())
     }
 
-    /// Returns a new instance of ResourceManagerHsmConnectionsClient.
+    /// Returns a new instance of [`ResourceManagerHsmConnectionsClient`](crate::generated::clients::ResourceManagerHsmConnectionsClient).
     #[tracing::subclient]
     pub fn get_resource_manager_hsm_connections_client(
         &self,
@@ -526,7 +526,7 @@ impl ResourceManagerClient {
         }
     }
 
-    /// Returns a new instance of ResourceManagerManagedHsmsClient.
+    /// Returns a new instance of [`ResourceManagerManagedHsmsClient`](crate::generated::clients::ResourceManagerManagedHsmsClient).
     #[tracing::subclient]
     pub fn get_resource_manager_managed_hsms_client(&self) -> ResourceManagerManagedHsmsClient {
         ResourceManagerManagedHsmsClient {
@@ -537,7 +537,7 @@ impl ResourceManagerClient {
         }
     }
 
-    /// Returns a new instance of ResourceManagerVaultConnectionsClient.
+    /// Returns a new instance of [`ResourceManagerVaultConnectionsClient`](crate::generated::clients::ResourceManagerVaultConnectionsClient).
     #[tracing::subclient]
     pub fn get_resource_manager_vault_connections_client(
         &self,
@@ -550,7 +550,7 @@ impl ResourceManagerClient {
         }
     }
 
-    /// Returns a new instance of ResourceManagerVaultsClient.
+    /// Returns a new instance of [`ResourceManagerVaultsClient`](crate::generated::clients::ResourceManagerVaultsClient).
     #[tracing::subclient]
     pub fn get_resource_manager_vaults_client(&self) -> ResourceManagerVaultsClient {
         ResourceManagerVaultsClient {

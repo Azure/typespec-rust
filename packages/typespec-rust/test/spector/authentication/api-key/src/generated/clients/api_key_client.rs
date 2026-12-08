@@ -21,7 +21,7 @@ pub struct ApiKeyClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`ApiKeyClient`](ApiKeyClient)
+/// Options used when creating a [`ApiKeyClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct ApiKeyClientOptions {
     /// Allows customization of the client.
@@ -29,7 +29,7 @@ pub struct ApiKeyClientOptions {
 }
 
 impl ApiKeyClient {
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

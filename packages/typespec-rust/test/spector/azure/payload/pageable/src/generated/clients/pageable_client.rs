@@ -22,7 +22,7 @@ pub struct PageableClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`PageableClient`](PageableClient)
+/// Options used when creating a [`PageableClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct PageableClientOptions {
     /// Allows customization of the client.
@@ -30,7 +30,7 @@ pub struct PageableClientOptions {
 }
 
 impl PageableClient {
-    /// Creates a new PageableClient requiring no authentication.
+    /// Creates a new [`PageableClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -62,7 +62,7 @@ impl PageableClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

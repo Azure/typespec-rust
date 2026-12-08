@@ -21,7 +21,7 @@ pub struct RecursiveClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`RecursiveClient`](RecursiveClient)
+/// Options used when creating a [`RecursiveClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct RecursiveClientOptions {
     /// Allows customization of the client.
@@ -29,7 +29,7 @@ pub struct RecursiveClientOptions {
 }
 
 impl RecursiveClient {
-    /// Creates a new RecursiveClient requiring no authentication.
+    /// Creates a new [`RecursiveClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -61,7 +61,7 @@ impl RecursiveClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

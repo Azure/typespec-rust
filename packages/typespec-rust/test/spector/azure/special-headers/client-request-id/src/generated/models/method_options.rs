@@ -5,7 +5,7 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`XmsClientRequestIdClient::get()`](crate::generated::clients::XmsClientRequestIdClient::get())
+/// Options to be passed to [`XmsClientRequestIdClient::get()`](crate::generated::clients::XmsClientRequestIdClient::get)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmsClientRequestIdClientGetOptions<'a> {
     /// Allows customization of the method call.

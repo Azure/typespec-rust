@@ -8,7 +8,7 @@ use azure_core::{
     http::{pager::PagerOptions, poller::resource_manager::PollerOptions, ClientMethodOptions},
 };
 
-/// Options to be passed to [`ResourcesExtensionsResourcesClient::begin_create_or_update()`](crate::generated::clients::ResourcesExtensionsResourcesClient::begin_create_or_update())
+/// Options to be passed to [`ResourcesExtensionsResourcesClient::begin_create_or_update()`](crate::generated::clients::ResourcesExtensionsResourcesClient::begin_create_or_update)
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourcesExtensionsResourcesClientBeginCreateOrUpdateOptions<'a> {
     /// Allows customization of the method call.
@@ -16,7 +16,7 @@ pub struct ResourcesExtensionsResourcesClientBeginCreateOrUpdateOptions<'a> {
 }
 
 impl ResourcesExtensionsResourcesClientBeginCreateOrUpdateOptions<'_> {
-    /// Transforms this [`ResourcesExtensionsResourcesClientBeginCreateOrUpdateOptions`] into a new `ResourcesExtensionsResourcesClientBeginCreateOrUpdateOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourcesExtensionsResourcesClientBeginCreateOrUpdateOptions`] into a new [`ResourcesExtensionsResourcesClientBeginCreateOrUpdateOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(
         self,
     ) -> ResourcesExtensionsResourcesClientBeginCreateOrUpdateOptions<'static> {
@@ -29,21 +29,21 @@ impl ResourcesExtensionsResourcesClientBeginCreateOrUpdateOptions<'_> {
     }
 }
 
-/// Options to be passed to [`ResourcesExtensionsResourcesClient::delete()`](crate::generated::clients::ResourcesExtensionsResourcesClient::delete())
+/// Options to be passed to [`ResourcesExtensionsResourcesClient::delete()`](crate::generated::clients::ResourcesExtensionsResourcesClient::delete)
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourcesExtensionsResourcesClientDeleteOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ResourcesExtensionsResourcesClient::get()`](crate::generated::clients::ResourcesExtensionsResourcesClient::get())
+/// Options to be passed to [`ResourcesExtensionsResourcesClient::get()`](crate::generated::clients::ResourcesExtensionsResourcesClient::get)
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourcesExtensionsResourcesClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ResourcesExtensionsResourcesClient::list_by_scope()`](crate::generated::clients::ResourcesExtensionsResourcesClient::list_by_scope())
+/// Options to be passed to [`ResourcesExtensionsResourcesClient::list_by_scope()`](crate::generated::clients::ResourcesExtensionsResourcesClient::list_by_scope)
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourcesExtensionsResourcesClientListByScopeOptions<'a> {
     /// Allows customization of the method call.
@@ -51,7 +51,7 @@ pub struct ResourcesExtensionsResourcesClientListByScopeOptions<'a> {
 }
 
 impl ResourcesExtensionsResourcesClientListByScopeOptions<'_> {
-    /// Transforms this [`ResourcesExtensionsResourcesClientListByScopeOptions`] into a new `ResourcesExtensionsResourcesClientListByScopeOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourcesExtensionsResourcesClientListByScopeOptions`] into a new [`ResourcesExtensionsResourcesClientListByScopeOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourcesExtensionsResourcesClientListByScopeOptions<'static> {
         ResourcesExtensionsResourcesClientListByScopeOptions {
             method_options: PagerOptions {
@@ -62,35 +62,35 @@ impl ResourcesExtensionsResourcesClientListByScopeOptions<'_> {
     }
 }
 
-/// Options to be passed to [`ResourcesExtensionsResourcesClient::update()`](crate::generated::clients::ResourcesExtensionsResourcesClient::update())
+/// Options to be passed to [`ResourcesExtensionsResourcesClient::update()`](crate::generated::clients::ResourcesExtensionsResourcesClient::update)
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourcesExtensionsResourcesClientUpdateOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ResourcesLocationResourcesClient::create_or_update()`](crate::generated::clients::ResourcesLocationResourcesClient::create_or_update())
+/// Options to be passed to [`ResourcesLocationResourcesClient::create_or_update()`](crate::generated::clients::ResourcesLocationResourcesClient::create_or_update)
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourcesLocationResourcesClientCreateOrUpdateOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ResourcesLocationResourcesClient::delete()`](crate::generated::clients::ResourcesLocationResourcesClient::delete())
+/// Options to be passed to [`ResourcesLocationResourcesClient::delete()`](crate::generated::clients::ResourcesLocationResourcesClient::delete)
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourcesLocationResourcesClientDeleteOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ResourcesLocationResourcesClient::get()`](crate::generated::clients::ResourcesLocationResourcesClient::get())
+/// Options to be passed to [`ResourcesLocationResourcesClient::get()`](crate::generated::clients::ResourcesLocationResourcesClient::get)
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourcesLocationResourcesClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ResourcesLocationResourcesClient::list_by_location()`](crate::generated::clients::ResourcesLocationResourcesClient::list_by_location())
+/// Options to be passed to [`ResourcesLocationResourcesClient::list_by_location()`](crate::generated::clients::ResourcesLocationResourcesClient::list_by_location)
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourcesLocationResourcesClientListByLocationOptions<'a> {
     /// Allows customization of the method call.
@@ -98,7 +98,7 @@ pub struct ResourcesLocationResourcesClientListByLocationOptions<'a> {
 }
 
 impl ResourcesLocationResourcesClientListByLocationOptions<'_> {
-    /// Transforms this [`ResourcesLocationResourcesClientListByLocationOptions`] into a new `ResourcesLocationResourcesClientListByLocationOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourcesLocationResourcesClientListByLocationOptions`] into a new [`ResourcesLocationResourcesClientListByLocationOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourcesLocationResourcesClientListByLocationOptions<'static> {
         ResourcesLocationResourcesClientListByLocationOptions {
             method_options: PagerOptions {
@@ -109,14 +109,14 @@ impl ResourcesLocationResourcesClientListByLocationOptions<'_> {
     }
 }
 
-/// Options to be passed to [`ResourcesLocationResourcesClient::update()`](crate::generated::clients::ResourcesLocationResourcesClient::update())
+/// Options to be passed to [`ResourcesLocationResourcesClient::update()`](crate::generated::clients::ResourcesLocationResourcesClient::update)
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourcesLocationResourcesClientUpdateOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ResourcesNestedClient::begin_create_or_replace()`](crate::generated::clients::ResourcesNestedClient::begin_create_or_replace())
+/// Options to be passed to [`ResourcesNestedClient::begin_create_or_replace()`](crate::generated::clients::ResourcesNestedClient::begin_create_or_replace)
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourcesNestedClientBeginCreateOrReplaceOptions<'a> {
     /// Allows customization of the method call.
@@ -124,7 +124,7 @@ pub struct ResourcesNestedClientBeginCreateOrReplaceOptions<'a> {
 }
 
 impl ResourcesNestedClientBeginCreateOrReplaceOptions<'_> {
-    /// Transforms this [`ResourcesNestedClientBeginCreateOrReplaceOptions`] into a new `ResourcesNestedClientBeginCreateOrReplaceOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourcesNestedClientBeginCreateOrReplaceOptions`] into a new [`ResourcesNestedClientBeginCreateOrReplaceOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourcesNestedClientBeginCreateOrReplaceOptions<'static> {
         ResourcesNestedClientBeginCreateOrReplaceOptions {
             method_options: PollerOptions {
@@ -135,7 +135,7 @@ impl ResourcesNestedClientBeginCreateOrReplaceOptions<'_> {
     }
 }
 
-/// Options to be passed to [`ResourcesNestedClient::begin_delete()`](crate::generated::clients::ResourcesNestedClient::begin_delete())
+/// Options to be passed to [`ResourcesNestedClient::begin_delete()`](crate::generated::clients::ResourcesNestedClient::begin_delete)
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourcesNestedClientBeginDeleteOptions<'a> {
     /// Allows customization of the method call.
@@ -143,7 +143,7 @@ pub struct ResourcesNestedClientBeginDeleteOptions<'a> {
 }
 
 impl ResourcesNestedClientBeginDeleteOptions<'_> {
-    /// Transforms this [`ResourcesNestedClientBeginDeleteOptions`] into a new `ResourcesNestedClientBeginDeleteOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourcesNestedClientBeginDeleteOptions`] into a new [`ResourcesNestedClientBeginDeleteOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourcesNestedClientBeginDeleteOptions<'static> {
         ResourcesNestedClientBeginDeleteOptions {
             method_options: PollerOptions {
@@ -154,7 +154,7 @@ impl ResourcesNestedClientBeginDeleteOptions<'_> {
     }
 }
 
-/// Options to be passed to [`ResourcesNestedClient::begin_update()`](crate::generated::clients::ResourcesNestedClient::begin_update())
+/// Options to be passed to [`ResourcesNestedClient::begin_update()`](crate::generated::clients::ResourcesNestedClient::begin_update)
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourcesNestedClientBeginUpdateOptions<'a> {
     /// Allows customization of the method call.
@@ -162,7 +162,7 @@ pub struct ResourcesNestedClientBeginUpdateOptions<'a> {
 }
 
 impl ResourcesNestedClientBeginUpdateOptions<'_> {
-    /// Transforms this [`ResourcesNestedClientBeginUpdateOptions`] into a new `ResourcesNestedClientBeginUpdateOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourcesNestedClientBeginUpdateOptions`] into a new [`ResourcesNestedClientBeginUpdateOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourcesNestedClientBeginUpdateOptions<'static> {
         ResourcesNestedClientBeginUpdateOptions {
             method_options: PollerOptions {
@@ -173,14 +173,14 @@ impl ResourcesNestedClientBeginUpdateOptions<'_> {
     }
 }
 
-/// Options to be passed to [`ResourcesNestedClient::get()`](crate::generated::clients::ResourcesNestedClient::get())
+/// Options to be passed to [`ResourcesNestedClient::get()`](crate::generated::clients::ResourcesNestedClient::get)
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourcesNestedClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ResourcesNestedClient::list_by_top_level_tracked_resource()`](crate::generated::clients::ResourcesNestedClient::list_by_top_level_tracked_resource())
+/// Options to be passed to [`ResourcesNestedClient::list_by_top_level_tracked_resource()`](crate::generated::clients::ResourcesNestedClient::list_by_top_level_tracked_resource)
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourcesNestedClientListByTopLevelTrackedResourceOptions<'a> {
     /// Allows customization of the method call.
@@ -188,7 +188,7 @@ pub struct ResourcesNestedClientListByTopLevelTrackedResourceOptions<'a> {
 }
 
 impl ResourcesNestedClientListByTopLevelTrackedResourceOptions<'_> {
-    /// Transforms this [`ResourcesNestedClientListByTopLevelTrackedResourceOptions`] into a new `ResourcesNestedClientListByTopLevelTrackedResourceOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourcesNestedClientListByTopLevelTrackedResourceOptions`] into a new [`ResourcesNestedClientListByTopLevelTrackedResourceOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourcesNestedClientListByTopLevelTrackedResourceOptions<'static> {
         ResourcesNestedClientListByTopLevelTrackedResourceOptions {
             method_options: PagerOptions {
@@ -199,7 +199,7 @@ impl ResourcesNestedClientListByTopLevelTrackedResourceOptions<'_> {
     }
 }
 
-/// Options to be passed to [`ResourcesSingletonClient::begin_create_or_update()`](crate::generated::clients::ResourcesSingletonClient::begin_create_or_update())
+/// Options to be passed to [`ResourcesSingletonClient::begin_create_or_update()`](crate::generated::clients::ResourcesSingletonClient::begin_create_or_update)
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourcesSingletonClientBeginCreateOrUpdateOptions<'a> {
     /// Allows customization of the method call.
@@ -207,7 +207,7 @@ pub struct ResourcesSingletonClientBeginCreateOrUpdateOptions<'a> {
 }
 
 impl ResourcesSingletonClientBeginCreateOrUpdateOptions<'_> {
-    /// Transforms this [`ResourcesSingletonClientBeginCreateOrUpdateOptions`] into a new `ResourcesSingletonClientBeginCreateOrUpdateOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourcesSingletonClientBeginCreateOrUpdateOptions`] into a new [`ResourcesSingletonClientBeginCreateOrUpdateOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourcesSingletonClientBeginCreateOrUpdateOptions<'static> {
         ResourcesSingletonClientBeginCreateOrUpdateOptions {
             method_options: PollerOptions {
@@ -218,14 +218,14 @@ impl ResourcesSingletonClientBeginCreateOrUpdateOptions<'_> {
     }
 }
 
-/// Options to be passed to [`ResourcesSingletonClient::get_by_resource_group()`](crate::generated::clients::ResourcesSingletonClient::get_by_resource_group())
+/// Options to be passed to [`ResourcesSingletonClient::get_by_resource_group()`](crate::generated::clients::ResourcesSingletonClient::get_by_resource_group)
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourcesSingletonClientGetByResourceGroupOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ResourcesSingletonClient::list_by_resource_group()`](crate::generated::clients::ResourcesSingletonClient::list_by_resource_group())
+/// Options to be passed to [`ResourcesSingletonClient::list_by_resource_group()`](crate::generated::clients::ResourcesSingletonClient::list_by_resource_group)
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourcesSingletonClientListByResourceGroupOptions<'a> {
     /// Allows customization of the method call.
@@ -233,7 +233,7 @@ pub struct ResourcesSingletonClientListByResourceGroupOptions<'a> {
 }
 
 impl ResourcesSingletonClientListByResourceGroupOptions<'_> {
-    /// Transforms this [`ResourcesSingletonClientListByResourceGroupOptions`] into a new `ResourcesSingletonClientListByResourceGroupOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourcesSingletonClientListByResourceGroupOptions`] into a new [`ResourcesSingletonClientListByResourceGroupOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourcesSingletonClientListByResourceGroupOptions<'static> {
         ResourcesSingletonClientListByResourceGroupOptions {
             method_options: PagerOptions {
@@ -244,21 +244,21 @@ impl ResourcesSingletonClientListByResourceGroupOptions<'_> {
     }
 }
 
-/// Options to be passed to [`ResourcesSingletonClient::update()`](crate::generated::clients::ResourcesSingletonClient::update())
+/// Options to be passed to [`ResourcesSingletonClient::update()`](crate::generated::clients::ResourcesSingletonClient::update)
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourcesSingletonClientUpdateOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ResourcesTopLevelClient::action_sync()`](crate::generated::clients::ResourcesTopLevelClient::action_sync())
+/// Options to be passed to [`ResourcesTopLevelClient::action_sync()`](crate::generated::clients::ResourcesTopLevelClient::action_sync)
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourcesTopLevelClientActionSyncOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ResourcesTopLevelClient::begin_create_or_replace()`](crate::generated::clients::ResourcesTopLevelClient::begin_create_or_replace())
+/// Options to be passed to [`ResourcesTopLevelClient::begin_create_or_replace()`](crate::generated::clients::ResourcesTopLevelClient::begin_create_or_replace)
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourcesTopLevelClientBeginCreateOrReplaceOptions<'a> {
     /// Allows customization of the method call.
@@ -266,7 +266,7 @@ pub struct ResourcesTopLevelClientBeginCreateOrReplaceOptions<'a> {
 }
 
 impl ResourcesTopLevelClientBeginCreateOrReplaceOptions<'_> {
-    /// Transforms this [`ResourcesTopLevelClientBeginCreateOrReplaceOptions`] into a new `ResourcesTopLevelClientBeginCreateOrReplaceOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourcesTopLevelClientBeginCreateOrReplaceOptions`] into a new [`ResourcesTopLevelClientBeginCreateOrReplaceOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourcesTopLevelClientBeginCreateOrReplaceOptions<'static> {
         ResourcesTopLevelClientBeginCreateOrReplaceOptions {
             method_options: PollerOptions {
@@ -277,7 +277,7 @@ impl ResourcesTopLevelClientBeginCreateOrReplaceOptions<'_> {
     }
 }
 
-/// Options to be passed to [`ResourcesTopLevelClient::begin_delete()`](crate::generated::clients::ResourcesTopLevelClient::begin_delete())
+/// Options to be passed to [`ResourcesTopLevelClient::begin_delete()`](crate::generated::clients::ResourcesTopLevelClient::begin_delete)
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourcesTopLevelClientBeginDeleteOptions<'a> {
     /// Allows customization of the method call.
@@ -285,7 +285,7 @@ pub struct ResourcesTopLevelClientBeginDeleteOptions<'a> {
 }
 
 impl ResourcesTopLevelClientBeginDeleteOptions<'_> {
-    /// Transforms this [`ResourcesTopLevelClientBeginDeleteOptions`] into a new `ResourcesTopLevelClientBeginDeleteOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourcesTopLevelClientBeginDeleteOptions`] into a new [`ResourcesTopLevelClientBeginDeleteOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourcesTopLevelClientBeginDeleteOptions<'static> {
         ResourcesTopLevelClientBeginDeleteOptions {
             method_options: PollerOptions {
@@ -296,7 +296,7 @@ impl ResourcesTopLevelClientBeginDeleteOptions<'_> {
     }
 }
 
-/// Options to be passed to [`ResourcesTopLevelClient::begin_update()`](crate::generated::clients::ResourcesTopLevelClient::begin_update())
+/// Options to be passed to [`ResourcesTopLevelClient::begin_update()`](crate::generated::clients::ResourcesTopLevelClient::begin_update)
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourcesTopLevelClientBeginUpdateOptions<'a> {
     /// Allows customization of the method call.
@@ -304,7 +304,7 @@ pub struct ResourcesTopLevelClientBeginUpdateOptions<'a> {
 }
 
 impl ResourcesTopLevelClientBeginUpdateOptions<'_> {
-    /// Transforms this [`ResourcesTopLevelClientBeginUpdateOptions`] into a new `ResourcesTopLevelClientBeginUpdateOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourcesTopLevelClientBeginUpdateOptions`] into a new [`ResourcesTopLevelClientBeginUpdateOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourcesTopLevelClientBeginUpdateOptions<'static> {
         ResourcesTopLevelClientBeginUpdateOptions {
             method_options: PollerOptions {
@@ -315,14 +315,14 @@ impl ResourcesTopLevelClientBeginUpdateOptions<'_> {
     }
 }
 
-/// Options to be passed to [`ResourcesTopLevelClient::get()`](crate::generated::clients::ResourcesTopLevelClient::get())
+/// Options to be passed to [`ResourcesTopLevelClient::get()`](crate::generated::clients::ResourcesTopLevelClient::get)
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourcesTopLevelClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ResourcesTopLevelClient::list_by_resource_group()`](crate::generated::clients::ResourcesTopLevelClient::list_by_resource_group())
+/// Options to be passed to [`ResourcesTopLevelClient::list_by_resource_group()`](crate::generated::clients::ResourcesTopLevelClient::list_by_resource_group)
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourcesTopLevelClientListByResourceGroupOptions<'a> {
     /// Allows customization of the method call.
@@ -330,7 +330,7 @@ pub struct ResourcesTopLevelClientListByResourceGroupOptions<'a> {
 }
 
 impl ResourcesTopLevelClientListByResourceGroupOptions<'_> {
-    /// Transforms this [`ResourcesTopLevelClientListByResourceGroupOptions`] into a new `ResourcesTopLevelClientListByResourceGroupOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourcesTopLevelClientListByResourceGroupOptions`] into a new [`ResourcesTopLevelClientListByResourceGroupOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourcesTopLevelClientListByResourceGroupOptions<'static> {
         ResourcesTopLevelClientListByResourceGroupOptions {
             method_options: PagerOptions {
@@ -341,7 +341,7 @@ impl ResourcesTopLevelClientListByResourceGroupOptions<'_> {
     }
 }
 
-/// Options to be passed to [`ResourcesTopLevelClient::list_by_subscription()`](crate::generated::clients::ResourcesTopLevelClient::list_by_subscription())
+/// Options to be passed to [`ResourcesTopLevelClient::list_by_subscription()`](crate::generated::clients::ResourcesTopLevelClient::list_by_subscription)
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourcesTopLevelClientListBySubscriptionOptions<'a> {
     /// Allows customization of the method call.
@@ -349,7 +349,7 @@ pub struct ResourcesTopLevelClientListBySubscriptionOptions<'a> {
 }
 
 impl ResourcesTopLevelClientListBySubscriptionOptions<'_> {
-    /// Transforms this [`ResourcesTopLevelClientListBySubscriptionOptions`] into a new `ResourcesTopLevelClientListBySubscriptionOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourcesTopLevelClientListBySubscriptionOptions`] into a new [`ResourcesTopLevelClientListBySubscriptionOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourcesTopLevelClientListBySubscriptionOptions<'static> {
         ResourcesTopLevelClientListBySubscriptionOptions {
             method_options: PagerOptions {

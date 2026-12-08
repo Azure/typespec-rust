@@ -5,14 +5,14 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`ApiKeyClient::invalid()`](crate::generated::clients::ApiKeyClient::invalid())
+/// Options to be passed to [`ApiKeyClient::invalid()`](crate::generated::clients::ApiKeyClient::invalid)
 #[derive(Clone, Default, SafeDebug)]
 pub struct ApiKeyClientInvalidOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ApiKeyClient::valid()`](crate::generated::clients::ApiKeyClient::valid())
+/// Options to be passed to [`ApiKeyClient::valid()`](crate::generated::clients::ApiKeyClient::valid)
 #[derive(Clone, Default, SafeDebug)]
 pub struct ApiKeyClientValidOptions<'a> {
     /// Allows customization of the method call.

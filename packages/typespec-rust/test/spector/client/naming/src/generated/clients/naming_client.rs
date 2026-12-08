@@ -27,7 +27,7 @@ pub struct NamingClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`NamingClient`](NamingClient)
+/// Options used when creating a [`NamingClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct NamingClientOptions {
     /// Allows customization of the client.
@@ -35,7 +35,7 @@ pub struct NamingClientOptions {
 }
 
 impl NamingClient {
-    /// Creates a new NamingClient requiring no authentication.
+    /// Creates a new [`NamingClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -67,7 +67,7 @@ impl NamingClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
@@ -102,7 +102,7 @@ impl NamingClient {
         Ok(rsp.into())
     }
 
-    /// Returns a new instance of ModelClient.
+    /// Returns a new instance of [`ModelClient`](crate::model::generated::clients::ModelClient).
     #[tracing::subclient]
     pub fn get_model_client(&self) -> ModelClient {
         ModelClient {
@@ -111,7 +111,7 @@ impl NamingClient {
         }
     }
 
-    /// Returns a new instance of NamingHeaderClient.
+    /// Returns a new instance of [`NamingHeaderClient`](crate::header::generated::clients::NamingHeaderClient).
     #[tracing::subclient]
     pub fn get_naming_header_client(&self) -> NamingHeaderClient {
         NamingHeaderClient {
@@ -120,7 +120,7 @@ impl NamingClient {
         }
     }
 
-    /// Returns a new instance of NamingPropertyClient.
+    /// Returns a new instance of [`NamingPropertyClient`](crate::property::generated::clients::NamingPropertyClient).
     #[tracing::subclient]
     pub fn get_naming_property_client(&self) -> NamingPropertyClient {
         NamingPropertyClient {
@@ -129,7 +129,7 @@ impl NamingClient {
         }
     }
 
-    /// Returns a new instance of NamingUnionEnumClient.
+    /// Returns a new instance of [`NamingUnionEnumClient`](crate::union_enum::generated::clients::NamingUnionEnumClient).
     #[tracing::subclient]
     pub fn get_naming_union_enum_client(&self) -> NamingUnionEnumClient {
         NamingUnionEnumClient {

@@ -16,7 +16,7 @@ pub struct ModelClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`ModelClient`](ModelClient)
+/// Options used when creating a [`ModelClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct ModelClientOptions {
     /// Allows customization of the client.
@@ -24,7 +24,7 @@ pub struct ModelClientOptions {
 }
 
 impl ModelClient {
-    /// Creates a new ModelClient requiring no authentication.
+    /// Creates a new [`ModelClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -53,12 +53,12 @@ impl ModelClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of ModelAzureCoreEmbeddingVectorClient.
+    /// Returns a new instance of [`ModelAzureCoreEmbeddingVectorClient`](crate::generated::clients::ModelAzureCoreEmbeddingVectorClient).
     #[tracing::subclient]
     pub fn get_model_azure_core_embedding_vector_client(
         &self,

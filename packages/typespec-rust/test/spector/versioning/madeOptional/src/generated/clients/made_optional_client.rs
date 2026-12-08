@@ -21,7 +21,7 @@ pub struct MadeOptionalClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`MadeOptionalClient`](MadeOptionalClient)
+/// Options used when creating a [`MadeOptionalClient`]
 #[derive(Clone, SafeDebug)]
 pub struct MadeOptionalClientOptions {
     /// Allows customization of the client.
@@ -31,7 +31,7 @@ pub struct MadeOptionalClientOptions {
 }
 
 impl MadeOptionalClient {
-    /// Creates a new MadeOptionalClient requiring no authentication.
+    /// Creates a new [`MadeOptionalClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -66,7 +66,7 @@ impl MadeOptionalClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

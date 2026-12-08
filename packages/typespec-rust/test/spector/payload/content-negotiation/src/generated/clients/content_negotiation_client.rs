@@ -20,7 +20,7 @@ pub struct ContentNegotiationClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`ContentNegotiationClient`](ContentNegotiationClient)
+/// Options used when creating a [`ContentNegotiationClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct ContentNegotiationClientOptions {
     /// Allows customization of the client.
@@ -28,7 +28,7 @@ pub struct ContentNegotiationClientOptions {
 }
 
 impl ContentNegotiationClient {
-    /// Creates a new ContentNegotiationClient requiring no authentication.
+    /// Creates a new [`ContentNegotiationClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -60,12 +60,12 @@ impl ContentNegotiationClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of ContentNegotiationDifferentBodyClient.
+    /// Returns a new instance of [`ContentNegotiationDifferentBodyClient`](crate::different_body::generated::clients::ContentNegotiationDifferentBodyClient).
     #[tracing::subclient]
     pub fn get_content_negotiation_different_body_client(
         &self,
@@ -76,7 +76,7 @@ impl ContentNegotiationClient {
         }
     }
 
-    /// Returns a new instance of ContentNegotiationSameBodyClient.
+    /// Returns a new instance of [`ContentNegotiationSameBodyClient`](crate::same_body::generated::clients::ContentNegotiationSameBodyClient).
     #[tracing::subclient]
     pub fn get_content_negotiation_same_body_client(&self) -> ContentNegotiationSameBodyClient {
         ContentNegotiationSameBodyClient {

@@ -5,7 +5,7 @@
 
 use azure_core::{fmt::SafeDebug, http::pager::PagerOptions};
 
-/// Options to be passed to [`NextLinkVerbClient::list_items()`](crate::generated::clients::NextLinkVerbClient::list_items())
+/// Options to be passed to [`NextLinkVerbClient::list_items()`](crate::generated::clients::NextLinkVerbClient::list_items)
 #[derive(Clone, Default, SafeDebug)]
 pub struct NextLinkVerbClientListItemsOptions<'a> {
     /// Allows customization of the method call.
@@ -13,7 +13,7 @@ pub struct NextLinkVerbClientListItemsOptions<'a> {
 }
 
 impl NextLinkVerbClientListItemsOptions<'_> {
-    /// Transforms this [`NextLinkVerbClientListItemsOptions`] into a new `NextLinkVerbClientListItemsOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`NextLinkVerbClientListItemsOptions`] into a new [`NextLinkVerbClientListItemsOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> NextLinkVerbClientListItemsOptions<'static> {
         NextLinkVerbClientListItemsOptions {
             method_options: PagerOptions {

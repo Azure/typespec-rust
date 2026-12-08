@@ -5,14 +5,14 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`ServiceQuxBarClient::nine()`](crate::qux::generated::clients::ServiceQuxBarClient::nine())
+/// Options to be passed to [`ServiceQuxBarClient::nine()`](crate::qux::generated::clients::ServiceQuxBarClient::nine)
 #[derive(Clone, Default, SafeDebug)]
 pub struct ServiceQuxBarClientNineOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ServiceQuxClient::eight()`](crate::qux::generated::clients::ServiceQuxClient::eight())
+/// Options to be passed to [`ServiceQuxClient::eight()`](crate::qux::generated::clients::ServiceQuxClient::eight)
 #[derive(Clone, Default, SafeDebug)]
 pub struct ServiceQuxClientEightOptions<'a> {
     /// Allows customization of the method call.

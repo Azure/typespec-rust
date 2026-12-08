@@ -16,7 +16,7 @@ pub struct ExtensibleClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`ExtensibleClient`](ExtensibleClient)
+/// Options used when creating a [`ExtensibleClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct ExtensibleClientOptions {
     /// Allows customization of the client.
@@ -24,7 +24,7 @@ pub struct ExtensibleClientOptions {
 }
 
 impl ExtensibleClient {
-    /// Creates a new ExtensibleClient requiring no authentication.
+    /// Creates a new [`ExtensibleClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -56,12 +56,12 @@ impl ExtensibleClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of ExtensibleStringClient.
+    /// Returns a new instance of [`ExtensibleStringClient`](crate::generated::clients::ExtensibleStringClient).
     #[tracing::subclient]
     pub fn get_extensible_string_client(&self) -> ExtensibleStringClient {
         ExtensibleStringClient {

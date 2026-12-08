@@ -5,21 +5,21 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`NotDiscriminatedClient::get_valid()`](crate::generated::clients::NotDiscriminatedClient::get_valid())
+/// Options to be passed to [`NotDiscriminatedClient::get_valid()`](crate::generated::clients::NotDiscriminatedClient::get_valid)
 #[derive(Clone, Default, SafeDebug)]
 pub struct NotDiscriminatedClientGetValidOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`NotDiscriminatedClient::post_valid()`](crate::generated::clients::NotDiscriminatedClient::post_valid())
+/// Options to be passed to [`NotDiscriminatedClient::post_valid()`](crate::generated::clients::NotDiscriminatedClient::post_valid)
 #[derive(Clone, Default, SafeDebug)]
 pub struct NotDiscriminatedClientPostValidOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`NotDiscriminatedClient::put_valid()`](crate::generated::clients::NotDiscriminatedClient::put_valid())
+/// Options to be passed to [`NotDiscriminatedClient::put_valid()`](crate::generated::clients::NotDiscriminatedClient::put_valid)
 #[derive(Clone, Default, SafeDebug)]
 pub struct NotDiscriminatedClientPutValidOptions<'a> {
     /// Allows customization of the method call.

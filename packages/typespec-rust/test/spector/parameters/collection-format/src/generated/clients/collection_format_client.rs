@@ -19,7 +19,7 @@ pub struct CollectionFormatClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`CollectionFormatClient`](CollectionFormatClient)
+/// Options used when creating a [`CollectionFormatClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct CollectionFormatClientOptions {
     /// Allows customization of the client.
@@ -27,7 +27,7 @@ pub struct CollectionFormatClientOptions {
 }
 
 impl CollectionFormatClient {
-    /// Creates a new CollectionFormatClient requiring no authentication.
+    /// Creates a new [`CollectionFormatClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -59,12 +59,12 @@ impl CollectionFormatClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of CollectionFormatHeaderClient.
+    /// Returns a new instance of [`CollectionFormatHeaderClient`](crate::header::generated::clients::CollectionFormatHeaderClient).
     #[tracing::subclient]
     pub fn get_collection_format_header_client(&self) -> CollectionFormatHeaderClient {
         CollectionFormatHeaderClient {
@@ -73,7 +73,7 @@ impl CollectionFormatClient {
         }
     }
 
-    /// Returns a new instance of CollectionFormatQueryClient.
+    /// Returns a new instance of [`CollectionFormatQueryClient`](crate::query::generated::clients::CollectionFormatQueryClient).
     #[tracing::subclient]
     pub fn get_collection_format_query_client(&self) -> CollectionFormatQueryClient {
         CollectionFormatQueryClient {

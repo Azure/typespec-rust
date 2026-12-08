@@ -34,7 +34,7 @@ pub struct ServiceClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`ServiceClient`](ServiceClient)
+/// Options used when creating a [`ServiceClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct ServiceClientOptions {
     /// Allows customization of the client.
@@ -42,7 +42,7 @@ pub struct ServiceClientOptions {
 }
 
 impl ServiceClient {
-    /// Creates a new ServiceClient requiring no authentication.
+    /// Creates a new [`ServiceClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -79,12 +79,12 @@ impl ServiceClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of ServiceBarClient.
+    /// Returns a new instance of [`ServiceBarClient`](crate::generated::clients::ServiceBarClient).
     #[tracing::subclient]
     pub fn get_service_bar_client(&self) -> ServiceBarClient {
         ServiceBarClient {
@@ -93,7 +93,7 @@ impl ServiceClient {
         }
     }
 
-    /// Returns a new instance of ServiceBazClient.
+    /// Returns a new instance of [`ServiceBazClient`](crate::baz::generated::clients::ServiceBazClient).
     #[tracing::subclient]
     pub fn get_service_baz_client(&self) -> ServiceBazClient {
         ServiceBazClient {
@@ -102,7 +102,7 @@ impl ServiceClient {
         }
     }
 
-    /// Returns a new instance of ServiceFooClient.
+    /// Returns a new instance of [`ServiceFooClient`](crate::generated::clients::ServiceFooClient).
     #[tracing::subclient]
     pub fn get_service_foo_client(&self) -> ServiceFooClient {
         ServiceFooClient {
@@ -111,7 +111,7 @@ impl ServiceClient {
         }
     }
 
-    /// Returns a new instance of ServiceQuxClient.
+    /// Returns a new instance of [`ServiceQuxClient`](crate::qux::generated::clients::ServiceQuxClient).
     #[tracing::subclient]
     pub fn get_service_qux_client(&self) -> ServiceQuxClient {
         ServiceQuxClient {

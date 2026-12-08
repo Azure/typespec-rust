@@ -20,7 +20,7 @@ pub struct TwoOperationGroupGroup1Client {
 }
 
 impl TwoOperationGroupGroup1Client {
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

@@ -21,7 +21,7 @@ pub struct NullableClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`NullableClient`](NullableClient)
+/// Options used when creating a [`NullableClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct NullableClientOptions {
     /// Allows customization of the client.
@@ -29,7 +29,7 @@ pub struct NullableClientOptions {
 }
 
 impl NullableClient {
-    /// Creates a new NullableClient requiring no authentication.
+    /// Creates a new [`NullableClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -61,12 +61,12 @@ impl NullableClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of NullableBytesClient.
+    /// Returns a new instance of [`NullableBytesClient`](crate::generated::clients::NullableBytesClient).
     #[tracing::subclient]
     pub fn get_nullable_bytes_client(&self) -> NullableBytesClient {
         NullableBytesClient {
@@ -75,7 +75,7 @@ impl NullableClient {
         }
     }
 
-    /// Returns a new instance of NullableCollectionsByteClient.
+    /// Returns a new instance of [`NullableCollectionsByteClient`](crate::generated::clients::NullableCollectionsByteClient).
     #[tracing::subclient]
     pub fn get_nullable_collections_byte_client(&self) -> NullableCollectionsByteClient {
         NullableCollectionsByteClient {
@@ -84,7 +84,7 @@ impl NullableClient {
         }
     }
 
-    /// Returns a new instance of NullableCollectionsModelClient.
+    /// Returns a new instance of [`NullableCollectionsModelClient`](crate::generated::clients::NullableCollectionsModelClient).
     #[tracing::subclient]
     pub fn get_nullable_collections_model_client(&self) -> NullableCollectionsModelClient {
         NullableCollectionsModelClient {
@@ -93,7 +93,7 @@ impl NullableClient {
         }
     }
 
-    /// Returns a new instance of NullableCollectionsStringClient.
+    /// Returns a new instance of [`NullableCollectionsStringClient`](crate::generated::clients::NullableCollectionsStringClient).
     #[tracing::subclient]
     pub fn get_nullable_collections_string_client(&self) -> NullableCollectionsStringClient {
         NullableCollectionsStringClient {
@@ -102,7 +102,7 @@ impl NullableClient {
         }
     }
 
-    /// Returns a new instance of NullableDatetimeClient.
+    /// Returns a new instance of [`NullableDatetimeClient`](crate::generated::clients::NullableDatetimeClient).
     #[tracing::subclient]
     pub fn get_nullable_datetime_client(&self) -> NullableDatetimeClient {
         NullableDatetimeClient {
@@ -111,7 +111,7 @@ impl NullableClient {
         }
     }
 
-    /// Returns a new instance of NullableDurationClient.
+    /// Returns a new instance of [`NullableDurationClient`](crate::generated::clients::NullableDurationClient).
     #[tracing::subclient]
     pub fn get_nullable_duration_client(&self) -> NullableDurationClient {
         NullableDurationClient {
@@ -120,7 +120,7 @@ impl NullableClient {
         }
     }
 
-    /// Returns a new instance of NullableStringClient.
+    /// Returns a new instance of [`NullableStringClient`](crate::generated::clients::NullableStringClient).
     #[tracing::subclient]
     pub fn get_nullable_string_client(&self) -> NullableStringClient {
         NullableStringClient {

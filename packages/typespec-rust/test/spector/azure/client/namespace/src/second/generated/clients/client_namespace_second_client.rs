@@ -19,7 +19,7 @@ pub struct ClientNamespaceSecondClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`ClientNamespaceSecondClient`](ClientNamespaceSecondClient)
+/// Options used when creating a [`ClientNamespaceSecondClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct ClientNamespaceSecondClientOptions {
     /// Allows customization of the client.
@@ -27,7 +27,7 @@ pub struct ClientNamespaceSecondClientOptions {
 }
 
 impl ClientNamespaceSecondClient {
-    /// Creates a new ClientNamespaceSecondClient requiring no authentication.
+    /// Creates a new [`ClientNamespaceSecondClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -59,7 +59,7 @@ impl ClientNamespaceSecondClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

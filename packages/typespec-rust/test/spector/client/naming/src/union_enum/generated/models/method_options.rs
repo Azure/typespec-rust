@@ -5,14 +5,14 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`NamingUnionEnumClient::union_enum_member_name()`](crate::union_enum::generated::clients::NamingUnionEnumClient::union_enum_member_name())
+/// Options to be passed to [`NamingUnionEnumClient::union_enum_member_name()`](crate::union_enum::generated::clients::NamingUnionEnumClient::union_enum_member_name)
 #[derive(Clone, Default, SafeDebug)]
 pub struct NamingUnionEnumClientUnionEnumMemberNameOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`NamingUnionEnumClient::union_enum_name()`](crate::union_enum::generated::clients::NamingUnionEnumClient::union_enum_name())
+/// Options to be passed to [`NamingUnionEnumClient::union_enum_name()`](crate::union_enum::generated::clients::NamingUnionEnumClient::union_enum_name)
 #[derive(Clone, Default, SafeDebug)]
 pub struct NamingUnionEnumClientUnionEnumNameOptions<'a> {
     /// Allows customization of the method call.

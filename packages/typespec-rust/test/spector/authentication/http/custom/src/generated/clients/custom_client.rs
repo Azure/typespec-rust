@@ -21,7 +21,7 @@ pub struct CustomClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`CustomClient`](CustomClient)
+/// Options used when creating a [`CustomClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct CustomClientOptions {
     /// Allows customization of the client.
@@ -29,7 +29,7 @@ pub struct CustomClientOptions {
 }
 
 impl CustomClient {
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

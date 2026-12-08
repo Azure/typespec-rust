@@ -23,7 +23,7 @@ pub struct MoveToRootClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`MoveToRootClient`](MoveToRootClient)
+/// Options used when creating a [`MoveToRootClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct MoveToRootClientOptions {
     /// Allows customization of the client.
@@ -31,7 +31,7 @@ pub struct MoveToRootClientOptions {
 }
 
 impl MoveToRootClient {
-    /// Creates a new MoveToRootClient requiring no authentication.
+    /// Creates a new [`MoveToRootClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -63,7 +63,7 @@ impl MoveToRootClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
@@ -98,7 +98,7 @@ impl MoveToRootClient {
         Ok(rsp.into())
     }
 
-    /// Returns a new instance of MoveToRootResourceOperationsClient.
+    /// Returns a new instance of [`MoveToRootResourceOperationsClient`](crate::generated::clients::MoveToRootResourceOperationsClient).
     #[tracing::subclient]
     pub fn get_move_to_root_resource_operations_client(
         &self,

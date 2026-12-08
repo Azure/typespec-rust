@@ -14,7 +14,7 @@ use azure_core::{
 
 const DEFAULT_NAME: HeaderName = HeaderName::from_static("default-name");
 
-/// Provides access to typed response headers for [`NamingHeaderClient::response()`](crate::generated::clients::NamingHeaderClient::response())
+/// Provides access to typed response headers for [`NamingHeaderClient::response()`](crate::header::generated::clients::NamingHeaderClient::response)
 ///
 /// # Examples
 ///

@@ -23,7 +23,7 @@ pub struct AzureExampleClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`AzureExampleClient`](AzureExampleClient)
+/// Options used when creating a [`AzureExampleClient`]
 #[derive(Clone, SafeDebug)]
 pub struct AzureExampleClientOptions {
     /// The API version to use for this operation.
@@ -33,7 +33,7 @@ pub struct AzureExampleClientOptions {
 }
 
 impl AzureExampleClient {
-    /// Creates a new AzureExampleClient requiring no authentication.
+    /// Creates a new [`AzureExampleClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -66,7 +66,7 @@ impl AzureExampleClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

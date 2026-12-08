@@ -20,7 +20,7 @@ pub struct EndpointEndpointChildClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`EndpointEndpointChildClient`](EndpointEndpointChildClient)
+/// Options used when creating a [`EndpointEndpointChildClient`]
 #[derive(Clone, SafeDebug)]
 pub struct EndpointEndpointChildClientOptions {
     /// Allows customization of the client.
@@ -29,7 +29,7 @@ pub struct EndpointEndpointChildClientOptions {
 }
 
 impl EndpointEndpointChildClient {
-    /// Creates a new EndpointEndpointChildClient requiring no authentication.
+    /// Creates a new [`EndpointEndpointChildClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -68,7 +68,7 @@ impl EndpointEndpointChildClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

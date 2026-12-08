@@ -25,7 +25,7 @@ pub struct VersionedClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`VersionedClient`](VersionedClient)
+/// Options used when creating a [`VersionedClient`]
 #[derive(Clone, SafeDebug)]
 pub struct VersionedClientOptions {
     pub api_version: String,
@@ -34,7 +34,7 @@ pub struct VersionedClientOptions {
 }
 
 impl VersionedClient {
-    /// Creates a new VersionedClient requiring no authentication.
+    /// Creates a new [`VersionedClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -67,7 +67,7 @@ impl VersionedClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

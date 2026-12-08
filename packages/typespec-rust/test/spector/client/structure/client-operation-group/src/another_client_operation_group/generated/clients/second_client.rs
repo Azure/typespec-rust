@@ -25,7 +25,7 @@ pub struct SecondClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`SecondClient`](SecondClient)
+/// Options used when creating a [`SecondClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct SecondClientOptions {
     /// Allows customization of the client.
@@ -33,7 +33,7 @@ pub struct SecondClientOptions {
 }
 
 impl SecondClient {
-    /// Creates a new SecondClient requiring no authentication.
+    /// Creates a new [`SecondClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -70,7 +70,7 @@ impl SecondClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
@@ -105,7 +105,7 @@ impl SecondClient {
         Ok(rsp.into())
     }
 
-    /// Returns a new instance of SecondGroup5Client.
+    /// Returns a new instance of [`SecondGroup5Client`](crate::another_client_operation_group::generated::clients::SecondGroup5Client).
     #[tracing::subclient]
     pub fn get_second_group5_client(&self) -> SecondGroup5Client {
         SecondGroup5Client {

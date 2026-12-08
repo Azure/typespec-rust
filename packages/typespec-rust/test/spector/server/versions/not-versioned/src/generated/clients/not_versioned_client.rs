@@ -24,7 +24,7 @@ pub struct NotVersionedClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`NotVersionedClient`](NotVersionedClient)
+/// Options used when creating a [`NotVersionedClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct NotVersionedClientOptions {
     /// Allows customization of the client.
@@ -32,7 +32,7 @@ pub struct NotVersionedClientOptions {
 }
 
 impl NotVersionedClient {
-    /// Creates a new NotVersionedClient requiring no authentication.
+    /// Creates a new [`NotVersionedClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -64,7 +64,7 @@ impl NotVersionedClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

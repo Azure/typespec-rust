@@ -31,7 +31,7 @@ pub struct OperationTemplatesClient {
     pub(crate) subscription_id: String,
 }
 
-/// Options used when creating a [`OperationTemplatesClient`](OperationTemplatesClient)
+/// Options used when creating a [`OperationTemplatesClient`]
 #[derive(Clone, SafeDebug)]
 pub struct OperationTemplatesClientOptions {
     /// The API version to use for this operation.
@@ -41,7 +41,7 @@ pub struct OperationTemplatesClientOptions {
 }
 
 impl OperationTemplatesClient {
-    /// Creates a new OperationTemplatesClient, using Entra ID authentication.
+    /// Creates a new [`OperationTemplatesClient`], using Entra ID authentication.
     ///
     /// Public cloud is used when no cloud configuration is supplied. For a custom cloud,
     /// set [`CustomConfiguration::endpoint`](azure_core::cloud::CustomConfiguration::endpoint)
@@ -92,12 +92,12 @@ impl OperationTemplatesClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of OperationTemplatesCheckNameAvailabilityClient.
+    /// Returns a new instance of [`OperationTemplatesCheckNameAvailabilityClient`](crate::generated::clients::OperationTemplatesCheckNameAvailabilityClient).
     #[tracing::subclient]
     pub fn get_operation_templates_check_name_availability_client(
         &self,
@@ -110,7 +110,7 @@ impl OperationTemplatesClient {
         }
     }
 
-    /// Returns a new instance of OperationTemplatesLegacyClient.
+    /// Returns a new instance of [`OperationTemplatesLegacyClient`](crate::generated::clients::OperationTemplatesLegacyClient).
     #[tracing::subclient]
     pub fn get_operation_templates_legacy_client(&self) -> OperationTemplatesLegacyClient {
         OperationTemplatesLegacyClient {
@@ -121,7 +121,7 @@ impl OperationTemplatesClient {
         }
     }
 
-    /// Returns a new instance of OperationTemplatesLroClient.
+    /// Returns a new instance of [`OperationTemplatesLroClient`](crate::generated::clients::OperationTemplatesLroClient).
     #[tracing::subclient]
     pub fn get_operation_templates_lro_client(&self) -> OperationTemplatesLroClient {
         OperationTemplatesLroClient {
@@ -132,7 +132,7 @@ impl OperationTemplatesClient {
         }
     }
 
-    /// Returns a new instance of OperationTemplatesLroPagingClient.
+    /// Returns a new instance of [`OperationTemplatesLroPagingClient`](crate::generated::clients::OperationTemplatesLroPagingClient).
     #[tracing::subclient]
     pub fn get_operation_templates_lro_paging_client(&self) -> OperationTemplatesLroPagingClient {
         OperationTemplatesLroPagingClient {
@@ -143,7 +143,7 @@ impl OperationTemplatesClient {
         }
     }
 
-    /// Returns a new instance of OperationTemplatesOperationsClient.
+    /// Returns a new instance of [`OperationTemplatesOperationsClient`](crate::generated::clients::OperationTemplatesOperationsClient).
     #[tracing::subclient]
     pub fn get_operation_templates_operations_client(&self) -> OperationTemplatesOperationsClient {
         OperationTemplatesOperationsClient {
@@ -153,7 +153,7 @@ impl OperationTemplatesClient {
         }
     }
 
-    /// Returns a new instance of OperationTemplatesOptionalBodyClient.
+    /// Returns a new instance of [`OperationTemplatesOptionalBodyClient`](crate::generated::clients::OperationTemplatesOptionalBodyClient).
     #[tracing::subclient]
     pub fn get_operation_templates_optional_body_client(
         &self,
@@ -166,7 +166,7 @@ impl OperationTemplatesClient {
         }
     }
 
-    /// Returns a new instance of OperationTemplatesPagingClient.
+    /// Returns a new instance of [`OperationTemplatesPagingClient`](crate::generated::clients::OperationTemplatesPagingClient).
     #[tracing::subclient]
     pub fn get_operation_templates_paging_client(&self) -> OperationTemplatesPagingClient {
         OperationTemplatesPagingClient {

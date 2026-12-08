@@ -27,7 +27,7 @@ pub struct FlattenPropertyClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`FlattenPropertyClient`](FlattenPropertyClient)
+/// Options used when creating a [`FlattenPropertyClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct FlattenPropertyClientOptions {
     /// Allows customization of the client.
@@ -35,7 +35,7 @@ pub struct FlattenPropertyClientOptions {
 }
 
 impl FlattenPropertyClient {
-    /// Creates a new FlattenPropertyClient requiring no authentication.
+    /// Creates a new [`FlattenPropertyClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -67,7 +67,7 @@ impl FlattenPropertyClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

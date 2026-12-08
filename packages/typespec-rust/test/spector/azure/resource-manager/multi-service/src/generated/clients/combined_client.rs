@@ -28,7 +28,7 @@ pub struct CombinedClient {
     pub(crate) subscription_id: String,
 }
 
-/// Options used when creating a [`CombinedClient`](CombinedClient)
+/// Options used when creating a [`CombinedClient`]
 #[derive(Clone, SafeDebug)]
 pub struct CombinedClientOptions {
     /// Allows customization of the client.
@@ -40,7 +40,7 @@ pub struct CombinedClientOptions {
 }
 
 impl CombinedClient {
-    /// Creates a new CombinedClient, using Entra ID authentication.
+    /// Creates a new [`CombinedClient`], using Entra ID authentication.
     ///
     /// Public cloud is used when no cloud configuration is supplied. For a custom cloud,
     /// set [`CustomConfiguration::endpoint`](azure_core::cloud::CustomConfiguration::endpoint)
@@ -92,12 +92,12 @@ impl CombinedClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of CombinedDisksClient.
+    /// Returns a new instance of [`CombinedDisksClient`](crate::compute_disk::generated::clients::CombinedDisksClient).
     #[tracing::subclient]
     pub fn get_combined_disks_client(&self) -> CombinedDisksClient {
         CombinedDisksClient {
@@ -108,7 +108,7 @@ impl CombinedClient {
         }
     }
 
-    /// Returns a new instance of CombinedVirtualMachinesClient.
+    /// Returns a new instance of [`CombinedVirtualMachinesClient`](crate::compute::generated::clients::CombinedVirtualMachinesClient).
     #[tracing::subclient]
     pub fn get_combined_virtual_machines_client(&self) -> CombinedVirtualMachinesClient {
         CombinedVirtualMachinesClient {

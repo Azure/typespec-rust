@@ -22,7 +22,7 @@ const AZURE_ASYNCOPERATION: HeaderName = HeaderName::from_static("azure-asyncope
 const LOCATION: HeaderName = HeaderName::from_static("location");
 const RETRY_AFTER: HeaderName = HeaderName::from_static("retry-after");
 
-/// Provides access to typed response headers for [`OperationTemplatesLroClient::begin_create_or_replace()`](crate::generated::clients::OperationTemplatesLroClient::begin_create_or_replace())
+/// Provides access to typed response headers for [`OperationTemplatesLroClient::begin_create_or_replace()`](crate::generated::clients::OperationTemplatesLroClient::begin_create_or_replace)
 ///
 /// # Examples
 ///
@@ -62,7 +62,7 @@ impl OperationTemplatesLroClientBeginCreateOrReplaceOperationStatusHeaders
     }
 }
 
-/// Provides access to typed response headers for [`OperationTemplatesLroClient::begin_delete()`](crate::generated::clients::OperationTemplatesLroClient::begin_delete())
+/// Provides access to typed response headers for [`OperationTemplatesLroClient::begin_delete()`](crate::generated::clients::OperationTemplatesLroClient::begin_delete)
 ///
 /// # Examples
 ///
@@ -100,7 +100,7 @@ impl OperationTemplatesLroClientBeginDeleteOperationStatusHeaders
     }
 }
 
-/// Provides access to typed response headers for [`OperationTemplatesLroClient::begin_export_array()`](crate::generated::clients::OperationTemplatesLroClient::begin_export_array())
+/// Provides access to typed response headers for [`OperationTemplatesLroClient::begin_export_array()`](crate::generated::clients::OperationTemplatesLroClient::begin_export_array)
 ///
 /// # Examples
 ///
@@ -149,7 +149,7 @@ impl OperationTemplatesLroClientBeginExportArrayOperationStatusHeaders
     }
 }
 
-/// Provides access to typed response headers for [`OperationTemplatesLroClient::begin_export()`](crate::generated::clients::OperationTemplatesLroClient::begin_export())
+/// Provides access to typed response headers for [`OperationTemplatesLroClient::begin_export()`](crate::generated::clients::OperationTemplatesLroClient::begin_export)
 ///
 /// # Examples
 ///
@@ -196,7 +196,7 @@ impl OperationTemplatesLroClientBeginExportOperationStatusHeaders
     }
 }
 
-/// Provides access to typed response headers for [`OperationTemplatesLroClient::begin_get_lro()`](crate::generated::clients::OperationTemplatesLroClient::begin_get_lro())
+/// Provides access to typed response headers for [`OperationTemplatesLroClient::begin_get_lro()`](crate::generated::clients::OperationTemplatesLroClient::begin_get_lro)
 ///
 /// # Examples
 ///

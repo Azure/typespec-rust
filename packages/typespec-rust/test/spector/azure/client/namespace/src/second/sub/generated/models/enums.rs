@@ -7,6 +7,6 @@
 pub enum SecondClientEnumType {
     Second,
 
-    /// Any other value not defined in `SecondClientEnumType`.
+    /// Any other value not defined in [`SecondClientEnumType`].
     UnknownValue(String),
 }

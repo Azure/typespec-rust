@@ -5,7 +5,7 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`CollectionFormatHeaderClient::csv()`](crate::header::generated::clients::CollectionFormatHeaderClient::csv())
+/// Options to be passed to [`CollectionFormatHeaderClient::csv()`](crate::header::generated::clients::CollectionFormatHeaderClient::csv)
 #[derive(Clone, Default, SafeDebug)]
 pub struct CollectionFormatHeaderClientCsvOptions<'a> {
     /// Allows customization of the method call.

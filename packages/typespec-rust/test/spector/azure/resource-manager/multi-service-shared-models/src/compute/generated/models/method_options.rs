@@ -8,7 +8,7 @@ use azure_core::{
     http::{poller::resource_manager::PollerOptions, ClientMethodOptions},
 };
 
-/// Options to be passed to [`CombinedVirtualMachinesClient::begin_create_or_update()`](crate::compute::generated::clients::CombinedVirtualMachinesClient::begin_create_or_update())
+/// Options to be passed to [`CombinedVirtualMachinesClient::begin_create_or_update()`](crate::compute::generated::clients::CombinedVirtualMachinesClient::begin_create_or_update)
 #[derive(Clone, Default, SafeDebug)]
 pub struct CombinedVirtualMachinesClientBeginCreateOrUpdateOptions<'a> {
     /// Allows customization of the method call.
@@ -16,7 +16,7 @@ pub struct CombinedVirtualMachinesClientBeginCreateOrUpdateOptions<'a> {
 }
 
 impl CombinedVirtualMachinesClientBeginCreateOrUpdateOptions<'_> {
-    /// Transforms this [`CombinedVirtualMachinesClientBeginCreateOrUpdateOptions`] into a new `CombinedVirtualMachinesClientBeginCreateOrUpdateOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`CombinedVirtualMachinesClientBeginCreateOrUpdateOptions`] into a new [`CombinedVirtualMachinesClientBeginCreateOrUpdateOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> CombinedVirtualMachinesClientBeginCreateOrUpdateOptions<'static> {
         CombinedVirtualMachinesClientBeginCreateOrUpdateOptions {
             method_options: PollerOptions {
@@ -27,7 +27,7 @@ impl CombinedVirtualMachinesClientBeginCreateOrUpdateOptions<'_> {
     }
 }
 
-/// Options to be passed to [`CombinedVirtualMachinesClient::get()`](crate::compute::generated::clients::CombinedVirtualMachinesClient::get())
+/// Options to be passed to [`CombinedVirtualMachinesClient::get()`](crate::compute::generated::clients::CombinedVirtualMachinesClient::get)
 #[derive(Clone, Default, SafeDebug)]
 pub struct CombinedVirtualMachinesClientGetOptions<'a> {
     /// Allows customization of the method call.

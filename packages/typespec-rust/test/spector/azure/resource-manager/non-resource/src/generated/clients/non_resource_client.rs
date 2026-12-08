@@ -26,7 +26,7 @@ pub struct NonResourceClient {
     pub(crate) subscription_id: String,
 }
 
-/// Options used when creating a [`NonResourceClient`](NonResourceClient)
+/// Options used when creating a [`NonResourceClient`]
 #[derive(Clone, SafeDebug)]
 pub struct NonResourceClientOptions {
     /// The API version to use for this operation.
@@ -36,7 +36,7 @@ pub struct NonResourceClientOptions {
 }
 
 impl NonResourceClient {
-    /// Creates a new NonResourceClient, using Entra ID authentication.
+    /// Creates a new [`NonResourceClient`], using Entra ID authentication.
     ///
     /// Public cloud is used when no cloud configuration is supplied. For a custom cloud,
     /// set [`CustomConfiguration::endpoint`](azure_core::cloud::CustomConfiguration::endpoint)
@@ -87,12 +87,12 @@ impl NonResourceClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of NonResourceNonResourceOperationsClient.
+    /// Returns a new instance of [`NonResourceNonResourceOperationsClient`](crate::generated::clients::NonResourceNonResourceOperationsClient).
     #[tracing::subclient]
     pub fn get_non_resource_non_resource_operations_client(
         &self,

@@ -5,14 +5,14 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`MoveToNewSubArchiveOperationsClient::archive_product()`](crate::generated::clients::MoveToNewSubArchiveOperationsClient::archive_product())
+/// Options to be passed to [`MoveToNewSubArchiveOperationsClient::archive_product()`](crate::generated::clients::MoveToNewSubArchiveOperationsClient::archive_product)
 #[derive(Clone, Default, SafeDebug)]
 pub struct MoveToNewSubArchiveOperationsClientArchiveProductOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`MoveToNewSubProductOperationsClient::list_products()`](crate::generated::clients::MoveToNewSubProductOperationsClient::list_products())
+/// Options to be passed to [`MoveToNewSubProductOperationsClient::list_products()`](crate::generated::clients::MoveToNewSubProductOperationsClient::list_products)
 #[derive(Clone, Default, SafeDebug)]
 pub struct MoveToNewSubProductOperationsClientListProductsOptions<'a> {
     /// Allows customization of the method call.

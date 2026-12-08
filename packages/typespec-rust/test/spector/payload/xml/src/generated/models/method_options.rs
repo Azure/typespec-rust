@@ -5,357 +5,357 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`XmlModelWithArrayOfModelValueClient::get()`](crate::generated::clients::XmlModelWithArrayOfModelValueClient::get())
+/// Options to be passed to [`XmlModelWithArrayOfModelValueClient::get()`](crate::generated::clients::XmlModelWithArrayOfModelValueClient::get)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlModelWithArrayOfModelValueClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlModelWithArrayOfModelValueClient::put()`](crate::generated::clients::XmlModelWithArrayOfModelValueClient::put())
+/// Options to be passed to [`XmlModelWithArrayOfModelValueClient::put()`](crate::generated::clients::XmlModelWithArrayOfModelValueClient::put)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlModelWithArrayOfModelValueClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlModelWithAttributesValueClient::get()`](crate::generated::clients::XmlModelWithAttributesValueClient::get())
+/// Options to be passed to [`XmlModelWithAttributesValueClient::get()`](crate::generated::clients::XmlModelWithAttributesValueClient::get)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlModelWithAttributesValueClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlModelWithAttributesValueClient::put()`](crate::generated::clients::XmlModelWithAttributesValueClient::put())
+/// Options to be passed to [`XmlModelWithAttributesValueClient::put()`](crate::generated::clients::XmlModelWithAttributesValueClient::put)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlModelWithAttributesValueClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlModelWithDatetimeValueClient::get()`](crate::generated::clients::XmlModelWithDatetimeValueClient::get())
+/// Options to be passed to [`XmlModelWithDatetimeValueClient::get()`](crate::generated::clients::XmlModelWithDatetimeValueClient::get)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlModelWithDatetimeValueClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlModelWithDatetimeValueClient::put()`](crate::generated::clients::XmlModelWithDatetimeValueClient::put())
+/// Options to be passed to [`XmlModelWithDatetimeValueClient::put()`](crate::generated::clients::XmlModelWithDatetimeValueClient::put)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlModelWithDatetimeValueClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlModelWithDictionaryValueClient::get()`](crate::generated::clients::XmlModelWithDictionaryValueClient::get())
+/// Options to be passed to [`XmlModelWithDictionaryValueClient::get()`](crate::generated::clients::XmlModelWithDictionaryValueClient::get)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlModelWithDictionaryValueClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlModelWithDictionaryValueClient::put()`](crate::generated::clients::XmlModelWithDictionaryValueClient::put())
+/// Options to be passed to [`XmlModelWithDictionaryValueClient::put()`](crate::generated::clients::XmlModelWithDictionaryValueClient::put)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlModelWithDictionaryValueClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlModelWithEmptyArrayValueClient::get()`](crate::generated::clients::XmlModelWithEmptyArrayValueClient::get())
+/// Options to be passed to [`XmlModelWithEmptyArrayValueClient::get()`](crate::generated::clients::XmlModelWithEmptyArrayValueClient::get)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlModelWithEmptyArrayValueClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlModelWithEmptyArrayValueClient::put()`](crate::generated::clients::XmlModelWithEmptyArrayValueClient::put())
+/// Options to be passed to [`XmlModelWithEmptyArrayValueClient::put()`](crate::generated::clients::XmlModelWithEmptyArrayValueClient::put)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlModelWithEmptyArrayValueClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlModelWithEncodedNamesValueClient::get()`](crate::generated::clients::XmlModelWithEncodedNamesValueClient::get())
+/// Options to be passed to [`XmlModelWithEncodedNamesValueClient::get()`](crate::generated::clients::XmlModelWithEncodedNamesValueClient::get)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlModelWithEncodedNamesValueClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlModelWithEncodedNamesValueClient::put()`](crate::generated::clients::XmlModelWithEncodedNamesValueClient::put())
+/// Options to be passed to [`XmlModelWithEncodedNamesValueClient::put()`](crate::generated::clients::XmlModelWithEncodedNamesValueClient::put)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlModelWithEncodedNamesValueClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlModelWithEnumValueClient::get()`](crate::generated::clients::XmlModelWithEnumValueClient::get())
+/// Options to be passed to [`XmlModelWithEnumValueClient::get()`](crate::generated::clients::XmlModelWithEnumValueClient::get)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlModelWithEnumValueClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlModelWithEnumValueClient::put()`](crate::generated::clients::XmlModelWithEnumValueClient::put())
+/// Options to be passed to [`XmlModelWithEnumValueClient::put()`](crate::generated::clients::XmlModelWithEnumValueClient::put)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlModelWithEnumValueClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlModelWithNamespaceOnPropertiesValueClient::get()`](crate::generated::clients::XmlModelWithNamespaceOnPropertiesValueClient::get())
+/// Options to be passed to [`XmlModelWithNamespaceOnPropertiesValueClient::get()`](crate::generated::clients::XmlModelWithNamespaceOnPropertiesValueClient::get)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlModelWithNamespaceOnPropertiesValueClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlModelWithNamespaceOnPropertiesValueClient::put()`](crate::generated::clients::XmlModelWithNamespaceOnPropertiesValueClient::put())
+/// Options to be passed to [`XmlModelWithNamespaceOnPropertiesValueClient::put()`](crate::generated::clients::XmlModelWithNamespaceOnPropertiesValueClient::put)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlModelWithNamespaceOnPropertiesValueClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlModelWithNamespaceValueClient::get()`](crate::generated::clients::XmlModelWithNamespaceValueClient::get())
+/// Options to be passed to [`XmlModelWithNamespaceValueClient::get()`](crate::generated::clients::XmlModelWithNamespaceValueClient::get)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlModelWithNamespaceValueClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlModelWithNamespaceValueClient::put()`](crate::generated::clients::XmlModelWithNamespaceValueClient::put())
+/// Options to be passed to [`XmlModelWithNamespaceValueClient::put()`](crate::generated::clients::XmlModelWithNamespaceValueClient::put)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlModelWithNamespaceValueClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlModelWithNestedModelValueClient::get()`](crate::generated::clients::XmlModelWithNestedModelValueClient::get())
+/// Options to be passed to [`XmlModelWithNestedModelValueClient::get()`](crate::generated::clients::XmlModelWithNestedModelValueClient::get)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlModelWithNestedModelValueClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlModelWithNestedModelValueClient::put()`](crate::generated::clients::XmlModelWithNestedModelValueClient::put())
+/// Options to be passed to [`XmlModelWithNestedModelValueClient::put()`](crate::generated::clients::XmlModelWithNestedModelValueClient::put)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlModelWithNestedModelValueClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlModelWithOptionalFieldValueClient::get()`](crate::generated::clients::XmlModelWithOptionalFieldValueClient::get())
+/// Options to be passed to [`XmlModelWithOptionalFieldValueClient::get()`](crate::generated::clients::XmlModelWithOptionalFieldValueClient::get)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlModelWithOptionalFieldValueClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlModelWithOptionalFieldValueClient::put()`](crate::generated::clients::XmlModelWithOptionalFieldValueClient::put())
+/// Options to be passed to [`XmlModelWithOptionalFieldValueClient::put()`](crate::generated::clients::XmlModelWithOptionalFieldValueClient::put)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlModelWithOptionalFieldValueClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlModelWithRenamedArraysValueClient::get()`](crate::generated::clients::XmlModelWithRenamedArraysValueClient::get())
+/// Options to be passed to [`XmlModelWithRenamedArraysValueClient::get()`](crate::generated::clients::XmlModelWithRenamedArraysValueClient::get)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlModelWithRenamedArraysValueClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlModelWithRenamedArraysValueClient::put()`](crate::generated::clients::XmlModelWithRenamedArraysValueClient::put())
+/// Options to be passed to [`XmlModelWithRenamedArraysValueClient::put()`](crate::generated::clients::XmlModelWithRenamedArraysValueClient::put)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlModelWithRenamedArraysValueClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlModelWithRenamedAttributeValueClient::get()`](crate::generated::clients::XmlModelWithRenamedAttributeValueClient::get())
+/// Options to be passed to [`XmlModelWithRenamedAttributeValueClient::get()`](crate::generated::clients::XmlModelWithRenamedAttributeValueClient::get)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlModelWithRenamedAttributeValueClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlModelWithRenamedAttributeValueClient::put()`](crate::generated::clients::XmlModelWithRenamedAttributeValueClient::put())
+/// Options to be passed to [`XmlModelWithRenamedAttributeValueClient::put()`](crate::generated::clients::XmlModelWithRenamedAttributeValueClient::put)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlModelWithRenamedAttributeValueClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlModelWithRenamedFieldsValueClient::get()`](crate::generated::clients::XmlModelWithRenamedFieldsValueClient::get())
+/// Options to be passed to [`XmlModelWithRenamedFieldsValueClient::get()`](crate::generated::clients::XmlModelWithRenamedFieldsValueClient::get)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlModelWithRenamedFieldsValueClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlModelWithRenamedFieldsValueClient::put()`](crate::generated::clients::XmlModelWithRenamedFieldsValueClient::put())
+/// Options to be passed to [`XmlModelWithRenamedFieldsValueClient::put()`](crate::generated::clients::XmlModelWithRenamedFieldsValueClient::put)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlModelWithRenamedFieldsValueClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlModelWithRenamedNestedModelValueClient::get()`](crate::generated::clients::XmlModelWithRenamedNestedModelValueClient::get())
+/// Options to be passed to [`XmlModelWithRenamedNestedModelValueClient::get()`](crate::generated::clients::XmlModelWithRenamedNestedModelValueClient::get)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlModelWithRenamedNestedModelValueClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlModelWithRenamedNestedModelValueClient::put()`](crate::generated::clients::XmlModelWithRenamedNestedModelValueClient::put())
+/// Options to be passed to [`XmlModelWithRenamedNestedModelValueClient::put()`](crate::generated::clients::XmlModelWithRenamedNestedModelValueClient::put)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlModelWithRenamedNestedModelValueClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlModelWithRenamedPropertyValueClient::get()`](crate::generated::clients::XmlModelWithRenamedPropertyValueClient::get())
+/// Options to be passed to [`XmlModelWithRenamedPropertyValueClient::get()`](crate::generated::clients::XmlModelWithRenamedPropertyValueClient::get)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlModelWithRenamedPropertyValueClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlModelWithRenamedPropertyValueClient::put()`](crate::generated::clients::XmlModelWithRenamedPropertyValueClient::put())
+/// Options to be passed to [`XmlModelWithRenamedPropertyValueClient::put()`](crate::generated::clients::XmlModelWithRenamedPropertyValueClient::put)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlModelWithRenamedPropertyValueClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlModelWithRenamedUnwrappedModelArrayValueClient::get()`](crate::generated::clients::XmlModelWithRenamedUnwrappedModelArrayValueClient::get())
+/// Options to be passed to [`XmlModelWithRenamedUnwrappedModelArrayValueClient::get()`](crate::generated::clients::XmlModelWithRenamedUnwrappedModelArrayValueClient::get)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlModelWithRenamedUnwrappedModelArrayValueClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlModelWithRenamedUnwrappedModelArrayValueClient::put()`](crate::generated::clients::XmlModelWithRenamedUnwrappedModelArrayValueClient::put())
+/// Options to be passed to [`XmlModelWithRenamedUnwrappedModelArrayValueClient::put()`](crate::generated::clients::XmlModelWithRenamedUnwrappedModelArrayValueClient::put)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlModelWithRenamedUnwrappedModelArrayValueClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlModelWithRenamedWrappedAndItemModelArrayValueClient::get()`](crate::generated::clients::XmlModelWithRenamedWrappedAndItemModelArrayValueClient::get())
+/// Options to be passed to [`XmlModelWithRenamedWrappedAndItemModelArrayValueClient::get()`](crate::generated::clients::XmlModelWithRenamedWrappedAndItemModelArrayValueClient::get)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlModelWithRenamedWrappedAndItemModelArrayValueClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlModelWithRenamedWrappedAndItemModelArrayValueClient::put()`](crate::generated::clients::XmlModelWithRenamedWrappedAndItemModelArrayValueClient::put())
+/// Options to be passed to [`XmlModelWithRenamedWrappedAndItemModelArrayValueClient::put()`](crate::generated::clients::XmlModelWithRenamedWrappedAndItemModelArrayValueClient::put)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlModelWithRenamedWrappedAndItemModelArrayValueClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlModelWithRenamedWrappedModelArrayValueClient::get()`](crate::generated::clients::XmlModelWithRenamedWrappedModelArrayValueClient::get())
+/// Options to be passed to [`XmlModelWithRenamedWrappedModelArrayValueClient::get()`](crate::generated::clients::XmlModelWithRenamedWrappedModelArrayValueClient::get)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlModelWithRenamedWrappedModelArrayValueClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlModelWithRenamedWrappedModelArrayValueClient::put()`](crate::generated::clients::XmlModelWithRenamedWrappedModelArrayValueClient::put())
+/// Options to be passed to [`XmlModelWithRenamedWrappedModelArrayValueClient::put()`](crate::generated::clients::XmlModelWithRenamedWrappedModelArrayValueClient::put)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlModelWithRenamedWrappedModelArrayValueClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlModelWithSimpleArraysValueClient::get()`](crate::generated::clients::XmlModelWithSimpleArraysValueClient::get())
+/// Options to be passed to [`XmlModelWithSimpleArraysValueClient::get()`](crate::generated::clients::XmlModelWithSimpleArraysValueClient::get)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlModelWithSimpleArraysValueClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlModelWithSimpleArraysValueClient::put()`](crate::generated::clients::XmlModelWithSimpleArraysValueClient::put())
+/// Options to be passed to [`XmlModelWithSimpleArraysValueClient::put()`](crate::generated::clients::XmlModelWithSimpleArraysValueClient::put)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlModelWithSimpleArraysValueClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlModelWithTextValueClient::get()`](crate::generated::clients::XmlModelWithTextValueClient::get())
+/// Options to be passed to [`XmlModelWithTextValueClient::get()`](crate::generated::clients::XmlModelWithTextValueClient::get)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlModelWithTextValueClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlModelWithTextValueClient::put()`](crate::generated::clients::XmlModelWithTextValueClient::put())
+/// Options to be passed to [`XmlModelWithTextValueClient::put()`](crate::generated::clients::XmlModelWithTextValueClient::put)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlModelWithTextValueClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlModelWithUnwrappedArrayValueClient::get()`](crate::generated::clients::XmlModelWithUnwrappedArrayValueClient::get())
+/// Options to be passed to [`XmlModelWithUnwrappedArrayValueClient::get()`](crate::generated::clients::XmlModelWithUnwrappedArrayValueClient::get)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlModelWithUnwrappedArrayValueClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlModelWithUnwrappedArrayValueClient::put()`](crate::generated::clients::XmlModelWithUnwrappedArrayValueClient::put())
+/// Options to be passed to [`XmlModelWithUnwrappedArrayValueClient::put()`](crate::generated::clients::XmlModelWithUnwrappedArrayValueClient::put)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlModelWithUnwrappedArrayValueClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlModelWithUnwrappedModelArrayValueClient::get()`](crate::generated::clients::XmlModelWithUnwrappedModelArrayValueClient::get())
+/// Options to be passed to [`XmlModelWithUnwrappedModelArrayValueClient::get()`](crate::generated::clients::XmlModelWithUnwrappedModelArrayValueClient::get)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlModelWithUnwrappedModelArrayValueClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlModelWithUnwrappedModelArrayValueClient::put()`](crate::generated::clients::XmlModelWithUnwrappedModelArrayValueClient::put())
+/// Options to be passed to [`XmlModelWithUnwrappedModelArrayValueClient::put()`](crate::generated::clients::XmlModelWithUnwrappedModelArrayValueClient::put)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlModelWithUnwrappedModelArrayValueClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlModelWithWrappedPrimitiveCustomItemNamesValueClient::get()`](crate::generated::clients::XmlModelWithWrappedPrimitiveCustomItemNamesValueClient::get())
+/// Options to be passed to [`XmlModelWithWrappedPrimitiveCustomItemNamesValueClient::get()`](crate::generated::clients::XmlModelWithWrappedPrimitiveCustomItemNamesValueClient::get)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlModelWithWrappedPrimitiveCustomItemNamesValueClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlModelWithWrappedPrimitiveCustomItemNamesValueClient::put()`](crate::generated::clients::XmlModelWithWrappedPrimitiveCustomItemNamesValueClient::put())
+/// Options to be passed to [`XmlModelWithWrappedPrimitiveCustomItemNamesValueClient::put()`](crate::generated::clients::XmlModelWithWrappedPrimitiveCustomItemNamesValueClient::put)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlModelWithWrappedPrimitiveCustomItemNamesValueClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlSimpleModelValueClient::get()`](crate::generated::clients::XmlSimpleModelValueClient::get())
+/// Options to be passed to [`XmlSimpleModelValueClient::get()`](crate::generated::clients::XmlSimpleModelValueClient::get)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlSimpleModelValueClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlSimpleModelValueClient::put()`](crate::generated::clients::XmlSimpleModelValueClient::put())
+/// Options to be passed to [`XmlSimpleModelValueClient::put()`](crate::generated::clients::XmlSimpleModelValueClient::put)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlSimpleModelValueClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`XmlXmlErrorValueClient::get()`](crate::generated::clients::XmlXmlErrorValueClient::get())
+/// Options to be passed to [`XmlXmlErrorValueClient::get()`](crate::generated::clients::XmlXmlErrorValueClient::get)
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmlXmlErrorValueClientGetOptions<'a> {
     /// Allows customization of the method call.

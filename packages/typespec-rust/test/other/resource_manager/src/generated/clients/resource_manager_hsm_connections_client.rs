@@ -21,7 +21,7 @@ pub struct ResourceManagerHsmConnectionsClient {
 }
 
 impl ResourceManagerHsmConnectionsClient {
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
@@ -56,8 +56,8 @@ impl ResourceManagerHsmConnectionsClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`location`()](crate::generated::models::ResourceManagerHsmConnectionsClientBeginDeleteOperationStatusHeaders::location) - location
-    /// * [`retry_after`()](crate::generated::models::ResourceManagerHsmConnectionsClientBeginDeleteOperationStatusHeaders::retry_after) - retry-after
+    /// * [`location()`](crate::generated::models::ResourceManagerHsmConnectionsClientBeginDeleteOperationStatusHeaders::location) - location
+    /// * [`retry_after()`](crate::generated::models::ResourceManagerHsmConnectionsClientBeginDeleteOperationStatusHeaders::retry_after) - retry-after
     ///
     /// [`ResourceManagerHsmConnectionsClientBeginDeleteOperationStatusHeaders`]: crate::generated::models::ResourceManagerHsmConnectionsClientBeginDeleteOperationStatusHeaders
     #[tracing::function("ResourceManager.HsmConnections.delete")]

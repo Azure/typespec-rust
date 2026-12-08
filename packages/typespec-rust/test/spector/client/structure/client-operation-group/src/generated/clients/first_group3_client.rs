@@ -17,7 +17,7 @@ pub struct FirstGroup3Client {
 }
 
 impl FirstGroup3Client {
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

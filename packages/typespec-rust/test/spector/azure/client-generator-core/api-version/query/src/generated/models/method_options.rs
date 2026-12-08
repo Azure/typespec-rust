@@ -5,7 +5,7 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`QueryClient::query_api_version()`](crate::generated::clients::QueryClient::query_api_version())
+/// Options to be passed to [`QueryClient::query_api_version()`](crate::generated::clients::QueryClient::query_api_version)
 #[derive(Clone, Default, SafeDebug)]
 pub struct QueryClientQueryApiVersionOptions<'a> {
     /// Allows customization of the method call.

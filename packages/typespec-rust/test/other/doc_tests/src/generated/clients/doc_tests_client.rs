@@ -17,7 +17,7 @@ pub struct DocTestsClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`DocTestsClient`](DocTestsClient)
+/// Options used when creating a [`DocTestsClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct DocTestsClientOptions {
     /// Allows customization of the client.
@@ -25,7 +25,7 @@ pub struct DocTestsClientOptions {
 }
 
 impl DocTestsClient {
-    /// Creates a new DocTestsClient requiring no authentication.
+    /// Creates a new [`DocTestsClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -57,7 +57,7 @@ impl DocTestsClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
@@ -87,8 +87,8 @@ impl DocTestsClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`metadata`()](crate::generated::models::MetadataHeaders::metadata) - x-ms-meta
-    /// * [`request_id`()](crate::generated::models::MetadataHeaders::request_id) - x-ms-request-id
+    /// * [`metadata()`](crate::generated::models::MetadataHeaders::metadata) - x-ms-meta
+    /// * [`request_id()`](crate::generated::models::MetadataHeaders::request_id) - x-ms-request-id
     ///
     /// [`MetadataHeaders`]: crate::generated::models::MetadataHeaders
     #[tracing::function("DocTests.getMetadata")]

@@ -5,7 +5,7 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`BasicExplicitBodyClient::simple()`](crate::explicit_body::generated::clients::BasicExplicitBodyClient::simple())
+/// Options to be passed to [`BasicExplicitBodyClient::simple()`](crate::explicit_body::generated::clients::BasicExplicitBodyClient::simple)
 #[derive(Clone, Default, SafeDebug)]
 pub struct BasicExplicitBodyClientSimpleOptions<'a> {
     /// Allows customization of the method call.

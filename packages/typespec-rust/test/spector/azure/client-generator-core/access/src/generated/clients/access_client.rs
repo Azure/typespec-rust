@@ -22,7 +22,7 @@ pub struct AccessClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`AccessClient`](AccessClient)
+/// Options used when creating a [`AccessClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct AccessClientOptions {
     /// Allows customization of the client.
@@ -30,7 +30,7 @@ pub struct AccessClientOptions {
 }
 
 impl AccessClient {
-    /// Creates a new AccessClient requiring no authentication.
+    /// Creates a new [`AccessClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -62,12 +62,12 @@ impl AccessClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of AccessInternalOperationClient.
+    /// Returns a new instance of [`AccessInternalOperationClient`](crate::internal_operation::generated::clients::AccessInternalOperationClient).
     #[tracing::subclient]
     pub fn get_access_internal_operation_client(&self) -> AccessInternalOperationClient {
         AccessInternalOperationClient {
@@ -76,7 +76,7 @@ impl AccessClient {
         }
     }
 
-    /// Returns a new instance of AccessPublicOperationClient.
+    /// Returns a new instance of [`AccessPublicOperationClient`](crate::public_operation::generated::clients::AccessPublicOperationClient).
     #[tracing::subclient]
     pub fn get_access_public_operation_client(&self) -> AccessPublicOperationClient {
         AccessPublicOperationClient {
@@ -85,7 +85,7 @@ impl AccessClient {
         }
     }
 
-    /// Returns a new instance of AccessRelativeModelInOperationClient.
+    /// Returns a new instance of [`AccessRelativeModelInOperationClient`](crate::relative_model_in_operation::generated::clients::AccessRelativeModelInOperationClient).
     #[tracing::subclient]
     pub fn get_access_relative_model_in_operation_client(
         &self,
@@ -96,7 +96,7 @@ impl AccessClient {
         }
     }
 
-    /// Returns a new instance of AccessSharedModelInOperationClient.
+    /// Returns a new instance of [`AccessSharedModelInOperationClient`](crate::shared_model_in_operation::generated::clients::AccessSharedModelInOperationClient).
     #[tracing::subclient]
     pub fn get_access_shared_model_in_operation_client(
         &self,

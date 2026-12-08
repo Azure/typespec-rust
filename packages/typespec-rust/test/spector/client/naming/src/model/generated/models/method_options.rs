@@ -5,14 +5,14 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`ModelClient::client()`](crate::model::generated::clients::ModelClient::client())
+/// Options to be passed to [`ModelClient::client()`](crate::model::generated::clients::ModelClient::client)
 #[derive(Clone, Default, SafeDebug)]
 pub struct ModelClientClientOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ModelClient::language()`](crate::model::generated::clients::ModelClient::language())
+/// Options to be passed to [`ModelClient::language()`](crate::model::generated::clients::ModelClient::language)
 #[derive(Clone, Default, SafeDebug)]
 pub struct ModelClientLanguageOptions<'a> {
     /// Allows customization of the method call.

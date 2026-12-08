@@ -7,7 +7,7 @@
 pub enum ExtendedEnum {
     EnumValue2,
 
-    /// Any other value not defined in `ExtendedEnum`.
+    /// Any other value not defined in [`ExtendedEnum`].
     UnknownValue(String),
 }
 
@@ -30,7 +30,7 @@ pub enum InnerEnum {
     /// Second value.
     ValueTwo,
 
-    /// Any other value not defined in `InnerEnum`.
+    /// Any other value not defined in [`InnerEnum`].
     UnknownValue(String),
 }
 

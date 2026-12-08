@@ -5,14 +5,14 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`DurationLossyClient::int_milliseconds()`](crate::generated::clients::DurationLossyClient::int_milliseconds())
+/// Options to be passed to [`DurationLossyClient::int_milliseconds()`](crate::generated::clients::DurationLossyClient::int_milliseconds)
 #[derive(Clone, Default, SafeDebug)]
 pub struct DurationLossyClientIntMillisecondsOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`DurationLossyClient::int_seconds()`](crate::generated::clients::DurationLossyClient::int_seconds())
+/// Options to be passed to [`DurationLossyClient::int_seconds()`](crate::generated::clients::DurationLossyClient::int_seconds)
 #[derive(Clone, Default, SafeDebug)]
 pub struct DurationLossyClientIntSecondsOptions<'a> {
     /// Allows customization of the method call.

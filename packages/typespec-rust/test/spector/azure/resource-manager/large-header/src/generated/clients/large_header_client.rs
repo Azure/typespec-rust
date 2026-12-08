@@ -26,7 +26,7 @@ pub struct LargeHeaderClient {
     pub(crate) subscription_id: String,
 }
 
-/// Options used when creating a [`LargeHeaderClient`](LargeHeaderClient)
+/// Options used when creating a [`LargeHeaderClient`]
 #[derive(Clone, SafeDebug)]
 pub struct LargeHeaderClientOptions {
     /// The API version to use for this operation.
@@ -36,7 +36,7 @@ pub struct LargeHeaderClientOptions {
 }
 
 impl LargeHeaderClient {
-    /// Creates a new LargeHeaderClient, using Entra ID authentication.
+    /// Creates a new [`LargeHeaderClient`], using Entra ID authentication.
     ///
     /// Public cloud is used when no cloud configuration is supplied. For a custom cloud,
     /// set [`CustomConfiguration::endpoint`](azure_core::cloud::CustomConfiguration::endpoint)
@@ -87,12 +87,12 @@ impl LargeHeaderClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of LargeHeaderLargeHeadersClient.
+    /// Returns a new instance of [`LargeHeaderLargeHeadersClient`](crate::generated::clients::LargeHeaderLargeHeadersClient).
     #[tracing::subclient]
     pub fn get_large_header_large_headers_client(&self) -> LargeHeaderLargeHeadersClient {
         LargeHeaderLargeHeadersClient {

@@ -5,7 +5,7 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`UsageNamespaceUsageClient::namespace_model_serializable()`](crate::namespace_usage::generated::clients::UsageNamespaceUsageClient::namespace_model_serializable())
+/// Options to be passed to [`UsageNamespaceUsageClient::namespace_model_serializable()`](crate::namespace_usage::generated::clients::UsageNamespaceUsageClient::namespace_model_serializable)
 #[derive(Clone, Default, SafeDebug)]
 pub struct UsageNamespaceUsageClientNamespaceModelSerializableOptions<'a> {
     /// Allows customization of the method call.

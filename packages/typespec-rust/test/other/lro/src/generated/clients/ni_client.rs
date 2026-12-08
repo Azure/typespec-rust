@@ -31,7 +31,7 @@ pub struct NIClient {
 }
 
 impl NIClient {
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
@@ -203,7 +203,7 @@ impl NIClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`operation_location`()](crate::generated::models::NIClientBeginIncorrectCustomOpRefOperationStatusHeaders::operation_location) - operation-location
+    /// * [`operation_location()`](crate::generated::models::NIClientBeginIncorrectCustomOpRefOperationStatusHeaders::operation_location) - operation-location
     ///
     /// [`NIClientBeginIncorrectCustomOpRefOperationStatusHeaders`]: crate::generated::models::NIClientBeginIncorrectCustomOpRefOperationStatusHeaders
     #[tracing::function("N.I.incorrectCustomOpRef")]
@@ -357,7 +357,7 @@ impl NIClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`operation_location`()](crate::generated::models::NIClientBeginPartialBodyOperationStatusHeaders::operation_location) - operation-location
+    /// * [`operation_location()`](crate::generated::models::NIClientBeginPartialBodyOperationStatusHeaders::operation_location) - operation-location
     ///
     /// [`NIClientBeginPartialBodyOperationStatusHeaders`]: crate::generated::models::NIClientBeginPartialBodyOperationStatusHeaders
     #[tracing::function("N.I.partialBody")]
@@ -567,7 +567,7 @@ impl NIClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`operation_location`()](crate::generated::models::NIClientStartPartialBodyOperationStatusHeaders::operation_location) - operation-location
+    /// * [`operation_location()`](crate::generated::models::NIClientStartPartialBodyOperationStatusHeaders::operation_location) - operation-location
     ///
     /// [`NIClientStartPartialBodyOperationStatusHeaders`]: crate::generated::models::NIClientStartPartialBodyOperationStatusHeaders
     #[tracing::function("N.I.startPartialBody")]

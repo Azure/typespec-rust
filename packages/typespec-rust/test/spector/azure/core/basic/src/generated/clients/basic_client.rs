@@ -27,7 +27,7 @@ pub struct BasicClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`BasicClient`](BasicClient)
+/// Options used when creating a [`BasicClient`]
 #[derive(Clone, SafeDebug)]
 pub struct BasicClientOptions {
     /// The API version to use for this operation.
@@ -37,7 +37,7 @@ pub struct BasicClientOptions {
 }
 
 impl BasicClient {
-    /// Creates a new BasicClient requiring no authentication.
+    /// Creates a new [`BasicClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -67,7 +67,7 @@ impl BasicClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

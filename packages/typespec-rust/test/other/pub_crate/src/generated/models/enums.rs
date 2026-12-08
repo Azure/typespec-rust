@@ -11,6 +11,6 @@ pub(crate) enum Colors {
 
     Red,
 
-    /// Any other value not defined in `Colors`.
+    /// Any other value not defined in [`Colors`].
     UnknownValue(String),
 }

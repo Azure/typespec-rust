@@ -1472,14 +1472,14 @@ export class Adapter {
    * if doc links are disabled, id is returned
    *
    * @param id the ID of the doc link
-   * @param link the target of the doc link
+   * @param link the target of the doc link, if different from id
    * @returns the doc link or id
    */
-  private asDocLink(id: string, link: string): string {
+  private asDocLink(id: string, link?: string): string {
     if (this.options['temp-omit-doc-links'] === true) {
       return `\`${id}\``;
     }
-    return `[\`${id}\`](${link})`;
+    return link && link !== id ? `[\`${id}\`](${link})` : `[\`${id}\`]`;
   }
 
   /**
@@ -1539,7 +1539,7 @@ export class Adapter {
       clientOptionsField.defaultValue = 'ClientOptions::default()';
       clientOptionsStruct.fields.push(clientOptionsField);
       rustClient.constructable = new rust.ClientConstruction(new rust.ClientOptions(clientOptionsStruct));
-      clientOptionsStruct.docs.summary = `Options used when creating a ${this.asDocLink(rustClient.name, rustClient.name)}`;
+      clientOptionsStruct.docs.summary = `Options used when creating a ${this.asDocLink(rustClient.name)}`;
 
       if (this.options['omit-constructors']) {
         rustClient.constructable.suppressed = 'yes';
@@ -1699,7 +1699,7 @@ export class Adapter {
 
       if (authType === AuthTypes.Default || (authType & AuthTypes.NoAuth) !== 0) {
         const ctorWithNoCredential = new rust.Constructor('with_no_credential');
-        ctorWithNoCredential.docs.summary = `Creates a new ${rustClient.name} requiring no authentication.`;
+        ctorWithNoCredential.docs.summary = `Creates a new ${this.asDocLink(rustClient.name)} requiring no authentication.`;
         rustClient.constructable.constructors.push(ctorWithNoCredential);
       }
 
@@ -1820,7 +1820,7 @@ export class Adapter {
     const tokenCredParam = new rust.ClientCredentialParameter('credential', new rust.Arc(new rust.TokenCredential(this.crate, scopes)));
     tokenCredParam.docs.summary = `An implementation of [\`TokenCredential\`](azure_core::credentials::TokenCredential) that can provide an Entra ID token to use when authenticating.`;
     ctorTokenCredential.params.push(tokenCredParam);
-    ctorTokenCredential.docs.summary = `Creates a new ${rustClient.name}, using Entra ID authentication.`;
+    ctorTokenCredential.docs.summary = `Creates a new ${this.asDocLink(rustClient.name)}, using Entra ID authentication.`;
     if (this.crate.type === 'azure-arm') {
       ctorTokenCredential.docs.description = 'Public cloud is used when no cloud configuration is supplied. For a custom cloud,\n'
         + 'set [`CustomConfiguration::endpoint`](azure_core::cloud::CustomConfiguration::endpoint)\n'
@@ -1888,7 +1888,7 @@ export class Adapter {
    */
   private adaptClientAccessor(parentClient: tcgc.SdkClientType<tcgc.SdkHttpOperation>, childClient: tcgc.SdkClientType<tcgc.SdkHttpOperation>, rustClient: rust.Client, subClient: rust.Client): void {
     const clientAccessor = new rust.ClientAccessor(`get_${utils.snakeCaseName(subClient.name)}`, rustClient, subClient);
-    clientAccessor.docs.summary = `Returns a new instance of ${subClient.name}.`;
+    clientAccessor.docs.summary = `Returns a new instance of ${this.asDocLink(subClient.name, `${utils.buildImportPath(subClient.module, subClient.module)}::clients::${subClient.name}`)}.`;
     for (const param of childClient.clientInitialization.parameters) {
       if (param.kind === 'method' && isRequiredFixedInput(param)) {
         continue;
@@ -1965,7 +1965,7 @@ export class Adapter {
     const optionsLifetime = new rust.Lifetime('a');
     const methodOptionsStruct = new rust.Struct(`${rustClient.name}${utils.pascalCase(srcMethodName, false)}Options`, pub);
     methodOptionsStruct.lifetime = optionsLifetime;
-    methodOptionsStruct.docs.summary = `Options to be passed to ${this.asDocLink(`${rustClient.name}::${methodName}()`, `${utils.buildImportPath(rustClient.module, rustClient.module)}::clients::${rustClient.name}::${methodName}()`)}`;
+    methodOptionsStruct.docs.summary = `Options to be passed to ${this.asDocLink(`${rustClient.name}::${methodName}()`, `${utils.buildImportPath(rustClient.module, rustClient.module)}::clients::${rustClient.name}::${methodName}`)}`;
 
     let clientMethodOptions: rust.ClientMethodOptions | rust.PagerOptions | rust.PollerOptions;
     switch (method.kind) {
@@ -2461,7 +2461,7 @@ export class Adapter {
       // for methods that don't return a modeled type but return headers,
       // we need to return a marker type
       const markerType = new rust.MarkerType(`${rustClient.name}${utils.pascalCase(method.name, false)}Result`, rustMethod.visibility);
-      markerType.docs.summary = `Contains results for ${this.asDocLink(`${rustClient.name}::${methodName}()`, `crate::generated::clients::${rustClient.name}::${methodName}()`)}`;
+      markerType.docs.summary = `Contains results for ${this.asDocLink(`${rustClient.name}::${methodName}()`, `${utils.buildImportPath(rustClient.module, rustClient.module)}::clients::${rustClient.name}::${methodName}`)}`;
       rustClient.module.models.push(markerType);
       let resultType: rust.ResultTypes;
       if (responseFormat === 'BinaryFormat') {
@@ -2656,7 +2656,7 @@ export class Adapter {
     const traitName = `${recursiveTypeName(implFor.kind === 'asyncResponse' ? implFor.type : implFor.content)}Headers`;
 
     // NOTE: the complete doc text will be emitted at codegen time
-    const docs = this.asDocLink(`${client.name}::${method.name}()`, `crate::generated::clients::${client.name}::${method.name}()`);
+    const docs = this.asDocLink(`${client.name}::${method.name}()`, `${utils.buildImportPath(client.module, client.module)}::clients::${client.name}::${method.name}`);
     const responseHeadersTrait = new rust.ResponseHeadersTrait(traitName, implFor, docs, method.visibility, client.module);
     responseHeadersTrait.headers.push(...responseHeaders);
 

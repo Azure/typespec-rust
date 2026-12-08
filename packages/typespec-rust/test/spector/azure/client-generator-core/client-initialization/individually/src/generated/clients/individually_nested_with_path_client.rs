@@ -26,7 +26,7 @@ pub struct IndividuallyNestedWithPathClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`IndividuallyNestedWithPathClient`](IndividuallyNestedWithPathClient)
+/// Options used when creating a [`IndividuallyNestedWithPathClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct IndividuallyNestedWithPathClientOptions {
     /// Allows customization of the client.
@@ -34,7 +34,7 @@ pub struct IndividuallyNestedWithPathClientOptions {
 }
 
 impl IndividuallyNestedWithPathClient {
-    /// Creates a new IndividuallyNestedWithPathClient requiring no authentication.
+    /// Creates a new [`IndividuallyNestedWithPathClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -69,7 +69,7 @@ impl IndividuallyNestedWithPathClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

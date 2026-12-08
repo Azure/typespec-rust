@@ -21,7 +21,7 @@ pub struct BytesClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`BytesClient`](BytesClient)
+/// Options used when creating a [`BytesClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct BytesClientOptions {
     /// Allows customization of the client.
@@ -29,7 +29,7 @@ pub struct BytesClientOptions {
 }
 
 impl BytesClient {
-    /// Creates a new BytesClient requiring no authentication.
+    /// Creates a new [`BytesClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -58,12 +58,12 @@ impl BytesClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of BytesHeaderClient.
+    /// Returns a new instance of [`BytesHeaderClient`](crate::header::generated::clients::BytesHeaderClient).
     #[tracing::subclient]
     pub fn get_bytes_header_client(&self) -> BytesHeaderClient {
         BytesHeaderClient {
@@ -72,7 +72,7 @@ impl BytesClient {
         }
     }
 
-    /// Returns a new instance of BytesPropertyClient.
+    /// Returns a new instance of [`BytesPropertyClient`](crate::property::generated::clients::BytesPropertyClient).
     #[tracing::subclient]
     pub fn get_bytes_property_client(&self) -> BytesPropertyClient {
         BytesPropertyClient {
@@ -81,7 +81,7 @@ impl BytesClient {
         }
     }
 
-    /// Returns a new instance of BytesQueryClient.
+    /// Returns a new instance of [`BytesQueryClient`](crate::query::generated::clients::BytesQueryClient).
     #[tracing::subclient]
     pub fn get_bytes_query_client(&self) -> BytesQueryClient {
         BytesQueryClient {
@@ -90,7 +90,7 @@ impl BytesClient {
         }
     }
 
-    /// Returns a new instance of BytesRequestBodyClient.
+    /// Returns a new instance of [`BytesRequestBodyClient`](crate::request_body::generated::clients::BytesRequestBodyClient).
     #[tracing::subclient]
     pub fn get_bytes_request_body_client(&self) -> BytesRequestBodyClient {
         BytesRequestBodyClient {
@@ -99,7 +99,7 @@ impl BytesClient {
         }
     }
 
-    /// Returns a new instance of BytesResponseBodyClient.
+    /// Returns a new instance of [`BytesResponseBodyClient`](crate::response_body::generated::clients::BytesResponseBodyClient).
     #[tracing::subclient]
     pub fn get_bytes_response_body_client(&self) -> BytesResponseBodyClient {
         BytesResponseBodyClient {

@@ -8,49 +8,49 @@ use azure_core::{
     http::{pager::PagerOptions, ClientMethodOptions},
 };
 
-/// Options to be passed to [`KeyClient::backup_key()`](crate::generated::clients::KeyClient::backup_key())
+/// Options to be passed to [`KeyClient::backup_key()`](crate::generated::clients::KeyClient::backup_key)
 #[derive(Clone, Default, SafeDebug)]
 pub struct KeyClientBackupKeyOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`KeyClient::create_key()`](crate::generated::clients::KeyClient::create_key())
+/// Options to be passed to [`KeyClient::create_key()`](crate::generated::clients::KeyClient::create_key)
 #[derive(Clone, Default, SafeDebug)]
 pub struct KeyClientCreateKeyOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`KeyClient::decrypt()`](crate::generated::clients::KeyClient::decrypt())
+/// Options to be passed to [`KeyClient::decrypt()`](crate::generated::clients::KeyClient::decrypt)
 #[derive(Clone, Default, SafeDebug)]
 pub struct KeyClientDecryptOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`KeyClient::delete_key()`](crate::generated::clients::KeyClient::delete_key())
+/// Options to be passed to [`KeyClient::delete_key()`](crate::generated::clients::KeyClient::delete_key)
 #[derive(Clone, Default, SafeDebug)]
 pub struct KeyClientDeleteKeyOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`KeyClient::encrypt()`](crate::generated::clients::KeyClient::encrypt())
+/// Options to be passed to [`KeyClient::encrypt()`](crate::generated::clients::KeyClient::encrypt)
 #[derive(Clone, Default, SafeDebug)]
 pub struct KeyClientEncryptOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`KeyClient::get_deleted_key()`](crate::generated::clients::KeyClient::get_deleted_key())
+/// Options to be passed to [`KeyClient::get_deleted_key()`](crate::generated::clients::KeyClient::get_deleted_key)
 #[derive(Clone, Default, SafeDebug)]
 pub struct KeyClientGetDeletedKeyOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`KeyClient::get_key_attestation()`](crate::generated::clients::KeyClient::get_key_attestation())
+/// Options to be passed to [`KeyClient::get_key_attestation()`](crate::generated::clients::KeyClient::get_key_attestation)
 #[derive(Clone, Default, SafeDebug)]
 pub struct KeyClientGetKeyAttestationOptions<'a> {
     /// Adding the version parameter retrieves attestation blob for specific version of a key. This URI fragment is optional.
@@ -61,7 +61,7 @@ pub struct KeyClientGetKeyAttestationOptions<'a> {
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`KeyClient::get_key()`](crate::generated::clients::KeyClient::get_key())
+/// Options to be passed to [`KeyClient::get_key()`](crate::generated::clients::KeyClient::get_key)
 #[derive(Clone, Default, SafeDebug)]
 pub struct KeyClientGetKeyOptions<'a> {
     /// Adding the version parameter retrieves a specific version of a key. This URI fragment is optional. If not specified, the
@@ -72,28 +72,28 @@ pub struct KeyClientGetKeyOptions<'a> {
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`KeyClient::get_key_rotation_policy()`](crate::generated::clients::KeyClient::get_key_rotation_policy())
+/// Options to be passed to [`KeyClient::get_key_rotation_policy()`](crate::generated::clients::KeyClient::get_key_rotation_policy)
 #[derive(Clone, Default, SafeDebug)]
 pub struct KeyClientGetKeyRotationPolicyOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`KeyClient::get_random_bytes()`](crate::generated::clients::KeyClient::get_random_bytes())
+/// Options to be passed to [`KeyClient::get_random_bytes()`](crate::generated::clients::KeyClient::get_random_bytes)
 #[derive(Clone, Default, SafeDebug)]
 pub struct KeyClientGetRandomBytesOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`KeyClient::import_key()`](crate::generated::clients::KeyClient::import_key())
+/// Options to be passed to [`KeyClient::import_key()`](crate::generated::clients::KeyClient::import_key)
 #[derive(Clone, Default, SafeDebug)]
 pub struct KeyClientImportKeyOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`KeyClient::list_deleted_key_properties()`](crate::generated::clients::KeyClient::list_deleted_key_properties())
+/// Options to be passed to [`KeyClient::list_deleted_key_properties()`](crate::generated::clients::KeyClient::list_deleted_key_properties)
 #[derive(Clone, Default, SafeDebug)]
 pub struct KeyClientListDeletedKeyPropertiesOptions<'a> {
     /// Maximum number of results to return in a page. If not specified the service will return up to 25 results.
@@ -104,7 +104,7 @@ pub struct KeyClientListDeletedKeyPropertiesOptions<'a> {
 }
 
 impl KeyClientListDeletedKeyPropertiesOptions<'_> {
-    /// Transforms this [`KeyClientListDeletedKeyPropertiesOptions`] into a new `KeyClientListDeletedKeyPropertiesOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`KeyClientListDeletedKeyPropertiesOptions`] into a new [`KeyClientListDeletedKeyPropertiesOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> KeyClientListDeletedKeyPropertiesOptions<'static> {
         KeyClientListDeletedKeyPropertiesOptions {
             maxresults: self.maxresults,
@@ -116,7 +116,7 @@ impl KeyClientListDeletedKeyPropertiesOptions<'_> {
     }
 }
 
-/// Options to be passed to [`KeyClient::list_key_properties()`](crate::generated::clients::KeyClient::list_key_properties())
+/// Options to be passed to [`KeyClient::list_key_properties()`](crate::generated::clients::KeyClient::list_key_properties)
 #[derive(Clone, Default, SafeDebug)]
 pub struct KeyClientListKeyPropertiesOptions<'a> {
     /// Maximum number of results to return in a page. If not specified the service will return up to 25 results.
@@ -127,7 +127,7 @@ pub struct KeyClientListKeyPropertiesOptions<'a> {
 }
 
 impl KeyClientListKeyPropertiesOptions<'_> {
-    /// Transforms this [`KeyClientListKeyPropertiesOptions`] into a new `KeyClientListKeyPropertiesOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`KeyClientListKeyPropertiesOptions`] into a new [`KeyClientListKeyPropertiesOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> KeyClientListKeyPropertiesOptions<'static> {
         KeyClientListKeyPropertiesOptions {
             maxresults: self.maxresults,
@@ -139,7 +139,7 @@ impl KeyClientListKeyPropertiesOptions<'_> {
     }
 }
 
-/// Options to be passed to [`KeyClient::list_key_properties_versions()`](crate::generated::clients::KeyClient::list_key_properties_versions())
+/// Options to be passed to [`KeyClient::list_key_properties_versions()`](crate::generated::clients::KeyClient::list_key_properties_versions)
 #[derive(Clone, Default, SafeDebug)]
 pub struct KeyClientListKeyPropertiesVersionsOptions<'a> {
     /// Maximum number of results to return in a page. If not specified the service will return up to 25 results.
@@ -150,7 +150,7 @@ pub struct KeyClientListKeyPropertiesVersionsOptions<'a> {
 }
 
 impl KeyClientListKeyPropertiesVersionsOptions<'_> {
-    /// Transforms this [`KeyClientListKeyPropertiesVersionsOptions`] into a new `KeyClientListKeyPropertiesVersionsOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`KeyClientListKeyPropertiesVersionsOptions`] into a new [`KeyClientListKeyPropertiesVersionsOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> KeyClientListKeyPropertiesVersionsOptions<'static> {
         KeyClientListKeyPropertiesVersionsOptions {
             maxresults: self.maxresults,
@@ -162,21 +162,21 @@ impl KeyClientListKeyPropertiesVersionsOptions<'_> {
     }
 }
 
-/// Options to be passed to [`KeyClient::purge_deleted_key()`](crate::generated::clients::KeyClient::purge_deleted_key())
+/// Options to be passed to [`KeyClient::purge_deleted_key()`](crate::generated::clients::KeyClient::purge_deleted_key)
 #[derive(Clone, Default, SafeDebug)]
 pub struct KeyClientPurgeDeletedKeyOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`KeyClient::recover_deleted_key()`](crate::generated::clients::KeyClient::recover_deleted_key())
+/// Options to be passed to [`KeyClient::recover_deleted_key()`](crate::generated::clients::KeyClient::recover_deleted_key)
 #[derive(Clone, Default, SafeDebug)]
 pub struct KeyClientRecoverDeletedKeyOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`KeyClient::release()`](crate::generated::clients::KeyClient::release())
+/// Options to be passed to [`KeyClient::release()`](crate::generated::clients::KeyClient::release)
 #[derive(Clone, Default, SafeDebug)]
 pub struct KeyClientReleaseOptions<'a> {
     /// Adding the version parameter retrieves a specific version of a key.
@@ -186,35 +186,35 @@ pub struct KeyClientReleaseOptions<'a> {
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`KeyClient::restore_key()`](crate::generated::clients::KeyClient::restore_key())
+/// Options to be passed to [`KeyClient::restore_key()`](crate::generated::clients::KeyClient::restore_key)
 #[derive(Clone, Default, SafeDebug)]
 pub struct KeyClientRestoreKeyOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`KeyClient::rotate_key()`](crate::generated::clients::KeyClient::rotate_key())
+/// Options to be passed to [`KeyClient::rotate_key()`](crate::generated::clients::KeyClient::rotate_key)
 #[derive(Clone, Default, SafeDebug)]
 pub struct KeyClientRotateKeyOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`KeyClient::sign()`](crate::generated::clients::KeyClient::sign())
+/// Options to be passed to [`KeyClient::sign()`](crate::generated::clients::KeyClient::sign)
 #[derive(Clone, Default, SafeDebug)]
 pub struct KeyClientSignOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`KeyClient::unwrap_key()`](crate::generated::clients::KeyClient::unwrap_key())
+/// Options to be passed to [`KeyClient::unwrap_key()`](crate::generated::clients::KeyClient::unwrap_key)
 #[derive(Clone, Default, SafeDebug)]
 pub struct KeyClientUnwrapKeyOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`KeyClient::update_key_properties()`](crate::generated::clients::KeyClient::update_key_properties())
+/// Options to be passed to [`KeyClient::update_key_properties()`](crate::generated::clients::KeyClient::update_key_properties)
 #[derive(Clone, Default, SafeDebug)]
 pub struct KeyClientUpdateKeyPropertiesOptions<'a> {
     /// The version of the key to update.
@@ -224,21 +224,21 @@ pub struct KeyClientUpdateKeyPropertiesOptions<'a> {
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`KeyClient::update_key_rotation_policy()`](crate::generated::clients::KeyClient::update_key_rotation_policy())
+/// Options to be passed to [`KeyClient::update_key_rotation_policy()`](crate::generated::clients::KeyClient::update_key_rotation_policy)
 #[derive(Clone, Default, SafeDebug)]
 pub struct KeyClientUpdateKeyRotationPolicyOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`KeyClient::verify()`](crate::generated::clients::KeyClient::verify())
+/// Options to be passed to [`KeyClient::verify()`](crate::generated::clients::KeyClient::verify)
 #[derive(Clone, Default, SafeDebug)]
 pub struct KeyClientVerifyOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`KeyClient::wrap_key()`](crate::generated::clients::KeyClient::wrap_key())
+/// Options to be passed to [`KeyClient::wrap_key()`](crate::generated::clients::KeyClient::wrap_key)
 #[derive(Clone, Default, SafeDebug)]
 pub struct KeyClientWrapKeyOptions<'a> {
     /// Allows customization of the method call.

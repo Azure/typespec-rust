@@ -29,7 +29,7 @@ pub struct ResourcesClient {
     pub(crate) subscription_id: String,
 }
 
-/// Options used when creating a [`ResourcesClient`](ResourcesClient)
+/// Options used when creating a [`ResourcesClient`]
 #[derive(Clone, SafeDebug)]
 pub struct ResourcesClientOptions {
     /// The API version to use for this operation.
@@ -39,7 +39,7 @@ pub struct ResourcesClientOptions {
 }
 
 impl ResourcesClient {
-    /// Creates a new ResourcesClient, using Entra ID authentication.
+    /// Creates a new [`ResourcesClient`], using Entra ID authentication.
     ///
     /// Public cloud is used when no cloud configuration is supplied. For a custom cloud,
     /// set [`CustomConfiguration::endpoint`](azure_core::cloud::CustomConfiguration::endpoint)
@@ -90,12 +90,12 @@ impl ResourcesClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of ResourcesExtensionsResourcesClient.
+    /// Returns a new instance of [`ResourcesExtensionsResourcesClient`](crate::generated::clients::ResourcesExtensionsResourcesClient).
     #[tracing::subclient]
     pub fn get_resources_extensions_resources_client(&self) -> ResourcesExtensionsResourcesClient {
         ResourcesExtensionsResourcesClient {
@@ -105,7 +105,7 @@ impl ResourcesClient {
         }
     }
 
-    /// Returns a new instance of ResourcesLocationResourcesClient.
+    /// Returns a new instance of [`ResourcesLocationResourcesClient`](crate::generated::clients::ResourcesLocationResourcesClient).
     #[tracing::subclient]
     pub fn get_resources_location_resources_client(&self) -> ResourcesLocationResourcesClient {
         ResourcesLocationResourcesClient {
@@ -116,7 +116,7 @@ impl ResourcesClient {
         }
     }
 
-    /// Returns a new instance of ResourcesNestedClient.
+    /// Returns a new instance of [`ResourcesNestedClient`](crate::generated::clients::ResourcesNestedClient).
     #[tracing::subclient]
     pub fn get_resources_nested_client(&self) -> ResourcesNestedClient {
         ResourcesNestedClient {
@@ -127,7 +127,7 @@ impl ResourcesClient {
         }
     }
 
-    /// Returns a new instance of ResourcesSingletonClient.
+    /// Returns a new instance of [`ResourcesSingletonClient`](crate::generated::clients::ResourcesSingletonClient).
     #[tracing::subclient]
     pub fn get_resources_singleton_client(&self) -> ResourcesSingletonClient {
         ResourcesSingletonClient {
@@ -138,7 +138,7 @@ impl ResourcesClient {
         }
     }
 
-    /// Returns a new instance of ResourcesTopLevelClient.
+    /// Returns a new instance of [`ResourcesTopLevelClient`](crate::generated::clients::ResourcesTopLevelClient).
     #[tracing::subclient]
     pub fn get_resources_top_level_client(&self) -> ResourcesTopLevelClient {
         ResourcesTopLevelClient {

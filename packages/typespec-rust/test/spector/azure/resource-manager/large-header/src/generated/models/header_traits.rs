@@ -16,7 +16,7 @@ const AZURE_ASYNCOPERATION: HeaderName = HeaderName::from_static("azure-asyncope
 const LOCATION: HeaderName = HeaderName::from_static("location");
 const RETRY_AFTER: HeaderName = HeaderName::from_static("retry-after");
 
-/// Provides access to typed response headers for [`LargeHeaderLargeHeadersClient::begin_two6_k()`](crate::generated::clients::LargeHeaderLargeHeadersClient::begin_two6_k())
+/// Provides access to typed response headers for [`LargeHeaderLargeHeadersClient::begin_two6_k()`](crate::generated::clients::LargeHeaderLargeHeadersClient::begin_two6_k)
 ///
 /// # Examples
 ///

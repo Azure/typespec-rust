@@ -5,7 +5,7 @@
 
 use azure_core::{fmt::SafeDebug, http::pager::PagerOptions};
 
-/// Options to be passed to [`PageableServerDrivenPaginationAlternateInitialVerbClient::list_post()`](crate::server_driven_pagination::alternate_initial_verb::generated::clients::PageableServerDrivenPaginationAlternateInitialVerbClient::list_post())
+/// Options to be passed to [`PageableServerDrivenPaginationAlternateInitialVerbClient::list_post()`](crate::server_driven_pagination::alternate_initial_verb::generated::clients::PageableServerDrivenPaginationAlternateInitialVerbClient::list_post)
 #[derive(Clone, Default, SafeDebug)]
 pub struct PageableServerDrivenPaginationAlternateInitialVerbClientListPostOptions<'a> {
     /// Allows customization of the method call.
@@ -13,7 +13,7 @@ pub struct PageableServerDrivenPaginationAlternateInitialVerbClientListPostOptio
 }
 
 impl PageableServerDrivenPaginationAlternateInitialVerbClientListPostOptions<'_> {
-    /// Transforms this [`PageableServerDrivenPaginationAlternateInitialVerbClientListPostOptions`] into a new `PageableServerDrivenPaginationAlternateInitialVerbClientListPostOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`PageableServerDrivenPaginationAlternateInitialVerbClientListPostOptions`] into a new [`PageableServerDrivenPaginationAlternateInitialVerbClientListPostOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(
         self,
     ) -> PageableServerDrivenPaginationAlternateInitialVerbClientListPostOptions<'static> {

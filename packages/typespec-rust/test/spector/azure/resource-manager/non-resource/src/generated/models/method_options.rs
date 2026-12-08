@@ -5,14 +5,14 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`NonResourceNonResourceOperationsClient::create()`](crate::generated::clients::NonResourceNonResourceOperationsClient::create())
+/// Options to be passed to [`NonResourceNonResourceOperationsClient::create()`](crate::generated::clients::NonResourceNonResourceOperationsClient::create)
 #[derive(Clone, Default, SafeDebug)]
 pub struct NonResourceNonResourceOperationsClientCreateOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`NonResourceNonResourceOperationsClient::get()`](crate::generated::clients::NonResourceNonResourceOperationsClient::get())
+/// Options to be passed to [`NonResourceNonResourceOperationsClient::get()`](crate::generated::clients::NonResourceNonResourceOperationsClient::get)
 #[derive(Clone, Default, SafeDebug)]
 pub struct NonResourceNonResourceOperationsClientGetOptions<'a> {
     /// Allows customization of the method call.

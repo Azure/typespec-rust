@@ -23,7 +23,7 @@ pub struct DatetimeResponseHeaderClient {
 }
 
 impl DatetimeResponseHeaderClient {
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
@@ -52,7 +52,7 @@ impl DatetimeResponseHeaderClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`value`()](crate::generated::models::DatetimeResponseHeaderClientDefaultResultHeaders::value) - value
+    /// * [`value()`](crate::generated::models::DatetimeResponseHeaderClientDefaultResultHeaders::value) - value
     ///
     /// [`DatetimeResponseHeaderClientDefaultResultHeaders`]: crate::generated::models::DatetimeResponseHeaderClientDefaultResultHeaders
     #[tracing::function("Encode.Datetime.ResponseHeader.default")]
@@ -105,7 +105,7 @@ impl DatetimeResponseHeaderClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`value`()](crate::generated::models::DatetimeResponseHeaderClientRfc3339ResultHeaders::value) - value
+    /// * [`value()`](crate::generated::models::DatetimeResponseHeaderClientRfc3339ResultHeaders::value) - value
     ///
     /// [`DatetimeResponseHeaderClientRfc3339ResultHeaders`]: crate::generated::models::DatetimeResponseHeaderClientRfc3339ResultHeaders
     #[tracing::function("Encode.Datetime.ResponseHeader.rfc3339")]
@@ -158,7 +158,7 @@ impl DatetimeResponseHeaderClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`value`()](crate::generated::models::DatetimeResponseHeaderClientRfc7231ResultHeaders::value) - value
+    /// * [`value()`](crate::generated::models::DatetimeResponseHeaderClientRfc7231ResultHeaders::value) - value
     ///
     /// [`DatetimeResponseHeaderClientRfc7231ResultHeaders`]: crate::generated::models::DatetimeResponseHeaderClientRfc7231ResultHeaders
     #[tracing::function("Encode.Datetime.ResponseHeader.rfc7231")]
@@ -211,7 +211,7 @@ impl DatetimeResponseHeaderClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`value`()](crate::generated::models::DatetimeResponseHeaderClientUnixTimestampResultHeaders::value) - value
+    /// * [`value()`](crate::generated::models::DatetimeResponseHeaderClientUnixTimestampResultHeaders::value) - value
     ///
     /// [`DatetimeResponseHeaderClientUnixTimestampResultHeaders`]: crate::generated::models::DatetimeResponseHeaderClientUnixTimestampResultHeaders
     #[tracing::function("Encode.Datetime.ResponseHeader.unixTimestamp")]

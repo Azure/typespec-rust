@@ -5,7 +5,7 @@
 
 use azure_core::{fmt::SafeDebug, http::pager::PagerOptions};
 
-/// Options to be passed to [`PageableServerDrivenPaginationClient::list_link()`](crate::server_driven_pagination::generated::clients::PageableServerDrivenPaginationClient::list_link())
+/// Options to be passed to [`PageableServerDrivenPaginationClient::list_link()`](crate::server_driven_pagination::generated::clients::PageableServerDrivenPaginationClient::list_link)
 #[derive(Clone, Default, SafeDebug)]
 pub struct PageableServerDrivenPaginationClientListLinkOptions<'a> {
     /// Allows customization of the method call.
@@ -13,7 +13,7 @@ pub struct PageableServerDrivenPaginationClientListLinkOptions<'a> {
 }
 
 impl PageableServerDrivenPaginationClientListLinkOptions<'_> {
-    /// Transforms this [`PageableServerDrivenPaginationClientListLinkOptions`] into a new `PageableServerDrivenPaginationClientListLinkOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`PageableServerDrivenPaginationClientListLinkOptions`] into a new [`PageableServerDrivenPaginationClientListLinkOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> PageableServerDrivenPaginationClientListLinkOptions<'static> {
         PageableServerDrivenPaginationClientListLinkOptions {
             method_options: PagerOptions {
@@ -24,7 +24,7 @@ impl PageableServerDrivenPaginationClientListLinkOptions<'_> {
     }
 }
 
-/// Options to be passed to [`PageableServerDrivenPaginationClient::list_link_string()`](crate::server_driven_pagination::generated::clients::PageableServerDrivenPaginationClient::list_link_string())
+/// Options to be passed to [`PageableServerDrivenPaginationClient::list_link_string()`](crate::server_driven_pagination::generated::clients::PageableServerDrivenPaginationClient::list_link_string)
 #[derive(Clone, Default, SafeDebug)]
 pub struct PageableServerDrivenPaginationClientListLinkStringOptions<'a> {
     /// Allows customization of the method call.
@@ -32,7 +32,7 @@ pub struct PageableServerDrivenPaginationClientListLinkStringOptions<'a> {
 }
 
 impl PageableServerDrivenPaginationClientListLinkStringOptions<'_> {
-    /// Transforms this [`PageableServerDrivenPaginationClientListLinkStringOptions`] into a new `PageableServerDrivenPaginationClientListLinkStringOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`PageableServerDrivenPaginationClientListLinkStringOptions`] into a new [`PageableServerDrivenPaginationClientListLinkStringOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> PageableServerDrivenPaginationClientListLinkStringOptions<'static> {
         PageableServerDrivenPaginationClientListLinkStringOptions {
             method_options: PagerOptions {
@@ -43,7 +43,7 @@ impl PageableServerDrivenPaginationClientListLinkStringOptions<'_> {
     }
 }
 
-/// Options to be passed to [`PageableServerDrivenPaginationClient::list_nested_link()`](crate::server_driven_pagination::generated::clients::PageableServerDrivenPaginationClient::list_nested_link())
+/// Options to be passed to [`PageableServerDrivenPaginationClient::list_nested_link()`](crate::server_driven_pagination::generated::clients::PageableServerDrivenPaginationClient::list_nested_link)
 #[derive(Clone, Default, SafeDebug)]
 pub struct PageableServerDrivenPaginationClientListNestedLinkOptions<'a> {
     /// Allows customization of the method call.
@@ -51,7 +51,7 @@ pub struct PageableServerDrivenPaginationClientListNestedLinkOptions<'a> {
 }
 
 impl PageableServerDrivenPaginationClientListNestedLinkOptions<'_> {
-    /// Transforms this [`PageableServerDrivenPaginationClientListNestedLinkOptions`] into a new `PageableServerDrivenPaginationClientListNestedLinkOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`PageableServerDrivenPaginationClientListNestedLinkOptions`] into a new [`PageableServerDrivenPaginationClientListNestedLinkOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> PageableServerDrivenPaginationClientListNestedLinkOptions<'static> {
         PageableServerDrivenPaginationClientListNestedLinkOptions {
             method_options: PagerOptions {

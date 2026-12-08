@@ -5,14 +5,14 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`AccessSharedModelInOperationClient::internal()`](crate::shared_model_in_operation::generated::clients::AccessSharedModelInOperationClient::internal())
+/// Options to be passed to [`AccessSharedModelInOperationClient::internal()`](crate::shared_model_in_operation::generated::clients::AccessSharedModelInOperationClient::internal)
 #[derive(Clone, Default, SafeDebug)]
 pub(crate) struct AccessSharedModelInOperationClientInternalOptions<'a> {
     /// Allows customization of the method call.
     pub(crate) method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`AccessSharedModelInOperationClient::public()`](crate::shared_model_in_operation::generated::clients::AccessSharedModelInOperationClient::public())
+/// Options to be passed to [`AccessSharedModelInOperationClient::public()`](crate::shared_model_in_operation::generated::clients::AccessSharedModelInOperationClient::public)
 #[derive(Clone, Default, SafeDebug)]
 pub struct AccessSharedModelInOperationClientPublicOptions<'a> {
     /// Allows customization of the method call.

@@ -24,7 +24,7 @@ pub struct MixedParamsClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`MixedParamsClient`](MixedParamsClient)
+/// Options used when creating a [`MixedParamsClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct MixedParamsClientOptions {
     /// Allows customization of the client.
@@ -32,7 +32,7 @@ pub struct MixedParamsClientOptions {
 }
 
 impl MixedParamsClient {
-    /// Creates a new MixedParamsClient requiring no authentication.
+    /// Creates a new [`MixedParamsClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -69,7 +69,7 @@ impl MixedParamsClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

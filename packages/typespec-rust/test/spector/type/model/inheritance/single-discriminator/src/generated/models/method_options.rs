@@ -5,63 +5,63 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`SingleDiscriminatorClient::get_legacy_model()`](crate::generated::clients::SingleDiscriminatorClient::get_legacy_model())
+/// Options to be passed to [`SingleDiscriminatorClient::get_legacy_model()`](crate::generated::clients::SingleDiscriminatorClient::get_legacy_model)
 #[derive(Clone, Default, SafeDebug)]
 pub struct SingleDiscriminatorClientGetLegacyModelOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`SingleDiscriminatorClient::get_missing_discriminator()`](crate::generated::clients::SingleDiscriminatorClient::get_missing_discriminator())
+/// Options to be passed to [`SingleDiscriminatorClient::get_missing_discriminator()`](crate::generated::clients::SingleDiscriminatorClient::get_missing_discriminator)
 #[derive(Clone, Default, SafeDebug)]
 pub struct SingleDiscriminatorClientGetMissingDiscriminatorOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`SingleDiscriminatorClient::get_model()`](crate::generated::clients::SingleDiscriminatorClient::get_model())
+/// Options to be passed to [`SingleDiscriminatorClient::get_model()`](crate::generated::clients::SingleDiscriminatorClient::get_model)
 #[derive(Clone, Default, SafeDebug)]
 pub struct SingleDiscriminatorClientGetModelOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`SingleDiscriminatorClient::get_no_subtypes_model()`](crate::generated::clients::SingleDiscriminatorClient::get_no_subtypes_model())
+/// Options to be passed to [`SingleDiscriminatorClient::get_no_subtypes_model()`](crate::generated::clients::SingleDiscriminatorClient::get_no_subtypes_model)
 #[derive(Clone, Default, SafeDebug)]
 pub struct SingleDiscriminatorClientGetNoSubtypesModelOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`SingleDiscriminatorClient::get_recursive_model()`](crate::generated::clients::SingleDiscriminatorClient::get_recursive_model())
+/// Options to be passed to [`SingleDiscriminatorClient::get_recursive_model()`](crate::generated::clients::SingleDiscriminatorClient::get_recursive_model)
 #[derive(Clone, Default, SafeDebug)]
 pub struct SingleDiscriminatorClientGetRecursiveModelOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`SingleDiscriminatorClient::get_wrong_discriminator()`](crate::generated::clients::SingleDiscriminatorClient::get_wrong_discriminator())
+/// Options to be passed to [`SingleDiscriminatorClient::get_wrong_discriminator()`](crate::generated::clients::SingleDiscriminatorClient::get_wrong_discriminator)
 #[derive(Clone, Default, SafeDebug)]
 pub struct SingleDiscriminatorClientGetWrongDiscriminatorOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`SingleDiscriminatorClient::put_model()`](crate::generated::clients::SingleDiscriminatorClient::put_model())
+/// Options to be passed to [`SingleDiscriminatorClient::put_model()`](crate::generated::clients::SingleDiscriminatorClient::put_model)
 #[derive(Clone, Default, SafeDebug)]
 pub struct SingleDiscriminatorClientPutModelOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`SingleDiscriminatorClient::put_no_subtypes_model()`](crate::generated::clients::SingleDiscriminatorClient::put_no_subtypes_model())
+/// Options to be passed to [`SingleDiscriminatorClient::put_no_subtypes_model()`](crate::generated::clients::SingleDiscriminatorClient::put_no_subtypes_model)
 #[derive(Clone, Default, SafeDebug)]
 pub struct SingleDiscriminatorClientPutNoSubtypesModelOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`SingleDiscriminatorClient::put_recursive_model()`](crate::generated::clients::SingleDiscriminatorClient::put_recursive_model())
+/// Options to be passed to [`SingleDiscriminatorClient::put_recursive_model()`](crate::generated::clients::SingleDiscriminatorClient::put_recursive_model)
 #[derive(Clone, Default, SafeDebug)]
 pub struct SingleDiscriminatorClientPutRecursiveModelOptions<'a> {
     /// Allows customization of the method call.

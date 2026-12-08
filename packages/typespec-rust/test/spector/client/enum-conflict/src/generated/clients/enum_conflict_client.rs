@@ -19,7 +19,7 @@ pub struct EnumConflictClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`EnumConflictClient`](EnumConflictClient)
+/// Options used when creating a [`EnumConflictClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct EnumConflictClientOptions {
     /// Allows customization of the client.
@@ -27,7 +27,7 @@ pub struct EnumConflictClientOptions {
 }
 
 impl EnumConflictClient {
-    /// Creates a new EnumConflictClient requiring no authentication.
+    /// Creates a new [`EnumConflictClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -59,12 +59,12 @@ impl EnumConflictClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of EnumConflictFirstOperationsClient.
+    /// Returns a new instance of [`EnumConflictFirstOperationsClient`](crate::generated::clients::EnumConflictFirstOperationsClient).
     #[tracing::subclient]
     pub fn get_enum_conflict_first_operations_client(&self) -> EnumConflictFirstOperationsClient {
         EnumConflictFirstOperationsClient {
@@ -73,7 +73,7 @@ impl EnumConflictClient {
         }
     }
 
-    /// Returns a new instance of EnumConflictSecondOperationsClient.
+    /// Returns a new instance of [`EnumConflictSecondOperationsClient`](crate::generated::clients::EnumConflictSecondOperationsClient).
     #[tracing::subclient]
     pub fn get_enum_conflict_second_operations_client(&self) -> EnumConflictSecondOperationsClient {
         EnumConflictSecondOperationsClient {

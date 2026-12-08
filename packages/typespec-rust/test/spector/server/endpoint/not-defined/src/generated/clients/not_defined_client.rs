@@ -21,7 +21,7 @@ pub struct NotDefinedClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`NotDefinedClient`](NotDefinedClient)
+/// Options used when creating a [`NotDefinedClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct NotDefinedClientOptions {
     /// Allows customization of the client.
@@ -29,7 +29,7 @@ pub struct NotDefinedClientOptions {
 }
 
 impl NotDefinedClient {
-    /// Creates a new NotDefinedClient requiring no authentication.
+    /// Creates a new [`NotDefinedClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -61,7 +61,7 @@ impl NotDefinedClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

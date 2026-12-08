@@ -20,7 +20,7 @@ pub struct DocumentationClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`DocumentationClient`](DocumentationClient)
+/// Options used when creating a [`DocumentationClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct DocumentationClientOptions {
     /// Allows customization of the client.
@@ -28,7 +28,7 @@ pub struct DocumentationClientOptions {
 }
 
 impl DocumentationClient {
-    /// Creates a new DocumentationClient requiring no authentication.
+    /// Creates a new [`DocumentationClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -60,12 +60,12 @@ impl DocumentationClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of DocumentationListsClient.
+    /// Returns a new instance of [`DocumentationListsClient`](crate::lists::generated::clients::DocumentationListsClient).
     #[tracing::subclient]
     pub fn get_documentation_lists_client(&self) -> DocumentationListsClient {
         DocumentationListsClient {
@@ -74,7 +74,7 @@ impl DocumentationClient {
         }
     }
 
-    /// Returns a new instance of DocumentationTextFormattingClient.
+    /// Returns a new instance of [`DocumentationTextFormattingClient`](crate::text_formatting::generated::clients::DocumentationTextFormattingClient).
     #[tracing::subclient]
     pub fn get_documentation_text_formatting_client(&self) -> DocumentationTextFormattingClient {
         DocumentationTextFormattingClient {

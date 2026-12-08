@@ -19,7 +19,7 @@ pub struct TwoOperationGroupClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`TwoOperationGroupClient`](TwoOperationGroupClient)
+/// Options used when creating a [`TwoOperationGroupClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct TwoOperationGroupClientOptions {
     /// Allows customization of the client.
@@ -27,7 +27,7 @@ pub struct TwoOperationGroupClientOptions {
 }
 
 impl TwoOperationGroupClient {
-    /// Creates a new TwoOperationGroupClient requiring no authentication.
+    /// Creates a new [`TwoOperationGroupClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -64,12 +64,12 @@ impl TwoOperationGroupClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of TwoOperationGroupGroup1Client.
+    /// Returns a new instance of [`TwoOperationGroupGroup1Client`](crate::generated::clients::TwoOperationGroupGroup1Client).
     #[tracing::subclient]
     pub fn get_two_operation_group_group1_client(&self) -> TwoOperationGroupGroup1Client {
         TwoOperationGroupGroup1Client {
@@ -78,7 +78,7 @@ impl TwoOperationGroupClient {
         }
     }
 
-    /// Returns a new instance of TwoOperationGroupGroup2Client.
+    /// Returns a new instance of [`TwoOperationGroupGroup2Client`](crate::generated::clients::TwoOperationGroupGroup2Client).
     #[tracing::subclient]
     pub fn get_two_operation_group_group2_client(&self) -> TwoOperationGroupGroup2Client {
         TwoOperationGroupGroup2Client {

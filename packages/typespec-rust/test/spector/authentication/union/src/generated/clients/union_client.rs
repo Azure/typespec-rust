@@ -24,7 +24,7 @@ pub struct UnionClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`UnionClient`](UnionClient)
+/// Options used when creating a [`UnionClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct UnionClientOptions {
     /// Allows customization of the client.
@@ -32,7 +32,7 @@ pub struct UnionClientOptions {
 }
 
 impl UnionClient {
-    /// Creates a new UnionClient, using Entra ID authentication.
+    /// Creates a new [`UnionClient`], using Entra ID authentication.
     ///
     /// # Arguments
     ///
@@ -74,7 +74,7 @@ impl UnionClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

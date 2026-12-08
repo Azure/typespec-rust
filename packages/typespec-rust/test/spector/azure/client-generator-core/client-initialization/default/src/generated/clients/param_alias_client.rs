@@ -24,7 +24,7 @@ pub struct ParamAliasClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`ParamAliasClient`](ParamAliasClient)
+/// Options used when creating a [`ParamAliasClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct ParamAliasClientOptions {
     /// Allows customization of the client.
@@ -32,7 +32,7 @@ pub struct ParamAliasClientOptions {
 }
 
 impl ParamAliasClient {
-    /// Creates a new ParamAliasClient requiring no authentication.
+    /// Creates a new [`ParamAliasClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -69,7 +69,7 @@ impl ParamAliasClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

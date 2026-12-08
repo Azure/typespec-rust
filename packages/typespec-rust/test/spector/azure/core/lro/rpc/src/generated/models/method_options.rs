@@ -5,7 +5,7 @@
 
 use azure_core::{fmt::SafeDebug, http::poller::PollerOptions};
 
-/// Options to be passed to [`RpcClient::begin_long_running_rpc()`](crate::generated::clients::RpcClient::begin_long_running_rpc())
+/// Options to be passed to [`RpcClient::begin_long_running_rpc()`](crate::generated::clients::RpcClient::begin_long_running_rpc)
 #[derive(Clone, Default, SafeDebug)]
 pub struct RpcClientBeginLongRunningRpcOptions<'a> {
     /// Allows customization of the method call.
@@ -13,7 +13,7 @@ pub struct RpcClientBeginLongRunningRpcOptions<'a> {
 }
 
 impl RpcClientBeginLongRunningRpcOptions<'_> {
-    /// Transforms this [`RpcClientBeginLongRunningRpcOptions`] into a new `RpcClientBeginLongRunningRpcOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`RpcClientBeginLongRunningRpcOptions`] into a new [`RpcClientBeginLongRunningRpcOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> RpcClientBeginLongRunningRpcOptions<'static> {
         RpcClientBeginLongRunningRpcOptions {
             method_options: PollerOptions {

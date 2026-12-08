@@ -14,7 +14,7 @@ use azure_core::{
 
 const OPERATION_LOCATION: HeaderName = HeaderName::from_static("operation-location");
 
-/// Provides access to typed response headers for [`FakesClient::begin_start()`](crate::generated::clients::FakesClient::begin_start())
+/// Provides access to typed response headers for [`FakesClient::begin_start()`](crate::generated::clients::FakesClient::begin_start)
 ///
 /// # Examples
 ///

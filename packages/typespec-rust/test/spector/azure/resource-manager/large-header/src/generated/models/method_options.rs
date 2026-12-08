@@ -5,7 +5,7 @@
 
 use azure_core::{fmt::SafeDebug, http::poller::resource_manager::PollerOptions};
 
-/// Options to be passed to [`LargeHeaderLargeHeadersClient::begin_two6_k()`](crate::generated::clients::LargeHeaderLargeHeadersClient::begin_two6_k())
+/// Options to be passed to [`LargeHeaderLargeHeadersClient::begin_two6_k()`](crate::generated::clients::LargeHeaderLargeHeadersClient::begin_two6_k)
 #[derive(Clone, Default, SafeDebug)]
 pub struct LargeHeaderLargeHeadersClientBeginTwo6KOptions<'a> {
     /// Allows customization of the method call.
@@ -13,7 +13,7 @@ pub struct LargeHeaderLargeHeadersClientBeginTwo6KOptions<'a> {
 }
 
 impl LargeHeaderLargeHeadersClientBeginTwo6KOptions<'_> {
-    /// Transforms this [`LargeHeaderLargeHeadersClientBeginTwo6KOptions`] into a new `LargeHeaderLargeHeadersClientBeginTwo6KOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`LargeHeaderLargeHeadersClientBeginTwo6KOptions`] into a new [`LargeHeaderLargeHeadersClientBeginTwo6KOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> LargeHeaderLargeHeadersClientBeginTwo6KOptions<'static> {
         LargeHeaderLargeHeadersClientBeginTwo6KOptions {
             method_options: PollerOptions {

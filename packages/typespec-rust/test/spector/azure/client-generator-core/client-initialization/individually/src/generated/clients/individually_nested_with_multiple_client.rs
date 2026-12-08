@@ -27,7 +27,7 @@ pub struct IndividuallyNestedWithMultipleClient {
     pub(crate) region: String,
 }
 
-/// Options used when creating a [`IndividuallyNestedWithMultipleClient`](IndividuallyNestedWithMultipleClient)
+/// Options used when creating a [`IndividuallyNestedWithMultipleClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct IndividuallyNestedWithMultipleClientOptions {
     /// Allows customization of the client.
@@ -35,7 +35,7 @@ pub struct IndividuallyNestedWithMultipleClientOptions {
 }
 
 impl IndividuallyNestedWithMultipleClient {
-    /// Creates a new IndividuallyNestedWithMultipleClient requiring no authentication.
+    /// Creates a new [`IndividuallyNestedWithMultipleClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -73,7 +73,7 @@ impl IndividuallyNestedWithMultipleClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

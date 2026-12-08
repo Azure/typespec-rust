@@ -16,7 +16,7 @@ pub struct FixedClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`FixedClient`](FixedClient)
+/// Options used when creating a [`FixedClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct FixedClientOptions {
     /// Allows customization of the client.
@@ -24,7 +24,7 @@ pub struct FixedClientOptions {
 }
 
 impl FixedClient {
-    /// Creates a new FixedClient requiring no authentication.
+    /// Creates a new [`FixedClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -53,12 +53,12 @@ impl FixedClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of FixedStringClient.
+    /// Returns a new instance of [`FixedStringClient`](crate::generated::clients::FixedStringClient).
     #[tracing::subclient]
     pub fn get_fixed_string_client(&self) -> FixedStringClient {
         FixedStringClient {

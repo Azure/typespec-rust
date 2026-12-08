@@ -28,7 +28,7 @@ pub struct ResourceManagerVaultsClient {
 }
 
 impl ResourceManagerVaultsClient {
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
@@ -64,8 +64,8 @@ impl ResourceManagerVaultsClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`location`()](crate::generated::models::ResourceManagerVaultsClientBeginCreateOrUpdateOperationStatusHeaders::location) - location
-    /// * [`retry_after`()](crate::generated::models::ResourceManagerVaultsClientBeginCreateOrUpdateOperationStatusHeaders::retry_after) - retry-after
+    /// * [`location()`](crate::generated::models::ResourceManagerVaultsClientBeginCreateOrUpdateOperationStatusHeaders::location) - location
+    /// * [`retry_after()`](crate::generated::models::ResourceManagerVaultsClientBeginCreateOrUpdateOperationStatusHeaders::retry_after) - retry-after
     ///
     /// [`ResourceManagerVaultsClientBeginCreateOrUpdateOperationStatusHeaders`]: crate::generated::models::ResourceManagerVaultsClientBeginCreateOrUpdateOperationStatusHeaders
     #[tracing::function("ResourceManager.Vaults.createOrUpdate")]
@@ -136,7 +136,7 @@ impl ResourceManagerVaultsClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`retry_after`()](crate::generated::models::ResourceManagerVaultsClientBeginGetLroOperationStatusHeaders::retry_after) - retry-after
+    /// * [`retry_after()`](crate::generated::models::ResourceManagerVaultsClientBeginGetLroOperationStatusHeaders::retry_after) - retry-after
     ///
     /// [`ResourceManagerVaultsClientBeginGetLroOperationStatusHeaders`]: crate::generated::models::ResourceManagerVaultsClientBeginGetLroOperationStatusHeaders
     #[tracing::function("ResourceManager.Vaults.getLro")]
@@ -207,8 +207,8 @@ impl ResourceManagerVaultsClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`location`()](crate::generated::models::ResourceManagerVaultsClientBeginPurgeOperationStatusHeaders::location) - location
-    /// * [`retry_after`()](crate::generated::models::ResourceManagerVaultsClientBeginPurgeOperationStatusHeaders::retry_after) - retry-after
+    /// * [`location()`](crate::generated::models::ResourceManagerVaultsClientBeginPurgeOperationStatusHeaders::location) - location
+    /// * [`retry_after()`](crate::generated::models::ResourceManagerVaultsClientBeginPurgeOperationStatusHeaders::retry_after) - retry-after
     ///
     /// [`ResourceManagerVaultsClientBeginPurgeOperationStatusHeaders`]: crate::generated::models::ResourceManagerVaultsClientBeginPurgeOperationStatusHeaders
     #[tracing::function("ResourceManager.Vaults.purge")]

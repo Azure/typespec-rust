@@ -21,7 +21,7 @@ pub struct PageableClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`PageableClient`](PageableClient)
+/// Options used when creating a [`PageableClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct PageableClientOptions {
     /// Allows customization of the client.
@@ -29,7 +29,7 @@ pub struct PageableClientOptions {
 }
 
 impl PageableClient {
-    /// Creates a new PageableClient requiring no authentication.
+    /// Creates a new [`PageableClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -61,12 +61,12 @@ impl PageableClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of PageablePageSizeClient.
+    /// Returns a new instance of [`PageablePageSizeClient`](crate::page_size::generated::clients::PageablePageSizeClient).
     #[tracing::subclient]
     pub fn get_pageable_page_size_client(&self) -> PageablePageSizeClient {
         PageablePageSizeClient {
@@ -75,7 +75,7 @@ impl PageableClient {
         }
     }
 
-    /// Returns a new instance of PageableServerDrivenPaginationClient.
+    /// Returns a new instance of [`PageableServerDrivenPaginationClient`](crate::server_driven_pagination::generated::clients::PageableServerDrivenPaginationClient).
     #[tracing::subclient]
     pub fn get_pageable_server_driven_pagination_client(
         &self,
@@ -86,7 +86,7 @@ impl PageableClient {
         }
     }
 
-    /// Returns a new instance of PageableXmlPaginationClient.
+    /// Returns a new instance of [`PageableXmlPaginationClient`](crate::xml_pagination::generated::clients::PageableXmlPaginationClient).
     #[tracing::subclient]
     pub fn get_pageable_xml_pagination_client(&self) -> PageableXmlPaginationClient {
         PageableXmlPaginationClient {

@@ -21,7 +21,7 @@ pub struct HeaderClient {
     pub(crate) version: String,
 }
 
-/// Options used when creating a [`HeaderClient`](HeaderClient)
+/// Options used when creating a [`HeaderClient`]
 #[derive(Clone, SafeDebug)]
 pub struct HeaderClientOptions {
     /// Allows customization of the client.
@@ -30,7 +30,7 @@ pub struct HeaderClientOptions {
 }
 
 impl HeaderClient {
-    /// Creates a new HeaderClient requiring no authentication.
+    /// Creates a new [`HeaderClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -63,7 +63,7 @@ impl HeaderClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

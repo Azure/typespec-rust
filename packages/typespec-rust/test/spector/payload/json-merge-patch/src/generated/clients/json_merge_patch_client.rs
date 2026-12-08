@@ -24,7 +24,7 @@ pub struct JsonMergePatchClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`JsonMergePatchClient`](JsonMergePatchClient)
+/// Options used when creating a [`JsonMergePatchClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct JsonMergePatchClientOptions {
     /// Allows customization of the client.
@@ -32,7 +32,7 @@ pub struct JsonMergePatchClientOptions {
 }
 
 impl JsonMergePatchClient {
-    /// Creates a new JsonMergePatchClient requiring no authentication.
+    /// Creates a new [`JsonMergePatchClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -64,7 +64,7 @@ impl JsonMergePatchClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

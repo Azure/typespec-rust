@@ -21,7 +21,7 @@ pub struct UnionClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`UnionClient`](UnionClient)
+/// Options used when creating a [`UnionClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct UnionClientOptions {
     /// Allows customization of the client.
@@ -29,7 +29,7 @@ pub struct UnionClientOptions {
 }
 
 impl UnionClient {
-    /// Creates a new UnionClient requiring no authentication.
+    /// Creates a new [`UnionClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -58,12 +58,12 @@ impl UnionClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of UnionEnumsOnlyClient.
+    /// Returns a new instance of [`UnionEnumsOnlyClient`](crate::generated::clients::UnionEnumsOnlyClient).
     #[tracing::subclient]
     pub fn get_union_enums_only_client(&self) -> UnionEnumsOnlyClient {
         UnionEnumsOnlyClient {
@@ -72,7 +72,7 @@ impl UnionClient {
         }
     }
 
-    /// Returns a new instance of UnionFloatsOnlyClient.
+    /// Returns a new instance of [`UnionFloatsOnlyClient`](crate::generated::clients::UnionFloatsOnlyClient).
     #[tracing::subclient]
     pub fn get_union_floats_only_client(&self) -> UnionFloatsOnlyClient {
         UnionFloatsOnlyClient {
@@ -81,7 +81,7 @@ impl UnionClient {
         }
     }
 
-    /// Returns a new instance of UnionIntsOnlyClient.
+    /// Returns a new instance of [`UnionIntsOnlyClient`](crate::generated::clients::UnionIntsOnlyClient).
     #[tracing::subclient]
     pub fn get_union_ints_only_client(&self) -> UnionIntsOnlyClient {
         UnionIntsOnlyClient {
@@ -90,7 +90,7 @@ impl UnionClient {
         }
     }
 
-    /// Returns a new instance of UnionMixedLiteralsClient.
+    /// Returns a new instance of [`UnionMixedLiteralsClient`](crate::generated::clients::UnionMixedLiteralsClient).
     #[tracing::subclient]
     pub fn get_union_mixed_literals_client(&self) -> UnionMixedLiteralsClient {
         UnionMixedLiteralsClient {
@@ -99,7 +99,7 @@ impl UnionClient {
         }
     }
 
-    /// Returns a new instance of UnionMixedTypesClient.
+    /// Returns a new instance of [`UnionMixedTypesClient`](crate::generated::clients::UnionMixedTypesClient).
     #[tracing::subclient]
     pub fn get_union_mixed_types_client(&self) -> UnionMixedTypesClient {
         UnionMixedTypesClient {
@@ -108,7 +108,7 @@ impl UnionClient {
         }
     }
 
-    /// Returns a new instance of UnionModelsOnlyClient.
+    /// Returns a new instance of [`UnionModelsOnlyClient`](crate::generated::clients::UnionModelsOnlyClient).
     #[tracing::subclient]
     pub fn get_union_models_only_client(&self) -> UnionModelsOnlyClient {
         UnionModelsOnlyClient {
@@ -117,7 +117,7 @@ impl UnionClient {
         }
     }
 
-    /// Returns a new instance of UnionStringAndArrayClient.
+    /// Returns a new instance of [`UnionStringAndArrayClient`](crate::generated::clients::UnionStringAndArrayClient).
     #[tracing::subclient]
     pub fn get_union_string_and_array_client(&self) -> UnionStringAndArrayClient {
         UnionStringAndArrayClient {
@@ -126,7 +126,7 @@ impl UnionClient {
         }
     }
 
-    /// Returns a new instance of UnionStringExtensibleClient.
+    /// Returns a new instance of [`UnionStringExtensibleClient`](crate::generated::clients::UnionStringExtensibleClient).
     #[tracing::subclient]
     pub fn get_union_string_extensible_client(&self) -> UnionStringExtensibleClient {
         UnionStringExtensibleClient {
@@ -135,7 +135,7 @@ impl UnionClient {
         }
     }
 
-    /// Returns a new instance of UnionStringExtensibleNamedClient.
+    /// Returns a new instance of [`UnionStringExtensibleNamedClient`](crate::generated::clients::UnionStringExtensibleNamedClient).
     #[tracing::subclient]
     pub fn get_union_string_extensible_named_client(&self) -> UnionStringExtensibleNamedClient {
         UnionStringExtensibleNamedClient {
@@ -144,7 +144,7 @@ impl UnionClient {
         }
     }
 
-    /// Returns a new instance of UnionStringsOnlyClient.
+    /// Returns a new instance of [`UnionStringsOnlyClient`](crate::generated::clients::UnionStringsOnlyClient).
     #[tracing::subclient]
     pub fn get_union_strings_only_client(&self) -> UnionStringsOnlyClient {
         UnionStringsOnlyClient {

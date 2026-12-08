@@ -8,7 +8,7 @@ use azure_core::{
     http::{poller::resource_manager::PollerOptions, ClientMethodOptions},
 };
 
-/// Options to be passed to [`ResourceManagerClient::begin_async_result()`](crate::generated::clients::ResourceManagerClient::begin_async_result())
+/// Options to be passed to [`ResourceManagerClient::begin_async_result()`](crate::generated::clients::ResourceManagerClient::begin_async_result)
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourceManagerClientBeginAsyncResultOptions<'a> {
     /// Allows customization of the method call.
@@ -16,7 +16,7 @@ pub struct ResourceManagerClientBeginAsyncResultOptions<'a> {
 }
 
 impl ResourceManagerClientBeginAsyncResultOptions<'_> {
-    /// Transforms this [`ResourceManagerClientBeginAsyncResultOptions`] into a new `ResourceManagerClientBeginAsyncResultOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourceManagerClientBeginAsyncResultOptions`] into a new [`ResourceManagerClientBeginAsyncResultOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourceManagerClientBeginAsyncResultOptions<'static> {
         ResourceManagerClientBeginAsyncResultOptions {
             method_options: PollerOptions {
@@ -27,7 +27,7 @@ impl ResourceManagerClientBeginAsyncResultOptions<'_> {
     }
 }
 
-/// Options to be passed to [`ResourceManagerClient::begin_empty_result()`](crate::generated::clients::ResourceManagerClient::begin_empty_result())
+/// Options to be passed to [`ResourceManagerClient::begin_empty_result()`](crate::generated::clients::ResourceManagerClient::begin_empty_result)
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourceManagerClientBeginEmptyResultOptions<'a> {
     /// Allows customization of the method call.
@@ -35,7 +35,7 @@ pub struct ResourceManagerClientBeginEmptyResultOptions<'a> {
 }
 
 impl ResourceManagerClientBeginEmptyResultOptions<'_> {
-    /// Transforms this [`ResourceManagerClientBeginEmptyResultOptions`] into a new `ResourceManagerClientBeginEmptyResultOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourceManagerClientBeginEmptyResultOptions`] into a new [`ResourceManagerClientBeginEmptyResultOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourceManagerClientBeginEmptyResultOptions<'static> {
         ResourceManagerClientBeginEmptyResultOptions {
             method_options: PollerOptions {
@@ -46,7 +46,7 @@ impl ResourceManagerClientBeginEmptyResultOptions<'_> {
     }
 }
 
-/// Options to be passed to [`ResourceManagerClient::begin_explicit_empty_result()`](crate::generated::clients::ResourceManagerClient::begin_explicit_empty_result())
+/// Options to be passed to [`ResourceManagerClient::begin_explicit_empty_result()`](crate::generated::clients::ResourceManagerClient::begin_explicit_empty_result)
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourceManagerClientBeginExplicitEmptyResultOptions<'a> {
     /// Allows customization of the method call.
@@ -54,7 +54,7 @@ pub struct ResourceManagerClientBeginExplicitEmptyResultOptions<'a> {
 }
 
 impl ResourceManagerClientBeginExplicitEmptyResultOptions<'_> {
-    /// Transforms this [`ResourceManagerClientBeginExplicitEmptyResultOptions`] into a new `ResourceManagerClientBeginExplicitEmptyResultOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourceManagerClientBeginExplicitEmptyResultOptions`] into a new [`ResourceManagerClientBeginExplicitEmptyResultOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourceManagerClientBeginExplicitEmptyResultOptions<'static> {
         ResourceManagerClientBeginExplicitEmptyResultOptions {
             method_options: PollerOptions {
@@ -65,7 +65,7 @@ impl ResourceManagerClientBeginExplicitEmptyResultOptions<'_> {
     }
 }
 
-/// Options to be passed to [`ResourceManagerClient::begin_inline_result()`](crate::generated::clients::ResourceManagerClient::begin_inline_result())
+/// Options to be passed to [`ResourceManagerClient::begin_inline_result()`](crate::generated::clients::ResourceManagerClient::begin_inline_result)
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourceManagerClientBeginInlineResultOptions<'a> {
     /// Allows customization of the method call.
@@ -73,7 +73,7 @@ pub struct ResourceManagerClientBeginInlineResultOptions<'a> {
 }
 
 impl ResourceManagerClientBeginInlineResultOptions<'_> {
-    /// Transforms this [`ResourceManagerClientBeginInlineResultOptions`] into a new `ResourceManagerClientBeginInlineResultOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourceManagerClientBeginInlineResultOptions`] into a new [`ResourceManagerClientBeginInlineResultOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourceManagerClientBeginInlineResultOptions<'static> {
         ResourceManagerClientBeginInlineResultOptions {
             method_options: PollerOptions {
@@ -84,7 +84,7 @@ impl ResourceManagerClientBeginInlineResultOptions<'_> {
     }
 }
 
-/// Options to be passed to [`ResourceManagerClient::begin_original_result()`](crate::generated::clients::ResourceManagerClient::begin_original_result())
+/// Options to be passed to [`ResourceManagerClient::begin_original_result()`](crate::generated::clients::ResourceManagerClient::begin_original_result)
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourceManagerClientBeginOriginalResultOptions<'a> {
     /// Allows customization of the method call.
@@ -92,7 +92,7 @@ pub struct ResourceManagerClientBeginOriginalResultOptions<'a> {
 }
 
 impl ResourceManagerClientBeginOriginalResultOptions<'_> {
-    /// Transforms this [`ResourceManagerClientBeginOriginalResultOptions`] into a new `ResourceManagerClientBeginOriginalResultOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourceManagerClientBeginOriginalResultOptions`] into a new [`ResourceManagerClientBeginOriginalResultOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourceManagerClientBeginOriginalResultOptions<'static> {
         ResourceManagerClientBeginOriginalResultOptions {
             method_options: PollerOptions {
@@ -103,7 +103,7 @@ impl ResourceManagerClientBeginOriginalResultOptions<'_> {
     }
 }
 
-/// Options to be passed to [`ResourceManagerClient::begin_spread()`](crate::generated::clients::ResourceManagerClient::begin_spread())
+/// Options to be passed to [`ResourceManagerClient::begin_spread()`](crate::generated::clients::ResourceManagerClient::begin_spread)
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourceManagerClientBeginSpreadOptions<'a> {
     /// Allows customization of the method call.
@@ -113,7 +113,7 @@ pub struct ResourceManagerClientBeginSpreadOptions<'a> {
 }
 
 impl ResourceManagerClientBeginSpreadOptions<'_> {
-    /// Transforms this [`ResourceManagerClientBeginSpreadOptions`] into a new `ResourceManagerClientBeginSpreadOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourceManagerClientBeginSpreadOptions`] into a new [`ResourceManagerClientBeginSpreadOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourceManagerClientBeginSpreadOptions<'static> {
         ResourceManagerClientBeginSpreadOptions {
             method_options: PollerOptions {
@@ -125,14 +125,14 @@ impl ResourceManagerClientBeginSpreadOptions<'_> {
     }
 }
 
-/// Options to be passed to [`ResourceManagerClient::get_original()`](crate::generated::clients::ResourceManagerClient::get_original())
+/// Options to be passed to [`ResourceManagerClient::get_original()`](crate::generated::clients::ResourceManagerClient::get_original)
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourceManagerClientGetOriginalOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ResourceManagerHsmConnectionsClient::begin_delete()`](crate::generated::clients::ResourceManagerHsmConnectionsClient::begin_delete())
+/// Options to be passed to [`ResourceManagerHsmConnectionsClient::begin_delete()`](crate::generated::clients::ResourceManagerHsmConnectionsClient::begin_delete)
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourceManagerHsmConnectionsClientBeginDeleteOptions<'a> {
     /// Allows customization of the method call.
@@ -140,7 +140,7 @@ pub struct ResourceManagerHsmConnectionsClientBeginDeleteOptions<'a> {
 }
 
 impl ResourceManagerHsmConnectionsClientBeginDeleteOptions<'_> {
-    /// Transforms this [`ResourceManagerHsmConnectionsClientBeginDeleteOptions`] into a new `ResourceManagerHsmConnectionsClientBeginDeleteOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourceManagerHsmConnectionsClientBeginDeleteOptions`] into a new [`ResourceManagerHsmConnectionsClientBeginDeleteOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourceManagerHsmConnectionsClientBeginDeleteOptions<'static> {
         ResourceManagerHsmConnectionsClientBeginDeleteOptions {
             method_options: PollerOptions {
@@ -151,7 +151,7 @@ impl ResourceManagerHsmConnectionsClientBeginDeleteOptions<'_> {
     }
 }
 
-/// Options to be passed to [`ResourceManagerManagedHsmsClient::begin_create_or_update()`](crate::generated::clients::ResourceManagerManagedHsmsClient::begin_create_or_update())
+/// Options to be passed to [`ResourceManagerManagedHsmsClient::begin_create_or_update()`](crate::generated::clients::ResourceManagerManagedHsmsClient::begin_create_or_update)
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourceManagerManagedHsmsClientBeginCreateOrUpdateOptions<'a> {
     /// Allows customization of the method call.
@@ -159,7 +159,7 @@ pub struct ResourceManagerManagedHsmsClientBeginCreateOrUpdateOptions<'a> {
 }
 
 impl ResourceManagerManagedHsmsClientBeginCreateOrUpdateOptions<'_> {
-    /// Transforms this [`ResourceManagerManagedHsmsClientBeginCreateOrUpdateOptions`] into a new `ResourceManagerManagedHsmsClientBeginCreateOrUpdateOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourceManagerManagedHsmsClientBeginCreateOrUpdateOptions`] into a new [`ResourceManagerManagedHsmsClientBeginCreateOrUpdateOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourceManagerManagedHsmsClientBeginCreateOrUpdateOptions<'static> {
         ResourceManagerManagedHsmsClientBeginCreateOrUpdateOptions {
             method_options: PollerOptions {
@@ -170,7 +170,7 @@ impl ResourceManagerManagedHsmsClientBeginCreateOrUpdateOptions<'_> {
     }
 }
 
-/// Options to be passed to [`ResourceManagerManagedHsmsClient::begin_delete()`](crate::generated::clients::ResourceManagerManagedHsmsClient::begin_delete())
+/// Options to be passed to [`ResourceManagerManagedHsmsClient::begin_delete()`](crate::generated::clients::ResourceManagerManagedHsmsClient::begin_delete)
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourceManagerManagedHsmsClientBeginDeleteOptions<'a> {
     /// Allows customization of the method call.
@@ -178,7 +178,7 @@ pub struct ResourceManagerManagedHsmsClientBeginDeleteOptions<'a> {
 }
 
 impl ResourceManagerManagedHsmsClientBeginDeleteOptions<'_> {
-    /// Transforms this [`ResourceManagerManagedHsmsClientBeginDeleteOptions`] into a new `ResourceManagerManagedHsmsClientBeginDeleteOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourceManagerManagedHsmsClientBeginDeleteOptions`] into a new [`ResourceManagerManagedHsmsClientBeginDeleteOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourceManagerManagedHsmsClientBeginDeleteOptions<'static> {
         ResourceManagerManagedHsmsClientBeginDeleteOptions {
             method_options: PollerOptions {
@@ -189,7 +189,7 @@ impl ResourceManagerManagedHsmsClientBeginDeleteOptions<'_> {
     }
 }
 
-/// Options to be passed to [`ResourceManagerManagedHsmsClient::begin_purge()`](crate::generated::clients::ResourceManagerManagedHsmsClient::begin_purge())
+/// Options to be passed to [`ResourceManagerManagedHsmsClient::begin_purge()`](crate::generated::clients::ResourceManagerManagedHsmsClient::begin_purge)
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourceManagerManagedHsmsClientBeginPurgeOptions<'a> {
     /// Allows customization of the method call.
@@ -197,7 +197,7 @@ pub struct ResourceManagerManagedHsmsClientBeginPurgeOptions<'a> {
 }
 
 impl ResourceManagerManagedHsmsClientBeginPurgeOptions<'_> {
-    /// Transforms this [`ResourceManagerManagedHsmsClientBeginPurgeOptions`] into a new `ResourceManagerManagedHsmsClientBeginPurgeOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourceManagerManagedHsmsClientBeginPurgeOptions`] into a new [`ResourceManagerManagedHsmsClientBeginPurgeOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourceManagerManagedHsmsClientBeginPurgeOptions<'static> {
         ResourceManagerManagedHsmsClientBeginPurgeOptions {
             method_options: PollerOptions {
@@ -208,7 +208,7 @@ impl ResourceManagerManagedHsmsClientBeginPurgeOptions<'_> {
     }
 }
 
-/// Options to be passed to [`ResourceManagerManagedHsmsClient::begin_update()`](crate::generated::clients::ResourceManagerManagedHsmsClient::begin_update())
+/// Options to be passed to [`ResourceManagerManagedHsmsClient::begin_update()`](crate::generated::clients::ResourceManagerManagedHsmsClient::begin_update)
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourceManagerManagedHsmsClientBeginUpdateOptions<'a> {
     /// Allows customization of the method call.
@@ -216,7 +216,7 @@ pub struct ResourceManagerManagedHsmsClientBeginUpdateOptions<'a> {
 }
 
 impl ResourceManagerManagedHsmsClientBeginUpdateOptions<'_> {
-    /// Transforms this [`ResourceManagerManagedHsmsClientBeginUpdateOptions`] into a new `ResourceManagerManagedHsmsClientBeginUpdateOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourceManagerManagedHsmsClientBeginUpdateOptions`] into a new [`ResourceManagerManagedHsmsClientBeginUpdateOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourceManagerManagedHsmsClientBeginUpdateOptions<'static> {
         ResourceManagerManagedHsmsClientBeginUpdateOptions {
             method_options: PollerOptions {
@@ -227,7 +227,7 @@ impl ResourceManagerManagedHsmsClientBeginUpdateOptions<'_> {
     }
 }
 
-/// Options to be passed to [`ResourceManagerVaultConnectionsClient::begin_delete()`](crate::generated::clients::ResourceManagerVaultConnectionsClient::begin_delete())
+/// Options to be passed to [`ResourceManagerVaultConnectionsClient::begin_delete()`](crate::generated::clients::ResourceManagerVaultConnectionsClient::begin_delete)
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourceManagerVaultConnectionsClientBeginDeleteOptions<'a> {
     /// Allows customization of the method call.
@@ -235,7 +235,7 @@ pub struct ResourceManagerVaultConnectionsClientBeginDeleteOptions<'a> {
 }
 
 impl ResourceManagerVaultConnectionsClientBeginDeleteOptions<'_> {
-    /// Transforms this [`ResourceManagerVaultConnectionsClientBeginDeleteOptions`] into a new `ResourceManagerVaultConnectionsClientBeginDeleteOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourceManagerVaultConnectionsClientBeginDeleteOptions`] into a new [`ResourceManagerVaultConnectionsClientBeginDeleteOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourceManagerVaultConnectionsClientBeginDeleteOptions<'static> {
         ResourceManagerVaultConnectionsClientBeginDeleteOptions {
             method_options: PollerOptions {
@@ -246,7 +246,7 @@ impl ResourceManagerVaultConnectionsClientBeginDeleteOptions<'_> {
     }
 }
 
-/// Options to be passed to [`ResourceManagerVaultsClient::begin_create_or_update()`](crate::generated::clients::ResourceManagerVaultsClient::begin_create_or_update())
+/// Options to be passed to [`ResourceManagerVaultsClient::begin_create_or_update()`](crate::generated::clients::ResourceManagerVaultsClient::begin_create_or_update)
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourceManagerVaultsClientBeginCreateOrUpdateOptions<'a> {
     /// Allows customization of the method call.
@@ -254,7 +254,7 @@ pub struct ResourceManagerVaultsClientBeginCreateOrUpdateOptions<'a> {
 }
 
 impl ResourceManagerVaultsClientBeginCreateOrUpdateOptions<'_> {
-    /// Transforms this [`ResourceManagerVaultsClientBeginCreateOrUpdateOptions`] into a new `ResourceManagerVaultsClientBeginCreateOrUpdateOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourceManagerVaultsClientBeginCreateOrUpdateOptions`] into a new [`ResourceManagerVaultsClientBeginCreateOrUpdateOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourceManagerVaultsClientBeginCreateOrUpdateOptions<'static> {
         ResourceManagerVaultsClientBeginCreateOrUpdateOptions {
             method_options: PollerOptions {
@@ -265,7 +265,7 @@ impl ResourceManagerVaultsClientBeginCreateOrUpdateOptions<'_> {
     }
 }
 
-/// Options to be passed to [`ResourceManagerVaultsClient::begin_get_lro()`](crate::generated::clients::ResourceManagerVaultsClient::begin_get_lro())
+/// Options to be passed to [`ResourceManagerVaultsClient::begin_get_lro()`](crate::generated::clients::ResourceManagerVaultsClient::begin_get_lro)
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourceManagerVaultsClientBeginGetLroOptions<'a> {
     /// Allows customization of the method call.
@@ -273,7 +273,7 @@ pub struct ResourceManagerVaultsClientBeginGetLroOptions<'a> {
 }
 
 impl ResourceManagerVaultsClientBeginGetLroOptions<'_> {
-    /// Transforms this [`ResourceManagerVaultsClientBeginGetLroOptions`] into a new `ResourceManagerVaultsClientBeginGetLroOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourceManagerVaultsClientBeginGetLroOptions`] into a new [`ResourceManagerVaultsClientBeginGetLroOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourceManagerVaultsClientBeginGetLroOptions<'static> {
         ResourceManagerVaultsClientBeginGetLroOptions {
             method_options: PollerOptions {
@@ -284,7 +284,7 @@ impl ResourceManagerVaultsClientBeginGetLroOptions<'_> {
     }
 }
 
-/// Options to be passed to [`ResourceManagerVaultsClient::begin_purge()`](crate::generated::clients::ResourceManagerVaultsClient::begin_purge())
+/// Options to be passed to [`ResourceManagerVaultsClient::begin_purge()`](crate::generated::clients::ResourceManagerVaultsClient::begin_purge)
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourceManagerVaultsClientBeginPurgeOptions<'a> {
     /// Allows customization of the method call.
@@ -292,7 +292,7 @@ pub struct ResourceManagerVaultsClientBeginPurgeOptions<'a> {
 }
 
 impl ResourceManagerVaultsClientBeginPurgeOptions<'_> {
-    /// Transforms this [`ResourceManagerVaultsClientBeginPurgeOptions`] into a new `ResourceManagerVaultsClientBeginPurgeOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourceManagerVaultsClientBeginPurgeOptions`] into a new [`ResourceManagerVaultsClientBeginPurgeOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourceManagerVaultsClientBeginPurgeOptions<'static> {
         ResourceManagerVaultsClientBeginPurgeOptions {
             method_options: PollerOptions {

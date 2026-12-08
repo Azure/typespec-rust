@@ -9,7 +9,7 @@ pub enum DogKind {
     /// Species golden
     Golden,
 
-    /// Any other value not defined in `DogKind`.
+    /// Any other value not defined in [`DogKind`].
     UnknownValue(String),
 }
 

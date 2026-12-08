@@ -5,7 +5,7 @@
 
 use azure_core::{fmt::SafeDebug, http::poller::PollerOptions};
 
-/// Options to be passed to [`StandardClient::begin_create_or_replace()`](crate::generated::clients::StandardClient::begin_create_or_replace())
+/// Options to be passed to [`StandardClient::begin_create_or_replace()`](crate::generated::clients::StandardClient::begin_create_or_replace)
 #[derive(Clone, Default, SafeDebug)]
 pub struct StandardClientBeginCreateOrReplaceOptions<'a> {
     /// Allows customization of the method call.
@@ -13,7 +13,7 @@ pub struct StandardClientBeginCreateOrReplaceOptions<'a> {
 }
 
 impl StandardClientBeginCreateOrReplaceOptions<'_> {
-    /// Transforms this [`StandardClientBeginCreateOrReplaceOptions`] into a new `StandardClientBeginCreateOrReplaceOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`StandardClientBeginCreateOrReplaceOptions`] into a new [`StandardClientBeginCreateOrReplaceOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> StandardClientBeginCreateOrReplaceOptions<'static> {
         StandardClientBeginCreateOrReplaceOptions {
             method_options: PollerOptions {
@@ -24,7 +24,7 @@ impl StandardClientBeginCreateOrReplaceOptions<'_> {
     }
 }
 
-/// Options to be passed to [`StandardClient::begin_delete()`](crate::generated::clients::StandardClient::begin_delete())
+/// Options to be passed to [`StandardClient::begin_delete()`](crate::generated::clients::StandardClient::begin_delete)
 #[derive(Clone, Default, SafeDebug)]
 pub struct StandardClientBeginDeleteOptions<'a> {
     /// Allows customization of the method call.
@@ -32,7 +32,7 @@ pub struct StandardClientBeginDeleteOptions<'a> {
 }
 
 impl StandardClientBeginDeleteOptions<'_> {
-    /// Transforms this [`StandardClientBeginDeleteOptions`] into a new `StandardClientBeginDeleteOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`StandardClientBeginDeleteOptions`] into a new [`StandardClientBeginDeleteOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> StandardClientBeginDeleteOptions<'static> {
         StandardClientBeginDeleteOptions {
             method_options: PollerOptions {
@@ -43,7 +43,7 @@ impl StandardClientBeginDeleteOptions<'_> {
     }
 }
 
-/// Options to be passed to [`StandardClient::begin_export()`](crate::generated::clients::StandardClient::begin_export())
+/// Options to be passed to [`StandardClient::begin_export()`](crate::generated::clients::StandardClient::begin_export)
 #[derive(Clone, Default, SafeDebug)]
 pub struct StandardClientBeginExportOptions<'a> {
     /// Allows customization of the method call.
@@ -51,7 +51,7 @@ pub struct StandardClientBeginExportOptions<'a> {
 }
 
 impl StandardClientBeginExportOptions<'_> {
-    /// Transforms this [`StandardClientBeginExportOptions`] into a new `StandardClientBeginExportOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`StandardClientBeginExportOptions`] into a new [`StandardClientBeginExportOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> StandardClientBeginExportOptions<'static> {
         StandardClientBeginExportOptions {
             method_options: PollerOptions {

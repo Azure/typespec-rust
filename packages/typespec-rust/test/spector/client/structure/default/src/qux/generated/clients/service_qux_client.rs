@@ -17,7 +17,7 @@ pub struct ServiceQuxClient {
 }
 
 impl ServiceQuxClient {
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
@@ -52,7 +52,7 @@ impl ServiceQuxClient {
         Ok(rsp.into())
     }
 
-    /// Returns a new instance of ServiceQuxBarClient.
+    /// Returns a new instance of [`ServiceQuxBarClient`](crate::qux::generated::clients::ServiceQuxBarClient).
     #[tracing::subclient]
     pub fn get_service_qux_bar_client(&self) -> ServiceQuxBarClient {
         ServiceQuxBarClient {

@@ -5,21 +5,21 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`DocumentationListsClient::bullet_points_model()`](crate::lists::generated::clients::DocumentationListsClient::bullet_points_model())
+/// Options to be passed to [`DocumentationListsClient::bullet_points_model()`](crate::lists::generated::clients::DocumentationListsClient::bullet_points_model)
 #[derive(Clone, Default, SafeDebug)]
 pub struct DocumentationListsClientBulletPointsModelOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`DocumentationListsClient::bullet_points_op()`](crate::lists::generated::clients::DocumentationListsClient::bullet_points_op())
+/// Options to be passed to [`DocumentationListsClient::bullet_points_op()`](crate::lists::generated::clients::DocumentationListsClient::bullet_points_op)
 #[derive(Clone, Default, SafeDebug)]
 pub struct DocumentationListsClientBulletPointsOpOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`DocumentationListsClient::numbered()`](crate::lists::generated::clients::DocumentationListsClient::numbered())
+/// Options to be passed to [`DocumentationListsClient::numbered()`](crate::lists::generated::clients::DocumentationListsClient::numbered)
 #[derive(Clone, Default, SafeDebug)]
 pub struct DocumentationListsClientNumberedOptions<'a> {
     /// Allows customization of the method call.

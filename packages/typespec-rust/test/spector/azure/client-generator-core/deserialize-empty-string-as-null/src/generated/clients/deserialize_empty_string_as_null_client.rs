@@ -18,7 +18,7 @@ pub struct DeserializeEmptyStringAsNullClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`DeserializeEmptyStringAsNullClient`](DeserializeEmptyStringAsNullClient)
+/// Options used when creating a [`DeserializeEmptyStringAsNullClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct DeserializeEmptyStringAsNullClientOptions {
     /// Allows customization of the client.
@@ -26,7 +26,7 @@ pub struct DeserializeEmptyStringAsNullClientOptions {
 }
 
 impl DeserializeEmptyStringAsNullClient {
-    /// Creates a new DeserializeEmptyStringAsNullClient requiring no authentication.
+    /// Creates a new [`DeserializeEmptyStringAsNullClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -58,7 +58,7 @@ impl DeserializeEmptyStringAsNullClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

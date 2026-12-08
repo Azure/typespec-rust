@@ -43,6 +43,42 @@ describe('fixed non-body inputs', () => {
     return file!.content;
   }
 
+  it('links generated type and method references in documentation', () => {
+    const client = content('clients/misc_tests_client.rs');
+    expect(client).toContain('Creates a new [`MiscTestsClient`] requiring no authentication.');
+    expect(client).toContain('Options used when creating a [`MiscTestsClient`]');
+    expect(client).toContain('Returns the [`Url`] associated with this client.');
+    expect(content('models/method_options.rs')).toContain(
+      '[`MiscTestsClient::avoid_dupe_headers_one()`](crate::generated::clients::MiscTestsClient::avoid_dupe_headers_one)',
+    );
+    expect(content('models/models.rs')).toContain(
+      'Contains results for [`MiscTestsClient::avoid_dupe_headers_one()`](crate::generated::clients::MiscTestsClient::avoid_dupe_headers_one)',
+    );
+    expect(content('models/header_traits.rs')).toContain(
+      'for [`MiscTestsClient::avoid_dupe_headers_one()`](crate::generated::clients::MiscTestsClient::avoid_dupe_headers_one)',
+    );
+    expect(content('models/enums.rs')).toContain('Any other value not defined in [`Colors`].');
+    expect(client).toContain('[`location()`](crate::generated::models::MiscTestsClientAvoidDupeHeadersOneResultHeaders::location)');
+  });
+
+  it('preserves the option to omit adapter-generated documentation links', async () => {
+    const program = await compile(NodeHost, resolve('test/tsp/MiscTests/main.tsp'), { noEmit: true });
+    expect(program.diagnostics.filter(d => d.severity === 'error')).toEqual([]);
+    const adapter = await Adapter.create({
+      program,
+      options: { 'crate-name': 'misc_tests', 'temp-omit-doc-links': true },
+      emitterOutputDir: '',
+      perf: createPerfReporter(),
+    });
+    const unlinkedFiles = new CodeGenerator(adapter.tcgcToCrate()).emitContent();
+    const client = unlinkedFiles.find(file => file.name.endsWith('clients/misc_tests_client.rs'))!.content;
+    expect(client).toContain('Creates a new `MiscTestsClient` requiring no authentication.');
+    expect(client).toContain('Options used when creating a `MiscTestsClient`');
+    const options = unlinkedFiles.find(file => file.name.endsWith('models/method_options.rs'))!.content;
+    expect(options).toContain('Options to be passed to `MiscTestsClient::avoid_dupe_headers_one()`');
+    expect(options).not.toContain('](crate::');
+  }, 30000);
+
   it('omits fixed group fields while retaining dynamic fields and wire constants', () => {
     const options = content('models/method_options.rs');
     const group = options.match(/pub struct FixedInputs<'a> \{([^}]+)\}/)![1];

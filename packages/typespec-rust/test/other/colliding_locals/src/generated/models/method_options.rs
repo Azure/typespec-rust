@@ -9,21 +9,21 @@ use azure_core::{
     http::{pager::PagerOptions, ClientMethodOptions, RequestContent},
 };
 
-/// Options to be passed to [`CollidingLocalsClient::collides_with_core_req()`](crate::generated::clients::CollidingLocalsClient::collides_with_core_req())
+/// Options to be passed to [`CollidingLocalsClient::collides_with_core_req()`](crate::generated::clients::CollidingLocalsClient::collides_with_core_req)
 #[derive(Clone, Default, SafeDebug)]
 pub struct CollidingLocalsClientCollidesWithCoreReqOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`CollidingLocalsClient::collides_with_everything()`](crate::generated::clients::CollidingLocalsClient::collides_with_everything())
+/// Options to be passed to [`CollidingLocalsClient::collides_with_everything()`](crate::generated::clients::CollidingLocalsClient::collides_with_everything)
 #[derive(Clone, Default, SafeDebug)]
 pub struct CollidingLocalsClientCollidesWithEverythingOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`CollidingLocalsClient::collides_with_optional_request()`](crate::generated::clients::CollidingLocalsClient::collides_with_optional_request())
+/// Options to be passed to [`CollidingLocalsClient::collides_with_optional_request()`](crate::generated::clients::CollidingLocalsClient::collides_with_optional_request)
 #[derive(Clone, Default, SafeDebug)]
 pub struct CollidingLocalsClientCollidesWithOptionalRequestOptions<'a> {
     /// Allows customization of the method call.
@@ -32,21 +32,21 @@ pub struct CollidingLocalsClientCollidesWithOptionalRequestOptions<'a> {
     pub request: Option<RequestContent<Widget>>,
 }
 
-/// Options to be passed to [`CollidingLocalsClient::collides_with_path_and_url()`](crate::generated::clients::CollidingLocalsClient::collides_with_path_and_url())
+/// Options to be passed to [`CollidingLocalsClient::collides_with_path_and_url()`](crate::generated::clients::CollidingLocalsClient::collides_with_path_and_url)
 #[derive(Clone, Default, SafeDebug)]
 pub struct CollidingLocalsClientCollidesWithPathAndUrlOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`CollidingLocalsClient::collides_with_request()`](crate::generated::clients::CollidingLocalsClient::collides_with_request())
+/// Options to be passed to [`CollidingLocalsClient::collides_with_request()`](crate::generated::clients::CollidingLocalsClient::collides_with_request)
 #[derive(Clone, Default, SafeDebug)]
 pub struct CollidingLocalsClientCollidesWithRequestOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`CollidingLocalsClient::list_with_collisions_page()`](crate::generated::clients::CollidingLocalsClient::list_with_collisions_page())
+/// Options to be passed to [`CollidingLocalsClient::list_with_collisions_page()`](crate::generated::clients::CollidingLocalsClient::list_with_collisions_page)
 #[derive(Clone, Default, SafeDebug)]
 pub struct CollidingLocalsClientListWithCollisionsPageOptions<'a> {
     /// Allows customization of the method call.
@@ -54,7 +54,7 @@ pub struct CollidingLocalsClientListWithCollisionsPageOptions<'a> {
 }
 
 impl CollidingLocalsClientListWithCollisionsPageOptions<'_> {
-    /// Transforms this [`CollidingLocalsClientListWithCollisionsPageOptions`] into a new `CollidingLocalsClientListWithCollisionsPageOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`CollidingLocalsClientListWithCollisionsPageOptions`] into a new [`CollidingLocalsClientListWithCollisionsPageOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> CollidingLocalsClientListWithCollisionsPageOptions<'static> {
         CollidingLocalsClientListWithCollisionsPageOptions {
             method_options: PagerOptions {
@@ -65,7 +65,7 @@ impl CollidingLocalsClientListWithCollisionsPageOptions<'_> {
     }
 }
 
-/// Options to be passed to [`CollidingLocalsClient::list_with_collisions_pages()`](crate::generated::clients::CollidingLocalsClient::list_with_collisions_pages())
+/// Options to be passed to [`CollidingLocalsClient::list_with_collisions_pages()`](crate::generated::clients::CollidingLocalsClient::list_with_collisions_pages)
 #[derive(Clone, Default, SafeDebug)]
 pub struct CollidingLocalsClientListWithCollisionsPagesOptions<'a> {
     /// Allows customization of the method call.
@@ -73,7 +73,7 @@ pub struct CollidingLocalsClientListWithCollisionsPagesOptions<'a> {
 }
 
 impl CollidingLocalsClientListWithCollisionsPagesOptions<'_> {
-    /// Transforms this [`CollidingLocalsClientListWithCollisionsPagesOptions`] into a new `CollidingLocalsClientListWithCollisionsPagesOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`CollidingLocalsClientListWithCollisionsPagesOptions`] into a new [`CollidingLocalsClientListWithCollisionsPagesOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> CollidingLocalsClientListWithCollisionsPagesOptions<'static> {
         CollidingLocalsClientListWithCollisionsPagesOptions {
             method_options: PagerOptions {

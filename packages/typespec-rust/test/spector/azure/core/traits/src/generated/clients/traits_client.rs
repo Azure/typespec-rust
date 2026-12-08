@@ -26,7 +26,7 @@ pub struct TraitsClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`TraitsClient`](TraitsClient)
+/// Options used when creating a [`TraitsClient`]
 #[derive(Clone, SafeDebug)]
 pub struct TraitsClientOptions {
     /// The API version to use for this operation.
@@ -36,7 +36,7 @@ pub struct TraitsClientOptions {
 }
 
 impl TraitsClient {
-    /// Creates a new TraitsClient requiring no authentication.
+    /// Creates a new [`TraitsClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -69,7 +69,7 @@ impl TraitsClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
@@ -101,7 +101,7 @@ impl TraitsClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`repeatability_result`()](crate::generated::models::UserActionResponseHeaders::repeatability_result) - repeatability-result
+    /// * [`repeatability_result()`](crate::generated::models::UserActionResponseHeaders::repeatability_result) - repeatability-result
     ///
     /// [`UserActionResponseHeaders`]: crate::generated::models::UserActionResponseHeaders
     #[tracing::function("_Specs_.Azure.Core.Traits.repeatableAction")]
@@ -182,9 +182,9 @@ impl TraitsClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`bar`()](crate::generated::models::UserHeaders::bar) - bar
-    /// * [`etag_header`()](crate::generated::models::UserHeaders::etag_header) - etag
-    /// * [`client_request_id`()](crate::generated::models::UserHeaders::client_request_id) - x-ms-client-request-id
+    /// * [`bar()`](crate::generated::models::UserHeaders::bar) - bar
+    /// * [`etag_header()`](crate::generated::models::UserHeaders::etag_header) - etag
+    /// * [`client_request_id()`](crate::generated::models::UserHeaders::client_request_id) - x-ms-client-request-id
     ///
     /// [`UserHeaders`]: crate::generated::models::UserHeaders
     #[tracing::function("_Specs_.Azure.Core.Traits.smokeTest")]

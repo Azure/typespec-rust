@@ -5,7 +5,7 @@
 
 use azure_core::{fmt::SafeDebug, http::pager::PagerOptions};
 
-/// Options to be passed to [`PageableServerDrivenPaginationContinuationTokenClient::list_request_header_nested_response_body()`](crate::server_driven_pagination::continuation_token::generated::clients::PageableServerDrivenPaginationContinuationTokenClient::list_request_header_nested_response_body())
+/// Options to be passed to [`PageableServerDrivenPaginationContinuationTokenClient::list_request_header_nested_response_body()`](crate::server_driven_pagination::continuation_token::generated::clients::PageableServerDrivenPaginationContinuationTokenClient::list_request_header_nested_response_body)
 #[derive(Clone, Default, SafeDebug)]
 pub struct PageableServerDrivenPaginationContinuationTokenClientListRequestHeaderNestedResponseBodyOptions<
     'a,
@@ -25,7 +25,7 @@ impl
         '_,
     >
 {
-    /// Transforms this [`PageableServerDrivenPaginationContinuationTokenClientListRequestHeaderNestedResponseBodyOptions`] into a new `PageableServerDrivenPaginationContinuationTokenClientListRequestHeaderNestedResponseBodyOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`PageableServerDrivenPaginationContinuationTokenClientListRequestHeaderNestedResponseBodyOptions`] into a new [`PageableServerDrivenPaginationContinuationTokenClientListRequestHeaderNestedResponseBodyOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> PageableServerDrivenPaginationContinuationTokenClientListRequestHeaderNestedResponseBodyOptions<'static>{
         PageableServerDrivenPaginationContinuationTokenClientListRequestHeaderNestedResponseBodyOptions {
             bar: self.bar,
@@ -39,7 +39,7 @@ impl
     }
 }
 
-/// Options to be passed to [`PageableServerDrivenPaginationContinuationTokenClient::list_request_header_response_body()`](crate::server_driven_pagination::continuation_token::generated::clients::PageableServerDrivenPaginationContinuationTokenClient::list_request_header_response_body())
+/// Options to be passed to [`PageableServerDrivenPaginationContinuationTokenClient::list_request_header_response_body()`](crate::server_driven_pagination::continuation_token::generated::clients::PageableServerDrivenPaginationContinuationTokenClient::list_request_header_response_body)
 #[derive(Clone, Default, SafeDebug)]
 pub struct PageableServerDrivenPaginationContinuationTokenClientListRequestHeaderResponseBodyOptions<
     'a,
@@ -55,7 +55,7 @@ pub struct PageableServerDrivenPaginationContinuationTokenClientListRequestHeade
 }
 
 impl PageableServerDrivenPaginationContinuationTokenClientListRequestHeaderResponseBodyOptions<'_> {
-    /// Transforms this [`PageableServerDrivenPaginationContinuationTokenClientListRequestHeaderResponseBodyOptions`] into a new `PageableServerDrivenPaginationContinuationTokenClientListRequestHeaderResponseBodyOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`PageableServerDrivenPaginationContinuationTokenClientListRequestHeaderResponseBodyOptions`] into a new [`PageableServerDrivenPaginationContinuationTokenClientListRequestHeaderResponseBodyOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> PageableServerDrivenPaginationContinuationTokenClientListRequestHeaderResponseBodyOptions<'static>{
         PageableServerDrivenPaginationContinuationTokenClientListRequestHeaderResponseBodyOptions {
             bar: self.bar,
@@ -69,7 +69,7 @@ impl PageableServerDrivenPaginationContinuationTokenClientListRequestHeaderRespo
     }
 }
 
-/// Options to be passed to [`PageableServerDrivenPaginationContinuationTokenClient::list_request_header_response_header()`](crate::server_driven_pagination::continuation_token::generated::clients::PageableServerDrivenPaginationContinuationTokenClient::list_request_header_response_header())
+/// Options to be passed to [`PageableServerDrivenPaginationContinuationTokenClient::list_request_header_response_header()`](crate::server_driven_pagination::continuation_token::generated::clients::PageableServerDrivenPaginationContinuationTokenClient::list_request_header_response_header)
 #[derive(Clone, Default, SafeDebug)]
 pub struct PageableServerDrivenPaginationContinuationTokenClientListRequestHeaderResponseHeaderOptions<
     'a,
@@ -87,7 +87,7 @@ pub struct PageableServerDrivenPaginationContinuationTokenClientListRequestHeade
 impl
     PageableServerDrivenPaginationContinuationTokenClientListRequestHeaderResponseHeaderOptions<'_>
 {
-    /// Transforms this [`PageableServerDrivenPaginationContinuationTokenClientListRequestHeaderResponseHeaderOptions`] into a new `PageableServerDrivenPaginationContinuationTokenClientListRequestHeaderResponseHeaderOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`PageableServerDrivenPaginationContinuationTokenClientListRequestHeaderResponseHeaderOptions`] into a new [`PageableServerDrivenPaginationContinuationTokenClientListRequestHeaderResponseHeaderOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> PageableServerDrivenPaginationContinuationTokenClientListRequestHeaderResponseHeaderOptions<'static>{
         PageableServerDrivenPaginationContinuationTokenClientListRequestHeaderResponseHeaderOptions {
             bar: self.bar,
@@ -101,7 +101,7 @@ impl
     }
 }
 
-/// Options to be passed to [`PageableServerDrivenPaginationContinuationTokenClient::list_request_query_nested_response_body()`](crate::server_driven_pagination::continuation_token::generated::clients::PageableServerDrivenPaginationContinuationTokenClient::list_request_query_nested_response_body())
+/// Options to be passed to [`PageableServerDrivenPaginationContinuationTokenClient::list_request_query_nested_response_body()`](crate::server_driven_pagination::continuation_token::generated::clients::PageableServerDrivenPaginationContinuationTokenClient::list_request_query_nested_response_body)
 #[derive(Clone, Default, SafeDebug)]
 pub struct PageableServerDrivenPaginationContinuationTokenClientListRequestQueryNestedResponseBodyOptions<
     'a,
@@ -121,7 +121,7 @@ impl
         '_,
     >
 {
-    /// Transforms this [`PageableServerDrivenPaginationContinuationTokenClientListRequestQueryNestedResponseBodyOptions`] into a new `PageableServerDrivenPaginationContinuationTokenClientListRequestQueryNestedResponseBodyOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`PageableServerDrivenPaginationContinuationTokenClientListRequestQueryNestedResponseBodyOptions`] into a new [`PageableServerDrivenPaginationContinuationTokenClientListRequestQueryNestedResponseBodyOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> PageableServerDrivenPaginationContinuationTokenClientListRequestQueryNestedResponseBodyOptions<'static>{
         PageableServerDrivenPaginationContinuationTokenClientListRequestQueryNestedResponseBodyOptions {
             bar: self.bar,
@@ -135,7 +135,7 @@ impl
     }
 }
 
-/// Options to be passed to [`PageableServerDrivenPaginationContinuationTokenClient::list_request_query_response_body()`](crate::server_driven_pagination::continuation_token::generated::clients::PageableServerDrivenPaginationContinuationTokenClient::list_request_query_response_body())
+/// Options to be passed to [`PageableServerDrivenPaginationContinuationTokenClient::list_request_query_response_body()`](crate::server_driven_pagination::continuation_token::generated::clients::PageableServerDrivenPaginationContinuationTokenClient::list_request_query_response_body)
 #[derive(Clone, Default, SafeDebug)]
 pub struct PageableServerDrivenPaginationContinuationTokenClientListRequestQueryResponseBodyOptions<
     'a,
@@ -151,7 +151,7 @@ pub struct PageableServerDrivenPaginationContinuationTokenClientListRequestQuery
 }
 
 impl PageableServerDrivenPaginationContinuationTokenClientListRequestQueryResponseBodyOptions<'_> {
-    /// Transforms this [`PageableServerDrivenPaginationContinuationTokenClientListRequestQueryResponseBodyOptions`] into a new `PageableServerDrivenPaginationContinuationTokenClientListRequestQueryResponseBodyOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`PageableServerDrivenPaginationContinuationTokenClientListRequestQueryResponseBodyOptions`] into a new [`PageableServerDrivenPaginationContinuationTokenClientListRequestQueryResponseBodyOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> PageableServerDrivenPaginationContinuationTokenClientListRequestQueryResponseBodyOptions<'static>{
         PageableServerDrivenPaginationContinuationTokenClientListRequestQueryResponseBodyOptions {
             bar: self.bar,
@@ -165,7 +165,7 @@ impl PageableServerDrivenPaginationContinuationTokenClientListRequestQueryRespon
     }
 }
 
-/// Options to be passed to [`PageableServerDrivenPaginationContinuationTokenClient::list_request_query_response_header()`](crate::server_driven_pagination::continuation_token::generated::clients::PageableServerDrivenPaginationContinuationTokenClient::list_request_query_response_header())
+/// Options to be passed to [`PageableServerDrivenPaginationContinuationTokenClient::list_request_query_response_header()`](crate::server_driven_pagination::continuation_token::generated::clients::PageableServerDrivenPaginationContinuationTokenClient::list_request_query_response_header)
 #[derive(Clone, Default, SafeDebug)]
 pub struct PageableServerDrivenPaginationContinuationTokenClientListRequestQueryResponseHeaderOptions<
     'a,
@@ -183,7 +183,7 @@ pub struct PageableServerDrivenPaginationContinuationTokenClientListRequestQuery
 impl
     PageableServerDrivenPaginationContinuationTokenClientListRequestQueryResponseHeaderOptions<'_>
 {
-    /// Transforms this [`PageableServerDrivenPaginationContinuationTokenClientListRequestQueryResponseHeaderOptions`] into a new `PageableServerDrivenPaginationContinuationTokenClientListRequestQueryResponseHeaderOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`PageableServerDrivenPaginationContinuationTokenClientListRequestQueryResponseHeaderOptions`] into a new [`PageableServerDrivenPaginationContinuationTokenClientListRequestQueryResponseHeaderOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> PageableServerDrivenPaginationContinuationTokenClientListRequestQueryResponseHeaderOptions<'static>{
         PageableServerDrivenPaginationContinuationTokenClientListRequestQueryResponseHeaderOptions {
             bar: self.bar,

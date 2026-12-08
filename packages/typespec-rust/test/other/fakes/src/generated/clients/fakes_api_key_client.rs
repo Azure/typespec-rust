@@ -21,7 +21,7 @@ pub struct FakesApiKeyClient {
     pub(crate) resource: String,
 }
 
-/// Options used when creating a [`FakesApiKeyClient`](FakesApiKeyClient)
+/// Options used when creating a [`FakesApiKeyClient`]
 #[derive(Clone, SafeDebug)]
 pub struct FakesApiKeyClientOptions {
     /// Allows customization of the client.
@@ -30,7 +30,7 @@ pub struct FakesApiKeyClientOptions {
 }
 
 impl FakesApiKeyClient {
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
@@ -66,7 +66,7 @@ impl FakesApiKeyClient {
         Ok(rsp.into())
     }
 
-    /// Returns a new instance of FakesApiKeyChildClient.
+    /// Returns a new instance of [`FakesApiKeyChildClient`](crate::generated::clients::FakesApiKeyChildClient).
     #[tracing::subclient]
     pub fn get_fakes_api_key_child_client(&self) -> FakesApiKeyChildClient {
         FakesApiKeyChildClient {

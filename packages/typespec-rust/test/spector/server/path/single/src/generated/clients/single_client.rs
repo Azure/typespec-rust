@@ -21,7 +21,7 @@ pub struct SingleClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`SingleClient`](SingleClient)
+/// Options used when creating a [`SingleClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct SingleClientOptions {
     /// Allows customization of the client.
@@ -29,7 +29,7 @@ pub struct SingleClientOptions {
 }
 
 impl SingleClient {
-    /// Creates a new SingleClient requiring no authentication.
+    /// Creates a new [`SingleClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -61,7 +61,7 @@ impl SingleClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

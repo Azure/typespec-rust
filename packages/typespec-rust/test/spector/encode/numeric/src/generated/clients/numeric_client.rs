@@ -17,7 +17,7 @@ pub struct NumericClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`NumericClient`](NumericClient)
+/// Options used when creating a [`NumericClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct NumericClientOptions {
     /// Allows customization of the client.
@@ -25,7 +25,7 @@ pub struct NumericClientOptions {
 }
 
 impl NumericClient {
-    /// Creates a new NumericClient requiring no authentication.
+    /// Creates a new [`NumericClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -57,12 +57,12 @@ impl NumericClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of NumericPropertyClient.
+    /// Returns a new instance of [`NumericPropertyClient`](crate::property::generated::clients::NumericPropertyClient).
     #[tracing::subclient]
     pub fn get_numeric_property_client(&self) -> NumericPropertyClient {
         NumericPropertyClient {

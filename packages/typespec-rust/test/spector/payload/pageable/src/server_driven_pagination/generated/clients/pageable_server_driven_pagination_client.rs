@@ -29,12 +29,12 @@ pub struct PageableServerDrivenPaginationClient {
 }
 
 impl PageableServerDrivenPaginationClient {
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of PageableServerDrivenPaginationAlternateInitialVerbClient.
+    /// Returns a new instance of [`PageableServerDrivenPaginationAlternateInitialVerbClient`](crate::server_driven_pagination::alternate_initial_verb::generated::clients::PageableServerDrivenPaginationAlternateInitialVerbClient).
     #[tracing::subclient]
     pub fn get_pageable_server_driven_pagination_alternate_initial_verb_client(
         &self,
@@ -45,7 +45,7 @@ impl PageableServerDrivenPaginationClient {
         }
     }
 
-    /// Returns a new instance of PageableServerDrivenPaginationContinuationTokenClient.
+    /// Returns a new instance of [`PageableServerDrivenPaginationContinuationTokenClient`](crate::server_driven_pagination::continuation_token::generated::clients::PageableServerDrivenPaginationContinuationTokenClient).
     #[tracing::subclient]
     pub fn get_pageable_server_driven_pagination_continuation_token_client(
         &self,

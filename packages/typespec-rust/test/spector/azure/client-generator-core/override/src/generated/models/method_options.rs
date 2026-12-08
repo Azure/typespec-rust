@@ -11,14 +11,14 @@ pub struct GroupParametersOptions<'a> {
     pub param2: &'a str,
 }
 
-/// Options to be passed to [`OverrideGroupParametersClient::group()`](crate::generated::clients::OverrideGroupParametersClient::group())
+/// Options to be passed to [`OverrideGroupParametersClient::group()`](crate::generated::clients::OverrideGroupParametersClient::group)
 #[derive(Clone, Default, SafeDebug)]
 pub struct OverrideGroupParametersClientGroupOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`OverrideRemoveOptionalParameterClient::remove_optional()`](crate::generated::clients::OverrideRemoveOptionalParameterClient::remove_optional())
+/// Options to be passed to [`OverrideRemoveOptionalParameterClient::remove_optional()`](crate::generated::clients::OverrideRemoveOptionalParameterClient::remove_optional)
 #[derive(Clone, Default, SafeDebug)]
 pub struct OverrideRemoveOptionalParameterClientRemoveOptionalOptions<'a> {
     /// Allows customization of the method call.
@@ -27,14 +27,14 @@ pub struct OverrideRemoveOptionalParameterClientRemoveOptionalOptions<'a> {
     pub param2: Option<String>,
 }
 
-/// Options to be passed to [`OverrideReorderParametersClient::reorder()`](crate::generated::clients::OverrideReorderParametersClient::reorder())
+/// Options to be passed to [`OverrideReorderParametersClient::reorder()`](crate::generated::clients::OverrideReorderParametersClient::reorder)
 #[derive(Clone, Default, SafeDebug)]
 pub struct OverrideReorderParametersClientReorderOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`OverrideRequireOptionalParameterClient::require_optional()`](crate::generated::clients::OverrideRequireOptionalParameterClient::require_optional())
+/// Options to be passed to [`OverrideRequireOptionalParameterClient::require_optional()`](crate::generated::clients::OverrideRequireOptionalParameterClient::require_optional)
 #[derive(Clone, Default, SafeDebug)]
 pub struct OverrideRequireOptionalParameterClientRequireOptionalOptions<'a> {
     /// Allows customization of the method call.

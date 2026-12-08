@@ -31,7 +31,7 @@ pub struct ResourceManagerManagedHsmsClient {
 }
 
 impl ResourceManagerManagedHsmsClient {
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
@@ -67,8 +67,8 @@ impl ResourceManagerManagedHsmsClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`location`()](crate::generated::models::ResourceManagerManagedHsmsClientBeginCreateOrUpdateOperationStatusHeaders::location) - location
-    /// * [`retry_after`()](crate::generated::models::ResourceManagerManagedHsmsClientBeginCreateOrUpdateOperationStatusHeaders::retry_after) - retry-after
+    /// * [`location()`](crate::generated::models::ResourceManagerManagedHsmsClientBeginCreateOrUpdateOperationStatusHeaders::location) - location
+    /// * [`retry_after()`](crate::generated::models::ResourceManagerManagedHsmsClientBeginCreateOrUpdateOperationStatusHeaders::retry_after) - retry-after
     ///
     /// [`ResourceManagerManagedHsmsClientBeginCreateOrUpdateOperationStatusHeaders`]: crate::generated::models::ResourceManagerManagedHsmsClientBeginCreateOrUpdateOperationStatusHeaders
     #[tracing::function("ResourceManager.ManagedHsms.createOrUpdate")]
@@ -137,8 +137,8 @@ impl ResourceManagerManagedHsmsClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`location`()](crate::generated::models::ResourceManagerManagedHsmsClientBeginDeleteOperationStatusHeaders::location) - location
-    /// * [`retry_after`()](crate::generated::models::ResourceManagerManagedHsmsClientBeginDeleteOperationStatusHeaders::retry_after) - retry-after
+    /// * [`location()`](crate::generated::models::ResourceManagerManagedHsmsClientBeginDeleteOperationStatusHeaders::location) - location
+    /// * [`retry_after()`](crate::generated::models::ResourceManagerManagedHsmsClientBeginDeleteOperationStatusHeaders::retry_after) - retry-after
     ///
     /// [`ResourceManagerManagedHsmsClientBeginDeleteOperationStatusHeaders`]: crate::generated::models::ResourceManagerManagedHsmsClientBeginDeleteOperationStatusHeaders
     #[tracing::function("ResourceManager.ManagedHsms.delete")]
@@ -207,8 +207,8 @@ impl ResourceManagerManagedHsmsClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`location`()](crate::generated::models::ResourceManagerManagedHsmsClientBeginPurgeOperationStatusHeaders::location) - location
-    /// * [`retry_after`()](crate::generated::models::ResourceManagerManagedHsmsClientBeginPurgeOperationStatusHeaders::retry_after) - retry-after
+    /// * [`location()`](crate::generated::models::ResourceManagerManagedHsmsClientBeginPurgeOperationStatusHeaders::location) - location
+    /// * [`retry_after()`](crate::generated::models::ResourceManagerManagedHsmsClientBeginPurgeOperationStatusHeaders::retry_after) - retry-after
     ///
     /// [`ResourceManagerManagedHsmsClientBeginPurgeOperationStatusHeaders`]: crate::generated::models::ResourceManagerManagedHsmsClientBeginPurgeOperationStatusHeaders
     #[tracing::function("ResourceManager.ManagedHsms.purge")]
@@ -276,8 +276,8 @@ impl ResourceManagerManagedHsmsClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`location`()](crate::generated::models::ResourceManagerManagedHsmsClientBeginUpdateOperationStatusHeaders::location) - location
-    /// * [`retry_after`()](crate::generated::models::ResourceManagerManagedHsmsClientBeginUpdateOperationStatusHeaders::retry_after) - retry-after
+    /// * [`location()`](crate::generated::models::ResourceManagerManagedHsmsClientBeginUpdateOperationStatusHeaders::location) - location
+    /// * [`retry_after()`](crate::generated::models::ResourceManagerManagedHsmsClientBeginUpdateOperationStatusHeaders::retry_after) - retry-after
     ///
     /// [`ResourceManagerManagedHsmsClientBeginUpdateOperationStatusHeaders`]: crate::generated::models::ResourceManagerManagedHsmsClientBeginUpdateOperationStatusHeaders
     #[tracing::function("ResourceManager.ManagedHsms.update")]

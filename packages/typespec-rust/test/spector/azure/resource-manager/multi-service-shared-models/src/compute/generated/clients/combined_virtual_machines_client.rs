@@ -26,7 +26,7 @@ pub struct CombinedVirtualMachinesClient {
 }
 
 impl CombinedVirtualMachinesClient {
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
@@ -63,8 +63,8 @@ impl CombinedVirtualMachinesClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`azure_async_operation`()](crate::generated::models::CombinedVirtualMachinesClientBeginCreateOrUpdateOperationStatusHeaders::azure_async_operation) - azure-asyncoperation
-    /// * [`retry_after`()](crate::generated::models::CombinedVirtualMachinesClientBeginCreateOrUpdateOperationStatusHeaders::retry_after) - retry-after
+    /// * [`azure_async_operation()`](crate::generated::models::CombinedVirtualMachinesClientBeginCreateOrUpdateOperationStatusHeaders::azure_async_operation) - azure-asyncoperation
+    /// * [`retry_after()`](crate::generated::models::CombinedVirtualMachinesClientBeginCreateOrUpdateOperationStatusHeaders::retry_after) - retry-after
     ///
     /// [`CombinedVirtualMachinesClientBeginCreateOrUpdateOperationStatusHeaders`]: crate::generated::models::CombinedVirtualMachinesClientBeginCreateOrUpdateOperationStatusHeaders
     #[tracing::function(

@@ -7,7 +7,7 @@
 pub enum ClientExtensibleEnum {
     EnumValue1,
 
-    /// Any other value not defined in `ClientExtensibleEnum`.
+    /// Any other value not defined in [`ClientExtensibleEnum`].
     UnknownValue(String),
 }
 
@@ -17,6 +17,6 @@ pub enum ExtensibleEnum {
 
     ClientEnumValue2,
 
-    /// Any other value not defined in `ExtensibleEnum`.
+    /// Any other value not defined in [`ExtensibleEnum`].
     UnknownValue(String),
 }

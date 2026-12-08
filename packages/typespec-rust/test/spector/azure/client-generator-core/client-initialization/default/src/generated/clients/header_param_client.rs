@@ -24,7 +24,7 @@ pub struct HeaderParamClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`HeaderParamClient`](HeaderParamClient)
+/// Options used when creating a [`HeaderParamClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct HeaderParamClientOptions {
     /// Allows customization of the client.
@@ -32,7 +32,7 @@ pub struct HeaderParamClientOptions {
 }
 
 impl HeaderParamClient {
-    /// Creates a new HeaderParamClient requiring no authentication.
+    /// Creates a new [`HeaderParamClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -69,7 +69,7 @@ impl HeaderParamClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

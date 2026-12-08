@@ -19,7 +19,7 @@ pub struct ScalarClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`ScalarClient`](ScalarClient)
+/// Options used when creating a [`ScalarClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct ScalarClientOptions {
     /// Allows customization of the client.
@@ -27,7 +27,7 @@ pub struct ScalarClientOptions {
 }
 
 impl ScalarClient {
-    /// Creates a new ScalarClient requiring no authentication.
+    /// Creates a new [`ScalarClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -59,12 +59,12 @@ impl ScalarClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of ScalarBooleanClient.
+    /// Returns a new instance of [`ScalarBooleanClient`](crate::generated::clients::ScalarBooleanClient).
     #[tracing::subclient]
     pub fn get_scalar_boolean_client(&self) -> ScalarBooleanClient {
         ScalarBooleanClient {
@@ -73,7 +73,7 @@ impl ScalarClient {
         }
     }
 
-    /// Returns a new instance of ScalarDecimal128TypeClient.
+    /// Returns a new instance of [`ScalarDecimal128TypeClient`](crate::generated::clients::ScalarDecimal128TypeClient).
     #[tracing::subclient]
     pub fn get_scalar_decimal128_type_client(&self) -> ScalarDecimal128TypeClient {
         ScalarDecimal128TypeClient {
@@ -82,7 +82,7 @@ impl ScalarClient {
         }
     }
 
-    /// Returns a new instance of ScalarDecimal128VerifyClient.
+    /// Returns a new instance of [`ScalarDecimal128VerifyClient`](crate::generated::clients::ScalarDecimal128VerifyClient).
     #[tracing::subclient]
     pub fn get_scalar_decimal128_verify_client(&self) -> ScalarDecimal128VerifyClient {
         ScalarDecimal128VerifyClient {
@@ -91,7 +91,7 @@ impl ScalarClient {
         }
     }
 
-    /// Returns a new instance of ScalarDecimalTypeClient.
+    /// Returns a new instance of [`ScalarDecimalTypeClient`](crate::generated::clients::ScalarDecimalTypeClient).
     #[tracing::subclient]
     pub fn get_scalar_decimal_type_client(&self) -> ScalarDecimalTypeClient {
         ScalarDecimalTypeClient {
@@ -100,7 +100,7 @@ impl ScalarClient {
         }
     }
 
-    /// Returns a new instance of ScalarDecimalVerifyClient.
+    /// Returns a new instance of [`ScalarDecimalVerifyClient`](crate::generated::clients::ScalarDecimalVerifyClient).
     #[tracing::subclient]
     pub fn get_scalar_decimal_verify_client(&self) -> ScalarDecimalVerifyClient {
         ScalarDecimalVerifyClient {
@@ -109,7 +109,7 @@ impl ScalarClient {
         }
     }
 
-    /// Returns a new instance of ScalarStringClient.
+    /// Returns a new instance of [`ScalarStringClient`](crate::generated::clients::ScalarStringClient).
     #[tracing::subclient]
     pub fn get_scalar_string_client(&self) -> ScalarStringClient {
         ScalarStringClient {
@@ -118,7 +118,7 @@ impl ScalarClient {
         }
     }
 
-    /// Returns a new instance of ScalarUnknownClient.
+    /// Returns a new instance of [`ScalarUnknownClient`](crate::generated::clients::ScalarUnknownClient).
     #[tracing::subclient]
     pub fn get_scalar_unknown_client(&self) -> ScalarUnknownClient {
         ScalarUnknownClient {

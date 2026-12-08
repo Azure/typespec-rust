@@ -5,14 +5,14 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`RecursiveClient::get()`](crate::generated::clients::RecursiveClient::get())
+/// Options to be passed to [`RecursiveClient::get()`](crate::generated::clients::RecursiveClient::get)
 #[derive(Clone, Default, SafeDebug)]
 pub struct RecursiveClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`RecursiveClient::put()`](crate::generated::clients::RecursiveClient::put())
+/// Options to be passed to [`RecursiveClient::put()`](crate::generated::clients::RecursiveClient::put)
 #[derive(Clone, Default, SafeDebug)]
 pub struct RecursiveClientPutOptions<'a> {
     /// Allows customization of the method call.

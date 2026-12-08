@@ -54,6 +54,17 @@ describe('Resource Manager generation', () => {
     return method as rust.LroMethod;
   }
 
+  it('links constructor and subclient references', () => {
+    const client = content('clients/resource_manager_client.rs');
+    expect(client).toContain('Creates a new [`ResourceManagerClient`], using Entra ID authentication.');
+    expect(client).toContain(
+      'Returns a new instance of [`ResourceManagerVaultsClient`](crate::generated::clients::ResourceManagerVaultsClient).',
+    );
+    expect(content('models/method_options.rs')).toContain(
+      'into a new [`ResourceManagerClientBeginEmptyResultOptions`] that owns the underlying data',
+    );
+  });
+
   it('distinguishes omitted and explicit final-state selectors on empty outputs', () => {
     expect(method('begin_empty_result').resourceManagerFinalState).toBeUndefined();
     expect(method('begin_explicit_empty_result').resourceManagerFinalState).toEqual({ selector: 'AzureAsyncOperation', resultPath: [] });

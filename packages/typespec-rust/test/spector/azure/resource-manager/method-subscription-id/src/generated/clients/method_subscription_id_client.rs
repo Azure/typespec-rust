@@ -30,7 +30,7 @@ pub struct MethodSubscriptionIdClient {
     pub(crate) subscription_id: String,
 }
 
-/// Options used when creating a [`MethodSubscriptionIdClient`](MethodSubscriptionIdClient)
+/// Options used when creating a [`MethodSubscriptionIdClient`]
 #[derive(Clone, SafeDebug)]
 pub struct MethodSubscriptionIdClientOptions {
     /// The API version to use for this operation.
@@ -40,7 +40,7 @@ pub struct MethodSubscriptionIdClientOptions {
 }
 
 impl MethodSubscriptionIdClient {
-    /// Creates a new MethodSubscriptionIdClient, using Entra ID authentication.
+    /// Creates a new [`MethodSubscriptionIdClient`], using Entra ID authentication.
     ///
     /// Public cloud is used when no cloud configuration is supplied. For a custom cloud,
     /// set [`CustomConfiguration::endpoint`](azure_core::cloud::CustomConfiguration::endpoint)
@@ -91,12 +91,12 @@ impl MethodSubscriptionIdClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of MethodSubscriptionIdMixedSubscriptionPlacementClient.
+    /// Returns a new instance of [`MethodSubscriptionIdMixedSubscriptionPlacementClient`](crate::mixed_subscription_placement::generated::clients::MethodSubscriptionIdMixedSubscriptionPlacementClient).
     #[tracing::subclient]
     pub fn get_method_subscription_id_mixed_subscription_placement_client(
         &self,
@@ -109,7 +109,7 @@ impl MethodSubscriptionIdClient {
         }
     }
 
-    /// Returns a new instance of MethodSubscriptionIdOperationsClient.
+    /// Returns a new instance of [`MethodSubscriptionIdOperationsClient`](crate::generated::clients::MethodSubscriptionIdOperationsClient).
     #[tracing::subclient]
     pub fn get_method_subscription_id_operations_client(
         &self,
@@ -121,7 +121,7 @@ impl MethodSubscriptionIdClient {
         }
     }
 
-    /// Returns a new instance of MethodSubscriptionIdTwoSubscriptionResourcesMethodLevelClient.
+    /// Returns a new instance of [`MethodSubscriptionIdTwoSubscriptionResourcesMethodLevelClient`](crate::two_subscription_resources_method_level::generated::clients::MethodSubscriptionIdTwoSubscriptionResourcesMethodLevelClient).
     #[tracing::subclient]
     pub fn get_method_subscription_id_two_subscription_resources_method_level_client(
         &self,

@@ -22,7 +22,7 @@ pub struct NextLinkVerbClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`NextLinkVerbClient`](NextLinkVerbClient)
+/// Options used when creating a [`NextLinkVerbClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct NextLinkVerbClientOptions {
     /// Allows customization of the client.
@@ -30,7 +30,7 @@ pub struct NextLinkVerbClientOptions {
 }
 
 impl NextLinkVerbClient {
-    /// Creates a new NextLinkVerbClient requiring no authentication.
+    /// Creates a new [`NextLinkVerbClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -62,7 +62,7 @@ impl NextLinkVerbClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

@@ -26,7 +26,7 @@ pub struct ClientAClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`ClientAClient`](ClientAClient)
+/// Options used when creating a [`ClientAClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct ClientAClientOptions {
     /// Allows customization of the client.
@@ -34,7 +34,7 @@ pub struct ClientAClientOptions {
 }
 
 impl ClientAClient {
-    /// Creates a new ClientAClient requiring no authentication.
+    /// Creates a new [`ClientAClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -71,7 +71,7 @@ impl ClientAClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

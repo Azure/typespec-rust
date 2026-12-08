@@ -17,7 +17,7 @@ pub struct MediaTypeClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`MediaTypeClient`](MediaTypeClient)
+/// Options used when creating a [`MediaTypeClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct MediaTypeClientOptions {
     /// Allows customization of the client.
@@ -25,7 +25,7 @@ pub struct MediaTypeClientOptions {
 }
 
 impl MediaTypeClient {
-    /// Creates a new MediaTypeClient requiring no authentication.
+    /// Creates a new [`MediaTypeClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -57,12 +57,12 @@ impl MediaTypeClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of MediaTypeStringBodyClient.
+    /// Returns a new instance of [`MediaTypeStringBodyClient`](crate::string_body::generated::clients::MediaTypeStringBodyClient).
     #[tracing::subclient]
     pub fn get_media_type_string_body_client(&self) -> MediaTypeStringBodyClient {
         MediaTypeStringBodyClient {

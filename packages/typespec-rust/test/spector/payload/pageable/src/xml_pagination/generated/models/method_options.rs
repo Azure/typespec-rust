@@ -5,7 +5,7 @@
 
 use azure_core::{fmt::SafeDebug, http::pager::PagerOptions};
 
-/// Options to be passed to [`PageableXmlPaginationClient::list_with_continuation()`](crate::xml_pagination::generated::clients::PageableXmlPaginationClient::list_with_continuation())
+/// Options to be passed to [`PageableXmlPaginationClient::list_with_continuation()`](crate::xml_pagination::generated::clients::PageableXmlPaginationClient::list_with_continuation)
 #[derive(Clone, Default, SafeDebug)]
 pub struct PageableXmlPaginationClientListWithContinuationOptions<'a> {
     pub marker: Option<String>,
@@ -15,7 +15,7 @@ pub struct PageableXmlPaginationClientListWithContinuationOptions<'a> {
 }
 
 impl PageableXmlPaginationClientListWithContinuationOptions<'_> {
-    /// Transforms this [`PageableXmlPaginationClientListWithContinuationOptions`] into a new `PageableXmlPaginationClientListWithContinuationOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`PageableXmlPaginationClientListWithContinuationOptions`] into a new [`PageableXmlPaginationClientListWithContinuationOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> PageableXmlPaginationClientListWithContinuationOptions<'static> {
         PageableXmlPaginationClientListWithContinuationOptions {
             marker: self.marker,
@@ -27,7 +27,7 @@ impl PageableXmlPaginationClientListWithContinuationOptions<'_> {
     }
 }
 
-/// Options to be passed to [`PageableXmlPaginationClient::list_with_next_link()`](crate::xml_pagination::generated::clients::PageableXmlPaginationClient::list_with_next_link())
+/// Options to be passed to [`PageableXmlPaginationClient::list_with_next_link()`](crate::xml_pagination::generated::clients::PageableXmlPaginationClient::list_with_next_link)
 #[derive(Clone, Default, SafeDebug)]
 pub struct PageableXmlPaginationClientListWithNextLinkOptions<'a> {
     /// Allows customization of the method call.
@@ -35,7 +35,7 @@ pub struct PageableXmlPaginationClientListWithNextLinkOptions<'a> {
 }
 
 impl PageableXmlPaginationClientListWithNextLinkOptions<'_> {
-    /// Transforms this [`PageableXmlPaginationClientListWithNextLinkOptions`] into a new `PageableXmlPaginationClientListWithNextLinkOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`PageableXmlPaginationClientListWithNextLinkOptions`] into a new [`PageableXmlPaginationClientListWithNextLinkOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> PageableXmlPaginationClientListWithNextLinkOptions<'static> {
         PageableXmlPaginationClientListWithNextLinkOptions {
             method_options: PagerOptions {

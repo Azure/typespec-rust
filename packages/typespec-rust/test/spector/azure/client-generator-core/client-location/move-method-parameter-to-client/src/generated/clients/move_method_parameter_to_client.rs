@@ -18,7 +18,7 @@ pub struct MoveMethodParameterToClient {
     pub(crate) storage_account: String,
 }
 
-/// Options used when creating a [`MoveMethodParameterToClient`](MoveMethodParameterToClient)
+/// Options used when creating a [`MoveMethodParameterToClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct MoveMethodParameterToClientOptions {
     /// Allows customization of the client.
@@ -26,7 +26,7 @@ pub struct MoveMethodParameterToClientOptions {
 }
 
 impl MoveMethodParameterToClient {
-    /// Creates a new MoveMethodParameterToClient requiring no authentication.
+    /// Creates a new [`MoveMethodParameterToClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -60,12 +60,12 @@ impl MoveMethodParameterToClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of MoveMethodParameterToBlobOperationsClient.
+    /// Returns a new instance of [`MoveMethodParameterToBlobOperationsClient`](crate::generated::clients::MoveMethodParameterToBlobOperationsClient).
     #[tracing::subclient]
     pub fn get_move_method_parameter_to_blob_operations_client(
         &self,

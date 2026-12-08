@@ -9,7 +9,7 @@ pub enum ActionType {
     /// Actions are for internal-only APIs.
     Internal,
 
-    /// Any other value not defined in `ActionType`.
+    /// Any other value not defined in [`ActionType`].
     UnknownValue(String),
 }
 
@@ -28,7 +28,7 @@ pub enum CreatedByType {
     /// The entity was created by a user.
     User,
 
-    /// Any other value not defined in `CreatedByType`.
+    /// Any other value not defined in [`CreatedByType`].
     UnknownValue(String),
 }
 
@@ -45,7 +45,7 @@ pub enum Origin {
     /// Indicates the operation is initiated by a user or system.
     UserSystem,
 
-    /// Any other value not defined in `Origin`.
+    /// Any other value not defined in [`Origin`].
     UnknownValue(String),
 }
 
@@ -61,6 +61,6 @@ pub enum ResourceProvisioningState {
     /// Resource has been created.
     Succeeded,
 
-    /// Any other value not defined in `ResourceProvisioningState`.
+    /// Any other value not defined in [`ResourceProvisioningState`].
     UnknownValue(String),
 }

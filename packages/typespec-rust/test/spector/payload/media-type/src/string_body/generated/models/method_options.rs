@@ -5,28 +5,28 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`MediaTypeStringBodyClient::get_as_json()`](crate::string_body::generated::clients::MediaTypeStringBodyClient::get_as_json())
+/// Options to be passed to [`MediaTypeStringBodyClient::get_as_json()`](crate::string_body::generated::clients::MediaTypeStringBodyClient::get_as_json)
 #[derive(Clone, Default, SafeDebug)]
 pub struct MediaTypeStringBodyClientGetAsJsonOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`MediaTypeStringBodyClient::get_as_text()`](crate::string_body::generated::clients::MediaTypeStringBodyClient::get_as_text())
+/// Options to be passed to [`MediaTypeStringBodyClient::get_as_text()`](crate::string_body::generated::clients::MediaTypeStringBodyClient::get_as_text)
 #[derive(Clone, Default, SafeDebug)]
 pub struct MediaTypeStringBodyClientGetAsTextOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`MediaTypeStringBodyClient::send_as_json()`](crate::string_body::generated::clients::MediaTypeStringBodyClient::send_as_json())
+/// Options to be passed to [`MediaTypeStringBodyClient::send_as_json()`](crate::string_body::generated::clients::MediaTypeStringBodyClient::send_as_json)
 #[derive(Clone, Default, SafeDebug)]
 pub struct MediaTypeStringBodyClientSendAsJsonOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`MediaTypeStringBodyClient::send_as_text()`](crate::string_body::generated::clients::MediaTypeStringBodyClient::send_as_text())
+/// Options to be passed to [`MediaTypeStringBodyClient::send_as_text()`](crate::string_body::generated::clients::MediaTypeStringBodyClient::send_as_text)
 #[derive(Clone, Default, SafeDebug)]
 pub struct MediaTypeStringBodyClientSendAsTextOptions<'a> {
     /// Allows customization of the method call.

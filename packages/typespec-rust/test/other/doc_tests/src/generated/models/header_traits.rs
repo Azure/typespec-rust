@@ -16,7 +16,7 @@ use std::collections::HashMap;
 const META: &str = "x-ms-meta-";
 const REQUEST_ID: HeaderName = HeaderName::from_static("x-ms-request-id");
 
-/// Provides access to typed response headers for [`DocTestsClient::get_metadata()`](crate::generated::clients::DocTestsClient::get_metadata())
+/// Provides access to typed response headers for [`DocTestsClient::get_metadata()`](crate::generated::clients::DocTestsClient::get_metadata)
 ///
 /// # Examples
 ///

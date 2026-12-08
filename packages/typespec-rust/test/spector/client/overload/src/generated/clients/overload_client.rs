@@ -20,7 +20,7 @@ pub struct OverloadClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`OverloadClient`](OverloadClient)
+/// Options used when creating a [`OverloadClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct OverloadClientOptions {
     /// Allows customization of the client.
@@ -28,7 +28,7 @@ pub struct OverloadClientOptions {
 }
 
 impl OverloadClient {
-    /// Creates a new OverloadClient requiring no authentication.
+    /// Creates a new [`OverloadClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -60,7 +60,7 @@ impl OverloadClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

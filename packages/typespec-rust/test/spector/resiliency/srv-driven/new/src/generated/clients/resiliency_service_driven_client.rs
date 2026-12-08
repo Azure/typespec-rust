@@ -37,7 +37,7 @@ pub struct ResiliencyServiceDrivenClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`ResiliencyServiceDrivenClient`](ResiliencyServiceDrivenClient)
+/// Options used when creating a [`ResiliencyServiceDrivenClient`]
 #[derive(Clone, SafeDebug)]
 pub struct ResiliencyServiceDrivenClientOptions {
     /// Pass in either 'v1' or 'v2'. This represents the API version of a service.
@@ -47,7 +47,7 @@ pub struct ResiliencyServiceDrivenClientOptions {
 }
 
 impl ResiliencyServiceDrivenClient {
-    /// Creates a new ResiliencyServiceDrivenClient requiring no authentication.
+    /// Creates a new [`ResiliencyServiceDrivenClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -87,7 +87,7 @@ impl ResiliencyServiceDrivenClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

@@ -26,7 +26,7 @@ pub struct IndividuallyNestedWithHeaderClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`IndividuallyNestedWithHeaderClient`](IndividuallyNestedWithHeaderClient)
+/// Options used when creating a [`IndividuallyNestedWithHeaderClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct IndividuallyNestedWithHeaderClientOptions {
     /// Allows customization of the client.
@@ -34,7 +34,7 @@ pub struct IndividuallyNestedWithHeaderClientOptions {
 }
 
 impl IndividuallyNestedWithHeaderClient {
-    /// Creates a new IndividuallyNestedWithHeaderClient requiring no authentication.
+    /// Creates a new [`IndividuallyNestedWithHeaderClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -69,7 +69,7 @@ impl IndividuallyNestedWithHeaderClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

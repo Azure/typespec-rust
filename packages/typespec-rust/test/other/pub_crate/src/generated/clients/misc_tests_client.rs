@@ -21,7 +21,7 @@ pub struct MiscTestsClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`MiscTestsClient`](MiscTestsClient)
+/// Options used when creating a [`MiscTestsClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct MiscTestsClientOptions {
     /// Allows customization of the client.
@@ -29,7 +29,7 @@ pub struct MiscTestsClientOptions {
 }
 
 impl MiscTestsClient {
-    /// Creates a new MiscTestsClient requiring no authentication.
+    /// Creates a new [`MiscTestsClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -61,7 +61,7 @@ impl MiscTestsClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

@@ -21,7 +21,7 @@ pub struct DurationClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`DurationClient`](DurationClient)
+/// Options used when creating a [`DurationClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct DurationClientOptions {
     /// Allows customization of the client.
@@ -29,7 +29,7 @@ pub struct DurationClientOptions {
 }
 
 impl DurationClient {
-    /// Creates a new DurationClient requiring no authentication.
+    /// Creates a new [`DurationClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -61,7 +61,7 @@ impl DurationClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

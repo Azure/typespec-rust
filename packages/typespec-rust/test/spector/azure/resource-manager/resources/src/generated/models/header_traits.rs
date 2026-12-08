@@ -25,7 +25,7 @@ const AZURE_ASYNCOPERATION: HeaderName = HeaderName::from_static("azure-asyncope
 const LOCATION: HeaderName = HeaderName::from_static("location");
 const RETRY_AFTER: HeaderName = HeaderName::from_static("retry-after");
 
-/// Provides access to typed response headers for [`ResourcesExtensionsResourcesClient::begin_create_or_update()`](crate::generated::clients::ResourcesExtensionsResourcesClient::begin_create_or_update())
+/// Provides access to typed response headers for [`ResourcesExtensionsResourcesClient::begin_create_or_update()`](crate::generated::clients::ResourcesExtensionsResourcesClient::begin_create_or_update)
 ///
 /// # Examples
 ///
@@ -65,7 +65,7 @@ impl ResourcesExtensionsResourcesClientBeginCreateOrUpdateOperationStatusHeaders
     }
 }
 
-/// Provides access to typed response headers for [`ResourcesNestedClient::begin_create_or_replace()`](crate::generated::clients::ResourcesNestedClient::begin_create_or_replace())
+/// Provides access to typed response headers for [`ResourcesNestedClient::begin_create_or_replace()`](crate::generated::clients::ResourcesNestedClient::begin_create_or_replace)
 ///
 /// # Examples
 ///
@@ -103,7 +103,7 @@ impl ResourcesNestedClientBeginCreateOrReplaceOperationStatusHeaders
     }
 }
 
-/// Provides access to typed response headers for [`ResourcesNestedClient::begin_delete()`](crate::generated::clients::ResourcesNestedClient::begin_delete())
+/// Provides access to typed response headers for [`ResourcesNestedClient::begin_delete()`](crate::generated::clients::ResourcesNestedClient::begin_delete)
 ///
 /// # Examples
 ///
@@ -141,7 +141,7 @@ impl ResourcesNestedClientBeginDeleteOperationStatusHeaders
     }
 }
 
-/// Provides access to typed response headers for [`ResourcesNestedClient::begin_update()`](crate::generated::clients::ResourcesNestedClient::begin_update())
+/// Provides access to typed response headers for [`ResourcesNestedClient::begin_update()`](crate::generated::clients::ResourcesNestedClient::begin_update)
 ///
 /// # Examples
 ///
@@ -179,7 +179,7 @@ impl ResourcesNestedClientBeginUpdateOperationStatusHeaders
     }
 }
 
-/// Provides access to typed response headers for [`ResourcesSingletonClient::begin_create_or_update()`](crate::generated::clients::ResourcesSingletonClient::begin_create_or_update())
+/// Provides access to typed response headers for [`ResourcesSingletonClient::begin_create_or_update()`](crate::generated::clients::ResourcesSingletonClient::begin_create_or_update)
 ///
 /// # Examples
 ///
@@ -219,7 +219,7 @@ impl ResourcesSingletonClientBeginCreateOrUpdateOperationStatusHeaders
     }
 }
 
-/// Provides access to typed response headers for [`ResourcesTopLevelClient::begin_create_or_replace()`](crate::generated::clients::ResourcesTopLevelClient::begin_create_or_replace())
+/// Provides access to typed response headers for [`ResourcesTopLevelClient::begin_create_or_replace()`](crate::generated::clients::ResourcesTopLevelClient::begin_create_or_replace)
 ///
 /// # Examples
 ///
@@ -259,7 +259,7 @@ impl ResourcesTopLevelClientBeginCreateOrReplaceOperationStatusHeaders
     }
 }
 
-/// Provides access to typed response headers for [`ResourcesTopLevelClient::begin_delete()`](crate::generated::clients::ResourcesTopLevelClient::begin_delete())
+/// Provides access to typed response headers for [`ResourcesTopLevelClient::begin_delete()`](crate::generated::clients::ResourcesTopLevelClient::begin_delete)
 ///
 /// # Examples
 ///
@@ -297,7 +297,7 @@ impl ResourcesTopLevelClientBeginDeleteOperationStatusHeaders
     }
 }
 
-/// Provides access to typed response headers for [`ResourcesTopLevelClient::begin_update()`](crate::generated::clients::ResourcesTopLevelClient::begin_update())
+/// Provides access to typed response headers for [`ResourcesTopLevelClient::begin_update()`](crate::generated::clients::ResourcesTopLevelClient::begin_update)
 ///
 /// # Examples
 ///

@@ -5,7 +5,7 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions, time::OffsetDateTime};
 
-/// Options to be passed to [`TraitsClient::repeatable_action()`](crate::generated::clients::TraitsClient::repeatable_action())
+/// Options to be passed to [`TraitsClient::repeatable_action()`](crate::generated::clients::TraitsClient::repeatable_action)
 #[derive(Clone, Default, SafeDebug)]
 pub struct TraitsClientRepeatableActionOptions<'a> {
     /// Allows customization of the method call.
@@ -18,7 +18,7 @@ pub struct TraitsClientRepeatableActionOptions<'a> {
     pub repeatability_request_id: Option<String>,
 }
 
-/// Options to be passed to [`TraitsClient::smoke_test()`](crate::generated::clients::TraitsClient::smoke_test())
+/// Options to be passed to [`TraitsClient::smoke_test()`](crate::generated::clients::TraitsClient::smoke_test)
 #[derive(Clone, Default, SafeDebug)]
 pub struct TraitsClientSmokeTestOptions<'a> {
     /// The request should only proceed if an entity matches this string.

@@ -5,7 +5,7 @@
 
 use azure_core::{fmt::SafeDebug, http::pager::PagerOptions};
 
-/// Options to be passed to [`PageablePageSizeClient::list_with_page_size()`](crate::page_size::generated::clients::PageablePageSizeClient::list_with_page_size())
+/// Options to be passed to [`PageablePageSizeClient::list_with_page_size()`](crate::page_size::generated::clients::PageablePageSizeClient::list_with_page_size)
 #[derive(Clone, Default, SafeDebug)]
 pub struct PageablePageSizeClientListWithPageSizeOptions<'a> {
     /// Allows customization of the method call.
@@ -15,7 +15,7 @@ pub struct PageablePageSizeClientListWithPageSizeOptions<'a> {
 }
 
 impl PageablePageSizeClientListWithPageSizeOptions<'_> {
-    /// Transforms this [`PageablePageSizeClientListWithPageSizeOptions`] into a new `PageablePageSizeClientListWithPageSizeOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`PageablePageSizeClientListWithPageSizeOptions`] into a new [`PageablePageSizeClientListWithPageSizeOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> PageablePageSizeClientListWithPageSizeOptions<'static> {
         PageablePageSizeClientListWithPageSizeOptions {
             method_options: PagerOptions {
@@ -27,7 +27,7 @@ impl PageablePageSizeClientListWithPageSizeOptions<'_> {
     }
 }
 
-/// Options to be passed to [`PageablePageSizeClient::list_without_continuation()`](crate::page_size::generated::clients::PageablePageSizeClient::list_without_continuation())
+/// Options to be passed to [`PageablePageSizeClient::list_without_continuation()`](crate::page_size::generated::clients::PageablePageSizeClient::list_without_continuation)
 #[derive(Clone, Default, SafeDebug)]
 pub struct PageablePageSizeClientListWithoutContinuationOptions<'a> {
     /// Allows customization of the method call.
@@ -35,7 +35,7 @@ pub struct PageablePageSizeClientListWithoutContinuationOptions<'a> {
 }
 
 impl PageablePageSizeClientListWithoutContinuationOptions<'_> {
-    /// Transforms this [`PageablePageSizeClientListWithoutContinuationOptions`] into a new `PageablePageSizeClientListWithoutContinuationOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`PageablePageSizeClientListWithoutContinuationOptions`] into a new [`PageablePageSizeClientListWithoutContinuationOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> PageablePageSizeClientListWithoutContinuationOptions<'static> {
         PageablePageSizeClientListWithoutContinuationOptions {
             method_options: PagerOptions {

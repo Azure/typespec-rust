@@ -31,7 +31,7 @@ pub struct StandardClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`StandardClient`](StandardClient)
+/// Options used when creating a [`StandardClient`]
 #[derive(Clone, SafeDebug)]
 pub struct StandardClientOptions {
     /// The API version to use for this operation.
@@ -41,7 +41,7 @@ pub struct StandardClientOptions {
 }
 
 impl StandardClient {
-    /// Creates a new StandardClient requiring no authentication.
+    /// Creates a new [`StandardClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -74,7 +74,7 @@ impl StandardClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
@@ -108,7 +108,7 @@ impl StandardClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`operation_location`()](crate::generated::models::StandardClientBeginCreateOrReplaceOperationStatusHeaders::operation_location) - operation-location
+    /// * [`operation_location()`](crate::generated::models::StandardClientBeginCreateOrReplaceOperationStatusHeaders::operation_location) - operation-location
     ///
     /// [`StandardClientBeginCreateOrReplaceOperationStatusHeaders`]: crate::generated::models::StandardClientBeginCreateOrReplaceOperationStatusHeaders
     #[tracing::function("_Specs_.Azure.Core.Lro.Standard.createOrReplace")]
@@ -265,7 +265,7 @@ impl StandardClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`operation_location`()](crate::generated::models::StandardClientBeginDeleteOperationStatusHeaders::operation_location) - operation-location
+    /// * [`operation_location()`](crate::generated::models::StandardClientBeginDeleteOperationStatusHeaders::operation_location) - operation-location
     ///
     /// [`StandardClientBeginDeleteOperationStatusHeaders`]: crate::generated::models::StandardClientBeginDeleteOperationStatusHeaders
     #[tracing::function("_Specs_.Azure.Core.Lro.Standard.delete")]
@@ -426,7 +426,7 @@ impl StandardClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`operation_location`()](crate::generated::models::StandardClientBeginExportOperationStatusHeaders::operation_location) - operation-location
+    /// * [`operation_location()`](crate::generated::models::StandardClientBeginExportOperationStatusHeaders::operation_location) - operation-location
     ///
     /// [`StandardClientBeginExportOperationStatusHeaders`]: crate::generated::models::StandardClientBeginExportOperationStatusHeaders
     #[tracing::function("_Specs_.Azure.Core.Lro.Standard.export")]

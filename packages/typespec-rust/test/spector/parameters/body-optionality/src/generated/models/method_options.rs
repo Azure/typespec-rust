@@ -5,14 +5,14 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`BodyOptionalityClient::required_explicit()`](crate::generated::clients::BodyOptionalityClient::required_explicit())
+/// Options to be passed to [`BodyOptionalityClient::required_explicit()`](crate::generated::clients::BodyOptionalityClient::required_explicit)
 #[derive(Clone, Default, SafeDebug)]
 pub struct BodyOptionalityClientRequiredExplicitOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`BodyOptionalityClient::required_implicit()`](crate::generated::clients::BodyOptionalityClient::required_implicit())
+/// Options to be passed to [`BodyOptionalityClient::required_implicit()`](crate::generated::clients::BodyOptionalityClient::required_implicit)
 #[derive(Clone, Default, SafeDebug)]
 pub struct BodyOptionalityClientRequiredImplicitOptions<'a> {
     /// Allows customization of the method call.

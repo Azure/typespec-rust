@@ -20,7 +20,7 @@ pub struct DatetimeClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`DatetimeClient`](DatetimeClient)
+/// Options used when creating a [`DatetimeClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct DatetimeClientOptions {
     /// Allows customization of the client.
@@ -28,7 +28,7 @@ pub struct DatetimeClientOptions {
 }
 
 impl DatetimeClient {
-    /// Creates a new DatetimeClient requiring no authentication.
+    /// Creates a new [`DatetimeClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -60,12 +60,12 @@ impl DatetimeClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of DatetimeHeaderClient.
+    /// Returns a new instance of [`DatetimeHeaderClient`](crate::header::generated::clients::DatetimeHeaderClient).
     #[tracing::subclient]
     pub fn get_datetime_header_client(&self) -> DatetimeHeaderClient {
         DatetimeHeaderClient {
@@ -74,7 +74,7 @@ impl DatetimeClient {
         }
     }
 
-    /// Returns a new instance of DatetimePropertyClient.
+    /// Returns a new instance of [`DatetimePropertyClient`](crate::property::generated::clients::DatetimePropertyClient).
     #[tracing::subclient]
     pub fn get_datetime_property_client(&self) -> DatetimePropertyClient {
         DatetimePropertyClient {
@@ -83,7 +83,7 @@ impl DatetimeClient {
         }
     }
 
-    /// Returns a new instance of DatetimeQueryClient.
+    /// Returns a new instance of [`DatetimeQueryClient`](crate::query::generated::clients::DatetimeQueryClient).
     #[tracing::subclient]
     pub fn get_datetime_query_client(&self) -> DatetimeQueryClient {
         DatetimeQueryClient {
@@ -92,7 +92,7 @@ impl DatetimeClient {
         }
     }
 
-    /// Returns a new instance of DatetimeResponseHeaderClient.
+    /// Returns a new instance of [`DatetimeResponseHeaderClient`](crate::response_header::generated::clients::DatetimeResponseHeaderClient).
     #[tracing::subclient]
     pub fn get_datetime_response_header_client(&self) -> DatetimeResponseHeaderClient {
         DatetimeResponseHeaderClient {

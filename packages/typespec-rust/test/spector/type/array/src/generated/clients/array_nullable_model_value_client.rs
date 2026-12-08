@@ -23,7 +23,7 @@ pub struct ArrayNullableModelValueClient {
 }
 
 impl ArrayNullableModelValueClient {
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

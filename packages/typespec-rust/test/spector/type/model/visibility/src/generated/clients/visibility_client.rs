@@ -26,7 +26,7 @@ pub struct VisibilityClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`VisibilityClient`](VisibilityClient)
+/// Options used when creating a [`VisibilityClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct VisibilityClientOptions {
     /// Allows customization of the client.
@@ -34,7 +34,7 @@ pub struct VisibilityClientOptions {
 }
 
 impl VisibilityClient {
-    /// Creates a new VisibilityClient requiring no authentication.
+    /// Creates a new [`VisibilityClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -66,7 +66,7 @@ impl VisibilityClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

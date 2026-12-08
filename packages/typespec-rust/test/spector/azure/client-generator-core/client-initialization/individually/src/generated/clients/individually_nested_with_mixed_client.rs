@@ -26,7 +26,7 @@ pub struct IndividuallyNestedWithMixedClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`IndividuallyNestedWithMixedClient`](IndividuallyNestedWithMixedClient)
+/// Options used when creating a [`IndividuallyNestedWithMixedClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct IndividuallyNestedWithMixedClientOptions {
     /// Allows customization of the client.
@@ -34,7 +34,7 @@ pub struct IndividuallyNestedWithMixedClientOptions {
 }
 
 impl IndividuallyNestedWithMixedClient {
-    /// Creates a new IndividuallyNestedWithMixedClient requiring no authentication.
+    /// Creates a new [`IndividuallyNestedWithMixedClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -69,7 +69,7 @@ impl IndividuallyNestedWithMixedClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

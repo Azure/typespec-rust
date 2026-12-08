@@ -8,7 +8,7 @@ use azure_core::{
     http::{poller::PollerOptions, ClientMethodOptions},
 };
 
-/// Options to be passed to [`NIClient::begin_custom_link()`](crate::generated::clients::NIClient::begin_custom_link())
+/// Options to be passed to [`NIClient::begin_custom_link()`](crate::generated::clients::NIClient::begin_custom_link)
 #[derive(Clone, Default, SafeDebug)]
 pub struct NIClientBeginCustomLinkOptions<'a> {
     /// Allows customization of the method call.
@@ -16,7 +16,7 @@ pub struct NIClientBeginCustomLinkOptions<'a> {
 }
 
 impl NIClientBeginCustomLinkOptions<'_> {
-    /// Transforms this [`NIClientBeginCustomLinkOptions`] into a new `NIClientBeginCustomLinkOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`NIClientBeginCustomLinkOptions`] into a new [`NIClientBeginCustomLinkOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> NIClientBeginCustomLinkOptions<'static> {
         NIClientBeginCustomLinkOptions {
             method_options: PollerOptions {
@@ -27,7 +27,7 @@ impl NIClientBeginCustomLinkOptions<'_> {
     }
 }
 
-/// Options to be passed to [`NIClient::begin_incorrect_custom_op_ref()`](crate::generated::clients::NIClient::begin_incorrect_custom_op_ref())
+/// Options to be passed to [`NIClient::begin_incorrect_custom_op_ref()`](crate::generated::clients::NIClient::begin_incorrect_custom_op_ref)
 #[derive(Clone, Default, SafeDebug)]
 pub struct NIClientBeginIncorrectCustomOpRefOptions<'a> {
     /// Allows customization of the method call.
@@ -35,7 +35,7 @@ pub struct NIClientBeginIncorrectCustomOpRefOptions<'a> {
 }
 
 impl NIClientBeginIncorrectCustomOpRefOptions<'_> {
-    /// Transforms this [`NIClientBeginIncorrectCustomOpRefOptions`] into a new `NIClientBeginIncorrectCustomOpRefOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`NIClientBeginIncorrectCustomOpRefOptions`] into a new [`NIClientBeginIncorrectCustomOpRefOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> NIClientBeginIncorrectCustomOpRefOptions<'static> {
         NIClientBeginIncorrectCustomOpRefOptions {
             method_options: PollerOptions {
@@ -46,7 +46,7 @@ impl NIClientBeginIncorrectCustomOpRefOptions<'_> {
     }
 }
 
-/// Options to be passed to [`NIClient::begin_partial_body()`](crate::generated::clients::NIClient::begin_partial_body())
+/// Options to be passed to [`NIClient::begin_partial_body()`](crate::generated::clients::NIClient::begin_partial_body)
 #[derive(Clone, Default, SafeDebug)]
 pub struct NIClientBeginPartialBodyOptions<'a> {
     pub b: Option<String>,
@@ -56,7 +56,7 @@ pub struct NIClientBeginPartialBodyOptions<'a> {
 }
 
 impl NIClientBeginPartialBodyOptions<'_> {
-    /// Transforms this [`NIClientBeginPartialBodyOptions`] into a new `NIClientBeginPartialBodyOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`NIClientBeginPartialBodyOptions`] into a new [`NIClientBeginPartialBodyOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> NIClientBeginPartialBodyOptions<'static> {
         NIClientBeginPartialBodyOptions {
             b: self.b,
@@ -68,14 +68,14 @@ impl NIClientBeginPartialBodyOptions<'_> {
     }
 }
 
-/// Options to be passed to [`NIClient::get_status()`](crate::generated::clients::NIClient::get_status())
+/// Options to be passed to [`NIClient::get_status()`](crate::generated::clients::NIClient::get_status)
 #[derive(Clone, Default, SafeDebug)]
 pub struct NIClientGetStatusOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`NIClient::start_partial_body()`](crate::generated::clients::NIClient::start_partial_body())
+/// Options to be passed to [`NIClient::start_partial_body()`](crate::generated::clients::NIClient::start_partial_body)
 #[derive(Clone, Default, SafeDebug)]
 pub struct NIClientStartPartialBodyOptions<'a> {
     pub b: Option<String>,
@@ -85,7 +85,7 @@ pub struct NIClientStartPartialBodyOptions<'a> {
 }
 
 impl NIClientStartPartialBodyOptions<'_> {
-    /// Transforms this [`NIClientStartPartialBodyOptions`] into a new `NIClientStartPartialBodyOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`NIClientStartPartialBodyOptions`] into a new [`NIClientStartPartialBodyOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> NIClientStartPartialBodyOptions<'static> {
         NIClientStartPartialBodyOptions {
             b: self.b,

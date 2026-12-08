@@ -5,6 +5,6 @@
 
 use azure_core::fmt::SafeDebug;
 
-/// Contains results for [`NamingHeaderClient::response()`](crate::generated::clients::NamingHeaderClient::response())
+/// Contains results for [`NamingHeaderClient::response()`](crate::header::generated::clients::NamingHeaderClient::response)
 #[derive(SafeDebug)]
 pub struct NamingHeaderClientResponseResult;

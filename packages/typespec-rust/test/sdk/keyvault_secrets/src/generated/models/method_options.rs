@@ -9,28 +9,28 @@ use azure_core::{
     http::{pager::PagerOptions, ClientMethodOptions},
 };
 
-/// Options to be passed to [`SecretClient::backup_secret()`](crate::generated::clients::SecretClient::backup_secret())
+/// Options to be passed to [`SecretClient::backup_secret()`](crate::generated::clients::SecretClient::backup_secret)
 #[derive(Clone, Default, SafeDebug)]
 pub struct SecretClientBackupSecretOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`SecretClient::delete_secret()`](crate::generated::clients::SecretClient::delete_secret())
+/// Options to be passed to [`SecretClient::delete_secret()`](crate::generated::clients::SecretClient::delete_secret)
 #[derive(Clone, Default, SafeDebug)]
 pub struct SecretClientDeleteSecretOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`SecretClient::get_deleted_secret()`](crate::generated::clients::SecretClient::get_deleted_secret())
+/// Options to be passed to [`SecretClient::get_deleted_secret()`](crate::generated::clients::SecretClient::get_deleted_secret)
 #[derive(Clone, Default, SafeDebug)]
 pub struct SecretClientGetDeletedSecretOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`SecretClient::get_secret()`](crate::generated::clients::SecretClient::get_secret())
+/// Options to be passed to [`SecretClient::get_secret()`](crate::generated::clients::SecretClient::get_secret)
 #[derive(Clone, Default, SafeDebug)]
 pub struct SecretClientGetSecretOptions<'a> {
     /// Allows customization of the method call.
@@ -45,7 +45,7 @@ pub struct SecretClientGetSecretOptions<'a> {
     pub secret_version: Option<String>,
 }
 
-/// Options to be passed to [`SecretClient::list_deleted_secret_properties()`](crate::generated::clients::SecretClient::list_deleted_secret_properties())
+/// Options to be passed to [`SecretClient::list_deleted_secret_properties()`](crate::generated::clients::SecretClient::list_deleted_secret_properties)
 #[derive(Clone, Default, SafeDebug)]
 pub struct SecretClientListDeletedSecretPropertiesOptions<'a> {
     /// Maximum number of results to return in a page. If not specified the service will return up to 25 results.
@@ -56,7 +56,7 @@ pub struct SecretClientListDeletedSecretPropertiesOptions<'a> {
 }
 
 impl SecretClientListDeletedSecretPropertiesOptions<'_> {
-    /// Transforms this [`SecretClientListDeletedSecretPropertiesOptions`] into a new `SecretClientListDeletedSecretPropertiesOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`SecretClientListDeletedSecretPropertiesOptions`] into a new [`SecretClientListDeletedSecretPropertiesOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> SecretClientListDeletedSecretPropertiesOptions<'static> {
         SecretClientListDeletedSecretPropertiesOptions {
             maxresults: self.maxresults,
@@ -68,7 +68,7 @@ impl SecretClientListDeletedSecretPropertiesOptions<'_> {
     }
 }
 
-/// Options to be passed to [`SecretClient::list_secret_properties()`](crate::generated::clients::SecretClient::list_secret_properties())
+/// Options to be passed to [`SecretClient::list_secret_properties()`](crate::generated::clients::SecretClient::list_secret_properties)
 #[derive(Clone, Default, SafeDebug)]
 pub struct SecretClientListSecretPropertiesOptions<'a> {
     /// Maximum number of results to return in a page. If not specified the service will return up to 25 results.
@@ -79,7 +79,7 @@ pub struct SecretClientListSecretPropertiesOptions<'a> {
 }
 
 impl SecretClientListSecretPropertiesOptions<'_> {
-    /// Transforms this [`SecretClientListSecretPropertiesOptions`] into a new `SecretClientListSecretPropertiesOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`SecretClientListSecretPropertiesOptions`] into a new [`SecretClientListSecretPropertiesOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> SecretClientListSecretPropertiesOptions<'static> {
         SecretClientListSecretPropertiesOptions {
             maxresults: self.maxresults,
@@ -91,7 +91,7 @@ impl SecretClientListSecretPropertiesOptions<'_> {
     }
 }
 
-/// Options to be passed to [`SecretClient::list_secret_properties_versions()`](crate::generated::clients::SecretClient::list_secret_properties_versions())
+/// Options to be passed to [`SecretClient::list_secret_properties_versions()`](crate::generated::clients::SecretClient::list_secret_properties_versions)
 #[derive(Clone, Default, SafeDebug)]
 pub struct SecretClientListSecretPropertiesVersionsOptions<'a> {
     /// Maximum number of results to return in a page. If not specified the service will return up to 25 results.
@@ -102,7 +102,7 @@ pub struct SecretClientListSecretPropertiesVersionsOptions<'a> {
 }
 
 impl SecretClientListSecretPropertiesVersionsOptions<'_> {
-    /// Transforms this [`SecretClientListSecretPropertiesVersionsOptions`] into a new `SecretClientListSecretPropertiesVersionsOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`SecretClientListSecretPropertiesVersionsOptions`] into a new [`SecretClientListSecretPropertiesVersionsOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> SecretClientListSecretPropertiesVersionsOptions<'static> {
         SecretClientListSecretPropertiesVersionsOptions {
             maxresults: self.maxresults,
@@ -114,35 +114,35 @@ impl SecretClientListSecretPropertiesVersionsOptions<'_> {
     }
 }
 
-/// Options to be passed to [`SecretClient::purge_deleted_secret()`](crate::generated::clients::SecretClient::purge_deleted_secret())
+/// Options to be passed to [`SecretClient::purge_deleted_secret()`](crate::generated::clients::SecretClient::purge_deleted_secret)
 #[derive(Clone, Default, SafeDebug)]
 pub struct SecretClientPurgeDeletedSecretOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`SecretClient::recover_deleted_secret()`](crate::generated::clients::SecretClient::recover_deleted_secret())
+/// Options to be passed to [`SecretClient::recover_deleted_secret()`](crate::generated::clients::SecretClient::recover_deleted_secret)
 #[derive(Clone, Default, SafeDebug)]
 pub struct SecretClientRecoverDeletedSecretOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`SecretClient::restore_secret()`](crate::generated::clients::SecretClient::restore_secret())
+/// Options to be passed to [`SecretClient::restore_secret()`](crate::generated::clients::SecretClient::restore_secret)
 #[derive(Clone, Default, SafeDebug)]
 pub struct SecretClientRestoreSecretOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`SecretClient::set_secret()`](crate::generated::clients::SecretClient::set_secret())
+/// Options to be passed to [`SecretClient::set_secret()`](crate::generated::clients::SecretClient::set_secret)
 #[derive(Clone, Default, SafeDebug)]
 pub struct SecretClientSetSecretOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`SecretClient::update_secret()`](crate::generated::clients::SecretClient::update_secret())
+/// Options to be passed to [`SecretClient::update_secret()`](crate::generated::clients::SecretClient::update_secret)
 #[derive(Clone, Default, SafeDebug)]
 pub struct SecretClientUpdateSecretOptions<'a> {
     /// Allows customization of the method call.

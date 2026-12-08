@@ -20,7 +20,7 @@ pub struct DurationClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`DurationClient`](DurationClient)
+/// Options used when creating a [`DurationClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct DurationClientOptions {
     /// Allows customization of the client.
@@ -28,7 +28,7 @@ pub struct DurationClientOptions {
 }
 
 impl DurationClient {
-    /// Creates a new DurationClient requiring no authentication.
+    /// Creates a new [`DurationClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -60,12 +60,12 @@ impl DurationClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of DurationHeaderClient.
+    /// Returns a new instance of [`DurationHeaderClient`](crate::header::generated::clients::DurationHeaderClient).
     #[tracing::subclient]
     pub fn get_duration_header_client(&self) -> DurationHeaderClient {
         DurationHeaderClient {
@@ -74,7 +74,7 @@ impl DurationClient {
         }
     }
 
-    /// Returns a new instance of DurationLossyClient.
+    /// Returns a new instance of [`DurationLossyClient`](crate::generated::clients::DurationLossyClient).
     #[tracing::subclient]
     pub fn get_duration_lossy_client(&self) -> DurationLossyClient {
         DurationLossyClient {
@@ -83,7 +83,7 @@ impl DurationClient {
         }
     }
 
-    /// Returns a new instance of DurationPropertyClient.
+    /// Returns a new instance of [`DurationPropertyClient`](crate::property::generated::clients::DurationPropertyClient).
     #[tracing::subclient]
     pub fn get_duration_property_client(&self) -> DurationPropertyClient {
         DurationPropertyClient {
@@ -92,7 +92,7 @@ impl DurationClient {
         }
     }
 
-    /// Returns a new instance of DurationQueryClient.
+    /// Returns a new instance of [`DurationQueryClient`](crate::query::generated::clients::DurationQueryClient).
     #[tracing::subclient]
     pub fn get_duration_query_client(&self) -> DurationQueryClient {
         DurationQueryClient {

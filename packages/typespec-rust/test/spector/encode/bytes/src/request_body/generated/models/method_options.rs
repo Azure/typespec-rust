@@ -5,35 +5,35 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`BytesRequestBodyClient::base64()`](crate::request_body::generated::clients::BytesRequestBodyClient::base64())
+/// Options to be passed to [`BytesRequestBodyClient::base64()`](crate::request_body::generated::clients::BytesRequestBodyClient::base64)
 #[derive(Clone, Default, SafeDebug)]
 pub struct BytesRequestBodyClientBase64Options<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`BytesRequestBodyClient::base64_url()`](crate::request_body::generated::clients::BytesRequestBodyClient::base64_url())
+/// Options to be passed to [`BytesRequestBodyClient::base64_url()`](crate::request_body::generated::clients::BytesRequestBodyClient::base64_url)
 #[derive(Clone, Default, SafeDebug)]
 pub struct BytesRequestBodyClientBase64UrlOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`BytesRequestBodyClient::custom_content_type()`](crate::request_body::generated::clients::BytesRequestBodyClient::custom_content_type())
+/// Options to be passed to [`BytesRequestBodyClient::custom_content_type()`](crate::request_body::generated::clients::BytesRequestBodyClient::custom_content_type)
 #[derive(Clone, Default, SafeDebug)]
 pub struct BytesRequestBodyClientCustomContentTypeOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`BytesRequestBodyClient::default()`](crate::request_body::generated::clients::BytesRequestBodyClient::default())
+/// Options to be passed to [`BytesRequestBodyClient::default()`](crate::request_body::generated::clients::BytesRequestBodyClient::default)
 #[derive(Clone, Default, SafeDebug)]
 pub struct BytesRequestBodyClientDefaultOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`BytesRequestBodyClient::octet_stream()`](crate::request_body::generated::clients::BytesRequestBodyClient::octet_stream())
+/// Options to be passed to [`BytesRequestBodyClient::octet_stream()`](crate::request_body::generated::clients::BytesRequestBodyClient::octet_stream)
 #[derive(Clone, Default, SafeDebug)]
 pub struct BytesRequestBodyClientOctetStreamOptions<'a> {
     /// Allows customization of the method call.

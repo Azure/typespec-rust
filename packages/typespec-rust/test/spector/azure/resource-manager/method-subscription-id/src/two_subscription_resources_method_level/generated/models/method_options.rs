@@ -5,7 +5,7 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`MethodSubscriptionIdTwoSubscriptionResourcesMethodLevelSubscriptionResource1OperationsClient::delete()`](crate::two_subscription_resources_method_level::generated::clients::MethodSubscriptionIdTwoSubscriptionResourcesMethodLevelSubscriptionResource1OperationsClient::delete())
+/// Options to be passed to [`MethodSubscriptionIdTwoSubscriptionResourcesMethodLevelSubscriptionResource1OperationsClient::delete()`](crate::two_subscription_resources_method_level::generated::clients::MethodSubscriptionIdTwoSubscriptionResourcesMethodLevelSubscriptionResource1OperationsClient::delete)
 #[derive(Clone, Default, SafeDebug)]
 pub struct MethodSubscriptionIdTwoSubscriptionResourcesMethodLevelSubscriptionResource1OperationsClientDeleteOptions<
     'a,
@@ -14,7 +14,7 @@ pub struct MethodSubscriptionIdTwoSubscriptionResourcesMethodLevelSubscriptionRe
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`MethodSubscriptionIdTwoSubscriptionResourcesMethodLevelSubscriptionResource1OperationsClient::get()`](crate::two_subscription_resources_method_level::generated::clients::MethodSubscriptionIdTwoSubscriptionResourcesMethodLevelSubscriptionResource1OperationsClient::get())
+/// Options to be passed to [`MethodSubscriptionIdTwoSubscriptionResourcesMethodLevelSubscriptionResource1OperationsClient::get()`](crate::two_subscription_resources_method_level::generated::clients::MethodSubscriptionIdTwoSubscriptionResourcesMethodLevelSubscriptionResource1OperationsClient::get)
 #[derive(Clone, Default, SafeDebug)]
 pub struct MethodSubscriptionIdTwoSubscriptionResourcesMethodLevelSubscriptionResource1OperationsClientGetOptions<
     'a,
@@ -23,7 +23,7 @@ pub struct MethodSubscriptionIdTwoSubscriptionResourcesMethodLevelSubscriptionRe
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`MethodSubscriptionIdTwoSubscriptionResourcesMethodLevelSubscriptionResource1OperationsClient::put()`](crate::two_subscription_resources_method_level::generated::clients::MethodSubscriptionIdTwoSubscriptionResourcesMethodLevelSubscriptionResource1OperationsClient::put())
+/// Options to be passed to [`MethodSubscriptionIdTwoSubscriptionResourcesMethodLevelSubscriptionResource1OperationsClient::put()`](crate::two_subscription_resources_method_level::generated::clients::MethodSubscriptionIdTwoSubscriptionResourcesMethodLevelSubscriptionResource1OperationsClient::put)
 #[derive(Clone, Default, SafeDebug)]
 pub struct MethodSubscriptionIdTwoSubscriptionResourcesMethodLevelSubscriptionResource1OperationsClientPutOptions<
     'a,
@@ -32,7 +32,7 @@ pub struct MethodSubscriptionIdTwoSubscriptionResourcesMethodLevelSubscriptionRe
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`MethodSubscriptionIdTwoSubscriptionResourcesMethodLevelSubscriptionResource2OperationsClient::delete()`](crate::two_subscription_resources_method_level::generated::clients::MethodSubscriptionIdTwoSubscriptionResourcesMethodLevelSubscriptionResource2OperationsClient::delete())
+/// Options to be passed to [`MethodSubscriptionIdTwoSubscriptionResourcesMethodLevelSubscriptionResource2OperationsClient::delete()`](crate::two_subscription_resources_method_level::generated::clients::MethodSubscriptionIdTwoSubscriptionResourcesMethodLevelSubscriptionResource2OperationsClient::delete)
 #[derive(Clone, Default, SafeDebug)]
 pub struct MethodSubscriptionIdTwoSubscriptionResourcesMethodLevelSubscriptionResource2OperationsClientDeleteOptions<
     'a,
@@ -41,7 +41,7 @@ pub struct MethodSubscriptionIdTwoSubscriptionResourcesMethodLevelSubscriptionRe
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`MethodSubscriptionIdTwoSubscriptionResourcesMethodLevelSubscriptionResource2OperationsClient::get()`](crate::two_subscription_resources_method_level::generated::clients::MethodSubscriptionIdTwoSubscriptionResourcesMethodLevelSubscriptionResource2OperationsClient::get())
+/// Options to be passed to [`MethodSubscriptionIdTwoSubscriptionResourcesMethodLevelSubscriptionResource2OperationsClient::get()`](crate::two_subscription_resources_method_level::generated::clients::MethodSubscriptionIdTwoSubscriptionResourcesMethodLevelSubscriptionResource2OperationsClient::get)
 #[derive(Clone, Default, SafeDebug)]
 pub struct MethodSubscriptionIdTwoSubscriptionResourcesMethodLevelSubscriptionResource2OperationsClientGetOptions<
     'a,
@@ -50,7 +50,7 @@ pub struct MethodSubscriptionIdTwoSubscriptionResourcesMethodLevelSubscriptionRe
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`MethodSubscriptionIdTwoSubscriptionResourcesMethodLevelSubscriptionResource2OperationsClient::put()`](crate::two_subscription_resources_method_level::generated::clients::MethodSubscriptionIdTwoSubscriptionResourcesMethodLevelSubscriptionResource2OperationsClient::put())
+/// Options to be passed to [`MethodSubscriptionIdTwoSubscriptionResourcesMethodLevelSubscriptionResource2OperationsClient::put()`](crate::two_subscription_resources_method_level::generated::clients::MethodSubscriptionIdTwoSubscriptionResourcesMethodLevelSubscriptionResource2OperationsClient::put)
 #[derive(Clone, Default, SafeDebug)]
 pub struct MethodSubscriptionIdTwoSubscriptionResourcesMethodLevelSubscriptionResource2OperationsClientPutOptions<
     'a,

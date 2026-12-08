@@ -20,7 +20,7 @@ pub struct NamingHeaderClient {
 }
 
 impl NamingHeaderClient {
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
@@ -81,7 +81,7 @@ impl NamingHeaderClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`client_name`()](crate::generated::models::NamingHeaderClientResponseResultHeaders::client_name) - default-name
+    /// * [`client_name()`](crate::generated::models::NamingHeaderClientResponseResultHeaders::client_name) - default-name
     ///
     /// [`NamingHeaderClientResponseResultHeaders`]: crate::generated::models::NamingHeaderClientResponseResultHeaders
     #[tracing::function("Client.Naming.Header.response")]

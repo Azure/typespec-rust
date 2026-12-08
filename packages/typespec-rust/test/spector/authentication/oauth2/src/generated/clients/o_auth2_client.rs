@@ -24,7 +24,7 @@ pub struct OAuth2Client {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`OAuth2Client`](OAuth2Client)
+/// Options used when creating a [`OAuth2Client`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct OAuth2ClientOptions {
     /// Allows customization of the client.
@@ -32,7 +32,7 @@ pub struct OAuth2ClientOptions {
 }
 
 impl OAuth2Client {
-    /// Creates a new OAuth2Client, using Entra ID authentication.
+    /// Creates a new [`OAuth2Client`], using Entra ID authentication.
     ///
     /// # Arguments
     ///
@@ -74,7 +74,7 @@ impl OAuth2Client {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

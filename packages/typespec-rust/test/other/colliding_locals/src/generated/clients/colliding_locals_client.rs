@@ -32,7 +32,7 @@ pub struct CollidingLocalsClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`CollidingLocalsClient`](CollidingLocalsClient)
+/// Options used when creating a [`CollidingLocalsClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct CollidingLocalsClientOptions {
     /// Allows customization of the client.
@@ -40,7 +40,7 @@ pub struct CollidingLocalsClientOptions {
 }
 
 impl CollidingLocalsClient {
-    /// Creates a new CollidingLocalsClient, using Entra ID authentication.
+    /// Creates a new [`CollidingLocalsClient`], using Entra ID authentication.
     ///
     /// # Arguments
     ///
@@ -79,7 +79,7 @@ impl CollidingLocalsClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.bogus_url
     }

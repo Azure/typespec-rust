@@ -5,7 +5,7 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`MoveMethodParameterToBlobOperationsClient::get_blob()`](crate::generated::clients::MoveMethodParameterToBlobOperationsClient::get_blob())
+/// Options to be passed to [`MoveMethodParameterToBlobOperationsClient::get_blob()`](crate::generated::clients::MoveMethodParameterToBlobOperationsClient::get_blob)
 #[derive(Clone, Default, SafeDebug)]
 pub struct MoveMethodParameterToBlobOperationsClientGetBlobOptions<'a> {
     /// Allows customization of the method call.

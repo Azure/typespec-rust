@@ -17,7 +17,7 @@ pub struct QueryClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`QueryClient`](QueryClient)
+/// Options used when creating a [`QueryClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct QueryClientOptions {
     /// Allows customization of the client.
@@ -25,7 +25,7 @@ pub struct QueryClientOptions {
 }
 
 impl QueryClient {
-    /// Creates a new QueryClient requiring no authentication.
+    /// Creates a new [`QueryClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -54,12 +54,12 @@ impl QueryClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of QueryConstantClient.
+    /// Returns a new instance of [`QueryConstantClient`](crate::generated::clients::QueryConstantClient).
     #[tracing::subclient]
     pub fn get_query_constant_client(&self) -> QueryConstantClient {
         QueryConstantClient {
@@ -68,7 +68,7 @@ impl QueryClient {
         }
     }
 
-    /// Returns a new instance of QuerySpecialCharClient.
+    /// Returns a new instance of [`QuerySpecialCharClient`](crate::generated::clients::QuerySpecialCharClient).
     #[tracing::subclient]
     pub fn get_query_special_char_client(&self) -> QuerySpecialCharClient {
         QuerySpecialCharClient {

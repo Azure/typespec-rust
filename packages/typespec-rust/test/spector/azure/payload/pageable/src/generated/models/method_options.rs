@@ -5,7 +5,7 @@
 
 use azure_core::{fmt::SafeDebug, http::pager::PagerOptions};
 
-/// Options to be passed to [`PageableClient::list()`](crate::generated::clients::PageableClient::list())
+/// Options to be passed to [`PageableClient::list()`](crate::generated::clients::PageableClient::list)
 #[derive(Clone, Default, SafeDebug)]
 pub struct PageableClientListOptions<'a> {
     /// The maximum number of result items per page.
@@ -16,7 +16,7 @@ pub struct PageableClientListOptions<'a> {
 }
 
 impl PageableClientListOptions<'_> {
-    /// Transforms this [`PageableClientListOptions`] into a new `PageableClientListOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`PageableClientListOptions`] into a new [`PageableClientListOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> PageableClientListOptions<'static> {
         PageableClientListOptions {
             maxpagesize: self.maxpagesize,

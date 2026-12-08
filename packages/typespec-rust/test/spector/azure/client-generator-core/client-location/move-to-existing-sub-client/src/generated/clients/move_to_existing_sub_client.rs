@@ -19,7 +19,7 @@ pub struct MoveToExistingSubClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`MoveToExistingSubClient`](MoveToExistingSubClient)
+/// Options used when creating a [`MoveToExistingSubClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct MoveToExistingSubClientOptions {
     /// Allows customization of the client.
@@ -27,7 +27,7 @@ pub struct MoveToExistingSubClientOptions {
 }
 
 impl MoveToExistingSubClient {
-    /// Creates a new MoveToExistingSubClient requiring no authentication.
+    /// Creates a new [`MoveToExistingSubClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -59,12 +59,12 @@ impl MoveToExistingSubClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of MoveToExistingSubAdminOperationsClient.
+    /// Returns a new instance of [`MoveToExistingSubAdminOperationsClient`](crate::generated::clients::MoveToExistingSubAdminOperationsClient).
     #[tracing::subclient]
     pub fn get_move_to_existing_sub_admin_operations_client(
         &self,
@@ -75,7 +75,7 @@ impl MoveToExistingSubClient {
         }
     }
 
-    /// Returns a new instance of MoveToExistingSubUserOperationsClient.
+    /// Returns a new instance of [`MoveToExistingSubUserOperationsClient`](crate::generated::clients::MoveToExistingSubUserOperationsClient).
     #[tracing::subclient]
     pub fn get_move_to_existing_sub_user_operations_client(
         &self,

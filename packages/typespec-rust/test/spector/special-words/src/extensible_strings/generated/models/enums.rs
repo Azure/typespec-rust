@@ -72,6 +72,6 @@ pub enum ExtensibleString {
 
     Yield,
 
-    /// Any other value not defined in `ExtensibleString`.
+    /// Any other value not defined in [`ExtensibleString`].
     UnknownValue(String),
 }
