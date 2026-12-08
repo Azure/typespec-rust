@@ -95,7 +95,7 @@ impl ResourcesClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`ResourcesExtensionsResourcesClient`](crate::generated::clients::ResourcesExtensionsResourcesClient).
+    /// Returns a new instance of [`ResourcesExtensionsResourcesClient`].
     #[tracing::subclient]
     pub fn get_resources_extensions_resources_client(&self) -> ResourcesExtensionsResourcesClient {
         ResourcesExtensionsResourcesClient {
@@ -105,7 +105,7 @@ impl ResourcesClient {
         }
     }
 
-    /// Returns a new instance of [`ResourcesLocationResourcesClient`](crate::generated::clients::ResourcesLocationResourcesClient).
+    /// Returns a new instance of [`ResourcesLocationResourcesClient`].
     #[tracing::subclient]
     pub fn get_resources_location_resources_client(&self) -> ResourcesLocationResourcesClient {
         ResourcesLocationResourcesClient {
@@ -116,7 +116,7 @@ impl ResourcesClient {
         }
     }
 
-    /// Returns a new instance of [`ResourcesNestedClient`](crate::generated::clients::ResourcesNestedClient).
+    /// Returns a new instance of [`ResourcesNestedClient`].
     #[tracing::subclient]
     pub fn get_resources_nested_client(&self) -> ResourcesNestedClient {
         ResourcesNestedClient {
@@ -127,7 +127,7 @@ impl ResourcesClient {
         }
     }
 
-    /// Returns a new instance of [`ResourcesSingletonClient`](crate::generated::clients::ResourcesSingletonClient).
+    /// Returns a new instance of [`ResourcesSingletonClient`].
     #[tracing::subclient]
     pub fn get_resources_singleton_client(&self) -> ResourcesSingletonClient {
         ResourcesSingletonClient {
@@ -138,7 +138,7 @@ impl ResourcesClient {
         }
     }
 
-    /// Returns a new instance of [`ResourcesTopLevelClient`](crate::generated::clients::ResourcesTopLevelClient).
+    /// Returns a new instance of [`ResourcesTopLevelClient`].
     #[tracing::subclient]
     pub fn get_resources_top_level_client(&self) -> ResourcesTopLevelClient {
         ResourcesTopLevelClient {

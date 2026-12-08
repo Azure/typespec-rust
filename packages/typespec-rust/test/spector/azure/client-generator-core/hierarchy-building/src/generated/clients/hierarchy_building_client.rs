@@ -65,7 +65,7 @@ impl HierarchyBuildingClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`HierarchyBuildingAnimalOperationsClient`](crate::generated::clients::HierarchyBuildingAnimalOperationsClient).
+    /// Returns a new instance of [`HierarchyBuildingAnimalOperationsClient`].
     #[tracing::subclient]
     pub fn get_hierarchy_building_animal_operations_client(
         &self,
@@ -76,7 +76,7 @@ impl HierarchyBuildingClient {
         }
     }
 
-    /// Returns a new instance of [`HierarchyBuildingDogOperationsClient`](crate::generated::clients::HierarchyBuildingDogOperationsClient).
+    /// Returns a new instance of [`HierarchyBuildingDogOperationsClient`].
     #[tracing::subclient]
     pub fn get_hierarchy_building_dog_operations_client(
         &self,
@@ -87,7 +87,7 @@ impl HierarchyBuildingClient {
         }
     }
 
-    /// Returns a new instance of [`HierarchyBuildingPetOperationsClient`](crate::generated::clients::HierarchyBuildingPetOperationsClient).
+    /// Returns a new instance of [`HierarchyBuildingPetOperationsClient`].
     #[tracing::subclient]
     pub fn get_hierarchy_building_pet_operations_client(
         &self,

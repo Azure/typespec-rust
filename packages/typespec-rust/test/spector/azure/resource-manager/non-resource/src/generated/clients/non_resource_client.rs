@@ -92,7 +92,7 @@ impl NonResourceClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`NonResourceNonResourceOperationsClient`](crate::generated::clients::NonResourceNonResourceOperationsClient).
+    /// Returns a new instance of [`NonResourceNonResourceOperationsClient`].
     #[tracing::subclient]
     pub fn get_non_resource_non_resource_operations_client(
         &self,

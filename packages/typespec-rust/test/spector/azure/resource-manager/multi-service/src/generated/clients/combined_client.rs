@@ -97,7 +97,7 @@ impl CombinedClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`CombinedDisksClient`](crate::compute_disk::generated::clients::CombinedDisksClient).
+    /// Returns a new instance of [`CombinedDisksClient`].
     #[tracing::subclient]
     pub fn get_combined_disks_client(&self) -> CombinedDisksClient {
         CombinedDisksClient {
@@ -108,7 +108,7 @@ impl CombinedClient {
         }
     }
 
-    /// Returns a new instance of [`CombinedVirtualMachinesClient`](crate::compute::generated::clients::CombinedVirtualMachinesClient).
+    /// Returns a new instance of [`CombinedVirtualMachinesClient`].
     #[tracing::subclient]
     pub fn get_combined_virtual_machines_client(&self) -> CombinedVirtualMachinesClient {
         CombinedVirtualMachinesClient {

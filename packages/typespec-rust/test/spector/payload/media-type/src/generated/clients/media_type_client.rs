@@ -62,7 +62,7 @@ impl MediaTypeClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`MediaTypeStringBodyClient`](crate::string_body::generated::clients::MediaTypeStringBodyClient).
+    /// Returns a new instance of [`MediaTypeStringBodyClient`].
     #[tracing::subclient]
     pub fn get_media_type_string_body_client(&self) -> MediaTypeStringBodyClient {
         MediaTypeStringBodyClient {

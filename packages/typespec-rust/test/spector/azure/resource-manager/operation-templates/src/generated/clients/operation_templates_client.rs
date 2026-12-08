@@ -97,7 +97,7 @@ impl OperationTemplatesClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`OperationTemplatesCheckNameAvailabilityClient`](crate::generated::clients::OperationTemplatesCheckNameAvailabilityClient).
+    /// Returns a new instance of [`OperationTemplatesCheckNameAvailabilityClient`].
     #[tracing::subclient]
     pub fn get_operation_templates_check_name_availability_client(
         &self,
@@ -110,7 +110,7 @@ impl OperationTemplatesClient {
         }
     }
 
-    /// Returns a new instance of [`OperationTemplatesLegacyClient`](crate::generated::clients::OperationTemplatesLegacyClient).
+    /// Returns a new instance of [`OperationTemplatesLegacyClient`].
     #[tracing::subclient]
     pub fn get_operation_templates_legacy_client(&self) -> OperationTemplatesLegacyClient {
         OperationTemplatesLegacyClient {
@@ -121,7 +121,7 @@ impl OperationTemplatesClient {
         }
     }
 
-    /// Returns a new instance of [`OperationTemplatesLroClient`](crate::generated::clients::OperationTemplatesLroClient).
+    /// Returns a new instance of [`OperationTemplatesLroClient`].
     #[tracing::subclient]
     pub fn get_operation_templates_lro_client(&self) -> OperationTemplatesLroClient {
         OperationTemplatesLroClient {
@@ -132,7 +132,7 @@ impl OperationTemplatesClient {
         }
     }
 
-    /// Returns a new instance of [`OperationTemplatesLroPagingClient`](crate::generated::clients::OperationTemplatesLroPagingClient).
+    /// Returns a new instance of [`OperationTemplatesLroPagingClient`].
     #[tracing::subclient]
     pub fn get_operation_templates_lro_paging_client(&self) -> OperationTemplatesLroPagingClient {
         OperationTemplatesLroPagingClient {
@@ -143,7 +143,7 @@ impl OperationTemplatesClient {
         }
     }
 
-    /// Returns a new instance of [`OperationTemplatesOperationsClient`](crate::generated::clients::OperationTemplatesOperationsClient).
+    /// Returns a new instance of [`OperationTemplatesOperationsClient`].
     #[tracing::subclient]
     pub fn get_operation_templates_operations_client(&self) -> OperationTemplatesOperationsClient {
         OperationTemplatesOperationsClient {
@@ -153,7 +153,7 @@ impl OperationTemplatesClient {
         }
     }
 
-    /// Returns a new instance of [`OperationTemplatesOptionalBodyClient`](crate::generated::clients::OperationTemplatesOptionalBodyClient).
+    /// Returns a new instance of [`OperationTemplatesOptionalBodyClient`].
     #[tracing::subclient]
     pub fn get_operation_templates_optional_body_client(
         &self,
@@ -166,7 +166,7 @@ impl OperationTemplatesClient {
         }
     }
 
-    /// Returns a new instance of [`OperationTemplatesPagingClient`](crate::generated::clients::OperationTemplatesPagingClient).
+    /// Returns a new instance of [`OperationTemplatesPagingClient`].
     #[tracing::subclient]
     pub fn get_operation_templates_paging_client(&self) -> OperationTemplatesPagingClient {
         OperationTemplatesPagingClient {

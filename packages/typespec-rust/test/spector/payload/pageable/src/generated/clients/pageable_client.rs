@@ -66,7 +66,7 @@ impl PageableClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`PageablePageSizeClient`](crate::page_size::generated::clients::PageablePageSizeClient).
+    /// Returns a new instance of [`PageablePageSizeClient`].
     #[tracing::subclient]
     pub fn get_pageable_page_size_client(&self) -> PageablePageSizeClient {
         PageablePageSizeClient {
@@ -75,7 +75,7 @@ impl PageableClient {
         }
     }
 
-    /// Returns a new instance of [`PageableServerDrivenPaginationClient`](crate::server_driven_pagination::generated::clients::PageableServerDrivenPaginationClient).
+    /// Returns a new instance of [`PageableServerDrivenPaginationClient`].
     #[tracing::subclient]
     pub fn get_pageable_server_driven_pagination_client(
         &self,
@@ -86,7 +86,7 @@ impl PageableClient {
         }
     }
 
-    /// Returns a new instance of [`PageableXmlPaginationClient`](crate::xml_pagination::generated::clients::PageableXmlPaginationClient).
+    /// Returns a new instance of [`PageableXmlPaginationClient`].
     #[tracing::subclient]
     pub fn get_pageable_xml_pagination_client(&self) -> PageableXmlPaginationClient {
         PageableXmlPaginationClient {

@@ -65,7 +65,7 @@ impl DatetimeClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`DatetimeHeaderClient`](crate::header::generated::clients::DatetimeHeaderClient).
+    /// Returns a new instance of [`DatetimeHeaderClient`].
     #[tracing::subclient]
     pub fn get_datetime_header_client(&self) -> DatetimeHeaderClient {
         DatetimeHeaderClient {
@@ -74,7 +74,7 @@ impl DatetimeClient {
         }
     }
 
-    /// Returns a new instance of [`DatetimePropertyClient`](crate::property::generated::clients::DatetimePropertyClient).
+    /// Returns a new instance of [`DatetimePropertyClient`].
     #[tracing::subclient]
     pub fn get_datetime_property_client(&self) -> DatetimePropertyClient {
         DatetimePropertyClient {
@@ -83,7 +83,7 @@ impl DatetimeClient {
         }
     }
 
-    /// Returns a new instance of [`DatetimeQueryClient`](crate::query::generated::clients::DatetimeQueryClient).
+    /// Returns a new instance of [`DatetimeQueryClient`].
     #[tracing::subclient]
     pub fn get_datetime_query_client(&self) -> DatetimeQueryClient {
         DatetimeQueryClient {
@@ -92,7 +92,7 @@ impl DatetimeClient {
         }
     }
 
-    /// Returns a new instance of [`DatetimeResponseHeaderClient`](crate::response_header::generated::clients::DatetimeResponseHeaderClient).
+    /// Returns a new instance of [`DatetimeResponseHeaderClient`].
     #[tracing::subclient]
     pub fn get_datetime_response_header_client(&self) -> DatetimeResponseHeaderClient {
         DatetimeResponseHeaderClient {

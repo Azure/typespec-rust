@@ -105,7 +105,7 @@ impl SecondClient {
         Ok(rsp.into())
     }
 
-    /// Returns a new instance of [`SecondGroup5Client`](crate::another_client_operation_group::generated::clients::SecondGroup5Client).
+    /// Returns a new instance of [`SecondGroup5Client`].
     #[tracing::subclient]
     pub fn get_second_group5_client(&self) -> SecondGroup5Client {
         SecondGroup5Client {

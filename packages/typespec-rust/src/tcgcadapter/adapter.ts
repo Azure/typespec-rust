@@ -1888,7 +1888,7 @@ export class Adapter {
    */
   private adaptClientAccessor(parentClient: tcgc.SdkClientType<tcgc.SdkHttpOperation>, childClient: tcgc.SdkClientType<tcgc.SdkHttpOperation>, rustClient: rust.Client, subClient: rust.Client): void {
     const clientAccessor = new rust.ClientAccessor(`get_${utils.snakeCaseName(subClient.name)}`, rustClient, subClient);
-    clientAccessor.docs.summary = `Returns a new instance of ${this.asDocLink(subClient.name, `${utils.buildImportPath(subClient.module, subClient.module)}::clients::${subClient.name}`)}.`;
+    clientAccessor.docs.summary = `Returns a new instance of ${this.asDocLink(subClient.name)}.`;
     for (const param of childClient.clientInitialization.parameters) {
       if (param.kind === 'method' && isRequiredFixedInput(param)) {
         continue;

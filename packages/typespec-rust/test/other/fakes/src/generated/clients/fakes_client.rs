@@ -457,7 +457,7 @@ impl FakesClient {
         Ok(rsp.into())
     }
 
-    /// Returns a new instance of [`FakesChildClient`](crate::generated::clients::FakesChildClient).
+    /// Returns a new instance of [`FakesChildClient`].
     #[tracing::subclient]
     pub fn get_fakes_child_client(&self) -> FakesChildClient {
         FakesChildClient {

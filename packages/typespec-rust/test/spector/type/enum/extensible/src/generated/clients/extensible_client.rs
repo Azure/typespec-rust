@@ -61,7 +61,7 @@ impl ExtensibleClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`ExtensibleStringClient`](crate::generated::clients::ExtensibleStringClient).
+    /// Returns a new instance of [`ExtensibleStringClient`].
     #[tracing::subclient]
     pub fn get_extensible_string_client(&self) -> ExtensibleStringClient {
         ExtensibleStringClient {

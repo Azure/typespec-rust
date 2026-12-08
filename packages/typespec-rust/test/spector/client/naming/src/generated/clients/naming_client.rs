@@ -102,7 +102,7 @@ impl NamingClient {
         Ok(rsp.into())
     }
 
-    /// Returns a new instance of [`ModelClient`](crate::model::generated::clients::ModelClient).
+    /// Returns a new instance of [`ModelClient`].
     #[tracing::subclient]
     pub fn get_model_client(&self) -> ModelClient {
         ModelClient {
@@ -111,7 +111,7 @@ impl NamingClient {
         }
     }
 
-    /// Returns a new instance of [`NamingHeaderClient`](crate::header::generated::clients::NamingHeaderClient).
+    /// Returns a new instance of [`NamingHeaderClient`].
     #[tracing::subclient]
     pub fn get_naming_header_client(&self) -> NamingHeaderClient {
         NamingHeaderClient {
@@ -120,7 +120,7 @@ impl NamingClient {
         }
     }
 
-    /// Returns a new instance of [`NamingPropertyClient`](crate::property::generated::clients::NamingPropertyClient).
+    /// Returns a new instance of [`NamingPropertyClient`].
     #[tracing::subclient]
     pub fn get_naming_property_client(&self) -> NamingPropertyClient {
         NamingPropertyClient {
@@ -129,7 +129,7 @@ impl NamingClient {
         }
     }
 
-    /// Returns a new instance of [`NamingUnionEnumClient`](crate::union_enum::generated::clients::NamingUnionEnumClient).
+    /// Returns a new instance of [`NamingUnionEnumClient`].
     #[tracing::subclient]
     pub fn get_naming_union_enum_client(&self) -> NamingUnionEnumClient {
         NamingUnionEnumClient {

@@ -64,7 +64,7 @@ impl CollectionFormatClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`CollectionFormatHeaderClient`](crate::header::generated::clients::CollectionFormatHeaderClient).
+    /// Returns a new instance of [`CollectionFormatHeaderClient`].
     #[tracing::subclient]
     pub fn get_collection_format_header_client(&self) -> CollectionFormatHeaderClient {
         CollectionFormatHeaderClient {
@@ -73,7 +73,7 @@ impl CollectionFormatClient {
         }
     }
 
-    /// Returns a new instance of [`CollectionFormatQueryClient`](crate::query::generated::clients::CollectionFormatQueryClient).
+    /// Returns a new instance of [`CollectionFormatQueryClient`].
     #[tracing::subclient]
     pub fn get_collection_format_query_client(&self) -> CollectionFormatQueryClient {
         CollectionFormatQueryClient {

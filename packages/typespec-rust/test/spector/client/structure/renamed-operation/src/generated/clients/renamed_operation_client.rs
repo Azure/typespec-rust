@@ -79,7 +79,7 @@ impl RenamedOperationClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`RenamedOperationGroupClient`](crate::generated::clients::RenamedOperationGroupClient).
+    /// Returns a new instance of [`RenamedOperationGroupClient`].
     #[tracing::subclient]
     pub fn get_renamed_operation_group_client(&self) -> RenamedOperationGroupClient {
         RenamedOperationGroupClient {

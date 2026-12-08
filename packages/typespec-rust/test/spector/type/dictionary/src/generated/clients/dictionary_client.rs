@@ -67,7 +67,7 @@ impl DictionaryClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`DictionaryBooleanValueClient`](crate::generated::clients::DictionaryBooleanValueClient).
+    /// Returns a new instance of [`DictionaryBooleanValueClient`].
     #[tracing::subclient]
     pub fn get_dictionary_boolean_value_client(&self) -> DictionaryBooleanValueClient {
         DictionaryBooleanValueClient {
@@ -76,7 +76,7 @@ impl DictionaryClient {
         }
     }
 
-    /// Returns a new instance of [`DictionaryDatetimeValueClient`](crate::generated::clients::DictionaryDatetimeValueClient).
+    /// Returns a new instance of [`DictionaryDatetimeValueClient`].
     #[tracing::subclient]
     pub fn get_dictionary_datetime_value_client(&self) -> DictionaryDatetimeValueClient {
         DictionaryDatetimeValueClient {
@@ -85,7 +85,7 @@ impl DictionaryClient {
         }
     }
 
-    /// Returns a new instance of [`DictionaryDurationValueClient`](crate::generated::clients::DictionaryDurationValueClient).
+    /// Returns a new instance of [`DictionaryDurationValueClient`].
     #[tracing::subclient]
     pub fn get_dictionary_duration_value_client(&self) -> DictionaryDurationValueClient {
         DictionaryDurationValueClient {
@@ -94,7 +94,7 @@ impl DictionaryClient {
         }
     }
 
-    /// Returns a new instance of [`DictionaryFloat32ValueClient`](crate::generated::clients::DictionaryFloat32ValueClient).
+    /// Returns a new instance of [`DictionaryFloat32ValueClient`].
     #[tracing::subclient]
     pub fn get_dictionary_float32_value_client(&self) -> DictionaryFloat32ValueClient {
         DictionaryFloat32ValueClient {
@@ -103,7 +103,7 @@ impl DictionaryClient {
         }
     }
 
-    /// Returns a new instance of [`DictionaryInt32ValueClient`](crate::generated::clients::DictionaryInt32ValueClient).
+    /// Returns a new instance of [`DictionaryInt32ValueClient`].
     #[tracing::subclient]
     pub fn get_dictionary_int32_value_client(&self) -> DictionaryInt32ValueClient {
         DictionaryInt32ValueClient {
@@ -112,7 +112,7 @@ impl DictionaryClient {
         }
     }
 
-    /// Returns a new instance of [`DictionaryInt64ValueClient`](crate::generated::clients::DictionaryInt64ValueClient).
+    /// Returns a new instance of [`DictionaryInt64ValueClient`].
     #[tracing::subclient]
     pub fn get_dictionary_int64_value_client(&self) -> DictionaryInt64ValueClient {
         DictionaryInt64ValueClient {
@@ -121,7 +121,7 @@ impl DictionaryClient {
         }
     }
 
-    /// Returns a new instance of [`DictionaryModelValueClient`](crate::generated::clients::DictionaryModelValueClient).
+    /// Returns a new instance of [`DictionaryModelValueClient`].
     #[tracing::subclient]
     pub fn get_dictionary_model_value_client(&self) -> DictionaryModelValueClient {
         DictionaryModelValueClient {
@@ -130,7 +130,7 @@ impl DictionaryClient {
         }
     }
 
-    /// Returns a new instance of [`DictionaryNullableFloatValueClient`](crate::generated::clients::DictionaryNullableFloatValueClient).
+    /// Returns a new instance of [`DictionaryNullableFloatValueClient`].
     #[tracing::subclient]
     pub fn get_dictionary_nullable_float_value_client(&self) -> DictionaryNullableFloatValueClient {
         DictionaryNullableFloatValueClient {
@@ -139,7 +139,7 @@ impl DictionaryClient {
         }
     }
 
-    /// Returns a new instance of [`DictionaryRecursiveModelValueClient`](crate::generated::clients::DictionaryRecursiveModelValueClient).
+    /// Returns a new instance of [`DictionaryRecursiveModelValueClient`].
     #[tracing::subclient]
     pub fn get_dictionary_recursive_model_value_client(
         &self,
@@ -150,7 +150,7 @@ impl DictionaryClient {
         }
     }
 
-    /// Returns a new instance of [`DictionaryStringValueClient`](crate::generated::clients::DictionaryStringValueClient).
+    /// Returns a new instance of [`DictionaryStringValueClient`].
     #[tracing::subclient]
     pub fn get_dictionary_string_value_client(&self) -> DictionaryStringValueClient {
         DictionaryStringValueClient {
@@ -159,7 +159,7 @@ impl DictionaryClient {
         }
     }
 
-    /// Returns a new instance of [`DictionaryUnknownValueClient`](crate::generated::clients::DictionaryUnknownValueClient).
+    /// Returns a new instance of [`DictionaryUnknownValueClient`].
     #[tracing::subclient]
     pub fn get_dictionary_unknown_value_client(&self) -> DictionaryUnknownValueClient {
         DictionaryUnknownValueClient {

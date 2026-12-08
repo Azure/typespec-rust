@@ -67,7 +67,7 @@ impl CombinedClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`CombinedBarClient`](crate::service_b::generated::clients::CombinedBarClient).
+    /// Returns a new instance of [`CombinedBarClient`].
     #[tracing::subclient]
     pub fn get_combined_bar_client(&self) -> CombinedBarClient {
         CombinedBarClient {
@@ -77,7 +77,7 @@ impl CombinedClient {
         }
     }
 
-    /// Returns a new instance of [`CombinedFooClient`](crate::service_a::generated::clients::CombinedFooClient).
+    /// Returns a new instance of [`CombinedFooClient`].
     #[tracing::subclient]
     pub fn get_combined_foo_client(&self) -> CombinedFooClient {
         CombinedFooClient {

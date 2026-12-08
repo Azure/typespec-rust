@@ -98,7 +98,7 @@ impl CombinedClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`CombinedStorageAccountsClient`](crate::storage::generated::clients::CombinedStorageAccountsClient).
+    /// Returns a new instance of [`CombinedStorageAccountsClient`].
     #[tracing::subclient]
     pub fn get_combined_storage_accounts_client(&self) -> CombinedStorageAccountsClient {
         CombinedStorageAccountsClient {
@@ -109,7 +109,7 @@ impl CombinedClient {
         }
     }
 
-    /// Returns a new instance of [`CombinedVirtualMachinesClient`](crate::compute::generated::clients::CombinedVirtualMachinesClient).
+    /// Returns a new instance of [`CombinedVirtualMachinesClient`].
     #[tracing::subclient]
     pub fn get_combined_virtual_machines_client(&self) -> CombinedVirtualMachinesClient {
         CombinedVirtualMachinesClient {

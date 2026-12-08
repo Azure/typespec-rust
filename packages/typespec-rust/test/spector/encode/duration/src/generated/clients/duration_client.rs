@@ -65,7 +65,7 @@ impl DurationClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`DurationHeaderClient`](crate::header::generated::clients::DurationHeaderClient).
+    /// Returns a new instance of [`DurationHeaderClient`].
     #[tracing::subclient]
     pub fn get_duration_header_client(&self) -> DurationHeaderClient {
         DurationHeaderClient {
@@ -74,7 +74,7 @@ impl DurationClient {
         }
     }
 
-    /// Returns a new instance of [`DurationLossyClient`](crate::generated::clients::DurationLossyClient).
+    /// Returns a new instance of [`DurationLossyClient`].
     #[tracing::subclient]
     pub fn get_duration_lossy_client(&self) -> DurationLossyClient {
         DurationLossyClient {
@@ -83,7 +83,7 @@ impl DurationClient {
         }
     }
 
-    /// Returns a new instance of [`DurationPropertyClient`](crate::property::generated::clients::DurationPropertyClient).
+    /// Returns a new instance of [`DurationPropertyClient`].
     #[tracing::subclient]
     pub fn get_duration_property_client(&self) -> DurationPropertyClient {
         DurationPropertyClient {
@@ -92,7 +92,7 @@ impl DurationClient {
         }
     }
 
-    /// Returns a new instance of [`DurationQueryClient`](crate::query::generated::clients::DurationQueryClient).
+    /// Returns a new instance of [`DurationQueryClient`].
     #[tracing::subclient]
     pub fn get_duration_query_client(&self) -> DurationQueryClient {
         DurationQueryClient {

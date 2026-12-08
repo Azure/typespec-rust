@@ -21,7 +21,7 @@ impl ServiceBazClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`ServiceBazFooClient`](crate::baz::generated::clients::ServiceBazFooClient).
+    /// Returns a new instance of [`ServiceBazFooClient`].
     #[tracing::subclient]
     pub fn get_service_baz_foo_client(&self) -> ServiceBazFooClient {
         ServiceBazFooClient {

@@ -23,7 +23,7 @@ impl DiscriminatedEnvelopeObjectClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`DiscriminatedEnvelopeObjectCustomPropertiesClient`](crate::envelope::object::generated::clients::DiscriminatedEnvelopeObjectCustomPropertiesClient).
+    /// Returns a new instance of [`DiscriminatedEnvelopeObjectCustomPropertiesClient`].
     #[tracing::subclient]
     pub fn get_discriminated_envelope_object_custom_properties_client(
         &self,
@@ -34,7 +34,7 @@ impl DiscriminatedEnvelopeObjectClient {
         }
     }
 
-    /// Returns a new instance of [`DiscriminatedEnvelopeObjectDefaultClient`](crate::envelope::object::generated::clients::DiscriminatedEnvelopeObjectDefaultClient).
+    /// Returns a new instance of [`DiscriminatedEnvelopeObjectDefaultClient`].
     #[tracing::subclient]
     pub fn get_discriminated_envelope_object_default_client(
         &self,

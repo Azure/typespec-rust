@@ -58,7 +58,7 @@ impl ModelClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`ModelAzureCoreEmbeddingVectorClient`](crate::generated::clients::ModelAzureCoreEmbeddingVectorClient).
+    /// Returns a new instance of [`ModelAzureCoreEmbeddingVectorClient`].
     #[tracing::subclient]
     pub fn get_model_azure_core_embedding_vector_client(
         &self,

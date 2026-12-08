@@ -21,18 +21,18 @@ import { beforeAll, describe, expect, it } from 'vitest';
 describe('fixed non-body inputs', () => {
   let crate: rust.Crate;
   let files: Array<{ name: string; content: string }>;
+  const emitterOptions: RustEmitterOptions = {
+    'crate-name': 'misc_tests',
+    'omit-constructors': false,
+    'overwrite-cargo-toml': false,
+    'overwrite-lib-rs': false,
+    'temp-omit-doc-links': false,
+    'emit-error-traits': false,
+  };
   beforeAll(async () => {
     const program = await compile(NodeHost, resolve('test/tsp/MiscTests/main.tsp'), { noEmit: true });
     expect(program.diagnostics.filter(d => d.severity === 'error')).toEqual([]);
-    const options: RustEmitterOptions = {
-      'crate-name': 'misc_tests',
-      'omit-constructors': false,
-      'overwrite-cargo-toml': false,
-      'overwrite-lib-rs': false,
-      'temp-omit-doc-links': false,
-      'emit-error-traits': false,
-    };
-    const adapter = await Adapter.create({ program, options, emitterOutputDir: '', perf: createPerfReporter() });
+    const adapter = await Adapter.create({ program, options: emitterOptions, emitterOutputDir: '', perf: createPerfReporter() });
     crate = adapter.tcgcToCrate();
     files = new CodeGenerator(crate).emitContent();
   }, 30000);
@@ -66,7 +66,7 @@ describe('fixed non-body inputs', () => {
     expect(program.diagnostics.filter(d => d.severity === 'error')).toEqual([]);
     const adapter = await Adapter.create({
       program,
-      options: { 'crate-name': 'misc_tests', 'temp-omit-doc-links': true },
+      options: { ...emitterOptions, 'temp-omit-doc-links': true },
       emitterOutputDir: '',
       perf: createPerfReporter(),
     });
@@ -77,6 +77,43 @@ describe('fixed non-body inputs', () => {
     const options = unlinkedFiles.find(file => file.name.endsWith('models/method_options.rs'))!.content;
     expect(options).toContain('Options to be passed to `MiscTestsClient::avoid_dupe_headers_one()`');
     expect(options).not.toContain('](crate::');
+  }, 30000);
+
+  it('links imported subclients in nested namespaces without private module paths', async () => {
+    const program = await compile(NodeHost, resolve('node_modules/@typespec/http-specs/specs/encode/numeric/main.tsp'), { noEmit: true });
+    expect(program.diagnostics.filter(d => d.severity === 'error')).toEqual([]);
+    const adapter = await Adapter.create({
+      program,
+      options: { ...emitterOptions, 'crate-name': 'spector_numeric' },
+      emitterOutputDir: '',
+      perf: createPerfReporter(),
+    });
+    const nestedFiles = new CodeGenerator(adapter.tcgcToCrate()).emitContent();
+    const client = nestedFiles.find(file => file.name.endsWith('clients/numeric_client.rs'))!.content;
+    expect(client).toContain('use crate::property::clients::NumericPropertyClient;');
+    expect(client).toContain('Returns a new instance of [`NumericPropertyClient`].');
+  }, 30000);
+
+  it('links methods and response headers in nested namespaces', async () => {
+    const program = await compile(NodeHost, resolve('node_modules/@typespec/http-specs/specs/encode/datetime/main.tsp'), { noEmit: true });
+    expect(program.diagnostics.filter(d => d.severity === 'error')).toEqual([]);
+    const adapter = await Adapter.create({
+      program,
+      options: { ...emitterOptions, 'crate-name': 'spector_datetime' },
+      emitterOutputDir: '',
+      perf: createPerfReporter(),
+    });
+    const nestedFiles = new CodeGenerator(adapter.tcgcToCrate()).emitContent();
+    const client = nestedFiles.find(file => file.name.endsWith('clients/datetime_response_header_client.rs'))!.content;
+    const modulePath = 'crate::response_header::generated';
+    const traitName = 'DatetimeResponseHeaderClientDefaultResultHeaders';
+    expect(client).toContain(`[\`value()\`](${modulePath}::models::${traitName}::value)`);
+    expect(client).toContain(`[\`${traitName}\`]: ${modulePath}::models::${traitName}`);
+    const models = nestedFiles.filter(file => file.name.startsWith('response_header/generated/models/')).map(file => file.content).join('\n');
+    expect(models).toContain(
+      `[\`DatetimeResponseHeaderClient::default()\`](${modulePath}::clients::DatetimeResponseHeaderClient::default)`,
+    );
+    expect(models).not.toContain('](crate::generated::clients::');
   }, 30000);
 
   it('omits fixed group fields while retaining dynamic fields and wire constants', () => {

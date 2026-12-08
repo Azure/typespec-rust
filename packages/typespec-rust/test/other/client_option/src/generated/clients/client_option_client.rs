@@ -92,7 +92,7 @@ impl ClientOptionClient {
         Ok(rsp.into())
     }
 
-    /// Returns a new instance of [`ClientOptionTestClient`](crate::test::generated::clients::ClientOptionTestClient).
+    /// Returns a new instance of [`ClientOptionTestClient`].
     #[tracing::subclient]
     pub fn get_client_option_test_client(&self) -> ClientOptionTestClient {
         ClientOptionTestClient {

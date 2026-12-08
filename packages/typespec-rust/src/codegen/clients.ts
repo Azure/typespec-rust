@@ -256,7 +256,7 @@ export function emitClients(module: rust.ModuleContainer): ClientModules | undef
 
       // client accessors will never have response headers
       if (method.kind !== 'clientaccessor' && method.responseHeaders) {
-        body += getHeaderTraitDocComment(indent, crate, method);
+        body += getHeaderTraitDocComment(indent, module, method);
       }
 
       const paramsInfo = getMethodParamsCountAndSig(method, use);

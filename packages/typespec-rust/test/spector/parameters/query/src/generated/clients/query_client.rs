@@ -59,7 +59,7 @@ impl QueryClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`QueryConstantClient`](crate::generated::clients::QueryConstantClient).
+    /// Returns a new instance of [`QueryConstantClient`].
     #[tracing::subclient]
     pub fn get_query_constant_client(&self) -> QueryConstantClient {
         QueryConstantClient {
@@ -68,7 +68,7 @@ impl QueryClient {
         }
     }
 
-    /// Returns a new instance of [`QuerySpecialCharClient`](crate::generated::clients::QuerySpecialCharClient).
+    /// Returns a new instance of [`QuerySpecialCharClient`].
     #[tracing::subclient]
     pub fn get_query_special_char_client(&self) -> QuerySpecialCharClient {
         QuerySpecialCharClient {

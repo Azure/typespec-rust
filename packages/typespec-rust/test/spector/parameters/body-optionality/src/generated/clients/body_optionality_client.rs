@@ -72,7 +72,7 @@ impl BodyOptionalityClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`BodyOptionalityOptionalExplicitClient`](crate::optional_explicit::generated::clients::BodyOptionalityOptionalExplicitClient).
+    /// Returns a new instance of [`BodyOptionalityOptionalExplicitClient`].
     #[tracing::subclient]
     pub fn get_body_optionality_optional_explicit_client(
         &self,

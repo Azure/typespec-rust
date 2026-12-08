@@ -59,7 +59,7 @@ impl ArrayClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`ArrayPropertyClient`](crate::property::generated::clients::ArrayPropertyClient).
+    /// Returns a new instance of [`ArrayPropertyClient`].
     #[tracing::subclient]
     pub fn get_array_property_client(&self) -> ArrayPropertyClient {
         ArrayPropertyClient {

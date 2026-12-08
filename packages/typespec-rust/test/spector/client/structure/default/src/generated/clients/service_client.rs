@@ -84,7 +84,7 @@ impl ServiceClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`ServiceBarClient`](crate::generated::clients::ServiceBarClient).
+    /// Returns a new instance of [`ServiceBarClient`].
     #[tracing::subclient]
     pub fn get_service_bar_client(&self) -> ServiceBarClient {
         ServiceBarClient {
@@ -93,7 +93,7 @@ impl ServiceClient {
         }
     }
 
-    /// Returns a new instance of [`ServiceBazClient`](crate::baz::generated::clients::ServiceBazClient).
+    /// Returns a new instance of [`ServiceBazClient`].
     #[tracing::subclient]
     pub fn get_service_baz_client(&self) -> ServiceBazClient {
         ServiceBazClient {
@@ -102,7 +102,7 @@ impl ServiceClient {
         }
     }
 
-    /// Returns a new instance of [`ServiceFooClient`](crate::generated::clients::ServiceFooClient).
+    /// Returns a new instance of [`ServiceFooClient`].
     #[tracing::subclient]
     pub fn get_service_foo_client(&self) -> ServiceFooClient {
         ServiceFooClient {
@@ -111,7 +111,7 @@ impl ServiceClient {
         }
     }
 
-    /// Returns a new instance of [`ServiceQuxClient`](crate::qux::generated::clients::ServiceQuxClient).
+    /// Returns a new instance of [`ServiceQuxClient`].
     #[tracing::subclient]
     pub fn get_service_qux_client(&self) -> ServiceQuxClient {
         ServiceQuxClient {

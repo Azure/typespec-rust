@@ -62,7 +62,7 @@ impl UsageClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`UsageModelInOperationClient`](crate::model_in_operation::generated::clients::UsageModelInOperationClient).
+    /// Returns a new instance of [`UsageModelInOperationClient`].
     #[tracing::subclient]
     pub fn get_usage_model_in_operation_client(&self) -> UsageModelInOperationClient {
         UsageModelInOperationClient {
@@ -71,7 +71,7 @@ impl UsageClient {
         }
     }
 
-    /// Returns a new instance of [`UsageNamespaceUsageClient`](crate::namespace_usage::generated::clients::UsageNamespaceUsageClient).
+    /// Returns a new instance of [`UsageNamespaceUsageClient`].
     #[tracing::subclient]
     pub fn get_usage_namespace_usage_client(&self) -> UsageNamespaceUsageClient {
         UsageNamespaceUsageClient {

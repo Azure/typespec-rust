@@ -52,7 +52,7 @@ impl ServiceQuxClient {
         Ok(rsp.into())
     }
 
-    /// Returns a new instance of [`ServiceQuxBarClient`](crate::qux::generated::clients::ServiceQuxBarClient).
+    /// Returns a new instance of [`ServiceQuxBarClient`].
     #[tracing::subclient]
     pub fn get_service_qux_bar_client(&self) -> ServiceQuxBarClient {
         ServiceQuxBarClient {

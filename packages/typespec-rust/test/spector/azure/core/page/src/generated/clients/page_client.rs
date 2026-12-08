@@ -76,7 +76,7 @@ impl PageClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`PageTwoModelsAsPageItemClient`](crate::generated::clients::PageTwoModelsAsPageItemClient).
+    /// Returns a new instance of [`PageTwoModelsAsPageItemClient`].
     #[tracing::subclient]
     pub fn get_page_two_models_as_page_item_client(&self) -> PageTwoModelsAsPageItemClient {
         PageTwoModelsAsPageItemClient {

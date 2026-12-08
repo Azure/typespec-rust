@@ -40,7 +40,7 @@ impl MethodSubscriptionIdMixedSubscriptionPlacementClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`MethodSubscriptionIdMixedSubscriptionPlacementResourceGroupResourceOperationsClient`](crate::mixed_subscription_placement::generated::clients::MethodSubscriptionIdMixedSubscriptionPlacementResourceGroupResourceOperationsClient).
+    /// Returns a new instance of [`MethodSubscriptionIdMixedSubscriptionPlacementResourceGroupResourceOperationsClient`].
     #[tracing::subclient]
     pub fn get_method_subscription_id_mixed_subscription_placement_resource_group_resource_operations_client(
         &self,
@@ -53,7 +53,7 @@ impl MethodSubscriptionIdMixedSubscriptionPlacementClient {
         }
     }
 
-    /// Returns a new instance of [`MethodSubscriptionIdMixedSubscriptionPlacementSubscriptionResourceOperationsClient`](crate::mixed_subscription_placement::generated::clients::MethodSubscriptionIdMixedSubscriptionPlacementSubscriptionResourceOperationsClient).
+    /// Returns a new instance of [`MethodSubscriptionIdMixedSubscriptionPlacementSubscriptionResourceOperationsClient`].
     #[tracing::subclient]
     pub fn get_method_subscription_id_mixed_subscription_placement_subscription_resource_operations_client(
         &self,

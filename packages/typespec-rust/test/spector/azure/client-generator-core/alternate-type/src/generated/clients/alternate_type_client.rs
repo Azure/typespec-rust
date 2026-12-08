@@ -62,7 +62,7 @@ impl AlternateTypeClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`AlternateTypeExternalTypeClient`](crate::external_type::generated::clients::AlternateTypeExternalTypeClient).
+    /// Returns a new instance of [`AlternateTypeExternalTypeClient`].
     #[tracing::subclient]
     pub fn get_alternate_type_external_type_client(&self) -> AlternateTypeExternalTypeClient {
         AlternateTypeExternalTypeClient {

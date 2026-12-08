@@ -95,7 +95,7 @@ impl CommonPropertiesClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`CommonPropertiesArmResourceIdentifiersClient`](crate::generated::clients::CommonPropertiesArmResourceIdentifiersClient).
+    /// Returns a new instance of [`CommonPropertiesArmResourceIdentifiersClient`].
     #[tracing::subclient]
     pub fn get_common_properties_arm_resource_identifiers_client(
         &self,
@@ -108,7 +108,7 @@ impl CommonPropertiesClient {
         }
     }
 
-    /// Returns a new instance of [`CommonPropertiesErrorClient`](crate::generated::clients::CommonPropertiesErrorClient).
+    /// Returns a new instance of [`CommonPropertiesErrorClient`].
     #[tracing::subclient]
     pub fn get_common_properties_error_client(&self) -> CommonPropertiesErrorClient {
         CommonPropertiesErrorClient {
@@ -119,7 +119,7 @@ impl CommonPropertiesClient {
         }
     }
 
-    /// Returns a new instance of [`CommonPropertiesManagedIdentityClient`](crate::generated::clients::CommonPropertiesManagedIdentityClient).
+    /// Returns a new instance of [`CommonPropertiesManagedIdentityClient`].
     #[tracing::subclient]
     pub fn get_common_properties_managed_identity_client(
         &self,

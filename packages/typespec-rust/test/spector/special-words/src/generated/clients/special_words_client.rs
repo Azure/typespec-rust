@@ -106,7 +106,7 @@ impl SpecialWordsClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`SpecialWordsExtensibleStringsClient`](crate::extensible_strings::generated::clients::SpecialWordsExtensibleStringsClient).
+    /// Returns a new instance of [`SpecialWordsExtensibleStringsClient`].
     #[tracing::subclient]
     pub fn get_special_words_extensible_strings_client(
         &self,
@@ -117,7 +117,7 @@ impl SpecialWordsClient {
         }
     }
 
-    /// Returns a new instance of [`SpecialWordsModelPropertiesClient`](crate::model_properties::generated::clients::SpecialWordsModelPropertiesClient).
+    /// Returns a new instance of [`SpecialWordsModelPropertiesClient`].
     #[tracing::subclient]
     pub fn get_special_words_model_properties_client(&self) -> SpecialWordsModelPropertiesClient {
         SpecialWordsModelPropertiesClient {
@@ -126,7 +126,7 @@ impl SpecialWordsClient {
         }
     }
 
-    /// Returns a new instance of [`SpecialWordsModelsClient`](crate::models::generated::clients::SpecialWordsModelsClient).
+    /// Returns a new instance of [`SpecialWordsModelsClient`].
     #[tracing::subclient]
     pub fn get_special_words_models_client(&self) -> SpecialWordsModelsClient {
         SpecialWordsModelsClient {
@@ -135,7 +135,7 @@ impl SpecialWordsClient {
         }
     }
 
-    /// Returns a new instance of [`SpecialWordsOperationsClient`](crate::generated::clients::SpecialWordsOperationsClient).
+    /// Returns a new instance of [`SpecialWordsOperationsClient`].
     #[tracing::subclient]
     pub fn get_special_words_operations_client(&self) -> SpecialWordsOperationsClient {
         SpecialWordsOperationsClient {
@@ -144,7 +144,7 @@ impl SpecialWordsClient {
         }
     }
 
-    /// Returns a new instance of [`SpecialWordsParametersClient`](crate::generated::clients::SpecialWordsParametersClient).
+    /// Returns a new instance of [`SpecialWordsParametersClient`].
     #[tracing::subclient]
     pub fn get_special_words_parameters_client(&self) -> SpecialWordsParametersClient {
         SpecialWordsParametersClient {
@@ -153,7 +153,7 @@ impl SpecialWordsClient {
         }
     }
 
-    /// Returns a new instance of [`SpecialWordsReservedOperationBodyParamsClient`](crate::reserved_operation_body_params::generated::clients::SpecialWordsReservedOperationBodyParamsClient).
+    /// Returns a new instance of [`SpecialWordsReservedOperationBodyParamsClient`].
     #[tracing::subclient]
     pub fn get_special_words_reserved_operation_body_params_client(
         &self,

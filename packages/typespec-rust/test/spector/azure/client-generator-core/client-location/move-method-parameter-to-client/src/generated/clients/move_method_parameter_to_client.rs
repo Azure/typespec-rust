@@ -65,7 +65,7 @@ impl MoveMethodParameterToClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`MoveMethodParameterToBlobOperationsClient`](crate::generated::clients::MoveMethodParameterToBlobOperationsClient).
+    /// Returns a new instance of [`MoveMethodParameterToBlobOperationsClient`].
     #[tracing::subclient]
     pub fn get_move_method_parameter_to_blob_operations_client(
         &self,

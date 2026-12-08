@@ -513,7 +513,7 @@ impl ResourceManagerClient {
         Ok(rsp.into())
     }
 
-    /// Returns a new instance of [`ResourceManagerHsmConnectionsClient`](crate::generated::clients::ResourceManagerHsmConnectionsClient).
+    /// Returns a new instance of [`ResourceManagerHsmConnectionsClient`].
     #[tracing::subclient]
     pub fn get_resource_manager_hsm_connections_client(
         &self,
@@ -526,7 +526,7 @@ impl ResourceManagerClient {
         }
     }
 
-    /// Returns a new instance of [`ResourceManagerManagedHsmsClient`](crate::generated::clients::ResourceManagerManagedHsmsClient).
+    /// Returns a new instance of [`ResourceManagerManagedHsmsClient`].
     #[tracing::subclient]
     pub fn get_resource_manager_managed_hsms_client(&self) -> ResourceManagerManagedHsmsClient {
         ResourceManagerManagedHsmsClient {
@@ -537,7 +537,7 @@ impl ResourceManagerClient {
         }
     }
 
-    /// Returns a new instance of [`ResourceManagerVaultConnectionsClient`](crate::generated::clients::ResourceManagerVaultConnectionsClient).
+    /// Returns a new instance of [`ResourceManagerVaultConnectionsClient`].
     #[tracing::subclient]
     pub fn get_resource_manager_vault_connections_client(
         &self,
@@ -550,7 +550,7 @@ impl ResourceManagerClient {
         }
     }
 
-    /// Returns a new instance of [`ResourceManagerVaultsClient`](crate::generated::clients::ResourceManagerVaultsClient).
+    /// Returns a new instance of [`ResourceManagerVaultsClient`].
     #[tracing::subclient]
     pub fn get_resource_manager_vaults_client(&self) -> ResourceManagerVaultsClient {
         ResourceManagerVaultsClient {

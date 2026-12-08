@@ -59,7 +59,7 @@ impl JsonClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`JsonPropertyClient`](crate::property::generated::clients::JsonPropertyClient).
+    /// Returns a new instance of [`JsonPropertyClient`].
     #[tracing::subclient]
     pub fn get_json_property_client(&self) -> JsonPropertyClient {
         JsonPropertyClient {

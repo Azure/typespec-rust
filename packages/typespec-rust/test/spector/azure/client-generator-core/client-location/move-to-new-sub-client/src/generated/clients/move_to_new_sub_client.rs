@@ -64,7 +64,7 @@ impl MoveToNewSubClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`MoveToNewSubArchiveOperationsClient`](crate::generated::clients::MoveToNewSubArchiveOperationsClient).
+    /// Returns a new instance of [`MoveToNewSubArchiveOperationsClient`].
     #[tracing::subclient]
     pub fn get_move_to_new_sub_archive_operations_client(
         &self,
@@ -75,7 +75,7 @@ impl MoveToNewSubClient {
         }
     }
 
-    /// Returns a new instance of [`MoveToNewSubProductOperationsClient`](crate::generated::clients::MoveToNewSubProductOperationsClient).
+    /// Returns a new instance of [`MoveToNewSubProductOperationsClient`].
     #[tracing::subclient]
     pub fn get_move_to_new_sub_product_operations_client(
         &self,

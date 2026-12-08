@@ -65,7 +65,7 @@ impl OverrideClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`OverrideGroupParametersClient`](crate::generated::clients::OverrideGroupParametersClient).
+    /// Returns a new instance of [`OverrideGroupParametersClient`].
     #[tracing::subclient]
     pub fn get_override_group_parameters_client(&self) -> OverrideGroupParametersClient {
         OverrideGroupParametersClient {
@@ -74,7 +74,7 @@ impl OverrideClient {
         }
     }
 
-    /// Returns a new instance of [`OverrideRemoveOptionalParameterClient`](crate::generated::clients::OverrideRemoveOptionalParameterClient).
+    /// Returns a new instance of [`OverrideRemoveOptionalParameterClient`].
     #[tracing::subclient]
     pub fn get_override_remove_optional_parameter_client(
         &self,
@@ -85,7 +85,7 @@ impl OverrideClient {
         }
     }
 
-    /// Returns a new instance of [`OverrideReorderParametersClient`](crate::generated::clients::OverrideReorderParametersClient).
+    /// Returns a new instance of [`OverrideReorderParametersClient`].
     #[tracing::subclient]
     pub fn get_override_reorder_parameters_client(&self) -> OverrideReorderParametersClient {
         OverrideReorderParametersClient {
@@ -94,7 +94,7 @@ impl OverrideClient {
         }
     }
 
-    /// Returns a new instance of [`OverrideRequireOptionalParameterClient`](crate::generated::clients::OverrideRequireOptionalParameterClient).
+    /// Returns a new instance of [`OverrideRequireOptionalParameterClient`].
     #[tracing::subclient]
     pub fn get_override_require_optional_parameter_client(
         &self,

@@ -103,7 +103,7 @@ impl EndpointClient {
         Ok(rsp.into())
     }
 
-    /// Returns a new instance of [`EndpointEndpointChildClient`](crate::generated::clients::EndpointEndpointChildClient).
+    /// Returns a new instance of [`EndpointEndpointChildClient`].
     #[tracing::subclient]
     pub fn get_endpoint_endpoint_child_client(&self) -> EndpointEndpointChildClient {
         EndpointEndpointChildClient {

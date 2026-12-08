@@ -62,7 +62,7 @@ impl SpreadClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`SpreadAliasClient`](crate::alias::generated::clients::SpreadAliasClient).
+    /// Returns a new instance of [`SpreadAliasClient`].
     #[tracing::subclient]
     pub fn get_spread_alias_client(&self) -> SpreadAliasClient {
         SpreadAliasClient {
@@ -71,7 +71,7 @@ impl SpreadClient {
         }
     }
 
-    /// Returns a new instance of [`SpreadModelClient`](crate::model::generated::clients::SpreadModelClient).
+    /// Returns a new instance of [`SpreadModelClient`].
     #[tracing::subclient]
     pub fn get_spread_model_client(&self) -> SpreadModelClient {
         SpreadModelClient {

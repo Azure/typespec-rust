@@ -69,7 +69,7 @@ impl TwoOperationGroupClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`TwoOperationGroupGroup1Client`](crate::generated::clients::TwoOperationGroupGroup1Client).
+    /// Returns a new instance of [`TwoOperationGroupGroup1Client`].
     #[tracing::subclient]
     pub fn get_two_operation_group_group1_client(&self) -> TwoOperationGroupGroup1Client {
         TwoOperationGroupGroup1Client {
@@ -78,7 +78,7 @@ impl TwoOperationGroupClient {
         }
     }
 
-    /// Returns a new instance of [`TwoOperationGroupGroup2Client`](crate::generated::clients::TwoOperationGroupGroup2Client).
+    /// Returns a new instance of [`TwoOperationGroupGroup2Client`].
     #[tracing::subclient]
     pub fn get_two_operation_group_group2_client(&self) -> TwoOperationGroupGroup2Client {
         TwoOperationGroupGroup2Client {

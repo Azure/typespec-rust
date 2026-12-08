@@ -92,7 +92,7 @@ impl LargeHeaderClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`LargeHeaderLargeHeadersClient`](crate::generated::clients::LargeHeaderLargeHeadersClient).
+    /// Returns a new instance of [`LargeHeaderLargeHeadersClient`].
     #[tracing::subclient]
     pub fn get_large_header_large_headers_client(&self) -> LargeHeaderLargeHeadersClient {
         LargeHeaderLargeHeadersClient {

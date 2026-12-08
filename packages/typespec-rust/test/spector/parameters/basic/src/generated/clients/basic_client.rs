@@ -62,7 +62,7 @@ impl BasicClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`BasicExplicitBodyClient`](crate::explicit_body::generated::clients::BasicExplicitBodyClient).
+    /// Returns a new instance of [`BasicExplicitBodyClient`].
     #[tracing::subclient]
     pub fn get_basic_explicit_body_client(&self) -> BasicExplicitBodyClient {
         BasicExplicitBodyClient {
@@ -71,7 +71,7 @@ impl BasicClient {
         }
     }
 
-    /// Returns a new instance of [`BasicImplicitBodyClient`](crate::implicit_body::generated::clients::BasicImplicitBodyClient).
+    /// Returns a new instance of [`BasicImplicitBodyClient`].
     #[tracing::subclient]
     pub fn get_basic_implicit_body_client(&self) -> BasicImplicitBodyClient {
         BasicImplicitBodyClient {

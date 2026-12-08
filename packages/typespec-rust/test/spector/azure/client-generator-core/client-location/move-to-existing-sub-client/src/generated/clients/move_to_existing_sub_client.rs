@@ -64,7 +64,7 @@ impl MoveToExistingSubClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`MoveToExistingSubAdminOperationsClient`](crate::generated::clients::MoveToExistingSubAdminOperationsClient).
+    /// Returns a new instance of [`MoveToExistingSubAdminOperationsClient`].
     #[tracing::subclient]
     pub fn get_move_to_existing_sub_admin_operations_client(
         &self,
@@ -75,7 +75,7 @@ impl MoveToExistingSubClient {
         }
     }
 
-    /// Returns a new instance of [`MoveToExistingSubUserOperationsClient`](crate::generated::clients::MoveToExistingSubUserOperationsClient).
+    /// Returns a new instance of [`MoveToExistingSubUserOperationsClient`].
     #[tracing::subclient]
     pub fn get_move_to_existing_sub_user_operations_client(
         &self,

@@ -98,7 +98,7 @@ impl MoveToRootClient {
         Ok(rsp.into())
     }
 
-    /// Returns a new instance of [`MoveToRootResourceOperationsClient`](crate::generated::clients::MoveToRootResourceOperationsClient).
+    /// Returns a new instance of [`MoveToRootResourceOperationsClient`].
     #[tracing::subclient]
     pub fn get_move_to_root_resource_operations_client(
         &self,

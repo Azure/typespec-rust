@@ -65,7 +65,7 @@ impl ContentNegotiationClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`ContentNegotiationDifferentBodyClient`](crate::different_body::generated::clients::ContentNegotiationDifferentBodyClient).
+    /// Returns a new instance of [`ContentNegotiationDifferentBodyClient`].
     #[tracing::subclient]
     pub fn get_content_negotiation_different_body_client(
         &self,
@@ -76,7 +76,7 @@ impl ContentNegotiationClient {
         }
     }
 
-    /// Returns a new instance of [`ContentNegotiationSameBodyClient`](crate::same_body::generated::clients::ContentNegotiationSameBodyClient).
+    /// Returns a new instance of [`ContentNegotiationSameBodyClient`].
     #[tracing::subclient]
     pub fn get_content_negotiation_same_body_client(&self) -> ContentNegotiationSameBodyClient {
         ContentNegotiationSameBodyClient {

@@ -63,10 +63,10 @@ impl CombinedVirtualMachinesClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`azure_async_operation()`](crate::generated::models::CombinedVirtualMachinesClientBeginCreateOrUpdateOperationStatusHeaders::azure_async_operation) - azure-asyncoperation
-    /// * [`retry_after()`](crate::generated::models::CombinedVirtualMachinesClientBeginCreateOrUpdateOperationStatusHeaders::retry_after) - retry-after
+    /// * [`azure_async_operation()`](crate::compute::generated::models::CombinedVirtualMachinesClientBeginCreateOrUpdateOperationStatusHeaders::azure_async_operation) - azure-asyncoperation
+    /// * [`retry_after()`](crate::compute::generated::models::CombinedVirtualMachinesClientBeginCreateOrUpdateOperationStatusHeaders::retry_after) - retry-after
     ///
-    /// [`CombinedVirtualMachinesClientBeginCreateOrUpdateOperationStatusHeaders`]: crate::generated::models::CombinedVirtualMachinesClientBeginCreateOrUpdateOperationStatusHeaders
+    /// [`CombinedVirtualMachinesClientBeginCreateOrUpdateOperationStatusHeaders`]: crate::compute::generated::models::CombinedVirtualMachinesClientBeginCreateOrUpdateOperationStatusHeaders
     #[tracing::function(
         "Azure.ResourceManager.MultiServiceSharedModels.Compute.VirtualMachines.createOrUpdate"
     )]

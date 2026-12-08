@@ -75,7 +75,7 @@ impl XmlClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`XmlModelWithArrayOfModelValueClient`](crate::generated::clients::XmlModelWithArrayOfModelValueClient).
+    /// Returns a new instance of [`XmlModelWithArrayOfModelValueClient`].
     #[tracing::subclient]
     pub fn get_xml_model_with_array_of_model_value_client(
         &self,
@@ -86,7 +86,7 @@ impl XmlClient {
         }
     }
 
-    /// Returns a new instance of [`XmlModelWithAttributesValueClient`](crate::generated::clients::XmlModelWithAttributesValueClient).
+    /// Returns a new instance of [`XmlModelWithAttributesValueClient`].
     #[tracing::subclient]
     pub fn get_xml_model_with_attributes_value_client(&self) -> XmlModelWithAttributesValueClient {
         XmlModelWithAttributesValueClient {
@@ -95,7 +95,7 @@ impl XmlClient {
         }
     }
 
-    /// Returns a new instance of [`XmlModelWithDatetimeValueClient`](crate::generated::clients::XmlModelWithDatetimeValueClient).
+    /// Returns a new instance of [`XmlModelWithDatetimeValueClient`].
     #[tracing::subclient]
     pub fn get_xml_model_with_datetime_value_client(&self) -> XmlModelWithDatetimeValueClient {
         XmlModelWithDatetimeValueClient {
@@ -104,7 +104,7 @@ impl XmlClient {
         }
     }
 
-    /// Returns a new instance of [`XmlModelWithDictionaryValueClient`](crate::generated::clients::XmlModelWithDictionaryValueClient).
+    /// Returns a new instance of [`XmlModelWithDictionaryValueClient`].
     #[tracing::subclient]
     pub fn get_xml_model_with_dictionary_value_client(&self) -> XmlModelWithDictionaryValueClient {
         XmlModelWithDictionaryValueClient {
@@ -113,7 +113,7 @@ impl XmlClient {
         }
     }
 
-    /// Returns a new instance of [`XmlModelWithEmptyArrayValueClient`](crate::generated::clients::XmlModelWithEmptyArrayValueClient).
+    /// Returns a new instance of [`XmlModelWithEmptyArrayValueClient`].
     #[tracing::subclient]
     pub fn get_xml_model_with_empty_array_value_client(&self) -> XmlModelWithEmptyArrayValueClient {
         XmlModelWithEmptyArrayValueClient {
@@ -122,7 +122,7 @@ impl XmlClient {
         }
     }
 
-    /// Returns a new instance of [`XmlModelWithEncodedNamesValueClient`](crate::generated::clients::XmlModelWithEncodedNamesValueClient).
+    /// Returns a new instance of [`XmlModelWithEncodedNamesValueClient`].
     #[tracing::subclient]
     pub fn get_xml_model_with_encoded_names_value_client(
         &self,
@@ -133,7 +133,7 @@ impl XmlClient {
         }
     }
 
-    /// Returns a new instance of [`XmlModelWithEnumValueClient`](crate::generated::clients::XmlModelWithEnumValueClient).
+    /// Returns a new instance of [`XmlModelWithEnumValueClient`].
     #[tracing::subclient]
     pub fn get_xml_model_with_enum_value_client(&self) -> XmlModelWithEnumValueClient {
         XmlModelWithEnumValueClient {
@@ -142,7 +142,7 @@ impl XmlClient {
         }
     }
 
-    /// Returns a new instance of [`XmlModelWithNamespaceOnPropertiesValueClient`](crate::generated::clients::XmlModelWithNamespaceOnPropertiesValueClient).
+    /// Returns a new instance of [`XmlModelWithNamespaceOnPropertiesValueClient`].
     #[tracing::subclient]
     pub fn get_xml_model_with_namespace_on_properties_value_client(
         &self,
@@ -153,7 +153,7 @@ impl XmlClient {
         }
     }
 
-    /// Returns a new instance of [`XmlModelWithNamespaceValueClient`](crate::generated::clients::XmlModelWithNamespaceValueClient).
+    /// Returns a new instance of [`XmlModelWithNamespaceValueClient`].
     #[tracing::subclient]
     pub fn get_xml_model_with_namespace_value_client(&self) -> XmlModelWithNamespaceValueClient {
         XmlModelWithNamespaceValueClient {
@@ -162,7 +162,7 @@ impl XmlClient {
         }
     }
 
-    /// Returns a new instance of [`XmlModelWithNestedModelValueClient`](crate::generated::clients::XmlModelWithNestedModelValueClient).
+    /// Returns a new instance of [`XmlModelWithNestedModelValueClient`].
     #[tracing::subclient]
     pub fn get_xml_model_with_nested_model_value_client(
         &self,
@@ -173,7 +173,7 @@ impl XmlClient {
         }
     }
 
-    /// Returns a new instance of [`XmlModelWithOptionalFieldValueClient`](crate::generated::clients::XmlModelWithOptionalFieldValueClient).
+    /// Returns a new instance of [`XmlModelWithOptionalFieldValueClient`].
     #[tracing::subclient]
     pub fn get_xml_model_with_optional_field_value_client(
         &self,
@@ -184,7 +184,7 @@ impl XmlClient {
         }
     }
 
-    /// Returns a new instance of [`XmlModelWithRenamedArraysValueClient`](crate::generated::clients::XmlModelWithRenamedArraysValueClient).
+    /// Returns a new instance of [`XmlModelWithRenamedArraysValueClient`].
     #[tracing::subclient]
     pub fn get_xml_model_with_renamed_arrays_value_client(
         &self,
@@ -195,7 +195,7 @@ impl XmlClient {
         }
     }
 
-    /// Returns a new instance of [`XmlModelWithRenamedAttributeValueClient`](crate::generated::clients::XmlModelWithRenamedAttributeValueClient).
+    /// Returns a new instance of [`XmlModelWithRenamedAttributeValueClient`].
     #[tracing::subclient]
     pub fn get_xml_model_with_renamed_attribute_value_client(
         &self,
@@ -206,7 +206,7 @@ impl XmlClient {
         }
     }
 
-    /// Returns a new instance of [`XmlModelWithRenamedFieldsValueClient`](crate::generated::clients::XmlModelWithRenamedFieldsValueClient).
+    /// Returns a new instance of [`XmlModelWithRenamedFieldsValueClient`].
     #[tracing::subclient]
     pub fn get_xml_model_with_renamed_fields_value_client(
         &self,
@@ -217,7 +217,7 @@ impl XmlClient {
         }
     }
 
-    /// Returns a new instance of [`XmlModelWithRenamedNestedModelValueClient`](crate::generated::clients::XmlModelWithRenamedNestedModelValueClient).
+    /// Returns a new instance of [`XmlModelWithRenamedNestedModelValueClient`].
     #[tracing::subclient]
     pub fn get_xml_model_with_renamed_nested_model_value_client(
         &self,
@@ -228,7 +228,7 @@ impl XmlClient {
         }
     }
 
-    /// Returns a new instance of [`XmlModelWithRenamedPropertyValueClient`](crate::generated::clients::XmlModelWithRenamedPropertyValueClient).
+    /// Returns a new instance of [`XmlModelWithRenamedPropertyValueClient`].
     #[tracing::subclient]
     pub fn get_xml_model_with_renamed_property_value_client(
         &self,
@@ -239,7 +239,7 @@ impl XmlClient {
         }
     }
 
-    /// Returns a new instance of [`XmlModelWithRenamedUnwrappedModelArrayValueClient`](crate::generated::clients::XmlModelWithRenamedUnwrappedModelArrayValueClient).
+    /// Returns a new instance of [`XmlModelWithRenamedUnwrappedModelArrayValueClient`].
     #[tracing::subclient]
     pub fn get_xml_model_with_renamed_unwrapped_model_array_value_client(
         &self,
@@ -250,7 +250,7 @@ impl XmlClient {
         }
     }
 
-    /// Returns a new instance of [`XmlModelWithRenamedWrappedAndItemModelArrayValueClient`](crate::generated::clients::XmlModelWithRenamedWrappedAndItemModelArrayValueClient).
+    /// Returns a new instance of [`XmlModelWithRenamedWrappedAndItemModelArrayValueClient`].
     #[tracing::subclient]
     pub fn get_xml_model_with_renamed_wrapped_and_item_model_array_value_client(
         &self,
@@ -261,7 +261,7 @@ impl XmlClient {
         }
     }
 
-    /// Returns a new instance of [`XmlModelWithRenamedWrappedModelArrayValueClient`](crate::generated::clients::XmlModelWithRenamedWrappedModelArrayValueClient).
+    /// Returns a new instance of [`XmlModelWithRenamedWrappedModelArrayValueClient`].
     #[tracing::subclient]
     pub fn get_xml_model_with_renamed_wrapped_model_array_value_client(
         &self,
@@ -272,7 +272,7 @@ impl XmlClient {
         }
     }
 
-    /// Returns a new instance of [`XmlModelWithSimpleArraysValueClient`](crate::generated::clients::XmlModelWithSimpleArraysValueClient).
+    /// Returns a new instance of [`XmlModelWithSimpleArraysValueClient`].
     #[tracing::subclient]
     pub fn get_xml_model_with_simple_arrays_value_client(
         &self,
@@ -283,7 +283,7 @@ impl XmlClient {
         }
     }
 
-    /// Returns a new instance of [`XmlModelWithTextValueClient`](crate::generated::clients::XmlModelWithTextValueClient).
+    /// Returns a new instance of [`XmlModelWithTextValueClient`].
     #[tracing::subclient]
     pub fn get_xml_model_with_text_value_client(&self) -> XmlModelWithTextValueClient {
         XmlModelWithTextValueClient {
@@ -292,7 +292,7 @@ impl XmlClient {
         }
     }
 
-    /// Returns a new instance of [`XmlModelWithUnwrappedArrayValueClient`](crate::generated::clients::XmlModelWithUnwrappedArrayValueClient).
+    /// Returns a new instance of [`XmlModelWithUnwrappedArrayValueClient`].
     #[tracing::subclient]
     pub fn get_xml_model_with_unwrapped_array_value_client(
         &self,
@@ -303,7 +303,7 @@ impl XmlClient {
         }
     }
 
-    /// Returns a new instance of [`XmlModelWithUnwrappedModelArrayValueClient`](crate::generated::clients::XmlModelWithUnwrappedModelArrayValueClient).
+    /// Returns a new instance of [`XmlModelWithUnwrappedModelArrayValueClient`].
     #[tracing::subclient]
     pub fn get_xml_model_with_unwrapped_model_array_value_client(
         &self,
@@ -314,7 +314,7 @@ impl XmlClient {
         }
     }
 
-    /// Returns a new instance of [`XmlModelWithWrappedPrimitiveCustomItemNamesValueClient`](crate::generated::clients::XmlModelWithWrappedPrimitiveCustomItemNamesValueClient).
+    /// Returns a new instance of [`XmlModelWithWrappedPrimitiveCustomItemNamesValueClient`].
     #[tracing::subclient]
     pub fn get_xml_model_with_wrapped_primitive_custom_item_names_value_client(
         &self,
@@ -325,7 +325,7 @@ impl XmlClient {
         }
     }
 
-    /// Returns a new instance of [`XmlSimpleModelValueClient`](crate::generated::clients::XmlSimpleModelValueClient).
+    /// Returns a new instance of [`XmlSimpleModelValueClient`].
     #[tracing::subclient]
     pub fn get_xml_simple_model_value_client(&self) -> XmlSimpleModelValueClient {
         XmlSimpleModelValueClient {
@@ -334,7 +334,7 @@ impl XmlClient {
         }
     }
 
-    /// Returns a new instance of [`XmlXmlErrorValueClient`](crate::generated::clients::XmlXmlErrorValueClient).
+    /// Returns a new instance of [`XmlXmlErrorValueClient`].
     #[tracing::subclient]
     pub fn get_xml_xml_error_value_client(&self) -> XmlXmlErrorValueClient {
         XmlXmlErrorValueClient {

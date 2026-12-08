@@ -64,7 +64,7 @@ impl EnumConflictClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`EnumConflictFirstOperationsClient`](crate::generated::clients::EnumConflictFirstOperationsClient).
+    /// Returns a new instance of [`EnumConflictFirstOperationsClient`].
     #[tracing::subclient]
     pub fn get_enum_conflict_first_operations_client(&self) -> EnumConflictFirstOperationsClient {
         EnumConflictFirstOperationsClient {
@@ -73,7 +73,7 @@ impl EnumConflictClient {
         }
     }
 
-    /// Returns a new instance of [`EnumConflictSecondOperationsClient`](crate::generated::clients::EnumConflictSecondOperationsClient).
+    /// Returns a new instance of [`EnumConflictSecondOperationsClient`].
     #[tracing::subclient]
     pub fn get_enum_conflict_second_operations_client(&self) -> EnumConflictSecondOperationsClient {
         EnumConflictSecondOperationsClient {

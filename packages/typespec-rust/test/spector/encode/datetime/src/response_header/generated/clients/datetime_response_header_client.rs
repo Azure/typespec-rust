@@ -52,9 +52,9 @@ impl DatetimeResponseHeaderClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`value()`](crate::generated::models::DatetimeResponseHeaderClientDefaultResultHeaders::value) - value
+    /// * [`value()`](crate::response_header::generated::models::DatetimeResponseHeaderClientDefaultResultHeaders::value) - value
     ///
-    /// [`DatetimeResponseHeaderClientDefaultResultHeaders`]: crate::generated::models::DatetimeResponseHeaderClientDefaultResultHeaders
+    /// [`DatetimeResponseHeaderClientDefaultResultHeaders`]: crate::response_header::generated::models::DatetimeResponseHeaderClientDefaultResultHeaders
     #[tracing::function("Encode.Datetime.ResponseHeader.default")]
     pub async fn default(
         &self,
@@ -105,9 +105,9 @@ impl DatetimeResponseHeaderClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`value()`](crate::generated::models::DatetimeResponseHeaderClientRfc3339ResultHeaders::value) - value
+    /// * [`value()`](crate::response_header::generated::models::DatetimeResponseHeaderClientRfc3339ResultHeaders::value) - value
     ///
-    /// [`DatetimeResponseHeaderClientRfc3339ResultHeaders`]: crate::generated::models::DatetimeResponseHeaderClientRfc3339ResultHeaders
+    /// [`DatetimeResponseHeaderClientRfc3339ResultHeaders`]: crate::response_header::generated::models::DatetimeResponseHeaderClientRfc3339ResultHeaders
     #[tracing::function("Encode.Datetime.ResponseHeader.rfc3339")]
     pub async fn rfc3339(
         &self,
@@ -158,9 +158,9 @@ impl DatetimeResponseHeaderClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`value()`](crate::generated::models::DatetimeResponseHeaderClientRfc7231ResultHeaders::value) - value
+    /// * [`value()`](crate::response_header::generated::models::DatetimeResponseHeaderClientRfc7231ResultHeaders::value) - value
     ///
-    /// [`DatetimeResponseHeaderClientRfc7231ResultHeaders`]: crate::generated::models::DatetimeResponseHeaderClientRfc7231ResultHeaders
+    /// [`DatetimeResponseHeaderClientRfc7231ResultHeaders`]: crate::response_header::generated::models::DatetimeResponseHeaderClientRfc7231ResultHeaders
     #[tracing::function("Encode.Datetime.ResponseHeader.rfc7231")]
     pub async fn rfc7231(
         &self,
@@ -211,9 +211,9 @@ impl DatetimeResponseHeaderClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`value()`](crate::generated::models::DatetimeResponseHeaderClientUnixTimestampResultHeaders::value) - value
+    /// * [`value()`](crate::response_header::generated::models::DatetimeResponseHeaderClientUnixTimestampResultHeaders::value) - value
     ///
-    /// [`DatetimeResponseHeaderClientUnixTimestampResultHeaders`]: crate::generated::models::DatetimeResponseHeaderClientUnixTimestampResultHeaders
+    /// [`DatetimeResponseHeaderClientUnixTimestampResultHeaders`]: crate::response_header::generated::models::DatetimeResponseHeaderClientUnixTimestampResultHeaders
     #[tracing::function("Encode.Datetime.ResponseHeader.unixTimestamp")]
     pub async fn unix_timestamp(
         &self,

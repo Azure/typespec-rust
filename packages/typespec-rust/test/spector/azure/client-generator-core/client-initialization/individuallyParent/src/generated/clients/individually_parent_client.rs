@@ -71,7 +71,7 @@ impl IndividuallyParentClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`IndividuallyParentIndividuallyParentNestedWithHeaderClient`](crate::generated::clients::IndividuallyParentIndividuallyParentNestedWithHeaderClient).
+    /// Returns a new instance of [`IndividuallyParentIndividuallyParentNestedWithHeaderClient`].
     ///
     /// # Arguments
     ///
@@ -88,7 +88,7 @@ impl IndividuallyParentClient {
         }
     }
 
-    /// Returns a new instance of [`IndividuallyParentIndividuallyParentNestedWithMixedClient`](crate::generated::clients::IndividuallyParentIndividuallyParentNestedWithMixedClient).
+    /// Returns a new instance of [`IndividuallyParentIndividuallyParentNestedWithMixedClient`].
     ///
     /// # Arguments
     ///
@@ -105,7 +105,7 @@ impl IndividuallyParentClient {
         }
     }
 
-    /// Returns a new instance of [`IndividuallyParentIndividuallyParentNestedWithMultipleClient`](crate::generated::clients::IndividuallyParentIndividuallyParentNestedWithMultipleClient).
+    /// Returns a new instance of [`IndividuallyParentIndividuallyParentNestedWithMultipleClient`].
     ///
     /// # Arguments
     ///
@@ -125,7 +125,7 @@ impl IndividuallyParentClient {
         }
     }
 
-    /// Returns a new instance of [`IndividuallyParentIndividuallyParentNestedWithParamAliasClient`](crate::generated::clients::IndividuallyParentIndividuallyParentNestedWithParamAliasClient).
+    /// Returns a new instance of [`IndividuallyParentIndividuallyParentNestedWithParamAliasClient`].
     ///
     /// # Arguments
     ///
@@ -142,7 +142,7 @@ impl IndividuallyParentClient {
         }
     }
 
-    /// Returns a new instance of [`IndividuallyParentIndividuallyParentNestedWithPathClient`](crate::generated::clients::IndividuallyParentIndividuallyParentNestedWithPathClient).
+    /// Returns a new instance of [`IndividuallyParentIndividuallyParentNestedWithPathClient`].
     ///
     /// # Arguments
     ///
@@ -159,7 +159,7 @@ impl IndividuallyParentClient {
         }
     }
 
-    /// Returns a new instance of [`IndividuallyParentIndividuallyParentNestedWithQueryClient`](crate::generated::clients::IndividuallyParentIndividuallyParentNestedWithQueryClient).
+    /// Returns a new instance of [`IndividuallyParentIndividuallyParentNestedWithQueryClient`].
     ///
     /// # Arguments
     ///

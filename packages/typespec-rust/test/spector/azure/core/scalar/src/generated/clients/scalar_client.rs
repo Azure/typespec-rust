@@ -61,7 +61,7 @@ impl ScalarClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`ScalarAzureLocationScalarClient`](crate::generated::clients::ScalarAzureLocationScalarClient).
+    /// Returns a new instance of [`ScalarAzureLocationScalarClient`].
     #[tracing::subclient]
     pub fn get_scalar_azure_location_scalar_client(&self) -> ScalarAzureLocationScalarClient {
         ScalarAzureLocationScalarClient {

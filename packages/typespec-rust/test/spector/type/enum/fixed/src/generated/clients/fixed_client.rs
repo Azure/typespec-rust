@@ -58,7 +58,7 @@ impl FixedClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`FixedStringClient`](crate::generated::clients::FixedStringClient).
+    /// Returns a new instance of [`FixedStringClient`].
     #[tracing::subclient]
     pub fn get_fixed_string_client(&self) -> FixedStringClient {
         FixedStringClient {

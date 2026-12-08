@@ -62,7 +62,7 @@ impl NumericClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`NumericPropertyClient`](crate::property::generated::clients::NumericPropertyClient).
+    /// Returns a new instance of [`NumericPropertyClient`].
     #[tracing::subclient]
     pub fn get_numeric_property_client(&self) -> NumericPropertyClient {
         NumericPropertyClient {

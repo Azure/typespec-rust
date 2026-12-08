@@ -76,7 +76,7 @@ impl FirstClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`FirstGroup3Client`](crate::generated::clients::FirstGroup3Client).
+    /// Returns a new instance of [`FirstGroup3Client`].
     #[tracing::subclient]
     pub fn get_first_group3_client(&self) -> FirstGroup3Client {
         FirstGroup3Client {
@@ -85,7 +85,7 @@ impl FirstClient {
         }
     }
 
-    /// Returns a new instance of [`FirstGroup4Client`](crate::generated::clients::FirstGroup4Client).
+    /// Returns a new instance of [`FirstGroup4Client`].
     #[tracing::subclient]
     pub fn get_first_group4_client(&self) -> FirstGroup4Client {
         FirstGroup4Client {

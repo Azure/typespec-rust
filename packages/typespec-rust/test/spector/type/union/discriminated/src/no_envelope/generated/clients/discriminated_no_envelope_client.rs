@@ -23,7 +23,7 @@ impl DiscriminatedNoEnvelopeClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`DiscriminatedNoEnvelopeCustomDiscriminatorClient`](crate::no_envelope::generated::clients::DiscriminatedNoEnvelopeCustomDiscriminatorClient).
+    /// Returns a new instance of [`DiscriminatedNoEnvelopeCustomDiscriminatorClient`].
     #[tracing::subclient]
     pub fn get_discriminated_no_envelope_custom_discriminator_client(
         &self,
@@ -34,7 +34,7 @@ impl DiscriminatedNoEnvelopeClient {
         }
     }
 
-    /// Returns a new instance of [`DiscriminatedNoEnvelopeDefaultClient`](crate::no_envelope::generated::clients::DiscriminatedNoEnvelopeDefaultClient).
+    /// Returns a new instance of [`DiscriminatedNoEnvelopeDefaultClient`].
     #[tracing::subclient]
     pub fn get_discriminated_no_envelope_default_client(
         &self,

@@ -67,7 +67,7 @@ impl AccessClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`AccessInternalOperationClient`](crate::internal_operation::generated::clients::AccessInternalOperationClient).
+    /// Returns a new instance of [`AccessInternalOperationClient`].
     #[tracing::subclient]
     pub fn get_access_internal_operation_client(&self) -> AccessInternalOperationClient {
         AccessInternalOperationClient {
@@ -76,7 +76,7 @@ impl AccessClient {
         }
     }
 
-    /// Returns a new instance of [`AccessPublicOperationClient`](crate::public_operation::generated::clients::AccessPublicOperationClient).
+    /// Returns a new instance of [`AccessPublicOperationClient`].
     #[tracing::subclient]
     pub fn get_access_public_operation_client(&self) -> AccessPublicOperationClient {
         AccessPublicOperationClient {
@@ -85,7 +85,7 @@ impl AccessClient {
         }
     }
 
-    /// Returns a new instance of [`AccessRelativeModelInOperationClient`](crate::relative_model_in_operation::generated::clients::AccessRelativeModelInOperationClient).
+    /// Returns a new instance of [`AccessRelativeModelInOperationClient`].
     #[tracing::subclient]
     pub fn get_access_relative_model_in_operation_client(
         &self,
@@ -96,7 +96,7 @@ impl AccessClient {
         }
     }
 
-    /// Returns a new instance of [`AccessSharedModelInOperationClient`](crate::shared_model_in_operation::generated::clients::AccessSharedModelInOperationClient).
+    /// Returns a new instance of [`AccessSharedModelInOperationClient`].
     #[tracing::subclient]
     pub fn get_access_shared_model_in_operation_client(
         &self,

@@ -65,7 +65,7 @@ impl DocumentationClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`DocumentationListsClient`](crate::lists::generated::clients::DocumentationListsClient).
+    /// Returns a new instance of [`DocumentationListsClient`].
     #[tracing::subclient]
     pub fn get_documentation_lists_client(&self) -> DocumentationListsClient {
         DocumentationListsClient {
@@ -74,7 +74,7 @@ impl DocumentationClient {
         }
     }
 
-    /// Returns a new instance of [`DocumentationTextFormattingClient`](crate::text_formatting::generated::clients::DocumentationTextFormattingClient).
+    /// Returns a new instance of [`DocumentationTextFormattingClient`].
     #[tracing::subclient]
     pub fn get_documentation_text_formatting_client(&self) -> DocumentationTextFormattingClient {
         DocumentationTextFormattingClient {

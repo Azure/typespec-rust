@@ -58,7 +58,7 @@ impl NClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`NIClient`](crate::generated::clients::NIClient).
+    /// Returns a new instance of [`NIClient`].
     #[tracing::subclient]
     pub fn get_ni_client(&self) -> NIClient {
         NIClient {

@@ -66,7 +66,7 @@ impl FakesApiKeyClient {
         Ok(rsp.into())
     }
 
-    /// Returns a new instance of [`FakesApiKeyChildClient`](crate::generated::clients::FakesApiKeyChildClient).
+    /// Returns a new instance of [`FakesApiKeyChildClient`].
     #[tracing::subclient]
     pub fn get_fakes_api_key_child_client(&self) -> FakesApiKeyChildClient {
         FakesApiKeyChildClient {

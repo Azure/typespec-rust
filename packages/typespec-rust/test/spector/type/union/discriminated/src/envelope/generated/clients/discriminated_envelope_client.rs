@@ -21,7 +21,7 @@ impl DiscriminatedEnvelopeClient {
         &self.endpoint
     }
 
-    /// Returns a new instance of [`DiscriminatedEnvelopeObjectClient`](crate::envelope::object::generated::clients::DiscriminatedEnvelopeObjectClient).
+    /// Returns a new instance of [`DiscriminatedEnvelopeObjectClient`].
     #[tracing::subclient]
     pub fn get_discriminated_envelope_object_client(&self) -> DiscriminatedEnvelopeObjectClient {
         DiscriminatedEnvelopeObjectClient {
