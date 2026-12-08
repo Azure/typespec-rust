@@ -5,21 +5,21 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`NamingPropertyClient::client()`](crate::property::generated::clients::NamingPropertyClient::client)
+/// Options to be passed to [`NamingPropertyClient::client()`](crate::property::generated::clients::NamingPropertyClient::client())
 #[derive(Clone, Default, SafeDebug)]
 pub struct NamingPropertyClientClientOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`NamingPropertyClient::compatible_with_encoded_name()`](crate::property::generated::clients::NamingPropertyClient::compatible_with_encoded_name)
+/// Options to be passed to [`NamingPropertyClient::compatible_with_encoded_name()`](crate::property::generated::clients::NamingPropertyClient::compatible_with_encoded_name())
 #[derive(Clone, Default, SafeDebug)]
 pub struct NamingPropertyClientCompatibleWithEncodedNameOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`NamingPropertyClient::language()`](crate::property::generated::clients::NamingPropertyClient::language)
+/// Options to be passed to [`NamingPropertyClient::language()`](crate::property::generated::clients::NamingPropertyClient::language())
 #[derive(Clone, Default, SafeDebug)]
 pub struct NamingPropertyClientLanguageOptions<'a> {
     /// Allows customization of the method call.

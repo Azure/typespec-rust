@@ -5,14 +5,14 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`EnumConflictFirstOperationsClient::first()`](crate::generated::clients::EnumConflictFirstOperationsClient::first)
+/// Options to be passed to [`EnumConflictFirstOperationsClient::first()`](crate::generated::clients::EnumConflictFirstOperationsClient::first())
 #[derive(Clone, Default, SafeDebug)]
 pub struct EnumConflictFirstOperationsClientFirstOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`EnumConflictSecondOperationsClient::second()`](crate::generated::clients::EnumConflictSecondOperationsClient::second)
+/// Options to be passed to [`EnumConflictSecondOperationsClient::second()`](crate::generated::clients::EnumConflictSecondOperationsClient::second())
 #[derive(Clone, Default, SafeDebug)]
 pub struct EnumConflictSecondOperationsClientSecondOptions<'a> {
     /// Allows customization of the method call.

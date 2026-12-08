@@ -5,42 +5,42 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`ServiceBarClient::five()`](crate::generated::clients::ServiceBarClient::five)
+/// Options to be passed to [`ServiceBarClient::five()`](crate::generated::clients::ServiceBarClient::five())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ServiceBarClientFiveOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ServiceBarClient::six()`](crate::generated::clients::ServiceBarClient::six)
+/// Options to be passed to [`ServiceBarClient::six()`](crate::generated::clients::ServiceBarClient::six())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ServiceBarClientSixOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ServiceClient::one()`](crate::generated::clients::ServiceClient::one)
+/// Options to be passed to [`ServiceClient::one()`](crate::generated::clients::ServiceClient::one())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ServiceClientOneOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ServiceClient::two()`](crate::generated::clients::ServiceClient::two)
+/// Options to be passed to [`ServiceClient::two()`](crate::generated::clients::ServiceClient::two())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ServiceClientTwoOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ServiceFooClient::four()`](crate::generated::clients::ServiceFooClient::four)
+/// Options to be passed to [`ServiceFooClient::four()`](crate::generated::clients::ServiceFooClient::four())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ServiceFooClientFourOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ServiceFooClient::three()`](crate::generated::clients::ServiceFooClient::three)
+/// Options to be passed to [`ServiceFooClient::three()`](crate::generated::clients::ServiceFooClient::three())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ServiceFooClientThreeOptions<'a> {
     /// Allows customization of the method call.

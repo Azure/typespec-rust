@@ -5,7 +5,7 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`DocTestsClient::get_metadata()`](crate::generated::clients::DocTestsClient::get_metadata)
+/// Options to be passed to [`DocTestsClient::get_metadata()`](crate::generated::clients::DocTestsClient::get_metadata())
 #[derive(Clone, Default, SafeDebug)]
 pub struct DocTestsClientGetMetadataOptions<'a> {
     /// Allows customization of the method call.

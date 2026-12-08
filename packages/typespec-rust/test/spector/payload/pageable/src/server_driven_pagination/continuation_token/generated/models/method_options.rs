@@ -5,7 +5,7 @@
 
 use azure_core::{fmt::SafeDebug, http::pager::PagerOptions};
 
-/// Options to be passed to [`PageableServerDrivenPaginationContinuationTokenClient::list_request_header_nested_response_body()`](crate::server_driven_pagination::continuation_token::generated::clients::PageableServerDrivenPaginationContinuationTokenClient::list_request_header_nested_response_body)
+/// Options to be passed to [`PageableServerDrivenPaginationContinuationTokenClient::list_request_header_nested_response_body()`](crate::server_driven_pagination::continuation_token::generated::clients::PageableServerDrivenPaginationContinuationTokenClient::list_request_header_nested_response_body())
 #[derive(Clone, Default, SafeDebug)]
 pub struct PageableServerDrivenPaginationContinuationTokenClientListRequestHeaderNestedResponseBodyOptions<
     'a,
@@ -39,7 +39,7 @@ impl
     }
 }
 
-/// Options to be passed to [`PageableServerDrivenPaginationContinuationTokenClient::list_request_header_response_body()`](crate::server_driven_pagination::continuation_token::generated::clients::PageableServerDrivenPaginationContinuationTokenClient::list_request_header_response_body)
+/// Options to be passed to [`PageableServerDrivenPaginationContinuationTokenClient::list_request_header_response_body()`](crate::server_driven_pagination::continuation_token::generated::clients::PageableServerDrivenPaginationContinuationTokenClient::list_request_header_response_body())
 #[derive(Clone, Default, SafeDebug)]
 pub struct PageableServerDrivenPaginationContinuationTokenClientListRequestHeaderResponseBodyOptions<
     'a,
@@ -69,7 +69,7 @@ impl PageableServerDrivenPaginationContinuationTokenClientListRequestHeaderRespo
     }
 }
 
-/// Options to be passed to [`PageableServerDrivenPaginationContinuationTokenClient::list_request_header_response_header()`](crate::server_driven_pagination::continuation_token::generated::clients::PageableServerDrivenPaginationContinuationTokenClient::list_request_header_response_header)
+/// Options to be passed to [`PageableServerDrivenPaginationContinuationTokenClient::list_request_header_response_header()`](crate::server_driven_pagination::continuation_token::generated::clients::PageableServerDrivenPaginationContinuationTokenClient::list_request_header_response_header())
 #[derive(Clone, Default, SafeDebug)]
 pub struct PageableServerDrivenPaginationContinuationTokenClientListRequestHeaderResponseHeaderOptions<
     'a,
@@ -101,7 +101,7 @@ impl
     }
 }
 
-/// Options to be passed to [`PageableServerDrivenPaginationContinuationTokenClient::list_request_query_nested_response_body()`](crate::server_driven_pagination::continuation_token::generated::clients::PageableServerDrivenPaginationContinuationTokenClient::list_request_query_nested_response_body)
+/// Options to be passed to [`PageableServerDrivenPaginationContinuationTokenClient::list_request_query_nested_response_body()`](crate::server_driven_pagination::continuation_token::generated::clients::PageableServerDrivenPaginationContinuationTokenClient::list_request_query_nested_response_body())
 #[derive(Clone, Default, SafeDebug)]
 pub struct PageableServerDrivenPaginationContinuationTokenClientListRequestQueryNestedResponseBodyOptions<
     'a,
@@ -135,7 +135,7 @@ impl
     }
 }
 
-/// Options to be passed to [`PageableServerDrivenPaginationContinuationTokenClient::list_request_query_response_body()`](crate::server_driven_pagination::continuation_token::generated::clients::PageableServerDrivenPaginationContinuationTokenClient::list_request_query_response_body)
+/// Options to be passed to [`PageableServerDrivenPaginationContinuationTokenClient::list_request_query_response_body()`](crate::server_driven_pagination::continuation_token::generated::clients::PageableServerDrivenPaginationContinuationTokenClient::list_request_query_response_body())
 #[derive(Clone, Default, SafeDebug)]
 pub struct PageableServerDrivenPaginationContinuationTokenClientListRequestQueryResponseBodyOptions<
     'a,
@@ -165,7 +165,7 @@ impl PageableServerDrivenPaginationContinuationTokenClientListRequestQueryRespon
     }
 }
 
-/// Options to be passed to [`PageableServerDrivenPaginationContinuationTokenClient::list_request_query_response_header()`](crate::server_driven_pagination::continuation_token::generated::clients::PageableServerDrivenPaginationContinuationTokenClient::list_request_query_response_header)
+/// Options to be passed to [`PageableServerDrivenPaginationContinuationTokenClient::list_request_query_response_header()`](crate::server_driven_pagination::continuation_token::generated::clients::PageableServerDrivenPaginationContinuationTokenClient::list_request_query_response_header())
 #[derive(Clone, Default, SafeDebug)]
 pub struct PageableServerDrivenPaginationContinuationTokenClientListRequestQueryResponseHeaderOptions<
     'a,

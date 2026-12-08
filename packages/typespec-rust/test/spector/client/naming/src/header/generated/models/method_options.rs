@@ -5,14 +5,14 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`NamingHeaderClient::request()`](crate::header::generated::clients::NamingHeaderClient::request)
+/// Options to be passed to [`NamingHeaderClient::request()`](crate::header::generated::clients::NamingHeaderClient::request())
 #[derive(Clone, Default, SafeDebug)]
 pub struct NamingHeaderClientRequestOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`NamingHeaderClient::response()`](crate::header::generated::clients::NamingHeaderClient::response)
+/// Options to be passed to [`NamingHeaderClient::response()`](crate::header::generated::clients::NamingHeaderClient::response())
 #[derive(Clone, Default, SafeDebug)]
 pub struct NamingHeaderClientResponseOptions<'a> {
     /// Allows customization of the method call.

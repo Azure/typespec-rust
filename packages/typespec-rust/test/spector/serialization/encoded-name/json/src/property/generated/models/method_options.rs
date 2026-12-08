@@ -5,14 +5,14 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`JsonPropertyClient::get()`](crate::property::generated::clients::JsonPropertyClient::get)
+/// Options to be passed to [`JsonPropertyClient::get()`](crate::property::generated::clients::JsonPropertyClient::get())
 #[derive(Clone, Default, SafeDebug)]
 pub struct JsonPropertyClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`JsonPropertyClient::send()`](crate::property::generated::clients::JsonPropertyClient::send)
+/// Options to be passed to [`JsonPropertyClient::send()`](crate::property::generated::clients::JsonPropertyClient::send())
 #[derive(Clone, Default, SafeDebug)]
 pub struct JsonPropertyClientSendOptions<'a> {
     /// Allows customization of the method call.

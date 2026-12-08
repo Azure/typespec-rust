@@ -5,7 +5,7 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`DurationClient::duration_constant()`](crate::generated::clients::DurationClient::duration_constant)
+/// Options to be passed to [`DurationClient::duration_constant()`](crate::generated::clients::DurationClient::duration_constant())
 #[derive(Clone, Default, SafeDebug)]
 pub struct DurationClientDurationConstantOptions<'a> {
     /// Allows customization of the method call.

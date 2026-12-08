@@ -5,7 +5,7 @@
 
 use azure_core::{fmt::SafeDebug, http::poller::PollerOptions};
 
-/// Options to be passed to [`RpcClient::begin_long_running_rpc()`](crate::generated::clients::RpcClient::begin_long_running_rpc)
+/// Options to be passed to [`RpcClient::begin_long_running_rpc()`](crate::generated::clients::RpcClient::begin_long_running_rpc())
 #[derive(Clone, Default, SafeDebug)]
 pub struct RpcClientBeginLongRunningRpcOptions<'a> {
     /// Allows customization of the method call.

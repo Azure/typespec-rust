@@ -5,7 +5,7 @@
 
 use azure_core::{fmt::SafeDebug, http::pager::PagerOptions};
 
-/// Options to be passed to [`PageableServerDrivenPaginationClient::list_link()`](crate::server_driven_pagination::generated::clients::PageableServerDrivenPaginationClient::list_link)
+/// Options to be passed to [`PageableServerDrivenPaginationClient::list_link()`](crate::server_driven_pagination::generated::clients::PageableServerDrivenPaginationClient::list_link())
 #[derive(Clone, Default, SafeDebug)]
 pub struct PageableServerDrivenPaginationClientListLinkOptions<'a> {
     /// Allows customization of the method call.
@@ -24,7 +24,7 @@ impl PageableServerDrivenPaginationClientListLinkOptions<'_> {
     }
 }
 
-/// Options to be passed to [`PageableServerDrivenPaginationClient::list_link_string()`](crate::server_driven_pagination::generated::clients::PageableServerDrivenPaginationClient::list_link_string)
+/// Options to be passed to [`PageableServerDrivenPaginationClient::list_link_string()`](crate::server_driven_pagination::generated::clients::PageableServerDrivenPaginationClient::list_link_string())
 #[derive(Clone, Default, SafeDebug)]
 pub struct PageableServerDrivenPaginationClientListLinkStringOptions<'a> {
     /// Allows customization of the method call.
@@ -43,7 +43,7 @@ impl PageableServerDrivenPaginationClientListLinkStringOptions<'_> {
     }
 }
 
-/// Options to be passed to [`PageableServerDrivenPaginationClient::list_nested_link()`](crate::server_driven_pagination::generated::clients::PageableServerDrivenPaginationClient::list_nested_link)
+/// Options to be passed to [`PageableServerDrivenPaginationClient::list_nested_link()`](crate::server_driven_pagination::generated::clients::PageableServerDrivenPaginationClient::list_nested_link())
 #[derive(Clone, Default, SafeDebug)]
 pub struct PageableServerDrivenPaginationClientListNestedLinkOptions<'a> {
     /// Allows customization of the method call.

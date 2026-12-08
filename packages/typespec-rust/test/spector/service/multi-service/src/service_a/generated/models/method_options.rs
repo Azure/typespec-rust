@@ -5,7 +5,7 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`CombinedFooClient::test()`](crate::service_a::generated::clients::CombinedFooClient::test)
+/// Options to be passed to [`CombinedFooClient::test()`](crate::service_a::generated::clients::CombinedFooClient::test())
 #[derive(Clone, Default, SafeDebug)]
 pub struct CombinedFooClientTestOptions<'a> {
     /// Allows customization of the method call.

@@ -5,7 +5,7 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`SpecialWordsReservedOperationBodyParamsClient::with_items()`](crate::reserved_operation_body_params::generated::clients::SpecialWordsReservedOperationBodyParamsClient::with_items)
+/// Options to be passed to [`SpecialWordsReservedOperationBodyParamsClient::with_items()`](crate::reserved_operation_body_params::generated::clients::SpecialWordsReservedOperationBodyParamsClient::with_items())
 #[derive(Clone, Default, SafeDebug)]
 pub struct SpecialWordsReservedOperationBodyParamsClientWithItemsOptions<'a> {
     /// Allows customization of the method call.

@@ -17,7 +17,7 @@ const CLIENT_REQUEST_ID: HeaderName = HeaderName::from_static("x-ms-client-reque
 const ETAG: HeaderName = HeaderName::from_static("etag");
 const REPEATABILITY_RESULT: HeaderName = HeaderName::from_static("repeatability-result");
 
-/// Provides access to typed response headers for [`TraitsClient::repeatable_action()`](crate::generated::clients::TraitsClient::repeatable_action)
+/// Provides access to typed response headers for [`TraitsClient::repeatable_action()`](crate::generated::clients::TraitsClient::repeatable_action())
 ///
 /// # Examples
 ///
@@ -44,7 +44,7 @@ impl UserActionResponseHeaders for Response<UserActionResponse> {
     }
 }
 
-/// Provides access to typed response headers for [`TraitsClient::smoke_test()`](crate::generated::clients::TraitsClient::smoke_test)
+/// Provides access to typed response headers for [`TraitsClient::smoke_test()`](crate::generated::clients::TraitsClient::smoke_test())
 ///
 /// # Examples
 ///

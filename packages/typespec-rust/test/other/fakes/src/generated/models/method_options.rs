@@ -12,42 +12,42 @@ use azure_core::{
     Bytes,
 };
 
-/// Options to be passed to [`EndpointClient::get()`](crate::generated::clients::EndpointClient::get)
+/// Options to be passed to [`EndpointClient::get()`](crate::generated::clients::EndpointClient::get())
 #[derive(Clone, Default, SafeDebug)]
 pub struct EndpointClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`EndpointEndpointChildClient::get()`](crate::generated::clients::EndpointEndpointChildClient::get)
+/// Options to be passed to [`EndpointEndpointChildClient::get()`](crate::generated::clients::EndpointEndpointChildClient::get())
 #[derive(Clone, Default, SafeDebug)]
 pub struct EndpointEndpointChildClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`FakesApiKeyChildClient::get()`](crate::generated::clients::FakesApiKeyChildClient::get)
+/// Options to be passed to [`FakesApiKeyChildClient::get()`](crate::generated::clients::FakesApiKeyChildClient::get())
 #[derive(Clone, Default, SafeDebug)]
 pub struct FakesApiKeyChildClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`FakesApiKeyClient::get()`](crate::generated::clients::FakesApiKeyClient::get)
+/// Options to be passed to [`FakesApiKeyClient::get()`](crate::generated::clients::FakesApiKeyClient::get())
 #[derive(Clone, Default, SafeDebug)]
 pub struct FakesApiKeyClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`FakesChildClient::get()`](crate::generated::clients::FakesChildClient::get)
+/// Options to be passed to [`FakesChildClient::get()`](crate::generated::clients::FakesChildClient::get())
 #[derive(Clone, Default, SafeDebug)]
 pub struct FakesChildClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`FakesClient::begin_start()`](crate::generated::clients::FakesClient::begin_start)
+/// Options to be passed to [`FakesClient::begin_start()`](crate::generated::clients::FakesClient::begin_start())
 #[derive(Clone, Default, SafeDebug)]
 pub struct FakesClientBeginStartOptions<'a> {
     /// Allows customization of the method call.
@@ -66,21 +66,21 @@ impl FakesClientBeginStartOptions<'_> {
     }
 }
 
-/// Options to be passed to [`FakesClient::collisions()`](crate::generated::clients::FakesClient::collisions)
+/// Options to be passed to [`FakesClient::collisions()`](crate::generated::clients::FakesClient::collisions())
 #[derive(Clone, Default, SafeDebug)]
 pub struct FakesClientCollisionsOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`FakesClient::fixed_group()`](crate::generated::clients::FakesClient::fixed_group)
+/// Options to be passed to [`FakesClient::fixed_group()`](crate::generated::clients::FakesClient::fixed_group())
 #[derive(Clone, Default, SafeDebug)]
 pub struct FakesClientFixedGroupOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`FakesClient::fixed_options()`](crate::generated::clients::FakesClient::fixed_options)
+/// Options to be passed to [`FakesClient::fixed_options()`](crate::generated::clients::FakesClient::fixed_options())
 #[derive(Clone, Default, SafeDebug)]
 pub struct FakesClientFixedOptionsOptions<'a> {
     pub header: Option<Mode>,
@@ -91,7 +91,7 @@ pub struct FakesClientFixedOptionsOptions<'a> {
     pub mode: Option<Mode>,
 }
 
-/// Options to be passed to [`FakesClient::get()`](crate::generated::clients::FakesClient::get)
+/// Options to be passed to [`FakesClient::get()`](crate::generated::clients::FakesClient::get())
 #[derive(Clone, Default, SafeDebug)]
 pub struct FakesClientGetOptions<'a> {
     pub header_name: Option<String>,
@@ -106,7 +106,7 @@ pub struct FakesClientGetOptions<'a> {
     pub version: Option<String>,
 }
 
-/// Options to be passed to [`FakesClient::grouped()`](crate::generated::clients::FakesClient::grouped)
+/// Options to be passed to [`FakesClient::grouped()`](crate::generated::clients::FakesClient::grouped())
 #[derive(Clone, Default, SafeDebug)]
 pub struct FakesClientGroupedOptions<'a> {
     pub count: Option<i32>,
@@ -115,7 +115,7 @@ pub struct FakesClientGroupedOptions<'a> {
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`FakesClient::list_optional()`](crate::generated::clients::FakesClient::list_optional)
+/// Options to be passed to [`FakesClient::list_optional()`](crate::generated::clients::FakesClient::list_optional())
 #[derive(Clone, Default, SafeDebug)]
 pub struct FakesClientListOptionalOptions<'a> {
     /// Allows customization of the method call.
@@ -140,7 +140,7 @@ impl FakesClientListOptionalOptions<'_> {
     }
 }
 
-/// Options to be passed to [`FakesClient::list()`](crate::generated::clients::FakesClient::list)
+/// Options to be passed to [`FakesClient::list()`](crate::generated::clients::FakesClient::list())
 #[derive(Clone, Default, SafeDebug)]
 pub struct FakesClientListOptions<'a> {
     pub count: Option<i32>,
@@ -162,21 +162,21 @@ impl FakesClientListOptions<'_> {
     }
 }
 
-/// Options to be passed to [`FakesClient::put_model()`](crate::generated::clients::FakesClient::put_model)
+/// Options to be passed to [`FakesClient::put_model()`](crate::generated::clients::FakesClient::put_model())
 #[derive(Clone, Default, SafeDebug)]
 pub struct FakesClientPutModelOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`FakesClient::put_named_body()`](crate::generated::clients::FakesClient::put_named_body)
+/// Options to be passed to [`FakesClient::put_named_body()`](crate::generated::clients::FakesClient::put_named_body())
 #[derive(Clone, Default, SafeDebug)]
 pub struct FakesClientPutNamedBodyOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`FakesClient::put_optional()`](crate::generated::clients::FakesClient::put_optional)
+/// Options to be passed to [`FakesClient::put_optional()`](crate::generated::clients::FakesClient::put_optional())
 #[derive(Clone, Default, SafeDebug)]
 pub struct FakesClientPutOptionalOptions<'a> {
     /// Allows customization of the method call.
@@ -185,14 +185,14 @@ pub struct FakesClientPutOptionalOptions<'a> {
     pub payload: Option<RequestContent<Bytes, NoFormat>>,
 }
 
-/// Options to be passed to [`FakesClient::put()`](crate::generated::clients::FakesClient::put)
+/// Options to be passed to [`FakesClient::put()`](crate::generated::clients::FakesClient::put())
 #[derive(Clone, Default, SafeDebug)]
 pub struct FakesClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`FakesClient::spread()`](crate::generated::clients::FakesClient::spread)
+/// Options to be passed to [`FakesClient::spread()`](crate::generated::clients::FakesClient::spread())
 #[derive(Clone, Default, SafeDebug)]
 pub struct FakesClientSpreadOptions<'a> {
     /// Allows customization of the method call.

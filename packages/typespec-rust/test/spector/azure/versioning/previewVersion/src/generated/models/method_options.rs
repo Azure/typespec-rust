@@ -5,14 +5,14 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`PreviewVersionClient::get_widget()`](crate::generated::clients::PreviewVersionClient::get_widget)
+/// Options to be passed to [`PreviewVersionClient::get_widget()`](crate::generated::clients::PreviewVersionClient::get_widget())
 #[derive(Clone, Default, SafeDebug)]
 pub struct PreviewVersionClientGetWidgetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`PreviewVersionClient::list_widgets()`](crate::generated::clients::PreviewVersionClient::list_widgets)
+/// Options to be passed to [`PreviewVersionClient::list_widgets()`](crate::generated::clients::PreviewVersionClient::list_widgets())
 #[derive(Clone, Default, SafeDebug)]
 pub struct PreviewVersionClientListWidgetsOptions<'a> {
     pub color: Option<String>,
@@ -23,7 +23,7 @@ pub struct PreviewVersionClientListWidgetsOptions<'a> {
     pub name: Option<String>,
 }
 
-/// Options to be passed to [`PreviewVersionClient::update_widget_color()`](crate::generated::clients::PreviewVersionClient::update_widget_color)
+/// Options to be passed to [`PreviewVersionClient::update_widget_color()`](crate::generated::clients::PreviewVersionClient::update_widget_color())
 #[derive(Clone, Default, SafeDebug)]
 pub struct PreviewVersionClientUpdateWidgetColorOptions<'a> {
     /// Allows customization of the method call.

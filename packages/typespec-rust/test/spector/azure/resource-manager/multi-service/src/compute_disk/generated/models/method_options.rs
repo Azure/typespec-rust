@@ -8,7 +8,7 @@ use azure_core::{
     http::{poller::resource_manager::PollerOptions, ClientMethodOptions},
 };
 
-/// Options to be passed to [`CombinedDisksClient::begin_create_or_update()`](crate::compute_disk::generated::clients::CombinedDisksClient::begin_create_or_update)
+/// Options to be passed to [`CombinedDisksClient::begin_create_or_update()`](crate::compute_disk::generated::clients::CombinedDisksClient::begin_create_or_update())
 #[derive(Clone, Default, SafeDebug)]
 pub struct CombinedDisksClientBeginCreateOrUpdateOptions<'a> {
     /// Allows customization of the method call.
@@ -27,7 +27,7 @@ impl CombinedDisksClientBeginCreateOrUpdateOptions<'_> {
     }
 }
 
-/// Options to be passed to [`CombinedDisksClient::get()`](crate::compute_disk::generated::clients::CombinedDisksClient::get)
+/// Options to be passed to [`CombinedDisksClient::get()`](crate::compute_disk::generated::clients::CombinedDisksClient::get())
 #[derive(Clone, Default, SafeDebug)]
 pub struct CombinedDisksClientGetOptions<'a> {
     /// Allows customization of the method call.

@@ -9,7 +9,7 @@ use azure_core::{
     http::{ClientMethodOptions, RequestContent},
 };
 
-/// Options to be passed to [`BodyOptionalityOptionalExplicitClient::omit()`](crate::optional_explicit::generated::clients::BodyOptionalityOptionalExplicitClient::omit)
+/// Options to be passed to [`BodyOptionalityOptionalExplicitClient::omit()`](crate::optional_explicit::generated::clients::BodyOptionalityOptionalExplicitClient::omit())
 #[derive(Clone, Default, SafeDebug)]
 pub struct BodyOptionalityOptionalExplicitClientOmitOptions<'a> {
     pub body: Option<RequestContent<BodyModel>>,
@@ -18,7 +18,7 @@ pub struct BodyOptionalityOptionalExplicitClientOmitOptions<'a> {
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`BodyOptionalityOptionalExplicitClient::set()`](crate::optional_explicit::generated::clients::BodyOptionalityOptionalExplicitClient::set)
+/// Options to be passed to [`BodyOptionalityOptionalExplicitClient::set()`](crate::optional_explicit::generated::clients::BodyOptionalityOptionalExplicitClient::set())
 #[derive(Clone, Default, SafeDebug)]
 pub struct BodyOptionalityOptionalExplicitClientSetOptions<'a> {
     pub body: Option<RequestContent<BodyModel>>,

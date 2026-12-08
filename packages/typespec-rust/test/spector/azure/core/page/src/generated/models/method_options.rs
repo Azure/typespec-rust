@@ -6,7 +6,7 @@
 use super::ListItemInputExtensibleEnum;
 use azure_core::{fmt::SafeDebug, http::pager::PagerOptions};
 
-/// Options to be passed to [`PageClient::list_with_custom_page_model()`](crate::generated::clients::PageClient::list_with_custom_page_model)
+/// Options to be passed to [`PageClient::list_with_custom_page_model()`](crate::generated::clients::PageClient::list_with_custom_page_model())
 #[derive(Clone, Default, SafeDebug)]
 pub struct PageClientListWithCustomPageModelOptions<'a> {
     /// Allows customization of the method call.
@@ -25,7 +25,7 @@ impl PageClientListWithCustomPageModelOptions<'_> {
     }
 }
 
-/// Options to be passed to [`PageClient::list_with_page()`](crate::generated::clients::PageClient::list_with_page)
+/// Options to be passed to [`PageClient::list_with_page()`](crate::generated::clients::PageClient::list_with_page())
 #[derive(Clone, Default, SafeDebug)]
 pub struct PageClientListWithPageOptions<'a> {
     /// Allows customization of the method call.
@@ -44,7 +44,7 @@ impl PageClientListWithPageOptions<'_> {
     }
 }
 
-/// Options to be passed to [`PageClient::list_with_parameterized_next_link()`](crate::generated::clients::PageClient::list_with_parameterized_next_link)
+/// Options to be passed to [`PageClient::list_with_parameterized_next_link()`](crate::generated::clients::PageClient::list_with_parameterized_next_link())
 #[derive(Clone, Default, SafeDebug)]
 pub struct PageClientListWithParameterizedNextLinkOptions<'a> {
     pub include_pending: Option<bool>,
@@ -66,7 +66,7 @@ impl PageClientListWithParameterizedNextLinkOptions<'_> {
     }
 }
 
-/// Options to be passed to [`PageClient::list_with_parameters()`](crate::generated::clients::PageClient::list_with_parameters)
+/// Options to be passed to [`PageClient::list_with_parameters()`](crate::generated::clients::PageClient::list_with_parameters())
 #[derive(Clone, Default, SafeDebug)]
 pub struct PageClientListWithParametersOptions<'a> {
     /// Another query parameter.
@@ -89,7 +89,7 @@ impl PageClientListWithParametersOptions<'_> {
     }
 }
 
-/// Options to be passed to [`PageClient::list_with_relative_next_link()`](crate::generated::clients::PageClient::list_with_relative_next_link)
+/// Options to be passed to [`PageClient::list_with_relative_next_link()`](crate::generated::clients::PageClient::list_with_relative_next_link())
 #[derive(Clone, Default, SafeDebug)]
 pub struct PageClientListWithRelativeNextLinkOptions<'a> {
     /// Allows customization of the method call.
@@ -108,7 +108,7 @@ impl PageClientListWithRelativeNextLinkOptions<'_> {
     }
 }
 
-/// Options to be passed to [`PageTwoModelsAsPageItemClient::list_first_item()`](crate::generated::clients::PageTwoModelsAsPageItemClient::list_first_item)
+/// Options to be passed to [`PageTwoModelsAsPageItemClient::list_first_item()`](crate::generated::clients::PageTwoModelsAsPageItemClient::list_first_item())
 #[derive(Clone, Default, SafeDebug)]
 pub struct PageTwoModelsAsPageItemClientListFirstItemOptions<'a> {
     /// Allows customization of the method call.
@@ -127,7 +127,7 @@ impl PageTwoModelsAsPageItemClientListFirstItemOptions<'_> {
     }
 }
 
-/// Options to be passed to [`PageTwoModelsAsPageItemClient::list_second_item()`](crate::generated::clients::PageTwoModelsAsPageItemClient::list_second_item)
+/// Options to be passed to [`PageTwoModelsAsPageItemClient::list_second_item()`](crate::generated::clients::PageTwoModelsAsPageItemClient::list_second_item())
 #[derive(Clone, Default, SafeDebug)]
 pub struct PageTwoModelsAsPageItemClientListSecondItemOptions<'a> {
     /// Allows customization of the method call.

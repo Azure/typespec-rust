@@ -5,7 +5,7 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`DeserializeEmptyStringAsNullClient::get()`](crate::generated::clients::DeserializeEmptyStringAsNullClient::get)
+/// Options to be passed to [`DeserializeEmptyStringAsNullClient::get()`](crate::generated::clients::DeserializeEmptyStringAsNullClient::get())
 #[derive(Clone, Default, SafeDebug)]
 pub struct DeserializeEmptyStringAsNullClientGetOptions<'a> {
     /// Allows customization of the method call.

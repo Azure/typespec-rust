@@ -5,21 +5,21 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`ModelAzureCoreEmbeddingVectorClient::get()`](crate::generated::clients::ModelAzureCoreEmbeddingVectorClient::get)
+/// Options to be passed to [`ModelAzureCoreEmbeddingVectorClient::get()`](crate::generated::clients::ModelAzureCoreEmbeddingVectorClient::get())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ModelAzureCoreEmbeddingVectorClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ModelAzureCoreEmbeddingVectorClient::post()`](crate::generated::clients::ModelAzureCoreEmbeddingVectorClient::post)
+/// Options to be passed to [`ModelAzureCoreEmbeddingVectorClient::post()`](crate::generated::clients::ModelAzureCoreEmbeddingVectorClient::post())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ModelAzureCoreEmbeddingVectorClientPostOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ModelAzureCoreEmbeddingVectorClient::put()`](crate::generated::clients::ModelAzureCoreEmbeddingVectorClient::put)
+/// Options to be passed to [`ModelAzureCoreEmbeddingVectorClient::put()`](crate::generated::clients::ModelAzureCoreEmbeddingVectorClient::put())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ModelAzureCoreEmbeddingVectorClientPutOptions<'a> {
     /// Allows customization of the method call.

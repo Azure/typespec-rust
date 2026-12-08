@@ -5,7 +5,7 @@
 
 use azure_core::{fmt::SafeDebug, http::poller::resource_manager::PollerOptions};
 
-/// Options to be passed to [`LargeHeaderLargeHeadersClient::begin_two6_k()`](crate::generated::clients::LargeHeaderLargeHeadersClient::begin_two6_k)
+/// Options to be passed to [`LargeHeaderLargeHeadersClient::begin_two6_k()`](crate::generated::clients::LargeHeaderLargeHeadersClient::begin_two6_k())
 #[derive(Clone, Default, SafeDebug)]
 pub struct LargeHeaderLargeHeadersClientBeginTwo6KOptions<'a> {
     /// Allows customization of the method call.

@@ -5,7 +5,7 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`MethodSubscriptionIdMixedSubscriptionPlacementResourceGroupResourceOperationsClient::delete()`](crate::mixed_subscription_placement::generated::clients::MethodSubscriptionIdMixedSubscriptionPlacementResourceGroupResourceOperationsClient::delete)
+/// Options to be passed to [`MethodSubscriptionIdMixedSubscriptionPlacementResourceGroupResourceOperationsClient::delete()`](crate::mixed_subscription_placement::generated::clients::MethodSubscriptionIdMixedSubscriptionPlacementResourceGroupResourceOperationsClient::delete())
 #[derive(Clone, Default, SafeDebug)]
 pub struct MethodSubscriptionIdMixedSubscriptionPlacementResourceGroupResourceOperationsClientDeleteOptions<
     'a,
@@ -14,7 +14,7 @@ pub struct MethodSubscriptionIdMixedSubscriptionPlacementResourceGroupResourceOp
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`MethodSubscriptionIdMixedSubscriptionPlacementResourceGroupResourceOperationsClient::get()`](crate::mixed_subscription_placement::generated::clients::MethodSubscriptionIdMixedSubscriptionPlacementResourceGroupResourceOperationsClient::get)
+/// Options to be passed to [`MethodSubscriptionIdMixedSubscriptionPlacementResourceGroupResourceOperationsClient::get()`](crate::mixed_subscription_placement::generated::clients::MethodSubscriptionIdMixedSubscriptionPlacementResourceGroupResourceOperationsClient::get())
 #[derive(Clone, Default, SafeDebug)]
 pub struct MethodSubscriptionIdMixedSubscriptionPlacementResourceGroupResourceOperationsClientGetOptions<
     'a,
@@ -23,7 +23,7 @@ pub struct MethodSubscriptionIdMixedSubscriptionPlacementResourceGroupResourceOp
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`MethodSubscriptionIdMixedSubscriptionPlacementResourceGroupResourceOperationsClient::put()`](crate::mixed_subscription_placement::generated::clients::MethodSubscriptionIdMixedSubscriptionPlacementResourceGroupResourceOperationsClient::put)
+/// Options to be passed to [`MethodSubscriptionIdMixedSubscriptionPlacementResourceGroupResourceOperationsClient::put()`](crate::mixed_subscription_placement::generated::clients::MethodSubscriptionIdMixedSubscriptionPlacementResourceGroupResourceOperationsClient::put())
 #[derive(Clone, Default, SafeDebug)]
 pub struct MethodSubscriptionIdMixedSubscriptionPlacementResourceGroupResourceOperationsClientPutOptions<
     'a,
@@ -32,7 +32,7 @@ pub struct MethodSubscriptionIdMixedSubscriptionPlacementResourceGroupResourceOp
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`MethodSubscriptionIdMixedSubscriptionPlacementSubscriptionResourceOperationsClient::delete()`](crate::mixed_subscription_placement::generated::clients::MethodSubscriptionIdMixedSubscriptionPlacementSubscriptionResourceOperationsClient::delete)
+/// Options to be passed to [`MethodSubscriptionIdMixedSubscriptionPlacementSubscriptionResourceOperationsClient::delete()`](crate::mixed_subscription_placement::generated::clients::MethodSubscriptionIdMixedSubscriptionPlacementSubscriptionResourceOperationsClient::delete())
 #[derive(Clone, Default, SafeDebug)]
 pub struct MethodSubscriptionIdMixedSubscriptionPlacementSubscriptionResourceOperationsClientDeleteOptions<
     'a,
@@ -41,7 +41,7 @@ pub struct MethodSubscriptionIdMixedSubscriptionPlacementSubscriptionResourceOpe
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`MethodSubscriptionIdMixedSubscriptionPlacementSubscriptionResourceOperationsClient::get()`](crate::mixed_subscription_placement::generated::clients::MethodSubscriptionIdMixedSubscriptionPlacementSubscriptionResourceOperationsClient::get)
+/// Options to be passed to [`MethodSubscriptionIdMixedSubscriptionPlacementSubscriptionResourceOperationsClient::get()`](crate::mixed_subscription_placement::generated::clients::MethodSubscriptionIdMixedSubscriptionPlacementSubscriptionResourceOperationsClient::get())
 #[derive(Clone, Default, SafeDebug)]
 pub struct MethodSubscriptionIdMixedSubscriptionPlacementSubscriptionResourceOperationsClientGetOptions<
     'a,
@@ -50,7 +50,7 @@ pub struct MethodSubscriptionIdMixedSubscriptionPlacementSubscriptionResourceOpe
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`MethodSubscriptionIdMixedSubscriptionPlacementSubscriptionResourceOperationsClient::put()`](crate::mixed_subscription_placement::generated::clients::MethodSubscriptionIdMixedSubscriptionPlacementSubscriptionResourceOperationsClient::put)
+/// Options to be passed to [`MethodSubscriptionIdMixedSubscriptionPlacementSubscriptionResourceOperationsClient::put()`](crate::mixed_subscription_placement::generated::clients::MethodSubscriptionIdMixedSubscriptionPlacementSubscriptionResourceOperationsClient::put())
 #[derive(Clone, Default, SafeDebug)]
 pub struct MethodSubscriptionIdMixedSubscriptionPlacementSubscriptionResourceOperationsClientPutOptions<
     'a,

@@ -5,7 +5,7 @@
 
 use azure_core::{fmt::SafeDebug, http::pager::PagerOptions};
 
-/// Options to be passed to [`MethodSubscriptionIdOperationsClient::list()`](crate::generated::clients::MethodSubscriptionIdOperationsClient::list)
+/// Options to be passed to [`MethodSubscriptionIdOperationsClient::list()`](crate::generated::clients::MethodSubscriptionIdOperationsClient::list())
 #[derive(Clone, Default, SafeDebug)]
 pub struct MethodSubscriptionIdOperationsClientListOptions<'a> {
     /// Allows customization of the method call.

@@ -5,7 +5,7 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`NotDefinedClient::valid()`](crate::generated::clients::NotDefinedClient::valid)
+/// Options to be passed to [`NotDefinedClient::valid()`](crate::generated::clients::NotDefinedClient::valid())
 #[derive(Clone, Default, SafeDebug)]
 pub struct NotDefinedClientValidOptions<'a> {
     /// Allows customization of the method call.

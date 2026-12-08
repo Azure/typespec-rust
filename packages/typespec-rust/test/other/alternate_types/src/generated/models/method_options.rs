@@ -5,21 +5,21 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`AlternateTypesClient::body_with_external_type()`](crate::generated::clients::AlternateTypesClient::body_with_external_type)
+/// Options to be passed to [`AlternateTypesClient::body_with_external_type()`](crate::generated::clients::AlternateTypesClient::body_with_external_type())
 #[derive(Clone, Default, SafeDebug)]
 pub struct AlternateTypesClientBodyWithExternalTypeOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`AlternateTypesClient::body_with_handwritten_type()`](crate::generated::clients::AlternateTypesClient::body_with_handwritten_type)
+/// Options to be passed to [`AlternateTypesClient::body_with_handwritten_type()`](crate::generated::clients::AlternateTypesClient::body_with_handwritten_type())
 #[derive(Clone, Default, SafeDebug)]
 pub struct AlternateTypesClientBodyWithHandwrittenTypeOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`AlternateTypesClient::external_header_param()`](crate::generated::clients::AlternateTypesClient::external_header_param)
+/// Options to be passed to [`AlternateTypesClient::external_header_param()`](crate::generated::clients::AlternateTypesClient::external_header_param())
 #[derive(Clone, Default, SafeDebug)]
 pub struct AlternateTypesClientExternalHeaderParamOptions<'a> {
     /// Allows customization of the method call.

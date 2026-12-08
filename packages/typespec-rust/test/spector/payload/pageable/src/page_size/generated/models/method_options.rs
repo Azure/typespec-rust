@@ -5,7 +5,7 @@
 
 use azure_core::{fmt::SafeDebug, http::pager::PagerOptions};
 
-/// Options to be passed to [`PageablePageSizeClient::list_with_page_size()`](crate::page_size::generated::clients::PageablePageSizeClient::list_with_page_size)
+/// Options to be passed to [`PageablePageSizeClient::list_with_page_size()`](crate::page_size::generated::clients::PageablePageSizeClient::list_with_page_size())
 #[derive(Clone, Default, SafeDebug)]
 pub struct PageablePageSizeClientListWithPageSizeOptions<'a> {
     /// Allows customization of the method call.
@@ -27,7 +27,7 @@ impl PageablePageSizeClientListWithPageSizeOptions<'_> {
     }
 }
 
-/// Options to be passed to [`PageablePageSizeClient::list_without_continuation()`](crate::page_size::generated::clients::PageablePageSizeClient::list_without_continuation)
+/// Options to be passed to [`PageablePageSizeClient::list_without_continuation()`](crate::page_size::generated::clients::PageablePageSizeClient::list_without_continuation())
 #[derive(Clone, Default, SafeDebug)]
 pub struct PageablePageSizeClientListWithoutContinuationOptions<'a> {
     /// Allows customization of the method call.

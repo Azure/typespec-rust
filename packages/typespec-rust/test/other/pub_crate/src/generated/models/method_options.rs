@@ -5,7 +5,7 @@
 
 use azure_core::{fmt::SafeDebug, http::pager::PagerOptions};
 
-/// Options to be passed to [`MiscTestsClient::list_widgets()`](crate::generated::clients::MiscTestsClient::list_widgets)
+/// Options to be passed to [`MiscTestsClient::list_widgets()`](crate::generated::clients::MiscTestsClient::list_widgets())
 #[derive(Clone, Default, SafeDebug)]
 pub(crate) struct MiscTestsClientListWidgetsOptions<'a> {
     pub(crate) count: Option<i32>,

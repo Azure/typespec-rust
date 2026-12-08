@@ -5,14 +5,14 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`ContentNegotiationSameBodyClient::get_avatar_as_jpeg()`](crate::same_body::generated::clients::ContentNegotiationSameBodyClient::get_avatar_as_jpeg)
+/// Options to be passed to [`ContentNegotiationSameBodyClient::get_avatar_as_jpeg()`](crate::same_body::generated::clients::ContentNegotiationSameBodyClient::get_avatar_as_jpeg())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ContentNegotiationSameBodyClientGetAvatarAsJpegOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ContentNegotiationSameBodyClient::get_avatar_as_png()`](crate::same_body::generated::clients::ContentNegotiationSameBodyClient::get_avatar_as_png)
+/// Options to be passed to [`ContentNegotiationSameBodyClient::get_avatar_as_png()`](crate::same_body::generated::clients::ContentNegotiationSameBodyClient::get_avatar_as_png())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ContentNegotiationSameBodyClientGetAvatarAsPngOptions<'a> {
     /// Allows customization of the method call.

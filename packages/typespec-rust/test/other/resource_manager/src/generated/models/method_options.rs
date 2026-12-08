@@ -8,7 +8,7 @@ use azure_core::{
     http::{poller::resource_manager::PollerOptions, ClientMethodOptions},
 };
 
-/// Options to be passed to [`ResourceManagerClient::begin_async_result()`](crate::generated::clients::ResourceManagerClient::begin_async_result)
+/// Options to be passed to [`ResourceManagerClient::begin_async_result()`](crate::generated::clients::ResourceManagerClient::begin_async_result())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourceManagerClientBeginAsyncResultOptions<'a> {
     /// Allows customization of the method call.
@@ -27,7 +27,7 @@ impl ResourceManagerClientBeginAsyncResultOptions<'_> {
     }
 }
 
-/// Options to be passed to [`ResourceManagerClient::begin_empty_result()`](crate::generated::clients::ResourceManagerClient::begin_empty_result)
+/// Options to be passed to [`ResourceManagerClient::begin_empty_result()`](crate::generated::clients::ResourceManagerClient::begin_empty_result())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourceManagerClientBeginEmptyResultOptions<'a> {
     /// Allows customization of the method call.
@@ -46,7 +46,7 @@ impl ResourceManagerClientBeginEmptyResultOptions<'_> {
     }
 }
 
-/// Options to be passed to [`ResourceManagerClient::begin_explicit_empty_result()`](crate::generated::clients::ResourceManagerClient::begin_explicit_empty_result)
+/// Options to be passed to [`ResourceManagerClient::begin_explicit_empty_result()`](crate::generated::clients::ResourceManagerClient::begin_explicit_empty_result())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourceManagerClientBeginExplicitEmptyResultOptions<'a> {
     /// Allows customization of the method call.
@@ -65,7 +65,7 @@ impl ResourceManagerClientBeginExplicitEmptyResultOptions<'_> {
     }
 }
 
-/// Options to be passed to [`ResourceManagerClient::begin_inline_result()`](crate::generated::clients::ResourceManagerClient::begin_inline_result)
+/// Options to be passed to [`ResourceManagerClient::begin_inline_result()`](crate::generated::clients::ResourceManagerClient::begin_inline_result())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourceManagerClientBeginInlineResultOptions<'a> {
     /// Allows customization of the method call.
@@ -84,7 +84,7 @@ impl ResourceManagerClientBeginInlineResultOptions<'_> {
     }
 }
 
-/// Options to be passed to [`ResourceManagerClient::begin_original_result()`](crate::generated::clients::ResourceManagerClient::begin_original_result)
+/// Options to be passed to [`ResourceManagerClient::begin_original_result()`](crate::generated::clients::ResourceManagerClient::begin_original_result())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourceManagerClientBeginOriginalResultOptions<'a> {
     /// Allows customization of the method call.
@@ -103,7 +103,7 @@ impl ResourceManagerClientBeginOriginalResultOptions<'_> {
     }
 }
 
-/// Options to be passed to [`ResourceManagerClient::begin_spread()`](crate::generated::clients::ResourceManagerClient::begin_spread)
+/// Options to be passed to [`ResourceManagerClient::begin_spread()`](crate::generated::clients::ResourceManagerClient::begin_spread())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourceManagerClientBeginSpreadOptions<'a> {
     /// Allows customization of the method call.
@@ -125,14 +125,14 @@ impl ResourceManagerClientBeginSpreadOptions<'_> {
     }
 }
 
-/// Options to be passed to [`ResourceManagerClient::get_original()`](crate::generated::clients::ResourceManagerClient::get_original)
+/// Options to be passed to [`ResourceManagerClient::get_original()`](crate::generated::clients::ResourceManagerClient::get_original())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourceManagerClientGetOriginalOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ResourceManagerHsmConnectionsClient::begin_delete()`](crate::generated::clients::ResourceManagerHsmConnectionsClient::begin_delete)
+/// Options to be passed to [`ResourceManagerHsmConnectionsClient::begin_delete()`](crate::generated::clients::ResourceManagerHsmConnectionsClient::begin_delete())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourceManagerHsmConnectionsClientBeginDeleteOptions<'a> {
     /// Allows customization of the method call.
@@ -151,7 +151,7 @@ impl ResourceManagerHsmConnectionsClientBeginDeleteOptions<'_> {
     }
 }
 
-/// Options to be passed to [`ResourceManagerManagedHsmsClient::begin_create_or_update()`](crate::generated::clients::ResourceManagerManagedHsmsClient::begin_create_or_update)
+/// Options to be passed to [`ResourceManagerManagedHsmsClient::begin_create_or_update()`](crate::generated::clients::ResourceManagerManagedHsmsClient::begin_create_or_update())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourceManagerManagedHsmsClientBeginCreateOrUpdateOptions<'a> {
     /// Allows customization of the method call.
@@ -170,7 +170,7 @@ impl ResourceManagerManagedHsmsClientBeginCreateOrUpdateOptions<'_> {
     }
 }
 
-/// Options to be passed to [`ResourceManagerManagedHsmsClient::begin_delete()`](crate::generated::clients::ResourceManagerManagedHsmsClient::begin_delete)
+/// Options to be passed to [`ResourceManagerManagedHsmsClient::begin_delete()`](crate::generated::clients::ResourceManagerManagedHsmsClient::begin_delete())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourceManagerManagedHsmsClientBeginDeleteOptions<'a> {
     /// Allows customization of the method call.
@@ -189,7 +189,7 @@ impl ResourceManagerManagedHsmsClientBeginDeleteOptions<'_> {
     }
 }
 
-/// Options to be passed to [`ResourceManagerManagedHsmsClient::begin_purge()`](crate::generated::clients::ResourceManagerManagedHsmsClient::begin_purge)
+/// Options to be passed to [`ResourceManagerManagedHsmsClient::begin_purge()`](crate::generated::clients::ResourceManagerManagedHsmsClient::begin_purge())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourceManagerManagedHsmsClientBeginPurgeOptions<'a> {
     /// Allows customization of the method call.
@@ -208,7 +208,7 @@ impl ResourceManagerManagedHsmsClientBeginPurgeOptions<'_> {
     }
 }
 
-/// Options to be passed to [`ResourceManagerManagedHsmsClient::begin_update()`](crate::generated::clients::ResourceManagerManagedHsmsClient::begin_update)
+/// Options to be passed to [`ResourceManagerManagedHsmsClient::begin_update()`](crate::generated::clients::ResourceManagerManagedHsmsClient::begin_update())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourceManagerManagedHsmsClientBeginUpdateOptions<'a> {
     /// Allows customization of the method call.
@@ -227,7 +227,7 @@ impl ResourceManagerManagedHsmsClientBeginUpdateOptions<'_> {
     }
 }
 
-/// Options to be passed to [`ResourceManagerVaultConnectionsClient::begin_delete()`](crate::generated::clients::ResourceManagerVaultConnectionsClient::begin_delete)
+/// Options to be passed to [`ResourceManagerVaultConnectionsClient::begin_delete()`](crate::generated::clients::ResourceManagerVaultConnectionsClient::begin_delete())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourceManagerVaultConnectionsClientBeginDeleteOptions<'a> {
     /// Allows customization of the method call.
@@ -246,7 +246,7 @@ impl ResourceManagerVaultConnectionsClientBeginDeleteOptions<'_> {
     }
 }
 
-/// Options to be passed to [`ResourceManagerVaultsClient::begin_create_or_update()`](crate::generated::clients::ResourceManagerVaultsClient::begin_create_or_update)
+/// Options to be passed to [`ResourceManagerVaultsClient::begin_create_or_update()`](crate::generated::clients::ResourceManagerVaultsClient::begin_create_or_update())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourceManagerVaultsClientBeginCreateOrUpdateOptions<'a> {
     /// Allows customization of the method call.
@@ -265,7 +265,7 @@ impl ResourceManagerVaultsClientBeginCreateOrUpdateOptions<'_> {
     }
 }
 
-/// Options to be passed to [`ResourceManagerVaultsClient::begin_get_lro()`](crate::generated::clients::ResourceManagerVaultsClient::begin_get_lro)
+/// Options to be passed to [`ResourceManagerVaultsClient::begin_get_lro()`](crate::generated::clients::ResourceManagerVaultsClient::begin_get_lro())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourceManagerVaultsClientBeginGetLroOptions<'a> {
     /// Allows customization of the method call.
@@ -284,7 +284,7 @@ impl ResourceManagerVaultsClientBeginGetLroOptions<'_> {
     }
 }
 
-/// Options to be passed to [`ResourceManagerVaultsClient::begin_purge()`](crate::generated::clients::ResourceManagerVaultsClient::begin_purge)
+/// Options to be passed to [`ResourceManagerVaultsClient::begin_purge()`](crate::generated::clients::ResourceManagerVaultsClient::begin_purge())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ResourceManagerVaultsClientBeginPurgeOptions<'a> {
     /// Allows customization of the method call.

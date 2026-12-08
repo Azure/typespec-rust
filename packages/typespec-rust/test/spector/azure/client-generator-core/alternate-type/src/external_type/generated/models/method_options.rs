@@ -5,28 +5,28 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`AlternateTypeExternalTypeClient::get_model()`](crate::external_type::generated::clients::AlternateTypeExternalTypeClient::get_model)
+/// Options to be passed to [`AlternateTypeExternalTypeClient::get_model()`](crate::external_type::generated::clients::AlternateTypeExternalTypeClient::get_model())
 #[derive(Clone, Default, SafeDebug)]
 pub struct AlternateTypeExternalTypeClientGetModelOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`AlternateTypeExternalTypeClient::get_property()`](crate::external_type::generated::clients::AlternateTypeExternalTypeClient::get_property)
+/// Options to be passed to [`AlternateTypeExternalTypeClient::get_property()`](crate::external_type::generated::clients::AlternateTypeExternalTypeClient::get_property())
 #[derive(Clone, Default, SafeDebug)]
 pub struct AlternateTypeExternalTypeClientGetPropertyOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`AlternateTypeExternalTypeClient::put_model()`](crate::external_type::generated::clients::AlternateTypeExternalTypeClient::put_model)
+/// Options to be passed to [`AlternateTypeExternalTypeClient::put_model()`](crate::external_type::generated::clients::AlternateTypeExternalTypeClient::put_model())
 #[derive(Clone, Default, SafeDebug)]
 pub struct AlternateTypeExternalTypeClientPutModelOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`AlternateTypeExternalTypeClient::put_property()`](crate::external_type::generated::clients::AlternateTypeExternalTypeClient::put_property)
+/// Options to be passed to [`AlternateTypeExternalTypeClient::put_property()`](crate::external_type::generated::clients::AlternateTypeExternalTypeClient::put_property())
 #[derive(Clone, Default, SafeDebug)]
 pub struct AlternateTypeExternalTypeClientPutPropertyOptions<'a> {
     /// Allows customization of the method call.

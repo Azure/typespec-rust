@@ -33,7 +33,7 @@ const LOCATION: HeaderName = HeaderName::from_static("location");
 const OPERATION_LOCATION: HeaderName = HeaderName::from_static("operation-location");
 const RETRY_AFTER: HeaderName = HeaderName::from_static("retry-after");
 
-/// Provides access to typed response headers for [`ResourceManagerClient::begin_async_result()`](crate::generated::clients::ResourceManagerClient::begin_async_result)
+/// Provides access to typed response headers for [`ResourceManagerClient::begin_async_result()`](crate::generated::clients::ResourceManagerClient::begin_async_result())
 ///
 /// # Examples
 ///
@@ -71,7 +71,7 @@ impl ResourceManagerClientBeginAsyncResultOperationStatusHeaders
     }
 }
 
-/// Provides access to typed response headers for [`ResourceManagerClient::begin_empty_result()`](crate::generated::clients::ResourceManagerClient::begin_empty_result)
+/// Provides access to typed response headers for [`ResourceManagerClient::begin_empty_result()`](crate::generated::clients::ResourceManagerClient::begin_empty_result())
 ///
 /// # Examples
 ///
@@ -99,7 +99,7 @@ impl ResourceManagerClientBeginEmptyResultOperationStatusHeaders
     }
 }
 
-/// Provides access to typed response headers for [`ResourceManagerClient::begin_explicit_empty_result()`](crate::generated::clients::ResourceManagerClient::begin_explicit_empty_result)
+/// Provides access to typed response headers for [`ResourceManagerClient::begin_explicit_empty_result()`](crate::generated::clients::ResourceManagerClient::begin_explicit_empty_result())
 ///
 /// # Examples
 ///
@@ -129,7 +129,7 @@ impl ResourceManagerClientBeginExplicitEmptyResultOperationStatusHeaders
     }
 }
 
-/// Provides access to typed response headers for [`ResourceManagerClient::begin_inline_result()`](crate::generated::clients::ResourceManagerClient::begin_inline_result)
+/// Provides access to typed response headers for [`ResourceManagerClient::begin_inline_result()`](crate::generated::clients::ResourceManagerClient::begin_inline_result())
 ///
 /// # Examples
 ///
@@ -158,7 +158,7 @@ impl ResourceManagerClientBeginInlineResultOperationStatusHeaders
     }
 }
 
-/// Provides access to typed response headers for [`ResourceManagerClient::begin_original_result()`](crate::generated::clients::ResourceManagerClient::begin_original_result)
+/// Provides access to typed response headers for [`ResourceManagerClient::begin_original_result()`](crate::generated::clients::ResourceManagerClient::begin_original_result())
 ///
 /// # Examples
 ///
@@ -187,7 +187,7 @@ impl ResourceManagerClientBeginOriginalResultOperationStatusHeaders
     }
 }
 
-/// Provides access to typed response headers for [`ResourceManagerClient::begin_spread()`](crate::generated::clients::ResourceManagerClient::begin_spread)
+/// Provides access to typed response headers for [`ResourceManagerClient::begin_spread()`](crate::generated::clients::ResourceManagerClient::begin_spread())
 ///
 /// # Examples
 ///
@@ -215,7 +215,7 @@ impl ResourceManagerClientBeginSpreadOperationStatusHeaders
     }
 }
 
-/// Provides access to typed response headers for [`ResourceManagerHsmConnectionsClient::begin_delete()`](crate::generated::clients::ResourceManagerHsmConnectionsClient::begin_delete)
+/// Provides access to typed response headers for [`ResourceManagerHsmConnectionsClient::begin_delete()`](crate::generated::clients::ResourceManagerHsmConnectionsClient::begin_delete())
 ///
 /// # Examples
 ///
@@ -255,7 +255,7 @@ impl ResourceManagerHsmConnectionsClientBeginDeleteOperationStatusHeaders
     }
 }
 
-/// Provides access to typed response headers for [`ResourceManagerManagedHsmsClient::begin_create_or_update()`](crate::generated::clients::ResourceManagerManagedHsmsClient::begin_create_or_update)
+/// Provides access to typed response headers for [`ResourceManagerManagedHsmsClient::begin_create_or_update()`](crate::generated::clients::ResourceManagerManagedHsmsClient::begin_create_or_update())
 ///
 /// # Examples
 ///
@@ -295,7 +295,7 @@ impl ResourceManagerManagedHsmsClientBeginCreateOrUpdateOperationStatusHeaders
     }
 }
 
-/// Provides access to typed response headers for [`ResourceManagerManagedHsmsClient::begin_delete()`](crate::generated::clients::ResourceManagerManagedHsmsClient::begin_delete)
+/// Provides access to typed response headers for [`ResourceManagerManagedHsmsClient::begin_delete()`](crate::generated::clients::ResourceManagerManagedHsmsClient::begin_delete())
 ///
 /// # Examples
 ///
@@ -335,7 +335,7 @@ impl ResourceManagerManagedHsmsClientBeginDeleteOperationStatusHeaders
     }
 }
 
-/// Provides access to typed response headers for [`ResourceManagerManagedHsmsClient::begin_purge()`](crate::generated::clients::ResourceManagerManagedHsmsClient::begin_purge)
+/// Provides access to typed response headers for [`ResourceManagerManagedHsmsClient::begin_purge()`](crate::generated::clients::ResourceManagerManagedHsmsClient::begin_purge())
 ///
 /// # Examples
 ///
@@ -375,7 +375,7 @@ impl ResourceManagerManagedHsmsClientBeginPurgeOperationStatusHeaders
     }
 }
 
-/// Provides access to typed response headers for [`ResourceManagerManagedHsmsClient::begin_update()`](crate::generated::clients::ResourceManagerManagedHsmsClient::begin_update)
+/// Provides access to typed response headers for [`ResourceManagerManagedHsmsClient::begin_update()`](crate::generated::clients::ResourceManagerManagedHsmsClient::begin_update())
 ///
 /// # Examples
 ///
@@ -415,7 +415,7 @@ impl ResourceManagerManagedHsmsClientBeginUpdateOperationStatusHeaders
     }
 }
 
-/// Provides access to typed response headers for [`ResourceManagerVaultConnectionsClient::begin_delete()`](crate::generated::clients::ResourceManagerVaultConnectionsClient::begin_delete)
+/// Provides access to typed response headers for [`ResourceManagerVaultConnectionsClient::begin_delete()`](crate::generated::clients::ResourceManagerVaultConnectionsClient::begin_delete())
 ///
 /// # Examples
 ///
@@ -455,7 +455,7 @@ impl ResourceManagerVaultConnectionsClientBeginDeleteOperationStatusHeaders
     }
 }
 
-/// Provides access to typed response headers for [`ResourceManagerVaultsClient::begin_create_or_update()`](crate::generated::clients::ResourceManagerVaultsClient::begin_create_or_update)
+/// Provides access to typed response headers for [`ResourceManagerVaultsClient::begin_create_or_update()`](crate::generated::clients::ResourceManagerVaultsClient::begin_create_or_update())
 ///
 /// # Examples
 ///
@@ -495,7 +495,7 @@ impl ResourceManagerVaultsClientBeginCreateOrUpdateOperationStatusHeaders
     }
 }
 
-/// Provides access to typed response headers for [`ResourceManagerVaultsClient::begin_get_lro()`](crate::generated::clients::ResourceManagerVaultsClient::begin_get_lro)
+/// Provides access to typed response headers for [`ResourceManagerVaultsClient::begin_get_lro()`](crate::generated::clients::ResourceManagerVaultsClient::begin_get_lro())
 ///
 /// # Examples
 ///
@@ -524,7 +524,7 @@ impl ResourceManagerVaultsClientBeginGetLroOperationStatusHeaders
     }
 }
 
-/// Provides access to typed response headers for [`ResourceManagerVaultsClient::begin_purge()`](crate::generated::clients::ResourceManagerVaultsClient::begin_purge)
+/// Provides access to typed response headers for [`ResourceManagerVaultsClient::begin_purge()`](crate::generated::clients::ResourceManagerVaultsClient::begin_purge())
 ///
 /// # Examples
 ///

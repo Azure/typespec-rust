@@ -5,7 +5,7 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`HeaderClient::header_api_version()`](crate::generated::clients::HeaderClient::header_api_version)
+/// Options to be passed to [`HeaderClient::header_api_version()`](crate::generated::clients::HeaderClient::header_api_version())
 #[derive(Clone, Default, SafeDebug)]
 pub struct HeaderClientHeaderApiVersionOptions<'a> {
     /// Allows customization of the method call.

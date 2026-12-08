@@ -5,21 +5,21 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`MoveToExistingSubAdminOperationsClient::delete_user()`](crate::generated::clients::MoveToExistingSubAdminOperationsClient::delete_user)
+/// Options to be passed to [`MoveToExistingSubAdminOperationsClient::delete_user()`](crate::generated::clients::MoveToExistingSubAdminOperationsClient::delete_user())
 #[derive(Clone, Default, SafeDebug)]
 pub struct MoveToExistingSubAdminOperationsClientDeleteUserOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`MoveToExistingSubAdminOperationsClient::get_admin_info()`](crate::generated::clients::MoveToExistingSubAdminOperationsClient::get_admin_info)
+/// Options to be passed to [`MoveToExistingSubAdminOperationsClient::get_admin_info()`](crate::generated::clients::MoveToExistingSubAdminOperationsClient::get_admin_info())
 #[derive(Clone, Default, SafeDebug)]
 pub struct MoveToExistingSubAdminOperationsClientGetAdminInfoOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`MoveToExistingSubUserOperationsClient::get_user()`](crate::generated::clients::MoveToExistingSubUserOperationsClient::get_user)
+/// Options to be passed to [`MoveToExistingSubUserOperationsClient::get_user()`](crate::generated::clients::MoveToExistingSubUserOperationsClient::get_user())
 #[derive(Clone, Default, SafeDebug)]
 pub struct MoveToExistingSubUserOperationsClientGetUserOptions<'a> {
     /// Allows customization of the method call.

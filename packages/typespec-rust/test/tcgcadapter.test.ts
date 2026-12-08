@@ -49,13 +49,13 @@ describe('fixed non-body inputs', () => {
     expect(client).toContain('Options used when creating a [`MiscTestsClient`]');
     expect(client).toContain('Returns the [`Url`] associated with this client.');
     expect(content('models/method_options.rs')).toContain(
-      '[`MiscTestsClient::avoid_dupe_headers_one()`](crate::generated::clients::MiscTestsClient::avoid_dupe_headers_one)',
+      '[`MiscTestsClient::avoid_dupe_headers_one()`](crate::generated::clients::MiscTestsClient::avoid_dupe_headers_one())',
     );
     expect(content('models/models.rs')).toContain(
-      'Contains results for [`MiscTestsClient::avoid_dupe_headers_one()`](crate::generated::clients::MiscTestsClient::avoid_dupe_headers_one)',
+      'Contains results for [`MiscTestsClient::avoid_dupe_headers_one()`](crate::generated::clients::MiscTestsClient::avoid_dupe_headers_one())',
     );
     expect(content('models/header_traits.rs')).toContain(
-      'for [`MiscTestsClient::avoid_dupe_headers_one()`](crate::generated::clients::MiscTestsClient::avoid_dupe_headers_one)',
+      'for [`MiscTestsClient::avoid_dupe_headers_one()`](crate::generated::clients::MiscTestsClient::avoid_dupe_headers_one())',
     );
     expect(content('models/enums.rs')).toContain('Any other value not defined in [`Colors`].');
     expect(client).toContain('[`location()`](crate::generated::models::MiscTestsClientAvoidDupeHeadersOneResultHeaders::location)');
@@ -111,7 +111,7 @@ describe('fixed non-body inputs', () => {
     expect(client).toContain(`[\`${traitName}\`]: ${modulePath}::models::${traitName}`);
     const models = nestedFiles.filter(file => file.name.startsWith('response_header/generated/models/')).map(file => file.content).join('\n');
     expect(models).toContain(
-      `[\`DatetimeResponseHeaderClient::default()\`](${modulePath}::clients::DatetimeResponseHeaderClient::default)`,
+      `[\`DatetimeResponseHeaderClient::default()\`](${modulePath}::clients::DatetimeResponseHeaderClient::default())`,
     );
     expect(models).not.toContain('](crate::generated::clients::');
   }, 30000);

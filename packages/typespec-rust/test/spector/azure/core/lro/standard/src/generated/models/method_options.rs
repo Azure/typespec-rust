@@ -5,7 +5,7 @@
 
 use azure_core::{fmt::SafeDebug, http::poller::PollerOptions};
 
-/// Options to be passed to [`StandardClient::begin_create_or_replace()`](crate::generated::clients::StandardClient::begin_create_or_replace)
+/// Options to be passed to [`StandardClient::begin_create_or_replace()`](crate::generated::clients::StandardClient::begin_create_or_replace())
 #[derive(Clone, Default, SafeDebug)]
 pub struct StandardClientBeginCreateOrReplaceOptions<'a> {
     /// Allows customization of the method call.
@@ -24,7 +24,7 @@ impl StandardClientBeginCreateOrReplaceOptions<'_> {
     }
 }
 
-/// Options to be passed to [`StandardClient::begin_delete()`](crate::generated::clients::StandardClient::begin_delete)
+/// Options to be passed to [`StandardClient::begin_delete()`](crate::generated::clients::StandardClient::begin_delete())
 #[derive(Clone, Default, SafeDebug)]
 pub struct StandardClientBeginDeleteOptions<'a> {
     /// Allows customization of the method call.
@@ -43,7 +43,7 @@ impl StandardClientBeginDeleteOptions<'_> {
     }
 }
 
-/// Options to be passed to [`StandardClient::begin_export()`](crate::generated::clients::StandardClient::begin_export)
+/// Options to be passed to [`StandardClient::begin_export()`](crate::generated::clients::StandardClient::begin_export())
 #[derive(Clone, Default, SafeDebug)]
 pub struct StandardClientBeginExportOptions<'a> {
     /// Allows customization of the method call.

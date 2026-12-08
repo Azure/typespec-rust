@@ -5,14 +5,14 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`UnionClient::valid_no_auth()`](crate::generated::clients::UnionClient::valid_no_auth)
+/// Options to be passed to [`UnionClient::valid_no_auth()`](crate::generated::clients::UnionClient::valid_no_auth())
 #[derive(Clone, Default, SafeDebug)]
 pub struct UnionClientValidNoAuthOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`UnionClient::valid_token()`](crate::generated::clients::UnionClient::valid_token)
+/// Options to be passed to [`UnionClient::valid_token()`](crate::generated::clients::UnionClient::valid_token())
 #[derive(Clone, Default, SafeDebug)]
 pub struct UnionClientValidTokenOptions<'a> {
     /// Allows customization of the method call.

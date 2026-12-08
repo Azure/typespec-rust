@@ -12,21 +12,21 @@ use azure_core::{
     },
 };
 
-/// Options to be passed to [`OperationTemplatesCheckNameAvailabilityClient::check_global()`](crate::generated::clients::OperationTemplatesCheckNameAvailabilityClient::check_global)
+/// Options to be passed to [`OperationTemplatesCheckNameAvailabilityClient::check_global()`](crate::generated::clients::OperationTemplatesCheckNameAvailabilityClient::check_global())
 #[derive(Clone, Default, SafeDebug)]
 pub struct OperationTemplatesCheckNameAvailabilityClientCheckGlobalOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`OperationTemplatesCheckNameAvailabilityClient::check_local()`](crate::generated::clients::OperationTemplatesCheckNameAvailabilityClient::check_local)
+/// Options to be passed to [`OperationTemplatesCheckNameAvailabilityClient::check_local()`](crate::generated::clients::OperationTemplatesCheckNameAvailabilityClient::check_local())
 #[derive(Clone, Default, SafeDebug)]
 pub struct OperationTemplatesCheckNameAvailabilityClientCheckLocalOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`OperationTemplatesLegacyClient::create_or_replace_optional_body()`](crate::generated::clients::OperationTemplatesLegacyClient::create_or_replace_optional_body)
+/// Options to be passed to [`OperationTemplatesLegacyClient::create_or_replace_optional_body()`](crate::generated::clients::OperationTemplatesLegacyClient::create_or_replace_optional_body())
 #[derive(Clone, Default, SafeDebug)]
 pub struct OperationTemplatesLegacyClientCreateOrReplaceOptionalBodyOptions<'a> {
     /// Allows customization of the method call.
@@ -36,14 +36,14 @@ pub struct OperationTemplatesLegacyClientCreateOrReplaceOptionalBodyOptions<'a> 
     pub resource: Option<RequestContent<Configuration>>,
 }
 
-/// Options to be passed to [`OperationTemplatesLegacyClient::routed_get()`](crate::generated::clients::OperationTemplatesLegacyClient::routed_get)
+/// Options to be passed to [`OperationTemplatesLegacyClient::routed_get()`](crate::generated::clients::OperationTemplatesLegacyClient::routed_get())
 #[derive(Clone, Default, SafeDebug)]
 pub struct OperationTemplatesLegacyClientRoutedGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`OperationTemplatesLroClient::begin_create_or_replace()`](crate::generated::clients::OperationTemplatesLroClient::begin_create_or_replace)
+/// Options to be passed to [`OperationTemplatesLroClient::begin_create_or_replace()`](crate::generated::clients::OperationTemplatesLroClient::begin_create_or_replace())
 #[derive(Clone, Default, SafeDebug)]
 pub struct OperationTemplatesLroClientBeginCreateOrReplaceOptions<'a> {
     /// Allows customization of the method call.
@@ -62,7 +62,7 @@ impl OperationTemplatesLroClientBeginCreateOrReplaceOptions<'_> {
     }
 }
 
-/// Options to be passed to [`OperationTemplatesLroClient::begin_delete()`](crate::generated::clients::OperationTemplatesLroClient::begin_delete)
+/// Options to be passed to [`OperationTemplatesLroClient::begin_delete()`](crate::generated::clients::OperationTemplatesLroClient::begin_delete())
 #[derive(Clone, Default, SafeDebug)]
 pub struct OperationTemplatesLroClientBeginDeleteOptions<'a> {
     /// Allows customization of the method call.
@@ -81,7 +81,7 @@ impl OperationTemplatesLroClientBeginDeleteOptions<'_> {
     }
 }
 
-/// Options to be passed to [`OperationTemplatesLroClient::begin_export_array()`](crate::generated::clients::OperationTemplatesLroClient::begin_export_array)
+/// Options to be passed to [`OperationTemplatesLroClient::begin_export_array()`](crate::generated::clients::OperationTemplatesLroClient::begin_export_array())
 #[derive(Clone, Default, SafeDebug)]
 pub struct OperationTemplatesLroClientBeginExportArrayOptions<'a> {
     /// Allows customization of the method call.
@@ -100,7 +100,7 @@ impl OperationTemplatesLroClientBeginExportArrayOptions<'_> {
     }
 }
 
-/// Options to be passed to [`OperationTemplatesLroClient::begin_export()`](crate::generated::clients::OperationTemplatesLroClient::begin_export)
+/// Options to be passed to [`OperationTemplatesLroClient::begin_export()`](crate::generated::clients::OperationTemplatesLroClient::begin_export())
 #[derive(Clone, Default, SafeDebug)]
 pub struct OperationTemplatesLroClientBeginExportOptions<'a> {
     /// Allows customization of the method call.
@@ -119,7 +119,7 @@ impl OperationTemplatesLroClientBeginExportOptions<'_> {
     }
 }
 
-/// Options to be passed to [`OperationTemplatesLroClient::begin_get_lro()`](crate::generated::clients::OperationTemplatesLroClient::begin_get_lro)
+/// Options to be passed to [`OperationTemplatesLroClient::begin_get_lro()`](crate::generated::clients::OperationTemplatesLroClient::begin_get_lro())
 #[derive(Clone, Default, SafeDebug)]
 pub struct OperationTemplatesLroClientBeginGetLroOptions<'a> {
     /// Allows customization of the method call.
@@ -138,7 +138,7 @@ impl OperationTemplatesLroClientBeginGetLroOptions<'_> {
     }
 }
 
-/// Options to be passed to [`OperationTemplatesOperationsClient::list()`](crate::generated::clients::OperationTemplatesOperationsClient::list)
+/// Options to be passed to [`OperationTemplatesOperationsClient::list()`](crate::generated::clients::OperationTemplatesOperationsClient::list())
 #[derive(Clone, Default, SafeDebug)]
 pub struct OperationTemplatesOperationsClientListOptions<'a> {
     /// Allows customization of the method call.
@@ -157,14 +157,14 @@ impl OperationTemplatesOperationsClientListOptions<'_> {
     }
 }
 
-/// Options to be passed to [`OperationTemplatesOptionalBodyClient::get()`](crate::generated::clients::OperationTemplatesOptionalBodyClient::get)
+/// Options to be passed to [`OperationTemplatesOptionalBodyClient::get()`](crate::generated::clients::OperationTemplatesOptionalBodyClient::get())
 #[derive(Clone, Default, SafeDebug)]
 pub struct OperationTemplatesOptionalBodyClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`OperationTemplatesOptionalBodyClient::patch()`](crate::generated::clients::OperationTemplatesOptionalBodyClient::patch)
+/// Options to be passed to [`OperationTemplatesOptionalBodyClient::patch()`](crate::generated::clients::OperationTemplatesOptionalBodyClient::patch())
 #[derive(Clone, Default, SafeDebug)]
 pub struct OperationTemplatesOptionalBodyClientPatchOptions<'a> {
     /// Allows customization of the method call.
@@ -174,7 +174,7 @@ pub struct OperationTemplatesOptionalBodyClientPatchOptions<'a> {
     pub properties: Option<RequestContent<Widget>>,
 }
 
-/// Options to be passed to [`OperationTemplatesOptionalBodyClient::post()`](crate::generated::clients::OperationTemplatesOptionalBodyClient::post)
+/// Options to be passed to [`OperationTemplatesOptionalBodyClient::post()`](crate::generated::clients::OperationTemplatesOptionalBodyClient::post())
 #[derive(Clone, Default, SafeDebug)]
 pub struct OperationTemplatesOptionalBodyClientPostOptions<'a> {
     /// The content of the action request
@@ -184,7 +184,7 @@ pub struct OperationTemplatesOptionalBodyClientPostOptions<'a> {
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`OperationTemplatesOptionalBodyClient::provider_post()`](crate::generated::clients::OperationTemplatesOptionalBodyClient::provider_post)
+/// Options to be passed to [`OperationTemplatesOptionalBodyClient::provider_post()`](crate::generated::clients::OperationTemplatesOptionalBodyClient::provider_post())
 #[derive(Clone, Default, SafeDebug)]
 pub struct OperationTemplatesOptionalBodyClientProviderPostOptions<'a> {
     /// The request body
@@ -194,14 +194,14 @@ pub struct OperationTemplatesOptionalBodyClientProviderPostOptions<'a> {
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`OperationTemplatesPagingClient::get()`](crate::generated::clients::OperationTemplatesPagingClient::get)
+/// Options to be passed to [`OperationTemplatesPagingClient::get()`](crate::generated::clients::OperationTemplatesPagingClient::get())
 #[derive(Clone, Default, SafeDebug)]
 pub struct OperationTemplatesPagingClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`OperationTemplatesPagingClient::list_mark_as_pageable()`](crate::generated::clients::OperationTemplatesPagingClient::list_mark_as_pageable)
+/// Options to be passed to [`OperationTemplatesPagingClient::list_mark_as_pageable()`](crate::generated::clients::OperationTemplatesPagingClient::list_mark_as_pageable())
 #[derive(Clone, Default, SafeDebug)]
 pub struct OperationTemplatesPagingClientListMarkAsPageableOptions<'a> {
     /// Allows customization of the method call.
@@ -220,7 +220,7 @@ impl OperationTemplatesPagingClientListMarkAsPageableOptions<'_> {
     }
 }
 
-/// Options to be passed to [`OperationTemplatesPagingClient::list_post_action_paging()`](crate::generated::clients::OperationTemplatesPagingClient::list_post_action_paging)
+/// Options to be passed to [`OperationTemplatesPagingClient::list_post_action_paging()`](crate::generated::clients::OperationTemplatesPagingClient::list_post_action_paging())
 #[derive(Clone, Default, SafeDebug)]
 pub struct OperationTemplatesPagingClientListPostActionPagingOptions<'a> {
     /// The content of the action request

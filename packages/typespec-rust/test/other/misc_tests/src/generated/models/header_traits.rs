@@ -14,7 +14,7 @@ use azure_core::{
 
 const LOCATION: HeaderName = HeaderName::from_static("location");
 
-/// Provides access to typed response headers for [`MiscTestsClient::avoid_dupe_headers_one()`](crate::generated::clients::MiscTestsClient::avoid_dupe_headers_one)
+/// Provides access to typed response headers for [`MiscTestsClient::avoid_dupe_headers_one()`](crate::generated::clients::MiscTestsClient::avoid_dupe_headers_one())
 ///
 /// # Examples
 ///
@@ -42,7 +42,7 @@ impl MiscTestsClientAvoidDupeHeadersOneResultHeaders
     }
 }
 
-/// Provides access to typed response headers for [`MiscTestsClient::avoid_dupe_headers_two()`](crate::generated::clients::MiscTestsClient::avoid_dupe_headers_two)
+/// Provides access to typed response headers for [`MiscTestsClient::avoid_dupe_headers_two()`](crate::generated::clients::MiscTestsClient::avoid_dupe_headers_two())
 ///
 /// # Examples
 ///

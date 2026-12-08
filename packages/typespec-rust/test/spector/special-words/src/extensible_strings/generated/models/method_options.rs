@@ -5,7 +5,7 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`SpecialWordsExtensibleStringsClient::put_extensible_string_value()`](crate::extensible_strings::generated::clients::SpecialWordsExtensibleStringsClient::put_extensible_string_value)
+/// Options to be passed to [`SpecialWordsExtensibleStringsClient::put_extensible_string_value()`](crate::extensible_strings::generated::clients::SpecialWordsExtensibleStringsClient::put_extensible_string_value())
 #[derive(Clone, Default, SafeDebug)]
 pub struct SpecialWordsExtensibleStringsClientPutExtensibleStringValueOptions<'a> {
     /// Allows customization of the method call.

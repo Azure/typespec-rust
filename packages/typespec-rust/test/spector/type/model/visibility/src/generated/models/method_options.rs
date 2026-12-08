@@ -5,49 +5,49 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`VisibilityClient::delete_model()`](crate::generated::clients::VisibilityClient::delete_model)
+/// Options to be passed to [`VisibilityClient::delete_model()`](crate::generated::clients::VisibilityClient::delete_model())
 #[derive(Clone, Default, SafeDebug)]
 pub struct VisibilityClientDeleteModelOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`VisibilityClient::get_model()`](crate::generated::clients::VisibilityClient::get_model)
+/// Options to be passed to [`VisibilityClient::get_model()`](crate::generated::clients::VisibilityClient::get_model())
 #[derive(Clone, Default, SafeDebug)]
 pub struct VisibilityClientGetModelOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`VisibilityClient::head_model()`](crate::generated::clients::VisibilityClient::head_model)
+/// Options to be passed to [`VisibilityClient::head_model()`](crate::generated::clients::VisibilityClient::head_model())
 #[derive(Clone, Default, SafeDebug)]
 pub struct VisibilityClientHeadModelOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`VisibilityClient::patch_model()`](crate::generated::clients::VisibilityClient::patch_model)
+/// Options to be passed to [`VisibilityClient::patch_model()`](crate::generated::clients::VisibilityClient::patch_model())
 #[derive(Clone, Default, SafeDebug)]
 pub struct VisibilityClientPatchModelOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`VisibilityClient::post_model()`](crate::generated::clients::VisibilityClient::post_model)
+/// Options to be passed to [`VisibilityClient::post_model()`](crate::generated::clients::VisibilityClient::post_model())
 #[derive(Clone, Default, SafeDebug)]
 pub struct VisibilityClientPostModelOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`VisibilityClient::put_model()`](crate::generated::clients::VisibilityClient::put_model)
+/// Options to be passed to [`VisibilityClient::put_model()`](crate::generated::clients::VisibilityClient::put_model())
 #[derive(Clone, Default, SafeDebug)]
 pub struct VisibilityClientPutModelOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`VisibilityClient::put_read_only_model()`](crate::generated::clients::VisibilityClient::put_read_only_model)
+/// Options to be passed to [`VisibilityClient::put_read_only_model()`](crate::generated::clients::VisibilityClient::put_read_only_model())
 #[derive(Clone, Default, SafeDebug)]
 pub struct VisibilityClientPutReadOnlyModelOptions<'a> {
     /// Allows customization of the method call.

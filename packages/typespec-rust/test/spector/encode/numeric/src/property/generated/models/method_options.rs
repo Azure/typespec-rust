@@ -5,21 +5,21 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`NumericPropertyClient::safeint_as_string()`](crate::property::generated::clients::NumericPropertyClient::safeint_as_string)
+/// Options to be passed to [`NumericPropertyClient::safeint_as_string()`](crate::property::generated::clients::NumericPropertyClient::safeint_as_string())
 #[derive(Clone, Default, SafeDebug)]
 pub struct NumericPropertyClientSafeintAsStringOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`NumericPropertyClient::uint32_as_string_optional()`](crate::property::generated::clients::NumericPropertyClient::uint32_as_string_optional)
+/// Options to be passed to [`NumericPropertyClient::uint32_as_string_optional()`](crate::property::generated::clients::NumericPropertyClient::uint32_as_string_optional())
 #[derive(Clone, Default, SafeDebug)]
 pub struct NumericPropertyClientUint32AsStringOptionalOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`NumericPropertyClient::uint8_as_string()`](crate::property::generated::clients::NumericPropertyClient::uint8_as_string)
+/// Options to be passed to [`NumericPropertyClient::uint8_as_string()`](crate::property::generated::clients::NumericPropertyClient::uint8_as_string())
 #[derive(Clone, Default, SafeDebug)]
 pub struct NumericPropertyClientUint8AsStringOptions<'a> {
     /// Allows customization of the method call.

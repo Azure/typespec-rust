@@ -17,7 +17,7 @@ use azure_core::{
 
 const OPERATION_LOCATION: HeaderName = HeaderName::from_static("operation-location");
 
-/// Provides access to typed response headers for [`StandardClient::begin_create_or_replace()`](crate::generated::clients::StandardClient::begin_create_or_replace)
+/// Provides access to typed response headers for [`StandardClient::begin_create_or_replace()`](crate::generated::clients::StandardClient::begin_create_or_replace())
 ///
 /// # Examples
 ///
@@ -46,7 +46,7 @@ impl StandardClientBeginCreateOrReplaceOperationStatusHeaders
     }
 }
 
-/// Provides access to typed response headers for [`StandardClient::begin_delete()`](crate::generated::clients::StandardClient::begin_delete)
+/// Provides access to typed response headers for [`StandardClient::begin_delete()`](crate::generated::clients::StandardClient::begin_delete())
 ///
 /// # Examples
 ///
@@ -75,7 +75,7 @@ impl StandardClientBeginDeleteOperationStatusHeaders
     }
 }
 
-/// Provides access to typed response headers for [`StandardClient::begin_export()`](crate::generated::clients::StandardClient::begin_export)
+/// Provides access to typed response headers for [`StandardClient::begin_export()`](crate::generated::clients::StandardClient::begin_export())
 ///
 /// # Examples
 ///

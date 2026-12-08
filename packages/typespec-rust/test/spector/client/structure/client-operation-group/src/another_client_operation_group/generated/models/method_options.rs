@@ -5,14 +5,14 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`SecondClient::five()`](crate::another_client_operation_group::generated::clients::SecondClient::five)
+/// Options to be passed to [`SecondClient::five()`](crate::another_client_operation_group::generated::clients::SecondClient::five())
 #[derive(Clone, Default, SafeDebug)]
 pub struct SecondClientFiveOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`SecondGroup5Client::six()`](crate::another_client_operation_group::generated::clients::SecondGroup5Client::six)
+/// Options to be passed to [`SecondGroup5Client::six()`](crate::another_client_operation_group::generated::clients::SecondGroup5Client::six())
 #[derive(Clone, Default, SafeDebug)]
 pub struct SecondGroup5ClientSixOptions<'a> {
     /// Allows customization of the method call.

@@ -13,6 +13,7 @@ import {RustEmitterOptions} from '../lib.js';
 import * as utils from '../utils/utils.js';
 import * as tcgc from '@azure-tools/typespec-client-generator-core';
 import * as rust from '../codemodel/index.js';
+import { wrapInBackTicks } from '../codegen/helpers.js';
 import {FinalStateValue} from "@azure-tools/typespec-azure-core";
 
 /** ErrorCode defines the types of adapter errors */
@@ -1476,10 +1477,11 @@ export class Adapter {
    * @returns the doc link or id
    */
   private asDocLink(id: string, link?: string): string {
+    const text = wrapInBackTicks(id);
     if (this.options['temp-omit-doc-links'] === true) {
-      return `\`${id}\``;
+      return text;
     }
-    return link && link !== id ? `[\`${id}\`](${link})` : `[\`${id}\`]`;
+    return link && link !== id ? `[${text}](${link})` : `[${text}]`;
   }
 
   /**
@@ -1965,7 +1967,7 @@ export class Adapter {
     const optionsLifetime = new rust.Lifetime('a');
     const methodOptionsStruct = new rust.Struct(`${rustClient.name}${utils.pascalCase(srcMethodName, false)}Options`, pub);
     methodOptionsStruct.lifetime = optionsLifetime;
-    methodOptionsStruct.docs.summary = `Options to be passed to ${this.asDocLink(`${rustClient.name}::${methodName}()`, `${utils.buildImportPath(rustClient.module, rustClient.module)}::clients::${rustClient.name}::${methodName}`)}`;
+    methodOptionsStruct.docs.summary = `Options to be passed to ${this.asDocLink(`${rustClient.name}::${methodName}()`, `${utils.buildImportPath(rustClient.module, rustClient.module)}::clients::${rustClient.name}::${methodName}()`)}`;
 
     let clientMethodOptions: rust.ClientMethodOptions | rust.PagerOptions | rust.PollerOptions;
     switch (method.kind) {
@@ -2461,7 +2463,7 @@ export class Adapter {
       // for methods that don't return a modeled type but return headers,
       // we need to return a marker type
       const markerType = new rust.MarkerType(`${rustClient.name}${utils.pascalCase(method.name, false)}Result`, rustMethod.visibility);
-      markerType.docs.summary = `Contains results for ${this.asDocLink(`${rustClient.name}::${methodName}()`, `${utils.buildImportPath(rustClient.module, rustClient.module)}::clients::${rustClient.name}::${methodName}`)}`;
+      markerType.docs.summary = `Contains results for ${this.asDocLink(`${rustClient.name}::${methodName}()`, `${utils.buildImportPath(rustClient.module, rustClient.module)}::clients::${rustClient.name}::${methodName}()`)}`;
       rustClient.module.models.push(markerType);
       let resultType: rust.ResultTypes;
       if (responseFormat === 'BinaryFormat') {
@@ -2656,7 +2658,7 @@ export class Adapter {
     const traitName = `${recursiveTypeName(implFor.kind === 'asyncResponse' ? implFor.type : implFor.content)}Headers`;
 
     // NOTE: the complete doc text will be emitted at codegen time
-    const docs = this.asDocLink(`${client.name}::${method.name}()`, `${utils.buildImportPath(client.module, client.module)}::clients::${client.name}::${method.name}`);
+    const docs = this.asDocLink(`${client.name}::${method.name}()`, `${utils.buildImportPath(client.module, client.module)}::clients::${client.name}::${method.name}()`);
     const responseHeadersTrait = new rust.ResponseHeadersTrait(traitName, implFor, docs, method.visibility, client.module);
     responseHeadersTrait.headers.push(...responseHeaders);
 

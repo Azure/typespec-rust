@@ -5,7 +5,7 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`ClientNamespaceFirstClient::get_first()`](crate::generated::clients::ClientNamespaceFirstClient::get_first)
+/// Options to be passed to [`ClientNamespaceFirstClient::get_first()`](crate::generated::clients::ClientNamespaceFirstClient::get_first())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ClientNamespaceFirstClientGetFirstOptions<'a> {
     /// Allows customization of the method call.

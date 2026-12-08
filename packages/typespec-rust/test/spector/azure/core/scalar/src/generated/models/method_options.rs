@@ -5,35 +5,35 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`ScalarAzureLocationScalarClient::get()`](crate::generated::clients::ScalarAzureLocationScalarClient::get)
+/// Options to be passed to [`ScalarAzureLocationScalarClient::get()`](crate::generated::clients::ScalarAzureLocationScalarClient::get())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ScalarAzureLocationScalarClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ScalarAzureLocationScalarClient::header()`](crate::generated::clients::ScalarAzureLocationScalarClient::header)
+/// Options to be passed to [`ScalarAzureLocationScalarClient::header()`](crate::generated::clients::ScalarAzureLocationScalarClient::header())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ScalarAzureLocationScalarClientHeaderOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ScalarAzureLocationScalarClient::post()`](crate::generated::clients::ScalarAzureLocationScalarClient::post)
+/// Options to be passed to [`ScalarAzureLocationScalarClient::post()`](crate::generated::clients::ScalarAzureLocationScalarClient::post())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ScalarAzureLocationScalarClientPostOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ScalarAzureLocationScalarClient::put()`](crate::generated::clients::ScalarAzureLocationScalarClient::put)
+/// Options to be passed to [`ScalarAzureLocationScalarClient::put()`](crate::generated::clients::ScalarAzureLocationScalarClient::put())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ScalarAzureLocationScalarClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ScalarAzureLocationScalarClient::query()`](crate::generated::clients::ScalarAzureLocationScalarClient::query)
+/// Options to be passed to [`ScalarAzureLocationScalarClient::query()`](crate::generated::clients::ScalarAzureLocationScalarClient::query())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ScalarAzureLocationScalarClientQueryOptions<'a> {
     /// Allows customization of the method call.

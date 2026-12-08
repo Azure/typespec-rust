@@ -5,28 +5,28 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`CollectionFormatQueryClient::csv()`](crate::query::generated::clients::CollectionFormatQueryClient::csv)
+/// Options to be passed to [`CollectionFormatQueryClient::csv()`](crate::query::generated::clients::CollectionFormatQueryClient::csv())
 #[derive(Clone, Default, SafeDebug)]
 pub struct CollectionFormatQueryClientCsvOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`CollectionFormatQueryClient::multi()`](crate::query::generated::clients::CollectionFormatQueryClient::multi)
+/// Options to be passed to [`CollectionFormatQueryClient::multi()`](crate::query::generated::clients::CollectionFormatQueryClient::multi())
 #[derive(Clone, Default, SafeDebug)]
 pub struct CollectionFormatQueryClientMultiOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`CollectionFormatQueryClient::pipes()`](crate::query::generated::clients::CollectionFormatQueryClient::pipes)
+/// Options to be passed to [`CollectionFormatQueryClient::pipes()`](crate::query::generated::clients::CollectionFormatQueryClient::pipes())
 #[derive(Clone, Default, SafeDebug)]
 pub struct CollectionFormatQueryClientPipesOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`CollectionFormatQueryClient::ssv()`](crate::query::generated::clients::CollectionFormatQueryClient::ssv)
+/// Options to be passed to [`CollectionFormatQueryClient::ssv()`](crate::query::generated::clients::CollectionFormatQueryClient::ssv())
 #[derive(Clone, Default, SafeDebug)]
 pub struct CollectionFormatQueryClientSsvOptions<'a> {
     /// Allows customization of the method call.

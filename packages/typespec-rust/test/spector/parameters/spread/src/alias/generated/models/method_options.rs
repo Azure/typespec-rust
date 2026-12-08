@@ -5,35 +5,35 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`SpreadAliasClient::spread_as_request_body()`](crate::alias::generated::clients::SpreadAliasClient::spread_as_request_body)
+/// Options to be passed to [`SpreadAliasClient::spread_as_request_body()`](crate::alias::generated::clients::SpreadAliasClient::spread_as_request_body())
 #[derive(Clone, Default, SafeDebug)]
 pub struct SpreadAliasClientSpreadAsRequestBodyOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`SpreadAliasClient::spread_as_request_parameter()`](crate::alias::generated::clients::SpreadAliasClient::spread_as_request_parameter)
+/// Options to be passed to [`SpreadAliasClient::spread_as_request_parameter()`](crate::alias::generated::clients::SpreadAliasClient::spread_as_request_parameter())
 #[derive(Clone, Default, SafeDebug)]
 pub struct SpreadAliasClientSpreadAsRequestParameterOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`SpreadAliasClient::spread_parameter_with_inner_alias()`](crate::alias::generated::clients::SpreadAliasClient::spread_parameter_with_inner_alias)
+/// Options to be passed to [`SpreadAliasClient::spread_parameter_with_inner_alias()`](crate::alias::generated::clients::SpreadAliasClient::spread_parameter_with_inner_alias())
 #[derive(Clone, Default, SafeDebug)]
 pub struct SpreadAliasClientSpreadParameterWithInnerAliasOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`SpreadAliasClient::spread_parameter_with_inner_model()`](crate::alias::generated::clients::SpreadAliasClient::spread_parameter_with_inner_model)
+/// Options to be passed to [`SpreadAliasClient::spread_parameter_with_inner_model()`](crate::alias::generated::clients::SpreadAliasClient::spread_parameter_with_inner_model())
 #[derive(Clone, Default, SafeDebug)]
 pub struct SpreadAliasClientSpreadParameterWithInnerModelOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`SpreadAliasClient::spread_with_multiple_parameters()`](crate::alias::generated::clients::SpreadAliasClient::spread_with_multiple_parameters)
+/// Options to be passed to [`SpreadAliasClient::spread_with_multiple_parameters()`](crate::alias::generated::clients::SpreadAliasClient::spread_with_multiple_parameters())
 #[derive(Clone, Default, SafeDebug)]
 pub struct SpreadAliasClientSpreadWithMultipleParametersOptions<'a> {
     /// Allows customization of the method call.

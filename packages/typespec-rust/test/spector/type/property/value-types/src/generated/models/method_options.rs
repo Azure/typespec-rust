@@ -5,406 +5,406 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`ValueTypesBooleanClient::get()`](crate::generated::clients::ValueTypesBooleanClient::get)
+/// Options to be passed to [`ValueTypesBooleanClient::get()`](crate::generated::clients::ValueTypesBooleanClient::get())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesBooleanClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesBooleanClient::put()`](crate::generated::clients::ValueTypesBooleanClient::put)
+/// Options to be passed to [`ValueTypesBooleanClient::put()`](crate::generated::clients::ValueTypesBooleanClient::put())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesBooleanClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesBooleanLiteralClient::get()`](crate::generated::clients::ValueTypesBooleanLiteralClient::get)
+/// Options to be passed to [`ValueTypesBooleanLiteralClient::get()`](crate::generated::clients::ValueTypesBooleanLiteralClient::get())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesBooleanLiteralClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesBooleanLiteralClient::put()`](crate::generated::clients::ValueTypesBooleanLiteralClient::put)
+/// Options to be passed to [`ValueTypesBooleanLiteralClient::put()`](crate::generated::clients::ValueTypesBooleanLiteralClient::put())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesBooleanLiteralClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesBytesClient::get()`](crate::generated::clients::ValueTypesBytesClient::get)
+/// Options to be passed to [`ValueTypesBytesClient::get()`](crate::generated::clients::ValueTypesBytesClient::get())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesBytesClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesBytesClient::put()`](crate::generated::clients::ValueTypesBytesClient::put)
+/// Options to be passed to [`ValueTypesBytesClient::put()`](crate::generated::clients::ValueTypesBytesClient::put())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesBytesClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesCollectionsIntClient::get()`](crate::generated::clients::ValueTypesCollectionsIntClient::get)
+/// Options to be passed to [`ValueTypesCollectionsIntClient::get()`](crate::generated::clients::ValueTypesCollectionsIntClient::get())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesCollectionsIntClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesCollectionsIntClient::put()`](crate::generated::clients::ValueTypesCollectionsIntClient::put)
+/// Options to be passed to [`ValueTypesCollectionsIntClient::put()`](crate::generated::clients::ValueTypesCollectionsIntClient::put())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesCollectionsIntClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesCollectionsModelClient::get()`](crate::generated::clients::ValueTypesCollectionsModelClient::get)
+/// Options to be passed to [`ValueTypesCollectionsModelClient::get()`](crate::generated::clients::ValueTypesCollectionsModelClient::get())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesCollectionsModelClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesCollectionsModelClient::put()`](crate::generated::clients::ValueTypesCollectionsModelClient::put)
+/// Options to be passed to [`ValueTypesCollectionsModelClient::put()`](crate::generated::clients::ValueTypesCollectionsModelClient::put())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesCollectionsModelClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesCollectionsStringClient::get()`](crate::generated::clients::ValueTypesCollectionsStringClient::get)
+/// Options to be passed to [`ValueTypesCollectionsStringClient::get()`](crate::generated::clients::ValueTypesCollectionsStringClient::get())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesCollectionsStringClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesCollectionsStringClient::put()`](crate::generated::clients::ValueTypesCollectionsStringClient::put)
+/// Options to be passed to [`ValueTypesCollectionsStringClient::put()`](crate::generated::clients::ValueTypesCollectionsStringClient::put())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesCollectionsStringClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesDatetimeClient::get()`](crate::generated::clients::ValueTypesDatetimeClient::get)
+/// Options to be passed to [`ValueTypesDatetimeClient::get()`](crate::generated::clients::ValueTypesDatetimeClient::get())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesDatetimeClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesDatetimeClient::put()`](crate::generated::clients::ValueTypesDatetimeClient::put)
+/// Options to be passed to [`ValueTypesDatetimeClient::put()`](crate::generated::clients::ValueTypesDatetimeClient::put())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesDatetimeClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesDecimal128Client::get()`](crate::generated::clients::ValueTypesDecimal128Client::get)
+/// Options to be passed to [`ValueTypesDecimal128Client::get()`](crate::generated::clients::ValueTypesDecimal128Client::get())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesDecimal128ClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesDecimal128Client::put()`](crate::generated::clients::ValueTypesDecimal128Client::put)
+/// Options to be passed to [`ValueTypesDecimal128Client::put()`](crate::generated::clients::ValueTypesDecimal128Client::put())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesDecimal128ClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesDecimalClient::get()`](crate::generated::clients::ValueTypesDecimalClient::get)
+/// Options to be passed to [`ValueTypesDecimalClient::get()`](crate::generated::clients::ValueTypesDecimalClient::get())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesDecimalClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesDecimalClient::put()`](crate::generated::clients::ValueTypesDecimalClient::put)
+/// Options to be passed to [`ValueTypesDecimalClient::put()`](crate::generated::clients::ValueTypesDecimalClient::put())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesDecimalClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesDictionaryStringClient::get()`](crate::generated::clients::ValueTypesDictionaryStringClient::get)
+/// Options to be passed to [`ValueTypesDictionaryStringClient::get()`](crate::generated::clients::ValueTypesDictionaryStringClient::get())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesDictionaryStringClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesDictionaryStringClient::put()`](crate::generated::clients::ValueTypesDictionaryStringClient::put)
+/// Options to be passed to [`ValueTypesDictionaryStringClient::put()`](crate::generated::clients::ValueTypesDictionaryStringClient::put())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesDictionaryStringClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesDurationClient::get()`](crate::generated::clients::ValueTypesDurationClient::get)
+/// Options to be passed to [`ValueTypesDurationClient::get()`](crate::generated::clients::ValueTypesDurationClient::get())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesDurationClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesDurationClient::put()`](crate::generated::clients::ValueTypesDurationClient::put)
+/// Options to be passed to [`ValueTypesDurationClient::put()`](crate::generated::clients::ValueTypesDurationClient::put())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesDurationClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesEnumClient::get()`](crate::generated::clients::ValueTypesEnumClient::get)
+/// Options to be passed to [`ValueTypesEnumClient::get()`](crate::generated::clients::ValueTypesEnumClient::get())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesEnumClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesEnumClient::put()`](crate::generated::clients::ValueTypesEnumClient::put)
+/// Options to be passed to [`ValueTypesEnumClient::put()`](crate::generated::clients::ValueTypesEnumClient::put())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesEnumClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesExtensibleEnumClient::get()`](crate::generated::clients::ValueTypesExtensibleEnumClient::get)
+/// Options to be passed to [`ValueTypesExtensibleEnumClient::get()`](crate::generated::clients::ValueTypesExtensibleEnumClient::get())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesExtensibleEnumClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesExtensibleEnumClient::put()`](crate::generated::clients::ValueTypesExtensibleEnumClient::put)
+/// Options to be passed to [`ValueTypesExtensibleEnumClient::put()`](crate::generated::clients::ValueTypesExtensibleEnumClient::put())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesExtensibleEnumClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesFloatClient::get()`](crate::generated::clients::ValueTypesFloatClient::get)
+/// Options to be passed to [`ValueTypesFloatClient::get()`](crate::generated::clients::ValueTypesFloatClient::get())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesFloatClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesFloatClient::put()`](crate::generated::clients::ValueTypesFloatClient::put)
+/// Options to be passed to [`ValueTypesFloatClient::put()`](crate::generated::clients::ValueTypesFloatClient::put())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesFloatClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesFloatLiteralClient::get()`](crate::generated::clients::ValueTypesFloatLiteralClient::get)
+/// Options to be passed to [`ValueTypesFloatLiteralClient::get()`](crate::generated::clients::ValueTypesFloatLiteralClient::get())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesFloatLiteralClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesFloatLiteralClient::put()`](crate::generated::clients::ValueTypesFloatLiteralClient::put)
+/// Options to be passed to [`ValueTypesFloatLiteralClient::put()`](crate::generated::clients::ValueTypesFloatLiteralClient::put())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesFloatLiteralClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesIntClient::get()`](crate::generated::clients::ValueTypesIntClient::get)
+/// Options to be passed to [`ValueTypesIntClient::get()`](crate::generated::clients::ValueTypesIntClient::get())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesIntClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesIntClient::put()`](crate::generated::clients::ValueTypesIntClient::put)
+/// Options to be passed to [`ValueTypesIntClient::put()`](crate::generated::clients::ValueTypesIntClient::put())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesIntClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesIntLiteralClient::get()`](crate::generated::clients::ValueTypesIntLiteralClient::get)
+/// Options to be passed to [`ValueTypesIntLiteralClient::get()`](crate::generated::clients::ValueTypesIntLiteralClient::get())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesIntLiteralClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesIntLiteralClient::put()`](crate::generated::clients::ValueTypesIntLiteralClient::put)
+/// Options to be passed to [`ValueTypesIntLiteralClient::put()`](crate::generated::clients::ValueTypesIntLiteralClient::put())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesIntLiteralClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesModelClient::get()`](crate::generated::clients::ValueTypesModelClient::get)
+/// Options to be passed to [`ValueTypesModelClient::get()`](crate::generated::clients::ValueTypesModelClient::get())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesModelClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesModelClient::put()`](crate::generated::clients::ValueTypesModelClient::put)
+/// Options to be passed to [`ValueTypesModelClient::put()`](crate::generated::clients::ValueTypesModelClient::put())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesModelClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesNeverClient::get()`](crate::generated::clients::ValueTypesNeverClient::get)
+/// Options to be passed to [`ValueTypesNeverClient::get()`](crate::generated::clients::ValueTypesNeverClient::get())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesNeverClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesNeverClient::put()`](crate::generated::clients::ValueTypesNeverClient::put)
+/// Options to be passed to [`ValueTypesNeverClient::put()`](crate::generated::clients::ValueTypesNeverClient::put())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesNeverClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesStringClient::get()`](crate::generated::clients::ValueTypesStringClient::get)
+/// Options to be passed to [`ValueTypesStringClient::get()`](crate::generated::clients::ValueTypesStringClient::get())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesStringClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesStringClient::put()`](crate::generated::clients::ValueTypesStringClient::put)
+/// Options to be passed to [`ValueTypesStringClient::put()`](crate::generated::clients::ValueTypesStringClient::put())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesStringClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesStringLiteralClient::get()`](crate::generated::clients::ValueTypesStringLiteralClient::get)
+/// Options to be passed to [`ValueTypesStringLiteralClient::get()`](crate::generated::clients::ValueTypesStringLiteralClient::get())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesStringLiteralClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesStringLiteralClient::put()`](crate::generated::clients::ValueTypesStringLiteralClient::put)
+/// Options to be passed to [`ValueTypesStringLiteralClient::put()`](crate::generated::clients::ValueTypesStringLiteralClient::put())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesStringLiteralClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesUnionEnumValueClient::get()`](crate::generated::clients::ValueTypesUnionEnumValueClient::get)
+/// Options to be passed to [`ValueTypesUnionEnumValueClient::get()`](crate::generated::clients::ValueTypesUnionEnumValueClient::get())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesUnionEnumValueClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesUnionEnumValueClient::put()`](crate::generated::clients::ValueTypesUnionEnumValueClient::put)
+/// Options to be passed to [`ValueTypesUnionEnumValueClient::put()`](crate::generated::clients::ValueTypesUnionEnumValueClient::put())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesUnionEnumValueClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesUnionFloatLiteralClient::get()`](crate::generated::clients::ValueTypesUnionFloatLiteralClient::get)
+/// Options to be passed to [`ValueTypesUnionFloatLiteralClient::get()`](crate::generated::clients::ValueTypesUnionFloatLiteralClient::get())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesUnionFloatLiteralClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesUnionFloatLiteralClient::put()`](crate::generated::clients::ValueTypesUnionFloatLiteralClient::put)
+/// Options to be passed to [`ValueTypesUnionFloatLiteralClient::put()`](crate::generated::clients::ValueTypesUnionFloatLiteralClient::put())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesUnionFloatLiteralClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesUnionIntLiteralClient::get()`](crate::generated::clients::ValueTypesUnionIntLiteralClient::get)
+/// Options to be passed to [`ValueTypesUnionIntLiteralClient::get()`](crate::generated::clients::ValueTypesUnionIntLiteralClient::get())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesUnionIntLiteralClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesUnionIntLiteralClient::put()`](crate::generated::clients::ValueTypesUnionIntLiteralClient::put)
+/// Options to be passed to [`ValueTypesUnionIntLiteralClient::put()`](crate::generated::clients::ValueTypesUnionIntLiteralClient::put())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesUnionIntLiteralClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesUnionStringLiteralClient::get()`](crate::generated::clients::ValueTypesUnionStringLiteralClient::get)
+/// Options to be passed to [`ValueTypesUnionStringLiteralClient::get()`](crate::generated::clients::ValueTypesUnionStringLiteralClient::get())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesUnionStringLiteralClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesUnionStringLiteralClient::put()`](crate::generated::clients::ValueTypesUnionStringLiteralClient::put)
+/// Options to be passed to [`ValueTypesUnionStringLiteralClient::put()`](crate::generated::clients::ValueTypesUnionStringLiteralClient::put())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesUnionStringLiteralClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesUnknownArrayClient::get()`](crate::generated::clients::ValueTypesUnknownArrayClient::get)
+/// Options to be passed to [`ValueTypesUnknownArrayClient::get()`](crate::generated::clients::ValueTypesUnknownArrayClient::get())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesUnknownArrayClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesUnknownArrayClient::put()`](crate::generated::clients::ValueTypesUnknownArrayClient::put)
+/// Options to be passed to [`ValueTypesUnknownArrayClient::put()`](crate::generated::clients::ValueTypesUnknownArrayClient::put())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesUnknownArrayClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesUnknownDictClient::get()`](crate::generated::clients::ValueTypesUnknownDictClient::get)
+/// Options to be passed to [`ValueTypesUnknownDictClient::get()`](crate::generated::clients::ValueTypesUnknownDictClient::get())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesUnknownDictClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesUnknownDictClient::put()`](crate::generated::clients::ValueTypesUnknownDictClient::put)
+/// Options to be passed to [`ValueTypesUnknownDictClient::put()`](crate::generated::clients::ValueTypesUnknownDictClient::put())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesUnknownDictClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesUnknownIntClient::get()`](crate::generated::clients::ValueTypesUnknownIntClient::get)
+/// Options to be passed to [`ValueTypesUnknownIntClient::get()`](crate::generated::clients::ValueTypesUnknownIntClient::get())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesUnknownIntClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesUnknownIntClient::put()`](crate::generated::clients::ValueTypesUnknownIntClient::put)
+/// Options to be passed to [`ValueTypesUnknownIntClient::put()`](crate::generated::clients::ValueTypesUnknownIntClient::put())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesUnknownIntClientPutOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesUnknownStringClient::get()`](crate::generated::clients::ValueTypesUnknownStringClient::get)
+/// Options to be passed to [`ValueTypesUnknownStringClient::get()`](crate::generated::clients::ValueTypesUnknownStringClient::get())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesUnknownStringClientGetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`ValueTypesUnknownStringClient::put()`](crate::generated::clients::ValueTypesUnknownStringClient::put)
+/// Options to be passed to [`ValueTypesUnknownStringClient::put()`](crate::generated::clients::ValueTypesUnknownStringClient::put())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesUnknownStringClientPutOptions<'a> {
     /// Allows customization of the method call.

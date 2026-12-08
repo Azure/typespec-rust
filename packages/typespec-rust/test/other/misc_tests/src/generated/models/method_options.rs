@@ -28,35 +28,35 @@ pub struct GroupedParams<'a> {
     pub names: &'a [&'a str],
 }
 
-/// Options to be passed to [`MiscTestsClient::avoid_dupe_headers_one()`](crate::generated::clients::MiscTestsClient::avoid_dupe_headers_one)
+/// Options to be passed to [`MiscTestsClient::avoid_dupe_headers_one()`](crate::generated::clients::MiscTestsClient::avoid_dupe_headers_one())
 #[derive(Clone, Default, SafeDebug)]
 pub struct MiscTestsClientAvoidDupeHeadersOneOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`MiscTestsClient::avoid_dupe_headers_two()`](crate::generated::clients::MiscTestsClient::avoid_dupe_headers_two)
+/// Options to be passed to [`MiscTestsClient::avoid_dupe_headers_two()`](crate::generated::clients::MiscTestsClient::avoid_dupe_headers_two())
 #[derive(Clone, Default, SafeDebug)]
 pub struct MiscTestsClientAvoidDupeHeadersTwoOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`MiscTestsClient::colliding_options_param()`](crate::generated::clients::MiscTestsClient::colliding_options_param)
+/// Options to be passed to [`MiscTestsClient::colliding_options_param()`](crate::generated::clients::MiscTestsClient::colliding_options_param())
 #[derive(Clone, Default, SafeDebug)]
 pub struct MiscTestsClientCollidingOptionsParamOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`MiscTestsClient::etag_header_parameter()`](crate::generated::clients::MiscTestsClient::etag_header_parameter)
+/// Options to be passed to [`MiscTestsClient::etag_header_parameter()`](crate::generated::clients::MiscTestsClient::etag_header_parameter())
 #[derive(Clone, Default, SafeDebug)]
 pub struct MiscTestsClientEtagHeaderParameterOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`MiscTestsClient::find_the_widgets()`](crate::generated::clients::MiscTestsClient::find_the_widgets)
+/// Options to be passed to [`MiscTestsClient::find_the_widgets()`](crate::generated::clients::MiscTestsClient::find_the_widgets())
 #[derive(Clone, Default, SafeDebug)]
 pub struct MiscTestsClientFindTheWidgetsOptions<'a> {
     /// Allows customization of the method call.
@@ -75,14 +75,14 @@ impl MiscTestsClientFindTheWidgetsOptions<'_> {
     }
 }
 
-/// Options to be passed to [`MiscTestsClient::fixed_body()`](crate::generated::clients::MiscTestsClient::fixed_body)
+/// Options to be passed to [`MiscTestsClient::fixed_body()`](crate::generated::clients::MiscTestsClient::fixed_body())
 #[derive(Clone, Default, SafeDebug)]
 pub struct MiscTestsClientFixedBodyOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`MiscTestsClient::fixed_inputs()`](crate::generated::clients::MiscTestsClient::fixed_inputs)
+/// Options to be passed to [`MiscTestsClient::fixed_inputs()`](crate::generated::clients::MiscTestsClient::fixed_inputs())
 #[derive(Clone, Default, SafeDebug)]
 pub struct MiscTestsClientFixedInputsOptions<'a> {
     /// Allows customization of the method call.
@@ -95,7 +95,7 @@ pub struct MiscTestsClientFixedInputsOptions<'a> {
     pub optional_header: Option<Colors>,
 }
 
-/// Options to be passed to [`MiscTestsClient::fixed_spread_body()`](crate::generated::clients::MiscTestsClient::fixed_spread_body)
+/// Options to be passed to [`MiscTestsClient::fixed_spread_body()`](crate::generated::clients::MiscTestsClient::fixed_spread_body())
 #[derive(Clone, Default, SafeDebug)]
 pub struct MiscTestsClientFixedSpreadBodyOptions<'a> {
     /// Allows customization of the method call.
@@ -104,35 +104,35 @@ pub struct MiscTestsClientFixedSpreadBodyOptions<'a> {
     pub optional_fixed: Option<String>,
 }
 
-/// Options to be passed to [`MiscTestsClient::get_array_of_type_one()`](crate::generated::clients::MiscTestsClient::get_array_of_type_one)
+/// Options to be passed to [`MiscTestsClient::get_array_of_type_one()`](crate::generated::clients::MiscTestsClient::get_array_of_type_one())
 #[derive(Clone, Default, SafeDebug)]
 pub struct MiscTestsClientGetArrayOfTypeOneOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`MiscTestsClient::get_array_of_type_two()`](crate::generated::clients::MiscTestsClient::get_array_of_type_two)
+/// Options to be passed to [`MiscTestsClient::get_array_of_type_two()`](crate::generated::clients::MiscTestsClient::get_array_of_type_two())
 #[derive(Clone, Default, SafeDebug)]
 pub struct MiscTestsClientGetArrayOfTypeTwoOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`MiscTestsClient::get_discriminated_no_sub_types()`](crate::generated::clients::MiscTestsClient::get_discriminated_no_sub_types)
+/// Options to be passed to [`MiscTestsClient::get_discriminated_no_sub_types()`](crate::generated::clients::MiscTestsClient::get_discriminated_no_sub_types())
 #[derive(Clone, Default, SafeDebug)]
 pub struct MiscTestsClientGetDiscriminatedNoSubTypesOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`MiscTestsClient::get_unions_with_cycles()`](crate::generated::clients::MiscTestsClient::get_unions_with_cycles)
+/// Options to be passed to [`MiscTestsClient::get_unions_with_cycles()`](crate::generated::clients::MiscTestsClient::get_unions_with_cycles())
 #[derive(Clone, Default, SafeDebug)]
 pub struct MiscTestsClientGetUnionsWithCyclesOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`MiscTestsClient::list_blob_layout()`](crate::generated::clients::MiscTestsClient::list_blob_layout)
+/// Options to be passed to [`MiscTestsClient::list_blob_layout()`](crate::generated::clients::MiscTestsClient::list_blob_layout())
 #[derive(Clone, Default, SafeDebug)]
 pub(crate) struct MiscTestsClientListBlobLayoutOptions<'a> {
     /// Allows customization of the method call.
@@ -151,21 +151,21 @@ impl MiscTestsClientListBlobLayoutOptions<'_> {
     }
 }
 
-/// Options to be passed to [`MiscTestsClient::literal_with_invalid_char()`](crate::generated::clients::MiscTestsClient::literal_with_invalid_char)
+/// Options to be passed to [`MiscTestsClient::literal_with_invalid_char()`](crate::generated::clients::MiscTestsClient::literal_with_invalid_char())
 #[derive(Clone, Default, SafeDebug)]
 pub struct MiscTestsClientLiteralWithInvalidCharOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`MiscTestsClient::only_fixed_inputs()`](crate::generated::clients::MiscTestsClient::only_fixed_inputs)
+/// Options to be passed to [`MiscTestsClient::only_fixed_inputs()`](crate::generated::clients::MiscTestsClient::only_fixed_inputs())
 #[derive(Clone, Default, SafeDebug)]
 pub struct MiscTestsClientOnlyFixedInputsOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`MiscTestsClient::optional_body_inputs()`](crate::generated::clients::MiscTestsClient::optional_body_inputs)
+/// Options to be passed to [`MiscTestsClient::optional_body_inputs()`](crate::generated::clients::MiscTestsClient::optional_body_inputs())
 #[derive(Clone, Default, SafeDebug)]
 pub struct MiscTestsClientOptionalBodyInputsOptions<'a> {
     pub color: Option<Colors>,
@@ -176,7 +176,7 @@ pub struct MiscTestsClientOptionalBodyInputsOptions<'a> {
     pub name: Option<String>,
 }
 
-/// Options to be passed to [`MiscTestsClient::optional_response_inputs()`](crate::generated::clients::MiscTestsClient::optional_response_inputs)
+/// Options to be passed to [`MiscTestsClient::optional_response_inputs()`](crate::generated::clients::MiscTestsClient::optional_response_inputs())
 #[derive(Clone, Default, SafeDebug)]
 pub struct MiscTestsClientOptionalResponseInputsOptions<'a> {
     pub color: Option<Colors>,
@@ -187,35 +187,35 @@ pub struct MiscTestsClientOptionalResponseInputsOptions<'a> {
     pub name: Option<String>,
 }
 
-/// Options to be passed to [`MiscTestsClient::param_group()`](crate::generated::clients::MiscTestsClient::param_group)
+/// Options to be passed to [`MiscTestsClient::param_group()`](crate::generated::clients::MiscTestsClient::param_group())
 #[derive(Clone, Default, SafeDebug)]
 pub struct MiscTestsClientParamGroupOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`MiscTestsClient::required_path_param_no_empty_check()`](crate::generated::clients::MiscTestsClient::required_path_param_no_empty_check)
+/// Options to be passed to [`MiscTestsClient::required_path_param_no_empty_check()`](crate::generated::clients::MiscTestsClient::required_path_param_no_empty_check())
 #[derive(Clone, Default, SafeDebug)]
 pub struct MiscTestsClientRequiredPathParamNoEmptyCheckOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`MiscTestsClient::shared_optional_body()`](crate::generated::clients::MiscTestsClient::shared_optional_body)
+/// Options to be passed to [`MiscTestsClient::shared_optional_body()`](crate::generated::clients::MiscTestsClient::shared_optional_body())
 #[derive(Clone, Default, SafeDebug)]
 pub struct MiscTestsClientSharedOptionalBodyOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`MiscTestsClient::shared_optional_response()`](crate::generated::clients::MiscTestsClient::shared_optional_response)
+/// Options to be passed to [`MiscTestsClient::shared_optional_response()`](crate::generated::clients::MiscTestsClient::shared_optional_response())
 #[derive(Clone, Default, SafeDebug)]
 pub struct MiscTestsClientSharedOptionalResponseOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`MiscTestsClient::spread_param_with_enum()`](crate::generated::clients::MiscTestsClient::spread_param_with_enum)
+/// Options to be passed to [`MiscTestsClient::spread_param_with_enum()`](crate::generated::clients::MiscTestsClient::spread_param_with_enum())
 #[derive(Clone, Default, SafeDebug)]
 pub struct MiscTestsClientSpreadParamWithEnumOptions<'a> {
     pub index: Option<Indices>,
@@ -226,7 +226,7 @@ pub struct MiscTestsClientSpreadParamWithEnumOptions<'a> {
     pub sides: Option<i32>,
 }
 
-/// Options to be passed to [`MiscTestsClient::ungrouped_fixed_inputs()`](crate::generated::clients::MiscTestsClient::ungrouped_fixed_inputs)
+/// Options to be passed to [`MiscTestsClient::ungrouped_fixed_inputs()`](crate::generated::clients::MiscTestsClient::ungrouped_fixed_inputs())
 #[derive(Clone, Default, SafeDebug)]
 pub struct MiscTestsClientUngroupedFixedInputsOptions<'a> {
     /// Allows customization of the method call.
@@ -235,7 +235,7 @@ pub struct MiscTestsClientUngroupedFixedInputsOptions<'a> {
     pub optional_fixed: Option<String>,
 }
 
-/// Options to be passed to [`MiscTestsClient::various_exploded_query_params()`](crate::generated::clients::MiscTestsClient::various_exploded_query_params)
+/// Options to be passed to [`MiscTestsClient::various_exploded_query_params()`](crate::generated::clients::MiscTestsClient::various_exploded_query_params())
 #[derive(Clone, Default, SafeDebug)]
 pub struct MiscTestsClientVariousExplodedQueryParamsOptions<'a> {
     /// Allows customization of the method call.
@@ -250,14 +250,14 @@ pub struct MiscTestsClientVariousExplodedQueryParamsOptions<'a> {
     pub opt_strings: Option<Vec<String>>,
 }
 
-/// Options to be passed to [`MiscTestsClient::with_client_params()`](crate::generated::clients::MiscTestsClient::with_client_params)
+/// Options to be passed to [`MiscTestsClient::with_client_params()`](crate::generated::clients::MiscTestsClient::with_client_params())
 #[derive(Clone, Default, SafeDebug)]
 pub struct MiscTestsClientWithClientParamsOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`MiscTestsClient::with_optional_client_query_param()`](crate::generated::clients::MiscTestsClient::with_optional_client_query_param)
+/// Options to be passed to [`MiscTestsClient::with_optional_client_query_param()`](crate::generated::clients::MiscTestsClient::with_optional_client_query_param())
 #[derive(Clone, Default, SafeDebug)]
 pub struct MiscTestsClientWithOptionalClientQueryParamOptions<'a> {
     /// Allows customization of the method call.

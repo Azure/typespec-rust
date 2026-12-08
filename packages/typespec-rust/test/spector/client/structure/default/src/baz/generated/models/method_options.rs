@@ -5,7 +5,7 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`ServiceBazFooClient::seven()`](crate::baz::generated::clients::ServiceBazFooClient::seven)
+/// Options to be passed to [`ServiceBazFooClient::seven()`](crate::baz::generated::clients::ServiceBazFooClient::seven())
 #[derive(Clone, Default, SafeDebug)]
 pub struct ServiceBazFooClientSevenOptions<'a> {
     /// Allows customization of the method call.

@@ -5,14 +5,14 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`CustomClient::invalid()`](crate::generated::clients::CustomClient::invalid)
+/// Options to be passed to [`CustomClient::invalid()`](crate::generated::clients::CustomClient::invalid())
 #[derive(Clone, Default, SafeDebug)]
 pub struct CustomClientInvalidOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`CustomClient::valid()`](crate::generated::clients::CustomClient::valid)
+/// Options to be passed to [`CustomClient::valid()`](crate::generated::clients::CustomClient::valid())
 #[derive(Clone, Default, SafeDebug)]
 pub struct CustomClientValidOptions<'a> {
     /// Allows customization of the method call.

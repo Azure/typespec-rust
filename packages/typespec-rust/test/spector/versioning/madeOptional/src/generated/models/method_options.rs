@@ -5,7 +5,7 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`MadeOptionalClient::test()`](crate::generated::clients::MadeOptionalClient::test)
+/// Options to be passed to [`MadeOptionalClient::test()`](crate::generated::clients::MadeOptionalClient::test())
 #[derive(Clone, Default, SafeDebug)]
 pub struct MadeOptionalClientTestOptions<'a> {
     /// Allows customization of the method call.

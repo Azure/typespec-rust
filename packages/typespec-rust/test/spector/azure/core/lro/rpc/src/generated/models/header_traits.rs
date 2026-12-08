@@ -14,7 +14,7 @@ use azure_core::{
 
 const OPERATION_LOCATION: HeaderName = HeaderName::from_static("operation-location");
 
-/// Provides access to typed response headers for [`RpcClient::begin_long_running_rpc()`](crate::generated::clients::RpcClient::begin_long_running_rpc)
+/// Provides access to typed response headers for [`RpcClient::begin_long_running_rpc()`](crate::generated::clients::RpcClient::begin_long_running_rpc())
 ///
 /// # Examples
 ///

@@ -5,7 +5,7 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`CombinedBarClient::test()`](crate::service_b::generated::clients::CombinedBarClient::test)
+/// Options to be passed to [`CombinedBarClient::test()`](crate::service_b::generated::clients::CombinedBarClient::test())
 #[derive(Clone, Default, SafeDebug)]
 pub struct CombinedBarClientTestOptions<'a> {
     /// Allows customization of the method call.

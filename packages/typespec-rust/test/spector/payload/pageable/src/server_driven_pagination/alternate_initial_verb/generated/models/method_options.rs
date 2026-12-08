@@ -5,7 +5,7 @@
 
 use azure_core::{fmt::SafeDebug, http::pager::PagerOptions};
 
-/// Options to be passed to [`PageableServerDrivenPaginationAlternateInitialVerbClient::list_post()`](crate::server_driven_pagination::alternate_initial_verb::generated::clients::PageableServerDrivenPaginationAlternateInitialVerbClient::list_post)
+/// Options to be passed to [`PageableServerDrivenPaginationAlternateInitialVerbClient::list_post()`](crate::server_driven_pagination::alternate_initial_verb::generated::clients::PageableServerDrivenPaginationAlternateInitialVerbClient::list_post())
 #[derive(Clone, Default, SafeDebug)]
 pub struct PageableServerDrivenPaginationAlternateInitialVerbClientListPostOptions<'a> {
     /// Allows customization of the method call.

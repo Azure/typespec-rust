@@ -5,14 +5,14 @@
 
 use azure_core::{fmt::SafeDebug, http::ClientMethodOptions};
 
-/// Options to be passed to [`MoveToRootClient::get_health_status()`](crate::generated::clients::MoveToRootClient::get_health_status)
+/// Options to be passed to [`MoveToRootClient::get_health_status()`](crate::generated::clients::MoveToRootClient::get_health_status())
 #[derive(Clone, Default, SafeDebug)]
 pub struct MoveToRootClientGetHealthStatusOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
 
-/// Options to be passed to [`MoveToRootResourceOperationsClient::get_resource()`](crate::generated::clients::MoveToRootResourceOperationsClient::get_resource)
+/// Options to be passed to [`MoveToRootResourceOperationsClient::get_resource()`](crate::generated::clients::MoveToRootResourceOperationsClient::get_resource())
 #[derive(Clone, Default, SafeDebug)]
 pub struct MoveToRootResourceOperationsClientGetResourceOptions<'a> {
     /// Allows customization of the method call.

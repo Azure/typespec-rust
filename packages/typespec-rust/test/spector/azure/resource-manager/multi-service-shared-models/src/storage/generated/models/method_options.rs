@@ -8,7 +8,7 @@ use azure_core::{
     http::{poller::resource_manager::PollerOptions, ClientMethodOptions},
 };
 
-/// Options to be passed to [`CombinedStorageAccountsClient::begin_create_or_update()`](crate::storage::generated::clients::CombinedStorageAccountsClient::begin_create_or_update)
+/// Options to be passed to [`CombinedStorageAccountsClient::begin_create_or_update()`](crate::storage::generated::clients::CombinedStorageAccountsClient::begin_create_or_update())
 #[derive(Clone, Default, SafeDebug)]
 pub struct CombinedStorageAccountsClientBeginCreateOrUpdateOptions<'a> {
     /// Allows customization of the method call.
@@ -27,7 +27,7 @@ impl CombinedStorageAccountsClientBeginCreateOrUpdateOptions<'_> {
     }
 }
 
-/// Options to be passed to [`CombinedStorageAccountsClient::get()`](crate::storage::generated::clients::CombinedStorageAccountsClient::get)
+/// Options to be passed to [`CombinedStorageAccountsClient::get()`](crate::storage::generated::clients::CombinedStorageAccountsClient::get())
 #[derive(Clone, Default, SafeDebug)]
 pub struct CombinedStorageAccountsClientGetOptions<'a> {
     /// Allows customization of the method call.

@@ -5,7 +5,7 @@
 
 use azure_core::{fmt::SafeDebug, http::pager::PagerOptions};
 
-/// Options to be passed to [`PageableClient::list()`](crate::generated::clients::PageableClient::list)
+/// Options to be passed to [`PageableClient::list()`](crate::generated::clients::PageableClient::list())
 #[derive(Clone, Default, SafeDebug)]
 pub struct PageableClientListOptions<'a> {
     /// The maximum number of result items per page.

@@ -17,7 +17,7 @@ use azure_core::{
 
 const OPERATION_LOCATION: HeaderName = HeaderName::from_static("operation-location");
 
-/// Provides access to typed response headers for [`NIClient::begin_incorrect_custom_op_ref()`](crate::generated::clients::NIClient::begin_incorrect_custom_op_ref)
+/// Provides access to typed response headers for [`NIClient::begin_incorrect_custom_op_ref()`](crate::generated::clients::NIClient::begin_incorrect_custom_op_ref())
 ///
 /// # Examples
 ///
@@ -46,7 +46,7 @@ impl NIClientBeginIncorrectCustomOpRefOperationStatusHeaders
     }
 }
 
-/// Provides access to typed response headers for [`NIClient::begin_partial_body()`](crate::generated::clients::NIClient::begin_partial_body)
+/// Provides access to typed response headers for [`NIClient::begin_partial_body()`](crate::generated::clients::NIClient::begin_partial_body())
 ///
 /// # Examples
 ///
@@ -75,7 +75,7 @@ impl NIClientBeginPartialBodyOperationStatusHeaders
     }
 }
 
-/// Provides access to typed response headers for [`NIClient::start_partial_body()`](crate::generated::clients::NIClient::start_partial_body)
+/// Provides access to typed response headers for [`NIClient::start_partial_body()`](crate::generated::clients::NIClient::start_partial_body())
 ///
 /// # Examples
 ///
