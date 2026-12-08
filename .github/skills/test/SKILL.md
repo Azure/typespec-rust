@@ -1,10 +1,8 @@
-<!-- cspell:words nocapture -->
 ---
 name: test
-description: >-
-  Run TypeScript unit tests and Rust integration tests for the emitter. Use this
-  to verify emitter correctness after making code changes.
+description: Run TypeScript unit tests and Rust integration tests for the emitter. Use this to verify emitter correctness after making code changes.
 ---
+<!-- cspell:words nocapture -->
 
 Run the test suites for the TypeSpec Rust emitter. All commands below assume
 you start from the repo root and follow them sequentially.

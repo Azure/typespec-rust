@@ -1,0 +1,94 @@
+parameters:
+  - name: MaxAttempts
+    type: number
+    default: 3
+  - name: WorkingDirectory
+    type: string
+    default: $(System.DefaultWorkingDirectory)
+  - name: ConfigureRegistry
+    type: boolean
+    default: true
+  - name: InstallToolchain
+    type: boolean
+    default: true
+
+steps:
+# `variables/rust.yml` relocates CARGO_HOME off the OS volume. Cargo finds its own
+# subcommands there, but tools invoked directly need it on PATH.
+- pwsh: |
+    $cargoHome = if ($env:CARGO_HOME) { $env:CARGO_HOME } else { [System.IO.Path]::Combine($HOME, '.cargo') }
+    $cargoBin = [System.IO.Path]::Combine($cargoHome, 'bin')
+    New-Item -ItemType Directory -Force -Path $cargoBin | Out-Null
+
+    if (($env:PATH -split [System.IO.Path]::PathSeparator) -notcontains $cargoBin) {
+      Write-Host "##vso[task.prependpath]$cargoBin"
+    }
+  displayName: Add cargo bin to PATH
+
+- ${{ if parameters.ConfigureRegistry }}:
+  - pwsh: |
+      $cargoHome = if ($env:CARGO_HOME) { $env:CARGO_HOME } else { [System.IO.Path]::Combine($HOME, '.cargo') }
+      New-Item -ItemType Directory -Force -Path $cargoHome | Out-Null
+
+      $configPath = ([System.IO.Path]::Combine($cargoHome, 'config.toml'))
+      Copy-Item `
+        -LiteralPath '$(Build.SourcesDirectory)/.cargo/config.template.toml' `
+        -Destination $configPath `
+        -Force
+
+      Write-Host "Wrote cargo config to $configPath"
+      Get-Content $configPath
+      Write-Host "##vso[task.setvariable variable=CargoConfigPath]$configPath"
+
+      # Environment variables take precedence over cargo configuration files. The `~force-auth`
+      # suffix makes cargo send credentials so the feed saves new crates and versions from
+      # crates.io; anonymous requests only see crates the feed has already saved.
+      $index = 'sparse+https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-rust-public~force-auth/Cargo/index/'
+      Write-Host "##vso[task.setvariable variable=CARGO_REGISTRIES_AZURE_SDK_FOR_RUST_PUBLIC_INDEX]$index"
+    displayName: Configure cargo to use the azure-sdk-for-rust feed
+
+  # Workaround issue in public pipelines. Revert when root cause issue is fixed:
+  # https://github.com/microsoft/azure-pipelines-tasks/issues/22421
+  # NuGetAuthenticate@1 uses the SYSTEMVSSCONNECTION endpoint token, which Azure
+  # DevOps does deliver to fork builds, and publishes it as VSS_NUGET_ACCESSTOKEN
+  # for later steps. It runs as `public Build Service (azure-sdk)`, which holds
+  # Feed and Upstream Reader on the cargo feed.
+  - task: NuGetAuthenticate@1
+    displayName: Acquire an Azure Artifacts token that fork builds can use
+
+  - task: CargoAuthenticate@0
+    displayName: Authenticate cargo to the azure-sdk-for-rust feed
+    inputs:
+      configFile: $(CargoConfigPath)
+    # Workaround issue in public pipelines. Revert when root cause is fixed:
+    # https://github.com/microsoft/azure-pipelines-tasks/issues/22421
+    #
+    # NuGetAuthenticate@1 above publishes the endpoint token as
+    # VSS_NUGET_ACCESSTOKEN, which is populated in fork builds and useful as
+    # SYSTEM_ACCESSTOKEN for CargoAuthenticate.
+    env:
+      SYSTEM_ACCESSTOKEN: $(VSS_NUGET_ACCESSTOKEN)
+
+- ${{ if parameters.InstallToolchain }}:
+  - pwsh: |
+      $ErrorActionPreference = 'Stop'
+
+      # The redirected CARGO_HOME does not contain the agent's rustup executable.
+      $attempts = 0
+      while ($true) {
+        $attempts++
+        Write-Host "rustup install --no-self-update"
+        rustup install --no-self-update
+        if ($LASTEXITCODE -eq 0) { break }
+
+        if ($attempts -lt ${{ parameters.MaxAttempts }}) {
+          Write-Host "Install failed, attempt $attempts, retrying..."
+        } else {
+          Write-Host "##vso[task.logissue type=error]Install failed after $attempts attempts."
+          exit 1
+        }
+
+        Start-Sleep -Seconds 3
+      }
+    displayName: Install Rust toolchain from rust-toolchain.toml
+    workingDirectory: ${{ parameters.WorkingDirectory }}

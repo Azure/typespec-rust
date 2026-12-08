@@ -1,6 +1,5 @@
 parameters:
   nodeVersion: "22.x"
-  rustVersion: "1.89"
   pnpmStorePath: $(Pipeline.Workspace)/.pnpm-store
 
 steps:
@@ -35,10 +34,4 @@ steps:
       pnpm -v
     displayName: Log tool versions used
 
-  - script: |
-      rustup install --no-self-update ${{ parameters.rustVersion }}
-      rustup default ${{ parameters.rustVersion }}
-      rustup show
-    displayName: Install Rust
-
-  - template: /eng/pipelines/templates/steps/config-cargo.yml
+  - template: /eng/pipelines/templates/steps/use-rust.yml
