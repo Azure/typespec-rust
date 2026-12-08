@@ -87,8 +87,8 @@ impl DocTestsClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`metadata()`](crate::generated::models::MetadataHeaders::metadata) - x-ms-meta
-    /// * [`request_id()`](crate::generated::models::MetadataHeaders::request_id) - x-ms-request-id
+    /// * [`metadata`()](crate::generated::models::MetadataHeaders::metadata) - x-ms-meta
+    /// * [`request_id`()](crate::generated::models::MetadataHeaders::request_id) - x-ms-request-id
     ///
     /// [`MetadataHeaders`]: crate::generated::models::MetadataHeaders
     #[tracing::function("DocTests.getMetadata")]

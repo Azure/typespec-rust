@@ -108,7 +108,7 @@ impl StandardClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`operation_location()`](crate::generated::models::StandardClientBeginCreateOrReplaceOperationStatusHeaders::operation_location) - operation-location
+    /// * [`operation_location`()](crate::generated::models::StandardClientBeginCreateOrReplaceOperationStatusHeaders::operation_location) - operation-location
     ///
     /// [`StandardClientBeginCreateOrReplaceOperationStatusHeaders`]: crate::generated::models::StandardClientBeginCreateOrReplaceOperationStatusHeaders
     #[tracing::function("_Specs_.Azure.Core.Lro.Standard.createOrReplace")]
@@ -265,7 +265,7 @@ impl StandardClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`operation_location()`](crate::generated::models::StandardClientBeginDeleteOperationStatusHeaders::operation_location) - operation-location
+    /// * [`operation_location`()](crate::generated::models::StandardClientBeginDeleteOperationStatusHeaders::operation_location) - operation-location
     ///
     /// [`StandardClientBeginDeleteOperationStatusHeaders`]: crate::generated::models::StandardClientBeginDeleteOperationStatusHeaders
     #[tracing::function("_Specs_.Azure.Core.Lro.Standard.delete")]
@@ -426,7 +426,7 @@ impl StandardClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`operation_location()`](crate::generated::models::StandardClientBeginExportOperationStatusHeaders::operation_location) - operation-location
+    /// * [`operation_location`()](crate::generated::models::StandardClientBeginExportOperationStatusHeaders::operation_location) - operation-location
     ///
     /// [`StandardClientBeginExportOperationStatusHeaders`]: crate::generated::models::StandardClientBeginExportOperationStatusHeaders
     #[tracing::function("_Specs_.Azure.Core.Lro.Standard.export")]

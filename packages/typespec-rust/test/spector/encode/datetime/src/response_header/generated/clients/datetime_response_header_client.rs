@@ -52,7 +52,7 @@ impl DatetimeResponseHeaderClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`value()`](crate::response_header::generated::models::DatetimeResponseHeaderClientDefaultResultHeaders::value) - value
+    /// * [`value`()](crate::response_header::generated::models::DatetimeResponseHeaderClientDefaultResultHeaders::value) - value
     ///
     /// [`DatetimeResponseHeaderClientDefaultResultHeaders`]: crate::response_header::generated::models::DatetimeResponseHeaderClientDefaultResultHeaders
     #[tracing::function("Encode.Datetime.ResponseHeader.default")]
@@ -105,7 +105,7 @@ impl DatetimeResponseHeaderClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`value()`](crate::response_header::generated::models::DatetimeResponseHeaderClientRfc3339ResultHeaders::value) - value
+    /// * [`value`()](crate::response_header::generated::models::DatetimeResponseHeaderClientRfc3339ResultHeaders::value) - value
     ///
     /// [`DatetimeResponseHeaderClientRfc3339ResultHeaders`]: crate::response_header::generated::models::DatetimeResponseHeaderClientRfc3339ResultHeaders
     #[tracing::function("Encode.Datetime.ResponseHeader.rfc3339")]
@@ -158,7 +158,7 @@ impl DatetimeResponseHeaderClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`value()`](crate::response_header::generated::models::DatetimeResponseHeaderClientRfc7231ResultHeaders::value) - value
+    /// * [`value`()](crate::response_header::generated::models::DatetimeResponseHeaderClientRfc7231ResultHeaders::value) - value
     ///
     /// [`DatetimeResponseHeaderClientRfc7231ResultHeaders`]: crate::response_header::generated::models::DatetimeResponseHeaderClientRfc7231ResultHeaders
     #[tracing::function("Encode.Datetime.ResponseHeader.rfc7231")]
@@ -211,7 +211,7 @@ impl DatetimeResponseHeaderClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`value()`](crate::response_header::generated::models::DatetimeResponseHeaderClientUnixTimestampResultHeaders::value) - value
+    /// * [`value`()](crate::response_header::generated::models::DatetimeResponseHeaderClientUnixTimestampResultHeaders::value) - value
     ///
     /// [`DatetimeResponseHeaderClientUnixTimestampResultHeaders`]: crate::response_header::generated::models::DatetimeResponseHeaderClientUnixTimestampResultHeaders
     #[tracing::function("Encode.Datetime.ResponseHeader.unixTimestamp")]

@@ -58,9 +58,9 @@ impl LargeHeaderLargeHeadersClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`azure_async_operation()`](crate::generated::models::LargeHeaderLargeHeadersClientBeginTwo6KOperationStatusHeaders::azure_async_operation) - azure-asyncoperation
-    /// * [`location()`](crate::generated::models::LargeHeaderLargeHeadersClientBeginTwo6KOperationStatusHeaders::location) - location
-    /// * [`retry_after()`](crate::generated::models::LargeHeaderLargeHeadersClientBeginTwo6KOperationStatusHeaders::retry_after) - retry-after
+    /// * [`azure_async_operation`()](crate::generated::models::LargeHeaderLargeHeadersClientBeginTwo6KOperationStatusHeaders::azure_async_operation) - azure-asyncoperation
+    /// * [`location`()](crate::generated::models::LargeHeaderLargeHeadersClientBeginTwo6KOperationStatusHeaders::location) - location
+    /// * [`retry_after`()](crate::generated::models::LargeHeaderLargeHeadersClientBeginTwo6KOperationStatusHeaders::retry_after) - retry-after
     ///
     /// [`LargeHeaderLargeHeadersClientBeginTwo6KOperationStatusHeaders`]: crate::generated::models::LargeHeaderLargeHeadersClientBeginTwo6KOperationStatusHeaders
     #[tracing::function("Azure.ResourceManager.LargeHeader.LargeHeaders.two6k")]

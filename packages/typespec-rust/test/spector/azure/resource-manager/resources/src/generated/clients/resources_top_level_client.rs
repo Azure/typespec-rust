@@ -140,8 +140,8 @@ impl ResourcesTopLevelClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`azure_async_operation()`](crate::generated::models::ResourcesTopLevelClientBeginCreateOrReplaceOperationStatusHeaders::azure_async_operation) - azure-asyncoperation
-    /// * [`retry_after()`](crate::generated::models::ResourcesTopLevelClientBeginCreateOrReplaceOperationStatusHeaders::retry_after) - retry-after
+    /// * [`azure_async_operation`()](crate::generated::models::ResourcesTopLevelClientBeginCreateOrReplaceOperationStatusHeaders::azure_async_operation) - azure-asyncoperation
+    /// * [`retry_after`()](crate::generated::models::ResourcesTopLevelClientBeginCreateOrReplaceOperationStatusHeaders::retry_after) - retry-after
     ///
     /// [`ResourcesTopLevelClientBeginCreateOrReplaceOperationStatusHeaders`]: crate::generated::models::ResourcesTopLevelClientBeginCreateOrReplaceOperationStatusHeaders
     #[tracing::function("Azure.ResourceManager.Resources.TopLevel.createOrReplace")]
@@ -218,8 +218,8 @@ impl ResourcesTopLevelClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`location()`](crate::generated::models::ResourcesTopLevelClientBeginDeleteOperationStatusHeaders::location) - location
-    /// * [`retry_after()`](crate::generated::models::ResourcesTopLevelClientBeginDeleteOperationStatusHeaders::retry_after) - retry-after
+    /// * [`location`()](crate::generated::models::ResourcesTopLevelClientBeginDeleteOperationStatusHeaders::location) - location
+    /// * [`retry_after`()](crate::generated::models::ResourcesTopLevelClientBeginDeleteOperationStatusHeaders::retry_after) - retry-after
     ///
     /// [`ResourcesTopLevelClientBeginDeleteOperationStatusHeaders`]: crate::generated::models::ResourcesTopLevelClientBeginDeleteOperationStatusHeaders
     #[tracing::function("Azure.ResourceManager.Resources.TopLevel.delete")]
@@ -293,8 +293,8 @@ impl ResourcesTopLevelClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`location()`](crate::generated::models::ResourcesTopLevelClientBeginUpdateOperationStatusHeaders::location) - location
-    /// * [`retry_after()`](crate::generated::models::ResourcesTopLevelClientBeginUpdateOperationStatusHeaders::retry_after) - retry-after
+    /// * [`location`()](crate::generated::models::ResourcesTopLevelClientBeginUpdateOperationStatusHeaders::location) - location
+    /// * [`retry_after`()](crate::generated::models::ResourcesTopLevelClientBeginUpdateOperationStatusHeaders::retry_after) - retry-after
     ///
     /// [`ResourcesTopLevelClientBeginUpdateOperationStatusHeaders`]: crate::generated::models::ResourcesTopLevelClientBeginUpdateOperationStatusHeaders
     #[tracing::function("Azure.ResourceManager.Resources.TopLevel.update")]

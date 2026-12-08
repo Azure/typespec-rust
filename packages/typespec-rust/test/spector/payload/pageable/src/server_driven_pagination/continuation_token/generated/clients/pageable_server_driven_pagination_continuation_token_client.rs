@@ -217,7 +217,7 @@ impl PageableServerDrivenPaginationContinuationTokenClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`next_token()`](crate::server_driven_pagination::continuation_token::generated::models::RequestHeaderResponseHeaderResponseHeaders::next_token) - next-token
+    /// * [`next_token`()](crate::server_driven_pagination::continuation_token::generated::models::RequestHeaderResponseHeaderResponseHeaders::next_token) - next-token
     ///
     /// [`RequestHeaderResponseHeaderResponseHeaders`]: crate::server_driven_pagination::continuation_token::generated::models::RequestHeaderResponseHeaderResponseHeaders
     #[tracing::function(
@@ -460,7 +460,7 @@ impl PageableServerDrivenPaginationContinuationTokenClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`next_token()`](crate::server_driven_pagination::continuation_token::generated::models::RequestQueryResponseHeaderResponseHeaders::next_token) - next-token
+    /// * [`next_token`()](crate::server_driven_pagination::continuation_token::generated::models::RequestQueryResponseHeaderResponseHeaders::next_token) - next-token
     ///
     /// [`RequestQueryResponseHeaderResponseHeaders`]: crate::server_driven_pagination::continuation_token::generated::models::RequestQueryResponseHeaderResponseHeaders
     #[tracing::function(

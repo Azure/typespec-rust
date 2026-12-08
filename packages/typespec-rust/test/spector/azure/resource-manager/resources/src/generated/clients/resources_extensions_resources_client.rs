@@ -68,8 +68,8 @@ impl ResourcesExtensionsResourcesClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`azure_async_operation()`](crate::generated::models::ResourcesExtensionsResourcesClientBeginCreateOrUpdateOperationStatusHeaders::azure_async_operation) - azure-asyncoperation
-    /// * [`retry_after()`](crate::generated::models::ResourcesExtensionsResourcesClientBeginCreateOrUpdateOperationStatusHeaders::retry_after) - retry-after
+    /// * [`azure_async_operation`()](crate::generated::models::ResourcesExtensionsResourcesClientBeginCreateOrUpdateOperationStatusHeaders::azure_async_operation) - azure-asyncoperation
+    /// * [`retry_after`()](crate::generated::models::ResourcesExtensionsResourcesClientBeginCreateOrUpdateOperationStatusHeaders::retry_after) - retry-after
     ///
     /// [`ResourcesExtensionsResourcesClientBeginCreateOrUpdateOperationStatusHeaders`]: crate::generated::models::ResourcesExtensionsResourcesClientBeginCreateOrUpdateOperationStatusHeaders
     #[tracing::function("Azure.ResourceManager.Resources.ExtensionsResources.createOrUpdate")]

@@ -56,8 +56,8 @@ impl ResourceManagerVaultConnectionsClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`location()`](crate::generated::models::ResourceManagerVaultConnectionsClientBeginDeleteOperationStatusHeaders::location) - location
-    /// * [`retry_after()`](crate::generated::models::ResourceManagerVaultConnectionsClientBeginDeleteOperationStatusHeaders::retry_after) - retry-after
+    /// * [`location`()](crate::generated::models::ResourceManagerVaultConnectionsClientBeginDeleteOperationStatusHeaders::location) - location
+    /// * [`retry_after`()](crate::generated::models::ResourceManagerVaultConnectionsClientBeginDeleteOperationStatusHeaders::retry_after) - retry-after
     ///
     /// [`ResourceManagerVaultConnectionsClientBeginDeleteOperationStatusHeaders`]: crate::generated::models::ResourceManagerVaultConnectionsClientBeginDeleteOperationStatusHeaders
     #[tracing::function("ResourceManager.VaultConnections.delete")]

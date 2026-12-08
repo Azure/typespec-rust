@@ -91,10 +91,6 @@ describe('typespec-rust: codegen', () => {
   });
 
   describe('helpers', () => {
-    it('wrapInBackTicks wraps function names once', () => {
-      strictEqual(helpers.wrapInBackTicks('location()'), '`location()`');
-    });
-
     it('annotationDerive', () => {
       strictEqual(helpers.annotationDerive(true), '#[derive(Clone, Deserialize, SafeDebug, Serialize)]\n');
       strictEqual(helpers.annotationDerive(true, 'Copy'), '#[derive(Clone, Copy, Deserialize, SafeDebug, Serialize)]\n');

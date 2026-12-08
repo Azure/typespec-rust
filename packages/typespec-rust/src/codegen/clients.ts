@@ -653,7 +653,7 @@ function getHeaderTraitDocComment(indent: helpers.indentation, module: rust.Modu
 
   // List all available headers
   for (const header of method.responseHeaders.headers) {
-    headerDocs += `${indent.get()}/// * [${helpers.wrapInBackTicks(`${header.name}()`)}](${utils.buildImportPath(module, module)}::models::${traitName}::${header.name}) - ${header.header}\n`;
+    headerDocs += `${indent.get()}/// * [${helpers.wrapInBackTicks(header.name)}()](${utils.buildImportPath(module, module)}::models::${traitName}::${header.name}) - ${header.header}\n`;
   }
 
   headerDocs += `${indent.get()}///\n`;

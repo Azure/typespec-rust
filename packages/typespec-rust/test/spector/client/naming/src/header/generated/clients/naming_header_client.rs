@@ -81,7 +81,7 @@ impl NamingHeaderClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`client_name()`](crate::header::generated::models::NamingHeaderClientResponseResultHeaders::client_name) - default-name
+    /// * [`client_name`()](crate::header::generated::models::NamingHeaderClientResponseResultHeaders::client_name) - default-name
     ///
     /// [`NamingHeaderClientResponseResultHeaders`]: crate::header::generated::models::NamingHeaderClientResponseResultHeaders
     #[tracing::function("Client.Naming.Header.response")]

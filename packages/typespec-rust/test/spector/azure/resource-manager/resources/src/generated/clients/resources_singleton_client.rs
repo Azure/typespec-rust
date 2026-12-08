@@ -65,8 +65,8 @@ impl ResourcesSingletonClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`azure_async_operation()`](crate::generated::models::ResourcesSingletonClientBeginCreateOrUpdateOperationStatusHeaders::azure_async_operation) - azure-asyncoperation
-    /// * [`retry_after()`](crate::generated::models::ResourcesSingletonClientBeginCreateOrUpdateOperationStatusHeaders::retry_after) - retry-after
+    /// * [`azure_async_operation`()](crate::generated::models::ResourcesSingletonClientBeginCreateOrUpdateOperationStatusHeaders::azure_async_operation) - azure-asyncoperation
+    /// * [`retry_after`()](crate::generated::models::ResourcesSingletonClientBeginCreateOrUpdateOperationStatusHeaders::retry_after) - retry-after
     ///
     /// [`ResourcesSingletonClientBeginCreateOrUpdateOperationStatusHeaders`]: crate::generated::models::ResourcesSingletonClientBeginCreateOrUpdateOperationStatusHeaders
     #[tracing::function("Azure.ResourceManager.Resources.Singleton.createOrUpdate")]

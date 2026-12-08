@@ -58,7 +58,7 @@ describe('fixed non-body inputs', () => {
       'for [`MiscTestsClient::avoid_dupe_headers_one()`](crate::generated::clients::MiscTestsClient::avoid_dupe_headers_one())',
     );
     expect(content('models/enums.rs')).toContain('Any other value not defined in [`Colors`].');
-    expect(client).toContain('[`location()`](crate::generated::models::MiscTestsClientAvoidDupeHeadersOneResultHeaders::location)');
+    expect(client).toContain('[`location`()](crate::generated::models::MiscTestsClientAvoidDupeHeadersOneResultHeaders::location)');
   });
 
   it('preserves the option to omit adapter-generated documentation links', async () => {
@@ -107,7 +107,7 @@ describe('fixed non-body inputs', () => {
     const client = nestedFiles.find(file => file.name.endsWith('clients/datetime_response_header_client.rs'))!.content;
     const modulePath = 'crate::response_header::generated';
     const traitName = 'DatetimeResponseHeaderClientDefaultResultHeaders';
-    expect(client).toContain(`[\`value()\`](${modulePath}::models::${traitName}::value)`);
+    expect(client).toContain(`[\`value\`()](${modulePath}::models::${traitName}::value)`);
     expect(client).toContain(`[\`${traitName}\`]: ${modulePath}::models::${traitName}`);
     const models = nestedFiles.filter(file => file.name.startsWith('response_header/generated/models/')).map(file => file.content).join('\n');
     expect(models).toContain(

@@ -122,7 +122,7 @@ impl MiscTestsClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`location()`](crate::generated::models::MiscTestsClientAvoidDupeHeadersOneResultHeaders::location) - location
+    /// * [`location`()](crate::generated::models::MiscTestsClientAvoidDupeHeadersOneResultHeaders::location) - location
     ///
     /// [`MiscTestsClientAvoidDupeHeadersOneResultHeaders`]: crate::generated::models::MiscTestsClientAvoidDupeHeadersOneResultHeaders
     #[tracing::function("MiscTests.avoidDupeHeadersOne")]
@@ -175,7 +175,7 @@ impl MiscTestsClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`location()`](crate::generated::models::MiscTestsClientAvoidDupeHeadersTwoResultHeaders::location) - location
+    /// * [`location`()](crate::generated::models::MiscTestsClientAvoidDupeHeadersTwoResultHeaders::location) - location
     ///
     /// [`MiscTestsClientAvoidDupeHeadersTwoResultHeaders`]: crate::generated::models::MiscTestsClientAvoidDupeHeadersTwoResultHeaders
     #[tracing::function("MiscTests.avoidDupeHeadersTwo")]

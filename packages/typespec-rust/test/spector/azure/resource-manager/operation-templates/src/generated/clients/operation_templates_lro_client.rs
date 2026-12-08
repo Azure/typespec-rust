@@ -68,8 +68,8 @@ impl OperationTemplatesLroClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`azure_async_operation()`](crate::generated::models::OperationTemplatesLroClientBeginCreateOrReplaceOperationStatusHeaders::azure_async_operation) - azure-asyncoperation
-    /// * [`retry_after()`](crate::generated::models::OperationTemplatesLroClientBeginCreateOrReplaceOperationStatusHeaders::retry_after) - retry-after
+    /// * [`azure_async_operation`()](crate::generated::models::OperationTemplatesLroClientBeginCreateOrReplaceOperationStatusHeaders::azure_async_operation) - azure-asyncoperation
+    /// * [`retry_after`()](crate::generated::models::OperationTemplatesLroClientBeginCreateOrReplaceOperationStatusHeaders::retry_after) - retry-after
     ///
     /// [`OperationTemplatesLroClientBeginCreateOrReplaceOperationStatusHeaders`]: crate::generated::models::OperationTemplatesLroClientBeginCreateOrReplaceOperationStatusHeaders
     #[tracing::function("Azure.ResourceManager.OperationTemplates.Lro.createOrReplace")]
@@ -143,8 +143,8 @@ impl OperationTemplatesLroClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`location()`](crate::generated::models::OperationTemplatesLroClientBeginDeleteOperationStatusHeaders::location) - location
-    /// * [`retry_after()`](crate::generated::models::OperationTemplatesLroClientBeginDeleteOperationStatusHeaders::retry_after) - retry-after
+    /// * [`location`()](crate::generated::models::OperationTemplatesLroClientBeginDeleteOperationStatusHeaders::location) - location
+    /// * [`retry_after`()](crate::generated::models::OperationTemplatesLroClientBeginDeleteOperationStatusHeaders::retry_after) - retry-after
     ///
     /// [`OperationTemplatesLroClientBeginDeleteOperationStatusHeaders`]: crate::generated::models::OperationTemplatesLroClientBeginDeleteOperationStatusHeaders
     #[tracing::function("Azure.ResourceManager.OperationTemplates.Lro.delete")]
@@ -217,9 +217,9 @@ impl OperationTemplatesLroClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`azure_async_operation()`](crate::generated::models::OperationTemplatesLroClientBeginExportOperationStatusHeaders::azure_async_operation) - azure-asyncoperation
-    /// * [`location()`](crate::generated::models::OperationTemplatesLroClientBeginExportOperationStatusHeaders::location) - location
-    /// * [`retry_after()`](crate::generated::models::OperationTemplatesLroClientBeginExportOperationStatusHeaders::retry_after) - retry-after
+    /// * [`azure_async_operation`()](crate::generated::models::OperationTemplatesLroClientBeginExportOperationStatusHeaders::azure_async_operation) - azure-asyncoperation
+    /// * [`location`()](crate::generated::models::OperationTemplatesLroClientBeginExportOperationStatusHeaders::location) - location
+    /// * [`retry_after`()](crate::generated::models::OperationTemplatesLroClientBeginExportOperationStatusHeaders::retry_after) - retry-after
     ///
     /// [`OperationTemplatesLroClientBeginExportOperationStatusHeaders`]: crate::generated::models::OperationTemplatesLroClientBeginExportOperationStatusHeaders
     #[tracing::function("Azure.ResourceManager.OperationTemplates.Lro.export")]
@@ -294,9 +294,9 @@ impl OperationTemplatesLroClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`azure_async_operation()`](crate::generated::models::OperationTemplatesLroClientBeginExportArrayOperationStatusHeaders::azure_async_operation) - azure-asyncoperation
-    /// * [`location()`](crate::generated::models::OperationTemplatesLroClientBeginExportArrayOperationStatusHeaders::location) - location
-    /// * [`retry_after()`](crate::generated::models::OperationTemplatesLroClientBeginExportArrayOperationStatusHeaders::retry_after) - retry-after
+    /// * [`azure_async_operation`()](crate::generated::models::OperationTemplatesLroClientBeginExportArrayOperationStatusHeaders::azure_async_operation) - azure-asyncoperation
+    /// * [`location`()](crate::generated::models::OperationTemplatesLroClientBeginExportArrayOperationStatusHeaders::location) - location
+    /// * [`retry_after`()](crate::generated::models::OperationTemplatesLroClientBeginExportArrayOperationStatusHeaders::retry_after) - retry-after
     ///
     /// [`OperationTemplatesLroClientBeginExportArrayOperationStatusHeaders`]: crate::generated::models::OperationTemplatesLroClientBeginExportArrayOperationStatusHeaders
     #[tracing::function("Azure.ResourceManager.OperationTemplates.Lro.exportArray")]
@@ -361,7 +361,7 @@ impl OperationTemplatesLroClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`retry_after()`](crate::generated::models::OperationTemplatesLroClientBeginGetLroOperationStatusHeaders::retry_after) - retry-after
+    /// * [`retry_after`()](crate::generated::models::OperationTemplatesLroClientBeginGetLroOperationStatusHeaders::retry_after) - retry-after
     ///
     /// [`OperationTemplatesLroClientBeginGetLroOperationStatusHeaders`]: crate::generated::models::OperationTemplatesLroClientBeginGetLroOperationStatusHeaders
     #[tracing::function("Azure.ResourceManager.OperationTemplates.Lro.getLro")]

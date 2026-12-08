@@ -104,7 +104,7 @@ impl FakesClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`operation_location()`](crate::generated::models::FakesClientBeginStartOperationStatusHeaders::operation_location) - operation-location
+    /// * [`operation_location`()](crate::generated::models::FakesClientBeginStartOperationStatusHeaders::operation_location) - operation-location
     ///
     /// [`FakesClientBeginStartOperationStatusHeaders`]: crate::generated::models::FakesClientBeginStartOperationStatusHeaders
     #[tracing::function("Fakes.start")]

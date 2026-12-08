@@ -61,8 +61,8 @@ impl CombinedDisksClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`azure_async_operation()`](crate::compute_disk::generated::models::CombinedDisksClientBeginCreateOrUpdateOperationStatusHeaders::azure_async_operation) - azure-asyncoperation
-    /// * [`retry_after()`](crate::compute_disk::generated::models::CombinedDisksClientBeginCreateOrUpdateOperationStatusHeaders::retry_after) - retry-after
+    /// * [`azure_async_operation`()](crate::compute_disk::generated::models::CombinedDisksClientBeginCreateOrUpdateOperationStatusHeaders::azure_async_operation) - azure-asyncoperation
+    /// * [`retry_after`()](crate::compute_disk::generated::models::CombinedDisksClientBeginCreateOrUpdateOperationStatusHeaders::retry_after) - retry-after
     ///
     /// [`CombinedDisksClientBeginCreateOrUpdateOperationStatusHeaders`]: crate::compute_disk::generated::models::CombinedDisksClientBeginCreateOrUpdateOperationStatusHeaders
     #[tracing::function("Azure.ResourceManager.MultiService.ComputeDisk.Disks.createOrUpdate")]

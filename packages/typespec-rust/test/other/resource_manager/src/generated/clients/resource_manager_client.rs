@@ -143,8 +143,8 @@ impl ResourceManagerClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`azure_async_operation()`](crate::generated::models::ResourceManagerClientBeginAsyncResultOperationStatusHeaders::azure_async_operation) - azure-asyncoperation
-    /// * [`retry_after()`](crate::generated::models::ResourceManagerClientBeginAsyncResultOperationStatusHeaders::retry_after) - retry-after
+    /// * [`azure_async_operation`()](crate::generated::models::ResourceManagerClientBeginAsyncResultOperationStatusHeaders::azure_async_operation) - azure-asyncoperation
+    /// * [`retry_after`()](crate::generated::models::ResourceManagerClientBeginAsyncResultOperationStatusHeaders::retry_after) - retry-after
     ///
     /// [`ResourceManagerClientBeginAsyncResultOperationStatusHeaders`]: crate::generated::models::ResourceManagerClientBeginAsyncResultOperationStatusHeaders
     #[tracing::function("ResourceManager.asyncResult")]
@@ -212,7 +212,7 @@ impl ResourceManagerClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`monitor()`](crate::generated::models::ResourceManagerClientBeginEmptyResultOperationStatusHeaders::monitor) - azure-asyncoperation
+    /// * [`monitor`()](crate::generated::models::ResourceManagerClientBeginEmptyResultOperationStatusHeaders::monitor) - azure-asyncoperation
     ///
     /// [`ResourceManagerClientBeginEmptyResultOperationStatusHeaders`]: crate::generated::models::ResourceManagerClientBeginEmptyResultOperationStatusHeaders
     #[tracing::function("ResourceManager.emptyResult")]
@@ -265,7 +265,7 @@ impl ResourceManagerClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`monitor()`](crate::generated::models::ResourceManagerClientBeginExplicitEmptyResultOperationStatusHeaders::monitor) - azure-asyncoperation
+    /// * [`monitor`()](crate::generated::models::ResourceManagerClientBeginExplicitEmptyResultOperationStatusHeaders::monitor) - azure-asyncoperation
     ///
     /// [`ResourceManagerClientBeginExplicitEmptyResultOperationStatusHeaders`]: crate::generated::models::ResourceManagerClientBeginExplicitEmptyResultOperationStatusHeaders
     #[tracing::function("ResourceManager.explicitEmptyResult")]
@@ -319,7 +319,7 @@ impl ResourceManagerClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`operation_location()`](crate::generated::models::ResourceManagerClientBeginInlineResultOperationStatusHeaders::operation_location) - operation-location
+    /// * [`operation_location`()](crate::generated::models::ResourceManagerClientBeginInlineResultOperationStatusHeaders::operation_location) - operation-location
     ///
     /// [`ResourceManagerClientBeginInlineResultOperationStatusHeaders`]: crate::generated::models::ResourceManagerClientBeginInlineResultOperationStatusHeaders
     #[tracing::function("ResourceManager.inlineResult")]
@@ -388,7 +388,7 @@ impl ResourceManagerClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`operation_location()`](crate::generated::models::ResourceManagerClientBeginOriginalResultOperationStatusHeaders::operation_location) - operation-location
+    /// * [`operation_location`()](crate::generated::models::ResourceManagerClientBeginOriginalResultOperationStatusHeaders::operation_location) - operation-location
     ///
     /// [`ResourceManagerClientBeginOriginalResultOperationStatusHeaders`]: crate::generated::models::ResourceManagerClientBeginOriginalResultOperationStatusHeaders
     #[tracing::function("ResourceManager.originalResult")]
@@ -445,7 +445,7 @@ impl ResourceManagerClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`monitor()`](crate::generated::models::ResourceManagerClientBeginSpreadOperationStatusHeaders::monitor) - azure-asyncoperation
+    /// * [`monitor`()](crate::generated::models::ResourceManagerClientBeginSpreadOperationStatusHeaders::monitor) - azure-asyncoperation
     ///
     /// [`ResourceManagerClientBeginSpreadOperationStatusHeaders`]: crate::generated::models::ResourceManagerClientBeginSpreadOperationStatusHeaders
     #[tracing::function("ResourceManager.spread")]

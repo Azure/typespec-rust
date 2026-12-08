@@ -68,8 +68,8 @@ impl ResourcesNestedClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`azure_async_operation()`](crate::generated::models::ResourcesNestedClientBeginCreateOrReplaceOperationStatusHeaders::azure_async_operation) - azure-asyncoperation
-    /// * [`retry_after()`](crate::generated::models::ResourcesNestedClientBeginCreateOrReplaceOperationStatusHeaders::retry_after) - retry-after
+    /// * [`azure_async_operation`()](crate::generated::models::ResourcesNestedClientBeginCreateOrReplaceOperationStatusHeaders::azure_async_operation) - azure-asyncoperation
+    /// * [`retry_after`()](crate::generated::models::ResourcesNestedClientBeginCreateOrReplaceOperationStatusHeaders::retry_after) - retry-after
     ///
     /// [`ResourcesNestedClientBeginCreateOrReplaceOperationStatusHeaders`]: crate::generated::models::ResourcesNestedClientBeginCreateOrReplaceOperationStatusHeaders
     #[tracing::function("Azure.ResourceManager.Resources.Nested.createOrReplace")]
@@ -150,8 +150,8 @@ impl ResourcesNestedClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`location()`](crate::generated::models::ResourcesNestedClientBeginDeleteOperationStatusHeaders::location) - location
-    /// * [`retry_after()`](crate::generated::models::ResourcesNestedClientBeginDeleteOperationStatusHeaders::retry_after) - retry-after
+    /// * [`location`()](crate::generated::models::ResourcesNestedClientBeginDeleteOperationStatusHeaders::location) - location
+    /// * [`retry_after`()](crate::generated::models::ResourcesNestedClientBeginDeleteOperationStatusHeaders::retry_after) - retry-after
     ///
     /// [`ResourcesNestedClientBeginDeleteOperationStatusHeaders`]: crate::generated::models::ResourcesNestedClientBeginDeleteOperationStatusHeaders
     #[tracing::function("Azure.ResourceManager.Resources.Nested.delete")]
@@ -229,8 +229,8 @@ impl ResourcesNestedClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`location()`](crate::generated::models::ResourcesNestedClientBeginUpdateOperationStatusHeaders::location) - location
-    /// * [`retry_after()`](crate::generated::models::ResourcesNestedClientBeginUpdateOperationStatusHeaders::retry_after) - retry-after
+    /// * [`location`()](crate::generated::models::ResourcesNestedClientBeginUpdateOperationStatusHeaders::location) - location
+    /// * [`retry_after`()](crate::generated::models::ResourcesNestedClientBeginUpdateOperationStatusHeaders::retry_after) - retry-after
     ///
     /// [`ResourcesNestedClientBeginUpdateOperationStatusHeaders`]: crate::generated::models::ResourcesNestedClientBeginUpdateOperationStatusHeaders
     #[tracing::function("Azure.ResourceManager.Resources.Nested.update")]

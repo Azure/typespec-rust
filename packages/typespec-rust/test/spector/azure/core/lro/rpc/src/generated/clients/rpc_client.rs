@@ -103,7 +103,7 @@ impl RpcClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`operation_location()`](crate::generated::models::RpcClientBeginLongRunningRpcOperationStatusHeaders::operation_location) - operation-location
+    /// * [`operation_location`()](crate::generated::models::RpcClientBeginLongRunningRpcOperationStatusHeaders::operation_location) - operation-location
     ///
     /// [`RpcClientBeginLongRunningRpcOperationStatusHeaders`]: crate::generated::models::RpcClientBeginLongRunningRpcOperationStatusHeaders
     #[tracing::function("_Specs_.Azure.Core.Lro.Rpc.longRunningRpc")]
