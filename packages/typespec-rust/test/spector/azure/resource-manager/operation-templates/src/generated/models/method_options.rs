@@ -51,7 +51,7 @@ pub struct OperationTemplatesLroClientBeginCreateOrReplaceOptions<'a> {
 }
 
 impl OperationTemplatesLroClientBeginCreateOrReplaceOptions<'_> {
-    /// Transforms this [`OperationTemplatesLroClientBeginCreateOrReplaceOptions`] into a new `OperationTemplatesLroClientBeginCreateOrReplaceOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`OperationTemplatesLroClientBeginCreateOrReplaceOptions`] into a new [`OperationTemplatesLroClientBeginCreateOrReplaceOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> OperationTemplatesLroClientBeginCreateOrReplaceOptions<'static> {
         OperationTemplatesLroClientBeginCreateOrReplaceOptions {
             method_options: PollerOptions {
@@ -70,7 +70,7 @@ pub struct OperationTemplatesLroClientBeginDeleteOptions<'a> {
 }
 
 impl OperationTemplatesLroClientBeginDeleteOptions<'_> {
-    /// Transforms this [`OperationTemplatesLroClientBeginDeleteOptions`] into a new `OperationTemplatesLroClientBeginDeleteOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`OperationTemplatesLroClientBeginDeleteOptions`] into a new [`OperationTemplatesLroClientBeginDeleteOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> OperationTemplatesLroClientBeginDeleteOptions<'static> {
         OperationTemplatesLroClientBeginDeleteOptions {
             method_options: PollerOptions {
@@ -89,7 +89,7 @@ pub struct OperationTemplatesLroClientBeginExportArrayOptions<'a> {
 }
 
 impl OperationTemplatesLroClientBeginExportArrayOptions<'_> {
-    /// Transforms this [`OperationTemplatesLroClientBeginExportArrayOptions`] into a new `OperationTemplatesLroClientBeginExportArrayOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`OperationTemplatesLroClientBeginExportArrayOptions`] into a new [`OperationTemplatesLroClientBeginExportArrayOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> OperationTemplatesLroClientBeginExportArrayOptions<'static> {
         OperationTemplatesLroClientBeginExportArrayOptions {
             method_options: PollerOptions {
@@ -108,7 +108,7 @@ pub struct OperationTemplatesLroClientBeginExportOptions<'a> {
 }
 
 impl OperationTemplatesLroClientBeginExportOptions<'_> {
-    /// Transforms this [`OperationTemplatesLroClientBeginExportOptions`] into a new `OperationTemplatesLroClientBeginExportOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`OperationTemplatesLroClientBeginExportOptions`] into a new [`OperationTemplatesLroClientBeginExportOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> OperationTemplatesLroClientBeginExportOptions<'static> {
         OperationTemplatesLroClientBeginExportOptions {
             method_options: PollerOptions {
@@ -127,7 +127,7 @@ pub struct OperationTemplatesLroClientBeginGetLroOptions<'a> {
 }
 
 impl OperationTemplatesLroClientBeginGetLroOptions<'_> {
-    /// Transforms this [`OperationTemplatesLroClientBeginGetLroOptions`] into a new `OperationTemplatesLroClientBeginGetLroOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`OperationTemplatesLroClientBeginGetLroOptions`] into a new [`OperationTemplatesLroClientBeginGetLroOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> OperationTemplatesLroClientBeginGetLroOptions<'static> {
         OperationTemplatesLroClientBeginGetLroOptions {
             method_options: PollerOptions {
@@ -146,7 +146,7 @@ pub struct OperationTemplatesOperationsClientListOptions<'a> {
 }
 
 impl OperationTemplatesOperationsClientListOptions<'_> {
-    /// Transforms this [`OperationTemplatesOperationsClientListOptions`] into a new `OperationTemplatesOperationsClientListOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`OperationTemplatesOperationsClientListOptions`] into a new [`OperationTemplatesOperationsClientListOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> OperationTemplatesOperationsClientListOptions<'static> {
         OperationTemplatesOperationsClientListOptions {
             method_options: PagerOptions {
@@ -209,7 +209,7 @@ pub struct OperationTemplatesPagingClientListMarkAsPageableOptions<'a> {
 }
 
 impl OperationTemplatesPagingClientListMarkAsPageableOptions<'_> {
-    /// Transforms this [`OperationTemplatesPagingClientListMarkAsPageableOptions`] into a new `OperationTemplatesPagingClientListMarkAsPageableOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`OperationTemplatesPagingClientListMarkAsPageableOptions`] into a new [`OperationTemplatesPagingClientListMarkAsPageableOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> OperationTemplatesPagingClientListMarkAsPageableOptions<'static> {
         OperationTemplatesPagingClientListMarkAsPageableOptions {
             method_options: PagerOptions {
@@ -231,7 +231,7 @@ pub struct OperationTemplatesPagingClientListPostActionPagingOptions<'a> {
 }
 
 impl OperationTemplatesPagingClientListPostActionPagingOptions<'_> {
-    /// Transforms this [`OperationTemplatesPagingClientListPostActionPagingOptions`] into a new `OperationTemplatesPagingClientListPostActionPagingOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`OperationTemplatesPagingClientListPostActionPagingOptions`] into a new [`OperationTemplatesPagingClientListPostActionPagingOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> OperationTemplatesPagingClientListPostActionPagingOptions<'static> {
         OperationTemplatesPagingClientListPostActionPagingOptions {
             body: self.body,

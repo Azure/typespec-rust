@@ -11,7 +11,7 @@ pub enum Colors {
 
     Yellow,
 
-    /// Any other value not defined in `Colors`.
+    /// Any other value not defined in [`Colors`].
     UnknownValue(String),
 }
 
@@ -38,6 +38,6 @@ pub enum Indices {
 
     Two,
 
-    /// Any other value not defined in `Indices`.
+    /// Any other value not defined in [`Indices`].
     UnknownValue(i32),
 }

@@ -31,7 +31,7 @@ pub struct StandardClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`StandardClient`](StandardClient)
+/// Options used when creating a [`StandardClient`]
 #[derive(Clone, SafeDebug)]
 pub struct StandardClientOptions {
     /// The API version to use for this operation.
@@ -41,7 +41,7 @@ pub struct StandardClientOptions {
 }
 
 impl StandardClient {
-    /// Creates a new StandardClient requiring no authentication.
+    /// Creates a new [`StandardClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -74,7 +74,7 @@ impl StandardClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

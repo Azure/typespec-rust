@@ -15,7 +15,7 @@ pub struct PageableXmlPaginationClientListWithContinuationOptions<'a> {
 }
 
 impl PageableXmlPaginationClientListWithContinuationOptions<'_> {
-    /// Transforms this [`PageableXmlPaginationClientListWithContinuationOptions`] into a new `PageableXmlPaginationClientListWithContinuationOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`PageableXmlPaginationClientListWithContinuationOptions`] into a new [`PageableXmlPaginationClientListWithContinuationOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> PageableXmlPaginationClientListWithContinuationOptions<'static> {
         PageableXmlPaginationClientListWithContinuationOptions {
             marker: self.marker,
@@ -35,7 +35,7 @@ pub struct PageableXmlPaginationClientListWithNextLinkOptions<'a> {
 }
 
 impl PageableXmlPaginationClientListWithNextLinkOptions<'_> {
-    /// Transforms this [`PageableXmlPaginationClientListWithNextLinkOptions`] into a new `PageableXmlPaginationClientListWithNextLinkOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`PageableXmlPaginationClientListWithNextLinkOptions`] into a new [`PageableXmlPaginationClientListWithNextLinkOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> PageableXmlPaginationClientListWithNextLinkOptions<'static> {
         PageableXmlPaginationClientListWithNextLinkOptions {
             method_options: PagerOptions {

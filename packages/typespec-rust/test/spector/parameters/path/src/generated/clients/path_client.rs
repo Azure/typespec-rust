@@ -21,7 +21,7 @@ pub struct PathClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`PathClient`](PathClient)
+/// Options used when creating a [`PathClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct PathClientOptions {
     /// Allows customization of the client.
@@ -29,7 +29,7 @@ pub struct PathClientOptions {
 }
 
 impl PathClient {
-    /// Creates a new PathClient requiring no authentication.
+    /// Creates a new [`PathClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -58,7 +58,7 @@ impl PathClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

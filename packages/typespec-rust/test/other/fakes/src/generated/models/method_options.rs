@@ -55,7 +55,7 @@ pub struct FakesClientBeginStartOptions<'a> {
 }
 
 impl FakesClientBeginStartOptions<'_> {
-    /// Transforms this [`FakesClientBeginStartOptions`] into a new `FakesClientBeginStartOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`FakesClientBeginStartOptions`] into a new [`FakesClientBeginStartOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> FakesClientBeginStartOptions<'static> {
         FakesClientBeginStartOptions {
             method_options: PollerOptions {
@@ -127,7 +127,7 @@ pub struct FakesClientListOptionalOptions<'a> {
 }
 
 impl FakesClientListOptionalOptions<'_> {
-    /// Transforms this [`FakesClientListOptionalOptions`] into a new `FakesClientListOptionalOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`FakesClientListOptionalOptions`] into a new [`FakesClientListOptionalOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> FakesClientListOptionalOptions<'static> {
         FakesClientListOptionalOptions {
             method_options: PagerOptions {
@@ -150,7 +150,7 @@ pub struct FakesClientListOptions<'a> {
 }
 
 impl FakesClientListOptions<'_> {
-    /// Transforms this [`FakesClientListOptions`] into a new `FakesClientListOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`FakesClientListOptions`] into a new [`FakesClientListOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> FakesClientListOptions<'static> {
         FakesClientListOptions {
             count: self.count,

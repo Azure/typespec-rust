@@ -35,12 +35,12 @@ pub struct MethodSubscriptionIdMixedSubscriptionPlacementClient {
 }
 
 impl MethodSubscriptionIdMixedSubscriptionPlacementClient {
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of MethodSubscriptionIdMixedSubscriptionPlacementResourceGroupResourceOperationsClient.
+    /// Returns a new instance of [`MethodSubscriptionIdMixedSubscriptionPlacementResourceGroupResourceOperationsClient`].
     #[tracing::subclient]
     pub fn get_method_subscription_id_mixed_subscription_placement_resource_group_resource_operations_client(
         &self,
@@ -53,7 +53,7 @@ impl MethodSubscriptionIdMixedSubscriptionPlacementClient {
         }
     }
 
-    /// Returns a new instance of MethodSubscriptionIdMixedSubscriptionPlacementSubscriptionResourceOperationsClient.
+    /// Returns a new instance of [`MethodSubscriptionIdMixedSubscriptionPlacementSubscriptionResourceOperationsClient`].
     #[tracing::subclient]
     pub fn get_method_subscription_id_mixed_subscription_placement_subscription_resource_operations_client(
         &self,

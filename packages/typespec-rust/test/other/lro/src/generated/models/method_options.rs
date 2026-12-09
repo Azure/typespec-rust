@@ -16,7 +16,7 @@ pub struct NIClientBeginCustomLinkOptions<'a> {
 }
 
 impl NIClientBeginCustomLinkOptions<'_> {
-    /// Transforms this [`NIClientBeginCustomLinkOptions`] into a new `NIClientBeginCustomLinkOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`NIClientBeginCustomLinkOptions`] into a new [`NIClientBeginCustomLinkOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> NIClientBeginCustomLinkOptions<'static> {
         NIClientBeginCustomLinkOptions {
             method_options: PollerOptions {
@@ -35,7 +35,7 @@ pub struct NIClientBeginIncorrectCustomOpRefOptions<'a> {
 }
 
 impl NIClientBeginIncorrectCustomOpRefOptions<'_> {
-    /// Transforms this [`NIClientBeginIncorrectCustomOpRefOptions`] into a new `NIClientBeginIncorrectCustomOpRefOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`NIClientBeginIncorrectCustomOpRefOptions`] into a new [`NIClientBeginIncorrectCustomOpRefOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> NIClientBeginIncorrectCustomOpRefOptions<'static> {
         NIClientBeginIncorrectCustomOpRefOptions {
             method_options: PollerOptions {
@@ -56,7 +56,7 @@ pub struct NIClientBeginPartialBodyOptions<'a> {
 }
 
 impl NIClientBeginPartialBodyOptions<'_> {
-    /// Transforms this [`NIClientBeginPartialBodyOptions`] into a new `NIClientBeginPartialBodyOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`NIClientBeginPartialBodyOptions`] into a new [`NIClientBeginPartialBodyOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> NIClientBeginPartialBodyOptions<'static> {
         NIClientBeginPartialBodyOptions {
             b: self.b,
@@ -85,7 +85,7 @@ pub struct NIClientStartPartialBodyOptions<'a> {
 }
 
 impl NIClientStartPartialBodyOptions<'_> {
-    /// Transforms this [`NIClientStartPartialBodyOptions`] into a new `NIClientStartPartialBodyOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`NIClientStartPartialBodyOptions`] into a new [`NIClientStartPartialBodyOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> NIClientStartPartialBodyOptions<'static> {
         NIClientStartPartialBodyOptions {
             b: self.b,

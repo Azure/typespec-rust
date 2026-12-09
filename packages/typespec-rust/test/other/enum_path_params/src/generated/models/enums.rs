@@ -9,7 +9,7 @@ pub enum ExtensibleShape {
 
     Square,
 
-    /// Any other value not defined in `ExtensibleShape`.
+    /// Any other value not defined in [`ExtensibleShape`].
     UnknownValue(String),
 }
 
@@ -19,7 +19,7 @@ pub enum ExtensibleValues {
 
     Two,
 
-    /// Any other value not defined in `ExtensibleValues`.
+    /// Any other value not defined in [`ExtensibleValues`].
     UnknownValue(String),
 }
 

@@ -27,7 +27,7 @@ pub struct IndividuallyParentIndividuallyParentNestedWithQueryClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`IndividuallyParentIndividuallyParentNestedWithQueryClient`](IndividuallyParentIndividuallyParentNestedWithQueryClient)
+/// Options used when creating a [`IndividuallyParentIndividuallyParentNestedWithQueryClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct IndividuallyParentIndividuallyParentNestedWithQueryClientOptions {
     /// Allows customization of the client.
@@ -35,7 +35,7 @@ pub struct IndividuallyParentIndividuallyParentNestedWithQueryClientOptions {
 }
 
 impl IndividuallyParentIndividuallyParentNestedWithQueryClient {
-    /// Creates a new IndividuallyParentIndividuallyParentNestedWithQueryClient requiring no authentication.
+    /// Creates a new [`IndividuallyParentIndividuallyParentNestedWithQueryClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -70,7 +70,7 @@ impl IndividuallyParentIndividuallyParentNestedWithQueryClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

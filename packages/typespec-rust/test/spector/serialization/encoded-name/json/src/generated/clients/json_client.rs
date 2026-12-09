@@ -17,7 +17,7 @@ pub struct JsonClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`JsonClient`](JsonClient)
+/// Options used when creating a [`JsonClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct JsonClientOptions {
     /// Allows customization of the client.
@@ -25,7 +25,7 @@ pub struct JsonClientOptions {
 }
 
 impl JsonClient {
-    /// Creates a new JsonClient requiring no authentication.
+    /// Creates a new [`JsonClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -54,12 +54,12 @@ impl JsonClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of JsonPropertyClient.
+    /// Returns a new instance of [`JsonPropertyClient`].
     #[tracing::subclient]
     pub fn get_json_property_client(&self) -> JsonPropertyClient {
         JsonPropertyClient {

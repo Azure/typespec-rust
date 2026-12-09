@@ -36,7 +36,7 @@ pub enum GetResponseProp1 {
 
     C,
 
-    /// Any other value not defined in `GetResponseProp1`.
+    /// Any other value not defined in [`GetResponseProp1`].
     UnknownValue(String),
 }
 
@@ -64,6 +64,6 @@ pub enum StringExtensibleNamedUnion {
 
     OptionB,
 
-    /// Any other value not defined in `StringExtensibleNamedUnion`.
+    /// Any other value not defined in [`StringExtensibleNamedUnion`].
     UnknownValue(String),
 }

@@ -15,7 +15,7 @@ pub struct PageablePageSizeClientListWithPageSizeOptions<'a> {
 }
 
 impl PageablePageSizeClientListWithPageSizeOptions<'_> {
-    /// Transforms this [`PageablePageSizeClientListWithPageSizeOptions`] into a new `PageablePageSizeClientListWithPageSizeOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`PageablePageSizeClientListWithPageSizeOptions`] into a new [`PageablePageSizeClientListWithPageSizeOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> PageablePageSizeClientListWithPageSizeOptions<'static> {
         PageablePageSizeClientListWithPageSizeOptions {
             method_options: PagerOptions {
@@ -35,7 +35,7 @@ pub struct PageablePageSizeClientListWithoutContinuationOptions<'a> {
 }
 
 impl PageablePageSizeClientListWithoutContinuationOptions<'_> {
-    /// Transforms this [`PageablePageSizeClientListWithoutContinuationOptions`] into a new `PageablePageSizeClientListWithoutContinuationOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`PageablePageSizeClientListWithoutContinuationOptions`] into a new [`PageablePageSizeClientListWithoutContinuationOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> PageablePageSizeClientListWithoutContinuationOptions<'static> {
         PageablePageSizeClientListWithoutContinuationOptions {
             method_options: PagerOptions {

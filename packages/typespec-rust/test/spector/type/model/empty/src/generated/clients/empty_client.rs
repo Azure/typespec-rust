@@ -24,7 +24,7 @@ pub struct EmptyClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`EmptyClient`](EmptyClient)
+/// Options used when creating a [`EmptyClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct EmptyClientOptions {
     /// Allows customization of the client.
@@ -32,7 +32,7 @@ pub struct EmptyClientOptions {
 }
 
 impl EmptyClient {
-    /// Creates a new EmptyClient requiring no authentication.
+    /// Creates a new [`EmptyClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -61,7 +61,7 @@ impl EmptyClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

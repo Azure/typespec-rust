@@ -13,7 +13,7 @@ pub struct PageableServerDrivenPaginationAlternateInitialVerbClientListPostOptio
 }
 
 impl PageableServerDrivenPaginationAlternateInitialVerbClientListPostOptions<'_> {
-    /// Transforms this [`PageableServerDrivenPaginationAlternateInitialVerbClientListPostOptions`] into a new `PageableServerDrivenPaginationAlternateInitialVerbClientListPostOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`PageableServerDrivenPaginationAlternateInitialVerbClientListPostOptions`] into a new [`PageableServerDrivenPaginationAlternateInitialVerbClientListPostOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(
         self,
     ) -> PageableServerDrivenPaginationAlternateInitialVerbClientListPostOptions<'static> {

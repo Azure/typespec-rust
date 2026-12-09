@@ -29,7 +29,7 @@ pub struct ValueTypesClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`ValueTypesClient`](ValueTypesClient)
+/// Options used when creating a [`ValueTypesClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct ValueTypesClientOptions {
     /// Allows customization of the client.
@@ -37,7 +37,7 @@ pub struct ValueTypesClientOptions {
 }
 
 impl ValueTypesClient {
-    /// Creates a new ValueTypesClient requiring no authentication.
+    /// Creates a new [`ValueTypesClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -69,12 +69,12 @@ impl ValueTypesClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of ValueTypesBooleanClient.
+    /// Returns a new instance of [`ValueTypesBooleanClient`].
     #[tracing::subclient]
     pub fn get_value_types_boolean_client(&self) -> ValueTypesBooleanClient {
         ValueTypesBooleanClient {
@@ -83,7 +83,7 @@ impl ValueTypesClient {
         }
     }
 
-    /// Returns a new instance of ValueTypesBooleanLiteralClient.
+    /// Returns a new instance of [`ValueTypesBooleanLiteralClient`].
     #[tracing::subclient]
     pub fn get_value_types_boolean_literal_client(&self) -> ValueTypesBooleanLiteralClient {
         ValueTypesBooleanLiteralClient {
@@ -92,7 +92,7 @@ impl ValueTypesClient {
         }
     }
 
-    /// Returns a new instance of ValueTypesBytesClient.
+    /// Returns a new instance of [`ValueTypesBytesClient`].
     #[tracing::subclient]
     pub fn get_value_types_bytes_client(&self) -> ValueTypesBytesClient {
         ValueTypesBytesClient {
@@ -101,7 +101,7 @@ impl ValueTypesClient {
         }
     }
 
-    /// Returns a new instance of ValueTypesCollectionsIntClient.
+    /// Returns a new instance of [`ValueTypesCollectionsIntClient`].
     #[tracing::subclient]
     pub fn get_value_types_collections_int_client(&self) -> ValueTypesCollectionsIntClient {
         ValueTypesCollectionsIntClient {
@@ -110,7 +110,7 @@ impl ValueTypesClient {
         }
     }
 
-    /// Returns a new instance of ValueTypesCollectionsModelClient.
+    /// Returns a new instance of [`ValueTypesCollectionsModelClient`].
     #[tracing::subclient]
     pub fn get_value_types_collections_model_client(&self) -> ValueTypesCollectionsModelClient {
         ValueTypesCollectionsModelClient {
@@ -119,7 +119,7 @@ impl ValueTypesClient {
         }
     }
 
-    /// Returns a new instance of ValueTypesCollectionsStringClient.
+    /// Returns a new instance of [`ValueTypesCollectionsStringClient`].
     #[tracing::subclient]
     pub fn get_value_types_collections_string_client(&self) -> ValueTypesCollectionsStringClient {
         ValueTypesCollectionsStringClient {
@@ -128,7 +128,7 @@ impl ValueTypesClient {
         }
     }
 
-    /// Returns a new instance of ValueTypesDatetimeClient.
+    /// Returns a new instance of [`ValueTypesDatetimeClient`].
     #[tracing::subclient]
     pub fn get_value_types_datetime_client(&self) -> ValueTypesDatetimeClient {
         ValueTypesDatetimeClient {
@@ -137,7 +137,7 @@ impl ValueTypesClient {
         }
     }
 
-    /// Returns a new instance of ValueTypesDecimal128Client.
+    /// Returns a new instance of [`ValueTypesDecimal128Client`].
     #[tracing::subclient]
     pub fn get_value_types_decimal128_client(&self) -> ValueTypesDecimal128Client {
         ValueTypesDecimal128Client {
@@ -146,7 +146,7 @@ impl ValueTypesClient {
         }
     }
 
-    /// Returns a new instance of ValueTypesDecimalClient.
+    /// Returns a new instance of [`ValueTypesDecimalClient`].
     #[tracing::subclient]
     pub fn get_value_types_decimal_client(&self) -> ValueTypesDecimalClient {
         ValueTypesDecimalClient {
@@ -155,7 +155,7 @@ impl ValueTypesClient {
         }
     }
 
-    /// Returns a new instance of ValueTypesDictionaryStringClient.
+    /// Returns a new instance of [`ValueTypesDictionaryStringClient`].
     #[tracing::subclient]
     pub fn get_value_types_dictionary_string_client(&self) -> ValueTypesDictionaryStringClient {
         ValueTypesDictionaryStringClient {
@@ -164,7 +164,7 @@ impl ValueTypesClient {
         }
     }
 
-    /// Returns a new instance of ValueTypesDurationClient.
+    /// Returns a new instance of [`ValueTypesDurationClient`].
     #[tracing::subclient]
     pub fn get_value_types_duration_client(&self) -> ValueTypesDurationClient {
         ValueTypesDurationClient {
@@ -173,7 +173,7 @@ impl ValueTypesClient {
         }
     }
 
-    /// Returns a new instance of ValueTypesEnumClient.
+    /// Returns a new instance of [`ValueTypesEnumClient`].
     #[tracing::subclient]
     pub fn get_value_types_enum_client(&self) -> ValueTypesEnumClient {
         ValueTypesEnumClient {
@@ -182,7 +182,7 @@ impl ValueTypesClient {
         }
     }
 
-    /// Returns a new instance of ValueTypesExtensibleEnumClient.
+    /// Returns a new instance of [`ValueTypesExtensibleEnumClient`].
     #[tracing::subclient]
     pub fn get_value_types_extensible_enum_client(&self) -> ValueTypesExtensibleEnumClient {
         ValueTypesExtensibleEnumClient {
@@ -191,7 +191,7 @@ impl ValueTypesClient {
         }
     }
 
-    /// Returns a new instance of ValueTypesFloatClient.
+    /// Returns a new instance of [`ValueTypesFloatClient`].
     #[tracing::subclient]
     pub fn get_value_types_float_client(&self) -> ValueTypesFloatClient {
         ValueTypesFloatClient {
@@ -200,7 +200,7 @@ impl ValueTypesClient {
         }
     }
 
-    /// Returns a new instance of ValueTypesFloatLiteralClient.
+    /// Returns a new instance of [`ValueTypesFloatLiteralClient`].
     #[tracing::subclient]
     pub fn get_value_types_float_literal_client(&self) -> ValueTypesFloatLiteralClient {
         ValueTypesFloatLiteralClient {
@@ -209,7 +209,7 @@ impl ValueTypesClient {
         }
     }
 
-    /// Returns a new instance of ValueTypesIntClient.
+    /// Returns a new instance of [`ValueTypesIntClient`].
     #[tracing::subclient]
     pub fn get_value_types_int_client(&self) -> ValueTypesIntClient {
         ValueTypesIntClient {
@@ -218,7 +218,7 @@ impl ValueTypesClient {
         }
     }
 
-    /// Returns a new instance of ValueTypesIntLiteralClient.
+    /// Returns a new instance of [`ValueTypesIntLiteralClient`].
     #[tracing::subclient]
     pub fn get_value_types_int_literal_client(&self) -> ValueTypesIntLiteralClient {
         ValueTypesIntLiteralClient {
@@ -227,7 +227,7 @@ impl ValueTypesClient {
         }
     }
 
-    /// Returns a new instance of ValueTypesModelClient.
+    /// Returns a new instance of [`ValueTypesModelClient`].
     #[tracing::subclient]
     pub fn get_value_types_model_client(&self) -> ValueTypesModelClient {
         ValueTypesModelClient {
@@ -236,7 +236,7 @@ impl ValueTypesClient {
         }
     }
 
-    /// Returns a new instance of ValueTypesNeverClient.
+    /// Returns a new instance of [`ValueTypesNeverClient`].
     #[tracing::subclient]
     pub fn get_value_types_never_client(&self) -> ValueTypesNeverClient {
         ValueTypesNeverClient {
@@ -245,7 +245,7 @@ impl ValueTypesClient {
         }
     }
 
-    /// Returns a new instance of ValueTypesStringClient.
+    /// Returns a new instance of [`ValueTypesStringClient`].
     #[tracing::subclient]
     pub fn get_value_types_string_client(&self) -> ValueTypesStringClient {
         ValueTypesStringClient {
@@ -254,7 +254,7 @@ impl ValueTypesClient {
         }
     }
 
-    /// Returns a new instance of ValueTypesStringLiteralClient.
+    /// Returns a new instance of [`ValueTypesStringLiteralClient`].
     #[tracing::subclient]
     pub fn get_value_types_string_literal_client(&self) -> ValueTypesStringLiteralClient {
         ValueTypesStringLiteralClient {
@@ -263,7 +263,7 @@ impl ValueTypesClient {
         }
     }
 
-    /// Returns a new instance of ValueTypesUnionEnumValueClient.
+    /// Returns a new instance of [`ValueTypesUnionEnumValueClient`].
     #[tracing::subclient]
     pub fn get_value_types_union_enum_value_client(&self) -> ValueTypesUnionEnumValueClient {
         ValueTypesUnionEnumValueClient {
@@ -272,7 +272,7 @@ impl ValueTypesClient {
         }
     }
 
-    /// Returns a new instance of ValueTypesUnionFloatLiteralClient.
+    /// Returns a new instance of [`ValueTypesUnionFloatLiteralClient`].
     #[tracing::subclient]
     pub fn get_value_types_union_float_literal_client(&self) -> ValueTypesUnionFloatLiteralClient {
         ValueTypesUnionFloatLiteralClient {
@@ -281,7 +281,7 @@ impl ValueTypesClient {
         }
     }
 
-    /// Returns a new instance of ValueTypesUnionIntLiteralClient.
+    /// Returns a new instance of [`ValueTypesUnionIntLiteralClient`].
     #[tracing::subclient]
     pub fn get_value_types_union_int_literal_client(&self) -> ValueTypesUnionIntLiteralClient {
         ValueTypesUnionIntLiteralClient {
@@ -290,7 +290,7 @@ impl ValueTypesClient {
         }
     }
 
-    /// Returns a new instance of ValueTypesUnionStringLiteralClient.
+    /// Returns a new instance of [`ValueTypesUnionStringLiteralClient`].
     #[tracing::subclient]
     pub fn get_value_types_union_string_literal_client(
         &self,
@@ -301,7 +301,7 @@ impl ValueTypesClient {
         }
     }
 
-    /// Returns a new instance of ValueTypesUnknownArrayClient.
+    /// Returns a new instance of [`ValueTypesUnknownArrayClient`].
     #[tracing::subclient]
     pub fn get_value_types_unknown_array_client(&self) -> ValueTypesUnknownArrayClient {
         ValueTypesUnknownArrayClient {
@@ -310,7 +310,7 @@ impl ValueTypesClient {
         }
     }
 
-    /// Returns a new instance of ValueTypesUnknownDictClient.
+    /// Returns a new instance of [`ValueTypesUnknownDictClient`].
     #[tracing::subclient]
     pub fn get_value_types_unknown_dict_client(&self) -> ValueTypesUnknownDictClient {
         ValueTypesUnknownDictClient {
@@ -319,7 +319,7 @@ impl ValueTypesClient {
         }
     }
 
-    /// Returns a new instance of ValueTypesUnknownIntClient.
+    /// Returns a new instance of [`ValueTypesUnknownIntClient`].
     #[tracing::subclient]
     pub fn get_value_types_unknown_int_client(&self) -> ValueTypesUnknownIntClient {
         ValueTypesUnknownIntClient {
@@ -328,7 +328,7 @@ impl ValueTypesClient {
         }
     }
 
-    /// Returns a new instance of ValueTypesUnknownStringClient.
+    /// Returns a new instance of [`ValueTypesUnknownStringClient`].
     #[tracing::subclient]
     pub fn get_value_types_unknown_string_client(&self) -> ValueTypesUnknownStringClient {
         ValueTypesUnknownStringClient {

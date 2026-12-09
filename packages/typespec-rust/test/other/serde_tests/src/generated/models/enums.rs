@@ -9,6 +9,6 @@ pub enum ExtensibleValues {
 
     OneTwoThree,
 
-    /// Any other value not defined in `ExtensibleValues`.
+    /// Any other value not defined in [`ExtensibleValues`].
     UnknownValue(i32),
 }

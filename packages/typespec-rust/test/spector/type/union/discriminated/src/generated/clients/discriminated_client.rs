@@ -20,7 +20,7 @@ pub struct DiscriminatedClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`DiscriminatedClient`](DiscriminatedClient)
+/// Options used when creating a [`DiscriminatedClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct DiscriminatedClientOptions {
     /// Allows customization of the client.
@@ -28,7 +28,7 @@ pub struct DiscriminatedClientOptions {
 }
 
 impl DiscriminatedClient {
-    /// Creates a new DiscriminatedClient requiring no authentication.
+    /// Creates a new [`DiscriminatedClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -60,12 +60,12 @@ impl DiscriminatedClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of DiscriminatedEnvelopeClient.
+    /// Returns a new instance of [`DiscriminatedEnvelopeClient`].
     #[tracing::subclient]
     pub fn get_discriminated_envelope_client(&self) -> DiscriminatedEnvelopeClient {
         DiscriminatedEnvelopeClient {
@@ -74,7 +74,7 @@ impl DiscriminatedClient {
         }
     }
 
-    /// Returns a new instance of DiscriminatedNoEnvelopeClient.
+    /// Returns a new instance of [`DiscriminatedNoEnvelopeClient`].
     #[tracing::subclient]
     pub fn get_discriminated_no_envelope_client(&self) -> DiscriminatedNoEnvelopeClient {
         DiscriminatedNoEnvelopeClient {

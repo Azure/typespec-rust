@@ -16,12 +16,12 @@ pub struct ServiceBazClient {
 }
 
 impl ServiceBazClient {
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of ServiceBazFooClient.
+    /// Returns a new instance of [`ServiceBazFooClient`].
     #[tracing::subclient]
     pub fn get_service_baz_foo_client(&self) -> ServiceBazFooClient {
         ServiceBazFooClient {

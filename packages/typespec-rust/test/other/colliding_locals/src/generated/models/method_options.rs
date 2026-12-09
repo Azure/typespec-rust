@@ -54,7 +54,7 @@ pub struct CollidingLocalsClientListWithCollisionsPageOptions<'a> {
 }
 
 impl CollidingLocalsClientListWithCollisionsPageOptions<'_> {
-    /// Transforms this [`CollidingLocalsClientListWithCollisionsPageOptions`] into a new `CollidingLocalsClientListWithCollisionsPageOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`CollidingLocalsClientListWithCollisionsPageOptions`] into a new [`CollidingLocalsClientListWithCollisionsPageOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> CollidingLocalsClientListWithCollisionsPageOptions<'static> {
         CollidingLocalsClientListWithCollisionsPageOptions {
             method_options: PagerOptions {
@@ -73,7 +73,7 @@ pub struct CollidingLocalsClientListWithCollisionsPagesOptions<'a> {
 }
 
 impl CollidingLocalsClientListWithCollisionsPagesOptions<'_> {
-    /// Transforms this [`CollidingLocalsClientListWithCollisionsPagesOptions`] into a new `CollidingLocalsClientListWithCollisionsPagesOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`CollidingLocalsClientListWithCollisionsPagesOptions`] into a new [`CollidingLocalsClientListWithCollisionsPagesOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> CollidingLocalsClientListWithCollisionsPagesOptions<'static> {
         CollidingLocalsClientListWithCollisionsPagesOptions {
             method_options: PagerOptions {

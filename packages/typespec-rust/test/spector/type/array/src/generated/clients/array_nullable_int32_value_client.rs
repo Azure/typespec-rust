@@ -23,7 +23,7 @@ pub struct ArrayNullableInt32ValueClient {
 }
 
 impl ArrayNullableInt32ValueClient {
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

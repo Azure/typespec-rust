@@ -15,7 +15,7 @@ use azure_core::{
 const AZURE_ASYNCOPERATION: HeaderName = HeaderName::from_static("azure-asyncoperation");
 const RETRY_AFTER: HeaderName = HeaderName::from_static("retry-after");
 
-/// Provides access to typed response headers for [`CombinedVirtualMachinesClient::begin_create_or_update()`](crate::generated::clients::CombinedVirtualMachinesClient::begin_create_or_update())
+/// Provides access to typed response headers for [`CombinedVirtualMachinesClient::begin_create_or_update()`](crate::compute::generated::clients::CombinedVirtualMachinesClient::begin_create_or_update())
 ///
 /// # Examples
 ///

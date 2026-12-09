@@ -38,7 +38,7 @@ pub struct AdditionalPropertiesClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`AdditionalPropertiesClient`](AdditionalPropertiesClient)
+/// Options used when creating a [`AdditionalPropertiesClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct AdditionalPropertiesClientOptions {
     /// Allows customization of the client.
@@ -46,7 +46,7 @@ pub struct AdditionalPropertiesClientOptions {
 }
 
 impl AdditionalPropertiesClient {
-    /// Creates a new AdditionalPropertiesClient requiring no authentication.
+    /// Creates a new [`AdditionalPropertiesClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -78,12 +78,12 @@ impl AdditionalPropertiesClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of AdditionalPropertiesExtendsDifferentSpreadFloatClient.
+    /// Returns a new instance of [`AdditionalPropertiesExtendsDifferentSpreadFloatClient`].
     #[tracing::subclient]
     pub fn get_additional_properties_extends_different_spread_float_client(
         &self,
@@ -94,7 +94,7 @@ impl AdditionalPropertiesClient {
         }
     }
 
-    /// Returns a new instance of AdditionalPropertiesExtendsDifferentSpreadModelArrayClient.
+    /// Returns a new instance of [`AdditionalPropertiesExtendsDifferentSpreadModelArrayClient`].
     #[tracing::subclient]
     pub fn get_additional_properties_extends_different_spread_model_array_client(
         &self,
@@ -105,7 +105,7 @@ impl AdditionalPropertiesClient {
         }
     }
 
-    /// Returns a new instance of AdditionalPropertiesExtendsDifferentSpreadModelClient.
+    /// Returns a new instance of [`AdditionalPropertiesExtendsDifferentSpreadModelClient`].
     #[tracing::subclient]
     pub fn get_additional_properties_extends_different_spread_model_client(
         &self,
@@ -116,7 +116,7 @@ impl AdditionalPropertiesClient {
         }
     }
 
-    /// Returns a new instance of AdditionalPropertiesExtendsDifferentSpreadStringClient.
+    /// Returns a new instance of [`AdditionalPropertiesExtendsDifferentSpreadStringClient`].
     #[tracing::subclient]
     pub fn get_additional_properties_extends_different_spread_string_client(
         &self,
@@ -127,7 +127,7 @@ impl AdditionalPropertiesClient {
         }
     }
 
-    /// Returns a new instance of AdditionalPropertiesExtendsFloatClient.
+    /// Returns a new instance of [`AdditionalPropertiesExtendsFloatClient`].
     #[tracing::subclient]
     pub fn get_additional_properties_extends_float_client(
         &self,
@@ -138,7 +138,7 @@ impl AdditionalPropertiesClient {
         }
     }
 
-    /// Returns a new instance of AdditionalPropertiesExtendsModelArrayClient.
+    /// Returns a new instance of [`AdditionalPropertiesExtendsModelArrayClient`].
     #[tracing::subclient]
     pub fn get_additional_properties_extends_model_array_client(
         &self,
@@ -149,7 +149,7 @@ impl AdditionalPropertiesClient {
         }
     }
 
-    /// Returns a new instance of AdditionalPropertiesExtendsModelClient.
+    /// Returns a new instance of [`AdditionalPropertiesExtendsModelClient`].
     #[tracing::subclient]
     pub fn get_additional_properties_extends_model_client(
         &self,
@@ -160,7 +160,7 @@ impl AdditionalPropertiesClient {
         }
     }
 
-    /// Returns a new instance of AdditionalPropertiesExtendsStringClient.
+    /// Returns a new instance of [`AdditionalPropertiesExtendsStringClient`].
     #[tracing::subclient]
     pub fn get_additional_properties_extends_string_client(
         &self,
@@ -171,7 +171,7 @@ impl AdditionalPropertiesClient {
         }
     }
 
-    /// Returns a new instance of AdditionalPropertiesExtendsUnknownClient.
+    /// Returns a new instance of [`AdditionalPropertiesExtendsUnknownClient`].
     #[tracing::subclient]
     pub fn get_additional_properties_extends_unknown_client(
         &self,
@@ -182,7 +182,7 @@ impl AdditionalPropertiesClient {
         }
     }
 
-    /// Returns a new instance of AdditionalPropertiesExtendsUnknownDerivedClient.
+    /// Returns a new instance of [`AdditionalPropertiesExtendsUnknownDerivedClient`].
     #[tracing::subclient]
     pub fn get_additional_properties_extends_unknown_derived_client(
         &self,
@@ -193,7 +193,7 @@ impl AdditionalPropertiesClient {
         }
     }
 
-    /// Returns a new instance of AdditionalPropertiesExtendsUnknownDiscriminatedClient.
+    /// Returns a new instance of [`AdditionalPropertiesExtendsUnknownDiscriminatedClient`].
     #[tracing::subclient]
     pub fn get_additional_properties_extends_unknown_discriminated_client(
         &self,
@@ -204,7 +204,7 @@ impl AdditionalPropertiesClient {
         }
     }
 
-    /// Returns a new instance of AdditionalPropertiesIsFloatClient.
+    /// Returns a new instance of [`AdditionalPropertiesIsFloatClient`].
     #[tracing::subclient]
     pub fn get_additional_properties_is_float_client(&self) -> AdditionalPropertiesIsFloatClient {
         AdditionalPropertiesIsFloatClient {
@@ -213,7 +213,7 @@ impl AdditionalPropertiesClient {
         }
     }
 
-    /// Returns a new instance of AdditionalPropertiesIsModelArrayClient.
+    /// Returns a new instance of [`AdditionalPropertiesIsModelArrayClient`].
     #[tracing::subclient]
     pub fn get_additional_properties_is_model_array_client(
         &self,
@@ -224,7 +224,7 @@ impl AdditionalPropertiesClient {
         }
     }
 
-    /// Returns a new instance of AdditionalPropertiesIsModelClient.
+    /// Returns a new instance of [`AdditionalPropertiesIsModelClient`].
     #[tracing::subclient]
     pub fn get_additional_properties_is_model_client(&self) -> AdditionalPropertiesIsModelClient {
         AdditionalPropertiesIsModelClient {
@@ -233,7 +233,7 @@ impl AdditionalPropertiesClient {
         }
     }
 
-    /// Returns a new instance of AdditionalPropertiesIsStringClient.
+    /// Returns a new instance of [`AdditionalPropertiesIsStringClient`].
     #[tracing::subclient]
     pub fn get_additional_properties_is_string_client(&self) -> AdditionalPropertiesIsStringClient {
         AdditionalPropertiesIsStringClient {
@@ -242,7 +242,7 @@ impl AdditionalPropertiesClient {
         }
     }
 
-    /// Returns a new instance of AdditionalPropertiesIsUnknownClient.
+    /// Returns a new instance of [`AdditionalPropertiesIsUnknownClient`].
     #[tracing::subclient]
     pub fn get_additional_properties_is_unknown_client(
         &self,
@@ -253,7 +253,7 @@ impl AdditionalPropertiesClient {
         }
     }
 
-    /// Returns a new instance of AdditionalPropertiesIsUnknownDerivedClient.
+    /// Returns a new instance of [`AdditionalPropertiesIsUnknownDerivedClient`].
     #[tracing::subclient]
     pub fn get_additional_properties_is_unknown_derived_client(
         &self,
@@ -264,7 +264,7 @@ impl AdditionalPropertiesClient {
         }
     }
 
-    /// Returns a new instance of AdditionalPropertiesIsUnknownDiscriminatedClient.
+    /// Returns a new instance of [`AdditionalPropertiesIsUnknownDiscriminatedClient`].
     #[tracing::subclient]
     pub fn get_additional_properties_is_unknown_discriminated_client(
         &self,
@@ -275,7 +275,7 @@ impl AdditionalPropertiesClient {
         }
     }
 
-    /// Returns a new instance of AdditionalPropertiesMultipleSpreadClient.
+    /// Returns a new instance of [`AdditionalPropertiesMultipleSpreadClient`].
     #[tracing::subclient]
     pub fn get_additional_properties_multiple_spread_client(
         &self,
@@ -286,7 +286,7 @@ impl AdditionalPropertiesClient {
         }
     }
 
-    /// Returns a new instance of AdditionalPropertiesSpreadDifferentFloatClient.
+    /// Returns a new instance of [`AdditionalPropertiesSpreadDifferentFloatClient`].
     #[tracing::subclient]
     pub fn get_additional_properties_spread_different_float_client(
         &self,
@@ -297,7 +297,7 @@ impl AdditionalPropertiesClient {
         }
     }
 
-    /// Returns a new instance of AdditionalPropertiesSpreadDifferentModelArrayClient.
+    /// Returns a new instance of [`AdditionalPropertiesSpreadDifferentModelArrayClient`].
     #[tracing::subclient]
     pub fn get_additional_properties_spread_different_model_array_client(
         &self,
@@ -308,7 +308,7 @@ impl AdditionalPropertiesClient {
         }
     }
 
-    /// Returns a new instance of AdditionalPropertiesSpreadDifferentModelClient.
+    /// Returns a new instance of [`AdditionalPropertiesSpreadDifferentModelClient`].
     #[tracing::subclient]
     pub fn get_additional_properties_spread_different_model_client(
         &self,
@@ -319,7 +319,7 @@ impl AdditionalPropertiesClient {
         }
     }
 
-    /// Returns a new instance of AdditionalPropertiesSpreadDifferentStringClient.
+    /// Returns a new instance of [`AdditionalPropertiesSpreadDifferentStringClient`].
     #[tracing::subclient]
     pub fn get_additional_properties_spread_different_string_client(
         &self,
@@ -330,7 +330,7 @@ impl AdditionalPropertiesClient {
         }
     }
 
-    /// Returns a new instance of AdditionalPropertiesSpreadFloatClient.
+    /// Returns a new instance of [`AdditionalPropertiesSpreadFloatClient`].
     #[tracing::subclient]
     pub fn get_additional_properties_spread_float_client(
         &self,
@@ -341,7 +341,7 @@ impl AdditionalPropertiesClient {
         }
     }
 
-    /// Returns a new instance of AdditionalPropertiesSpreadModelArrayClient.
+    /// Returns a new instance of [`AdditionalPropertiesSpreadModelArrayClient`].
     #[tracing::subclient]
     pub fn get_additional_properties_spread_model_array_client(
         &self,
@@ -352,7 +352,7 @@ impl AdditionalPropertiesClient {
         }
     }
 
-    /// Returns a new instance of AdditionalPropertiesSpreadModelClient.
+    /// Returns a new instance of [`AdditionalPropertiesSpreadModelClient`].
     #[tracing::subclient]
     pub fn get_additional_properties_spread_model_client(
         &self,
@@ -363,7 +363,7 @@ impl AdditionalPropertiesClient {
         }
     }
 
-    /// Returns a new instance of AdditionalPropertiesSpreadRecordNonDiscriminatedUnion2Client.
+    /// Returns a new instance of [`AdditionalPropertiesSpreadRecordNonDiscriminatedUnion2Client`].
     #[tracing::subclient]
     pub fn get_additional_properties_spread_record_non_discriminated_union2_client(
         &self,
@@ -374,7 +374,7 @@ impl AdditionalPropertiesClient {
         }
     }
 
-    /// Returns a new instance of AdditionalPropertiesSpreadRecordNonDiscriminatedUnion3Client.
+    /// Returns a new instance of [`AdditionalPropertiesSpreadRecordNonDiscriminatedUnion3Client`].
     #[tracing::subclient]
     pub fn get_additional_properties_spread_record_non_discriminated_union3_client(
         &self,
@@ -385,7 +385,7 @@ impl AdditionalPropertiesClient {
         }
     }
 
-    /// Returns a new instance of AdditionalPropertiesSpreadRecordNonDiscriminatedUnionClient.
+    /// Returns a new instance of [`AdditionalPropertiesSpreadRecordNonDiscriminatedUnionClient`].
     #[tracing::subclient]
     pub fn get_additional_properties_spread_record_non_discriminated_union_client(
         &self,
@@ -396,7 +396,7 @@ impl AdditionalPropertiesClient {
         }
     }
 
-    /// Returns a new instance of AdditionalPropertiesSpreadRecordUnionClient.
+    /// Returns a new instance of [`AdditionalPropertiesSpreadRecordUnionClient`].
     #[tracing::subclient]
     pub fn get_additional_properties_spread_record_union_client(
         &self,
@@ -407,7 +407,7 @@ impl AdditionalPropertiesClient {
         }
     }
 
-    /// Returns a new instance of AdditionalPropertiesSpreadStringClient.
+    /// Returns a new instance of [`AdditionalPropertiesSpreadStringClient`].
     #[tracing::subclient]
     pub fn get_additional_properties_spread_string_client(
         &self,

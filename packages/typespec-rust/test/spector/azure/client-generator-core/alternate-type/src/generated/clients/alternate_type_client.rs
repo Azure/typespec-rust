@@ -17,7 +17,7 @@ pub struct AlternateTypeClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`AlternateTypeClient`](AlternateTypeClient)
+/// Options used when creating a [`AlternateTypeClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct AlternateTypeClientOptions {
     /// Allows customization of the client.
@@ -25,7 +25,7 @@ pub struct AlternateTypeClientOptions {
 }
 
 impl AlternateTypeClient {
-    /// Creates a new AlternateTypeClient requiring no authentication.
+    /// Creates a new [`AlternateTypeClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -57,12 +57,12 @@ impl AlternateTypeClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of AlternateTypeExternalTypeClient.
+    /// Returns a new instance of [`AlternateTypeExternalTypeClient`].
     #[tracing::subclient]
     pub fn get_alternate_type_external_type_client(&self) -> AlternateTypeExternalTypeClient {
         AlternateTypeExternalTypeClient {

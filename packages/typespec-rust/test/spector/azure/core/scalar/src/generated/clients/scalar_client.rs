@@ -16,7 +16,7 @@ pub struct ScalarClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`ScalarClient`](ScalarClient)
+/// Options used when creating a [`ScalarClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct ScalarClientOptions {
     /// Allows customization of the client.
@@ -24,7 +24,7 @@ pub struct ScalarClientOptions {
 }
 
 impl ScalarClient {
-    /// Creates a new ScalarClient requiring no authentication.
+    /// Creates a new [`ScalarClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -56,12 +56,12 @@ impl ScalarClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of ScalarAzureLocationScalarClient.
+    /// Returns a new instance of [`ScalarAzureLocationScalarClient`].
     #[tracing::subclient]
     pub fn get_scalar_azure_location_scalar_client(&self) -> ScalarAzureLocationScalarClient {
         ScalarAzureLocationScalarClient {

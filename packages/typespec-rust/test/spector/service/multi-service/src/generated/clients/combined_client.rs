@@ -18,7 +18,7 @@ pub struct CombinedClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`CombinedClient`](CombinedClient)
+/// Options used when creating a [`CombinedClient`]
 #[derive(Clone, SafeDebug)]
 pub struct CombinedClientOptions {
     /// Allows customization of the client.
@@ -28,7 +28,7 @@ pub struct CombinedClientOptions {
 }
 
 impl CombinedClient {
-    /// Creates a new CombinedClient requiring no authentication.
+    /// Creates a new [`CombinedClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -62,12 +62,12 @@ impl CombinedClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of CombinedBarClient.
+    /// Returns a new instance of [`CombinedBarClient`].
     #[tracing::subclient]
     pub fn get_combined_bar_client(&self) -> CombinedBarClient {
         CombinedBarClient {
@@ -77,7 +77,7 @@ impl CombinedClient {
         }
     }
 
-    /// Returns a new instance of CombinedFooClient.
+    /// Returns a new instance of [`CombinedFooClient`].
     #[tracing::subclient]
     pub fn get_combined_foo_client(&self) -> CombinedFooClient {
         CombinedFooClient {

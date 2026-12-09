@@ -27,6 +27,6 @@ pub enum DaysOfWeekExtensibleEnum {
     /// Wednesday.
     Wednesday,
 
-    /// Any other value not defined in `DaysOfWeekExtensibleEnum`.
+    /// Any other value not defined in [`DaysOfWeekExtensibleEnum`].
     UnknownValue(String),
 }

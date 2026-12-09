@@ -18,7 +18,7 @@ pub enum CreatedByType {
     /// The entity was created by a user.
     User,
 
-    /// Any other value not defined in `CreatedByType`.
+    /// Any other value not defined in [`CreatedByType`].
     UnknownValue(String),
 }
 
@@ -34,6 +34,6 @@ pub enum ResourceProvisioningState {
     /// Resource has been created.
     Succeeded,
 
-    /// Any other value not defined in `ResourceProvisioningState`.
+    /// Any other value not defined in [`ResourceProvisioningState`].
     UnknownValue(String),
 }

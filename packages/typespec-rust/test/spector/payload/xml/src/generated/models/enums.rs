@@ -15,6 +15,6 @@ pub enum Status {
     /// Success status.
     Success,
 
-    /// Any other value not defined in `Status`.
+    /// Any other value not defined in [`Status`].
     UnknownValue(String),
 }

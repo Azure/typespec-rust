@@ -31,7 +31,7 @@ pub struct PageClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`PageClient`](PageClient)
+/// Options used when creating a [`PageClient`]
 #[derive(Clone, SafeDebug)]
 pub struct PageClientOptions {
     /// The API version to use for this operation.
@@ -41,7 +41,7 @@ pub struct PageClientOptions {
 }
 
 impl PageClient {
-    /// Creates a new PageClient requiring no authentication.
+    /// Creates a new [`PageClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -71,12 +71,12 @@ impl PageClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of PageTwoModelsAsPageItemClient.
+    /// Returns a new instance of [`PageTwoModelsAsPageItemClient`].
     #[tracing::subclient]
     pub fn get_page_two_models_as_page_item_client(&self) -> PageTwoModelsAsPageItemClient {
         PageTwoModelsAsPageItemClient {

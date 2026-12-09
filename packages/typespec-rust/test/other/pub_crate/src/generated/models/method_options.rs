@@ -15,7 +15,7 @@ pub(crate) struct MiscTestsClientListWidgetsOptions<'a> {
 }
 
 impl MiscTestsClientListWidgetsOptions<'_> {
-    /// Transforms this [`MiscTestsClientListWidgetsOptions`] into a new `MiscTestsClientListWidgetsOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`MiscTestsClientListWidgetsOptions`] into a new [`MiscTestsClientListWidgetsOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> MiscTestsClientListWidgetsOptions<'static> {
         MiscTestsClientListWidgetsOptions {
             count: self.count,

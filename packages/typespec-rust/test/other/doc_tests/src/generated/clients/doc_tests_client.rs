@@ -17,7 +17,7 @@ pub struct DocTestsClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`DocTestsClient`](DocTestsClient)
+/// Options used when creating a [`DocTestsClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct DocTestsClientOptions {
     /// Allows customization of the client.
@@ -25,7 +25,7 @@ pub struct DocTestsClientOptions {
 }
 
 impl DocTestsClient {
-    /// Creates a new DocTestsClient requiring no authentication.
+    /// Creates a new [`DocTestsClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -57,7 +57,7 @@ impl DocTestsClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

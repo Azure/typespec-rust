@@ -22,7 +22,7 @@ pub struct MultipleClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`MultipleClient`](MultipleClient)
+/// Options used when creating a [`MultipleClient`]
 #[derive(Clone, SafeDebug)]
 pub struct MultipleClientOptions {
     /// Pass in v1.0 for API version.
@@ -32,7 +32,7 @@ pub struct MultipleClientOptions {
 }
 
 impl MultipleClient {
-    /// Creates a new MultipleClient requiring no authentication.
+    /// Creates a new [`MultipleClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -67,7 +67,7 @@ impl MultipleClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

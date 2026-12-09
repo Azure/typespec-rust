@@ -17,7 +17,7 @@ pub struct ArrayClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`ArrayClient`](ArrayClient)
+/// Options used when creating a [`ArrayClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct ArrayClientOptions {
     /// Allows customization of the client.
@@ -25,7 +25,7 @@ pub struct ArrayClientOptions {
 }
 
 impl ArrayClient {
-    /// Creates a new ArrayClient requiring no authentication.
+    /// Creates a new [`ArrayClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -54,12 +54,12 @@ impl ArrayClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of ArrayPropertyClient.
+    /// Returns a new instance of [`ArrayPropertyClient`].
     #[tracing::subclient]
     pub fn get_array_property_client(&self) -> ArrayPropertyClient {
         ArrayPropertyClient {

@@ -16,7 +16,7 @@ pub struct ResourcesExtensionsResourcesClientBeginCreateOrUpdateOptions<'a> {
 }
 
 impl ResourcesExtensionsResourcesClientBeginCreateOrUpdateOptions<'_> {
-    /// Transforms this [`ResourcesExtensionsResourcesClientBeginCreateOrUpdateOptions`] into a new `ResourcesExtensionsResourcesClientBeginCreateOrUpdateOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourcesExtensionsResourcesClientBeginCreateOrUpdateOptions`] into a new [`ResourcesExtensionsResourcesClientBeginCreateOrUpdateOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(
         self,
     ) -> ResourcesExtensionsResourcesClientBeginCreateOrUpdateOptions<'static> {
@@ -51,7 +51,7 @@ pub struct ResourcesExtensionsResourcesClientListByScopeOptions<'a> {
 }
 
 impl ResourcesExtensionsResourcesClientListByScopeOptions<'_> {
-    /// Transforms this [`ResourcesExtensionsResourcesClientListByScopeOptions`] into a new `ResourcesExtensionsResourcesClientListByScopeOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourcesExtensionsResourcesClientListByScopeOptions`] into a new [`ResourcesExtensionsResourcesClientListByScopeOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourcesExtensionsResourcesClientListByScopeOptions<'static> {
         ResourcesExtensionsResourcesClientListByScopeOptions {
             method_options: PagerOptions {
@@ -98,7 +98,7 @@ pub struct ResourcesLocationResourcesClientListByLocationOptions<'a> {
 }
 
 impl ResourcesLocationResourcesClientListByLocationOptions<'_> {
-    /// Transforms this [`ResourcesLocationResourcesClientListByLocationOptions`] into a new `ResourcesLocationResourcesClientListByLocationOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourcesLocationResourcesClientListByLocationOptions`] into a new [`ResourcesLocationResourcesClientListByLocationOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourcesLocationResourcesClientListByLocationOptions<'static> {
         ResourcesLocationResourcesClientListByLocationOptions {
             method_options: PagerOptions {
@@ -124,7 +124,7 @@ pub struct ResourcesNestedClientBeginCreateOrReplaceOptions<'a> {
 }
 
 impl ResourcesNestedClientBeginCreateOrReplaceOptions<'_> {
-    /// Transforms this [`ResourcesNestedClientBeginCreateOrReplaceOptions`] into a new `ResourcesNestedClientBeginCreateOrReplaceOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourcesNestedClientBeginCreateOrReplaceOptions`] into a new [`ResourcesNestedClientBeginCreateOrReplaceOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourcesNestedClientBeginCreateOrReplaceOptions<'static> {
         ResourcesNestedClientBeginCreateOrReplaceOptions {
             method_options: PollerOptions {
@@ -143,7 +143,7 @@ pub struct ResourcesNestedClientBeginDeleteOptions<'a> {
 }
 
 impl ResourcesNestedClientBeginDeleteOptions<'_> {
-    /// Transforms this [`ResourcesNestedClientBeginDeleteOptions`] into a new `ResourcesNestedClientBeginDeleteOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourcesNestedClientBeginDeleteOptions`] into a new [`ResourcesNestedClientBeginDeleteOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourcesNestedClientBeginDeleteOptions<'static> {
         ResourcesNestedClientBeginDeleteOptions {
             method_options: PollerOptions {
@@ -162,7 +162,7 @@ pub struct ResourcesNestedClientBeginUpdateOptions<'a> {
 }
 
 impl ResourcesNestedClientBeginUpdateOptions<'_> {
-    /// Transforms this [`ResourcesNestedClientBeginUpdateOptions`] into a new `ResourcesNestedClientBeginUpdateOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourcesNestedClientBeginUpdateOptions`] into a new [`ResourcesNestedClientBeginUpdateOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourcesNestedClientBeginUpdateOptions<'static> {
         ResourcesNestedClientBeginUpdateOptions {
             method_options: PollerOptions {
@@ -188,7 +188,7 @@ pub struct ResourcesNestedClientListByTopLevelTrackedResourceOptions<'a> {
 }
 
 impl ResourcesNestedClientListByTopLevelTrackedResourceOptions<'_> {
-    /// Transforms this [`ResourcesNestedClientListByTopLevelTrackedResourceOptions`] into a new `ResourcesNestedClientListByTopLevelTrackedResourceOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourcesNestedClientListByTopLevelTrackedResourceOptions`] into a new [`ResourcesNestedClientListByTopLevelTrackedResourceOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourcesNestedClientListByTopLevelTrackedResourceOptions<'static> {
         ResourcesNestedClientListByTopLevelTrackedResourceOptions {
             method_options: PagerOptions {
@@ -207,7 +207,7 @@ pub struct ResourcesSingletonClientBeginCreateOrUpdateOptions<'a> {
 }
 
 impl ResourcesSingletonClientBeginCreateOrUpdateOptions<'_> {
-    /// Transforms this [`ResourcesSingletonClientBeginCreateOrUpdateOptions`] into a new `ResourcesSingletonClientBeginCreateOrUpdateOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourcesSingletonClientBeginCreateOrUpdateOptions`] into a new [`ResourcesSingletonClientBeginCreateOrUpdateOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourcesSingletonClientBeginCreateOrUpdateOptions<'static> {
         ResourcesSingletonClientBeginCreateOrUpdateOptions {
             method_options: PollerOptions {
@@ -233,7 +233,7 @@ pub struct ResourcesSingletonClientListByResourceGroupOptions<'a> {
 }
 
 impl ResourcesSingletonClientListByResourceGroupOptions<'_> {
-    /// Transforms this [`ResourcesSingletonClientListByResourceGroupOptions`] into a new `ResourcesSingletonClientListByResourceGroupOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourcesSingletonClientListByResourceGroupOptions`] into a new [`ResourcesSingletonClientListByResourceGroupOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourcesSingletonClientListByResourceGroupOptions<'static> {
         ResourcesSingletonClientListByResourceGroupOptions {
             method_options: PagerOptions {
@@ -266,7 +266,7 @@ pub struct ResourcesTopLevelClientBeginCreateOrReplaceOptions<'a> {
 }
 
 impl ResourcesTopLevelClientBeginCreateOrReplaceOptions<'_> {
-    /// Transforms this [`ResourcesTopLevelClientBeginCreateOrReplaceOptions`] into a new `ResourcesTopLevelClientBeginCreateOrReplaceOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourcesTopLevelClientBeginCreateOrReplaceOptions`] into a new [`ResourcesTopLevelClientBeginCreateOrReplaceOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourcesTopLevelClientBeginCreateOrReplaceOptions<'static> {
         ResourcesTopLevelClientBeginCreateOrReplaceOptions {
             method_options: PollerOptions {
@@ -285,7 +285,7 @@ pub struct ResourcesTopLevelClientBeginDeleteOptions<'a> {
 }
 
 impl ResourcesTopLevelClientBeginDeleteOptions<'_> {
-    /// Transforms this [`ResourcesTopLevelClientBeginDeleteOptions`] into a new `ResourcesTopLevelClientBeginDeleteOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourcesTopLevelClientBeginDeleteOptions`] into a new [`ResourcesTopLevelClientBeginDeleteOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourcesTopLevelClientBeginDeleteOptions<'static> {
         ResourcesTopLevelClientBeginDeleteOptions {
             method_options: PollerOptions {
@@ -304,7 +304,7 @@ pub struct ResourcesTopLevelClientBeginUpdateOptions<'a> {
 }
 
 impl ResourcesTopLevelClientBeginUpdateOptions<'_> {
-    /// Transforms this [`ResourcesTopLevelClientBeginUpdateOptions`] into a new `ResourcesTopLevelClientBeginUpdateOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourcesTopLevelClientBeginUpdateOptions`] into a new [`ResourcesTopLevelClientBeginUpdateOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourcesTopLevelClientBeginUpdateOptions<'static> {
         ResourcesTopLevelClientBeginUpdateOptions {
             method_options: PollerOptions {
@@ -330,7 +330,7 @@ pub struct ResourcesTopLevelClientListByResourceGroupOptions<'a> {
 }
 
 impl ResourcesTopLevelClientListByResourceGroupOptions<'_> {
-    /// Transforms this [`ResourcesTopLevelClientListByResourceGroupOptions`] into a new `ResourcesTopLevelClientListByResourceGroupOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourcesTopLevelClientListByResourceGroupOptions`] into a new [`ResourcesTopLevelClientListByResourceGroupOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourcesTopLevelClientListByResourceGroupOptions<'static> {
         ResourcesTopLevelClientListByResourceGroupOptions {
             method_options: PagerOptions {
@@ -349,7 +349,7 @@ pub struct ResourcesTopLevelClientListBySubscriptionOptions<'a> {
 }
 
 impl ResourcesTopLevelClientListBySubscriptionOptions<'_> {
-    /// Transforms this [`ResourcesTopLevelClientListBySubscriptionOptions`] into a new `ResourcesTopLevelClientListBySubscriptionOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourcesTopLevelClientListBySubscriptionOptions`] into a new [`ResourcesTopLevelClientListBySubscriptionOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourcesTopLevelClientListBySubscriptionOptions<'static> {
         ResourcesTopLevelClientListBySubscriptionOptions {
             method_options: PagerOptions {

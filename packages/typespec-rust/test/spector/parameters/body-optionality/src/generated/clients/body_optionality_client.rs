@@ -27,7 +27,7 @@ pub struct BodyOptionalityClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`BodyOptionalityClient`](BodyOptionalityClient)
+/// Options used when creating a [`BodyOptionalityClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct BodyOptionalityClientOptions {
     /// Allows customization of the client.
@@ -35,7 +35,7 @@ pub struct BodyOptionalityClientOptions {
 }
 
 impl BodyOptionalityClient {
-    /// Creates a new BodyOptionalityClient requiring no authentication.
+    /// Creates a new [`BodyOptionalityClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -67,12 +67,12 @@ impl BodyOptionalityClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of BodyOptionalityOptionalExplicitClient.
+    /// Returns a new instance of [`BodyOptionalityOptionalExplicitClient`].
     #[tracing::subclient]
     pub fn get_body_optionality_optional_explicit_client(
         &self,

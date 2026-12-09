@@ -26,7 +26,7 @@ pub struct TraitsClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`TraitsClient`](TraitsClient)
+/// Options used when creating a [`TraitsClient`]
 #[derive(Clone, SafeDebug)]
 pub struct TraitsClientOptions {
     /// The API version to use for this operation.
@@ -36,7 +36,7 @@ pub struct TraitsClientOptions {
 }
 
 impl TraitsClient {
-    /// Creates a new TraitsClient requiring no authentication.
+    /// Creates a new [`TraitsClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -69,7 +69,7 @@ impl TraitsClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

@@ -36,7 +36,7 @@ pub struct FakesClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`FakesClient`](FakesClient)
+/// Options used when creating a [`FakesClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct FakesClientOptions {
     /// Allows customization of the client.
@@ -44,7 +44,7 @@ pub struct FakesClientOptions {
 }
 
 impl FakesClient {
-    /// Creates a new FakesClient requiring no authentication.
+    /// Creates a new [`FakesClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -73,7 +73,7 @@ impl FakesClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
@@ -457,7 +457,7 @@ impl FakesClient {
         Ok(rsp.into())
     }
 
-    /// Returns a new instance of FakesChildClient.
+    /// Returns a new instance of [`FakesChildClient`].
     #[tracing::subclient]
     pub fn get_fakes_child_client(&self) -> FakesChildClient {
         FakesChildClient {

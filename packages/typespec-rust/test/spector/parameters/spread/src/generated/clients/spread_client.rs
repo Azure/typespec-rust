@@ -17,7 +17,7 @@ pub struct SpreadClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`SpreadClient`](SpreadClient)
+/// Options used when creating a [`SpreadClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct SpreadClientOptions {
     /// Allows customization of the client.
@@ -25,7 +25,7 @@ pub struct SpreadClientOptions {
 }
 
 impl SpreadClient {
-    /// Creates a new SpreadClient requiring no authentication.
+    /// Creates a new [`SpreadClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -57,12 +57,12 @@ impl SpreadClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of SpreadAliasClient.
+    /// Returns a new instance of [`SpreadAliasClient`].
     #[tracing::subclient]
     pub fn get_spread_alias_client(&self) -> SpreadAliasClient {
         SpreadAliasClient {
@@ -71,7 +71,7 @@ impl SpreadClient {
         }
     }
 
-    /// Returns a new instance of SpreadModelClient.
+    /// Returns a new instance of [`SpreadModelClient`].
     #[tracing::subclient]
     pub fn get_spread_model_client(&self) -> SpreadModelClient {
         SpreadModelClient {

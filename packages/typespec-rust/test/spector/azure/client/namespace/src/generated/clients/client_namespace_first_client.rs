@@ -19,7 +19,7 @@ pub struct ClientNamespaceFirstClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`ClientNamespaceFirstClient`](ClientNamespaceFirstClient)
+/// Options used when creating a [`ClientNamespaceFirstClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct ClientNamespaceFirstClientOptions {
     /// Allows customization of the client.
@@ -27,7 +27,7 @@ pub struct ClientNamespaceFirstClientOptions {
 }
 
 impl ClientNamespaceFirstClient {
-    /// Creates a new ClientNamespaceFirstClient requiring no authentication.
+    /// Creates a new [`ClientNamespaceFirstClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -59,7 +59,7 @@ impl ClientNamespaceFirstClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

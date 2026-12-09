@@ -6,6 +6,11 @@
 
 - Use dynamic dispatch for server traits that support subclients.
 
+### Bugs Fixed
+
+- Linked emitter-authored type, field, and function references in Rust documentation.
+  Preserved `()` in function link targets to disambiguate them from fields.
+
 ## 0.42.1 (2026-11-17)
 
 ### Other Changes

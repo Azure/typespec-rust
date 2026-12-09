@@ -13,7 +13,7 @@ pub struct RpcClientBeginLongRunningRpcOptions<'a> {
 }
 
 impl RpcClientBeginLongRunningRpcOptions<'_> {
-    /// Transforms this [`RpcClientBeginLongRunningRpcOptions`] into a new `RpcClientBeginLongRunningRpcOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`RpcClientBeginLongRunningRpcOptions`] into a new [`RpcClientBeginLongRunningRpcOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> RpcClientBeginLongRunningRpcOptions<'static> {
         RpcClientBeginLongRunningRpcOptions {
             method_options: PollerOptions {

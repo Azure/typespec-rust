@@ -25,7 +25,7 @@ pub struct QueryParamClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`QueryParamClient`](QueryParamClient)
+/// Options used when creating a [`QueryParamClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct QueryParamClientOptions {
     /// Allows customization of the client.
@@ -33,7 +33,7 @@ pub struct QueryParamClientOptions {
 }
 
 impl QueryParamClient {
-    /// Creates a new QueryParamClient requiring no authentication.
+    /// Creates a new [`QueryParamClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -70,7 +70,7 @@ impl QueryParamClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

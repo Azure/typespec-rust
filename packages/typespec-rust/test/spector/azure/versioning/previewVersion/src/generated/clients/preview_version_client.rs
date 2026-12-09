@@ -25,7 +25,7 @@ pub struct PreviewVersionClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`PreviewVersionClient`](PreviewVersionClient)
+/// Options used when creating a [`PreviewVersionClient`]
 #[derive(Clone, SafeDebug)]
 pub struct PreviewVersionClientOptions {
     /// The API version to use for this operation.
@@ -35,7 +35,7 @@ pub struct PreviewVersionClientOptions {
 }
 
 impl PreviewVersionClient {
-    /// Creates a new PreviewVersionClient requiring no authentication.
+    /// Creates a new [`PreviewVersionClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -68,7 +68,7 @@ impl PreviewVersionClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

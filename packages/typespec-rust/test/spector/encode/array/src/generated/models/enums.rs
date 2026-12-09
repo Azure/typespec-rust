@@ -20,6 +20,6 @@ pub enum ColorsExtensibleEnum {
 
     Red,
 
-    /// Any other value not defined in `ColorsExtensibleEnum`.
+    /// Any other value not defined in [`ColorsExtensibleEnum`].
     UnknownValue(String),
 }

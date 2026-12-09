@@ -21,7 +21,7 @@ pub struct QueryClient {
     pub(crate) version: String,
 }
 
-/// Options used when creating a [`QueryClient`](QueryClient)
+/// Options used when creating a [`QueryClient`]
 #[derive(Clone, SafeDebug)]
 pub struct QueryClientOptions {
     /// Allows customization of the client.
@@ -30,7 +30,7 @@ pub struct QueryClientOptions {
 }
 
 impl QueryClient {
-    /// Creates a new QueryClient requiring no authentication.
+    /// Creates a new [`QueryClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -60,7 +60,7 @@ impl QueryClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

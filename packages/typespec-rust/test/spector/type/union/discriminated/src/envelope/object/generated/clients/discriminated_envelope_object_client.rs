@@ -18,12 +18,12 @@ pub struct DiscriminatedEnvelopeObjectClient {
 }
 
 impl DiscriminatedEnvelopeObjectClient {
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of DiscriminatedEnvelopeObjectCustomPropertiesClient.
+    /// Returns a new instance of [`DiscriminatedEnvelopeObjectCustomPropertiesClient`].
     #[tracing::subclient]
     pub fn get_discriminated_envelope_object_custom_properties_client(
         &self,
@@ -34,7 +34,7 @@ impl DiscriminatedEnvelopeObjectClient {
         }
     }
 
-    /// Returns a new instance of DiscriminatedEnvelopeObjectDefaultClient.
+    /// Returns a new instance of [`DiscriminatedEnvelopeObjectDefaultClient`].
     #[tracing::subclient]
     pub fn get_discriminated_envelope_object_default_client(
         &self,

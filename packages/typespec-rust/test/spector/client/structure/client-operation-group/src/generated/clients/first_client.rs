@@ -26,7 +26,7 @@ pub struct FirstClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`FirstClient`](FirstClient)
+/// Options used when creating a [`FirstClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct FirstClientOptions {
     /// Allows customization of the client.
@@ -34,7 +34,7 @@ pub struct FirstClientOptions {
 }
 
 impl FirstClient {
-    /// Creates a new FirstClient requiring no authentication.
+    /// Creates a new [`FirstClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -71,12 +71,12 @@ impl FirstClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of FirstGroup3Client.
+    /// Returns a new instance of [`FirstGroup3Client`].
     #[tracing::subclient]
     pub fn get_first_group3_client(&self) -> FirstGroup3Client {
         FirstGroup3Client {
@@ -85,7 +85,7 @@ impl FirstClient {
         }
     }
 
-    /// Returns a new instance of FirstGroup4Client.
+    /// Returns a new instance of [`FirstGroup4Client`].
     #[tracing::subclient]
     pub fn get_first_group4_client(&self) -> FirstGroup4Client {
         FirstGroup4Client {

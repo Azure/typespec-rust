@@ -25,7 +25,7 @@ pub struct MultipleParamsClient {
     pub(crate) region: String,
 }
 
-/// Options used when creating a [`MultipleParamsClient`](MultipleParamsClient)
+/// Options used when creating a [`MultipleParamsClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct MultipleParamsClientOptions {
     /// Allows customization of the client.
@@ -33,7 +33,7 @@ pub struct MultipleParamsClientOptions {
 }
 
 impl MultipleParamsClient {
-    /// Creates a new MultipleParamsClient requiring no authentication.
+    /// Creates a new [`MultipleParamsClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -73,7 +73,7 @@ impl MultipleParamsClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

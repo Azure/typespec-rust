@@ -23,7 +23,7 @@ pub struct EnumPathParamsClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`EnumPathParamsClient`](EnumPathParamsClient)
+/// Options used when creating a [`EnumPathParamsClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct EnumPathParamsClientOptions {
     /// Allows customization of the client.
@@ -31,7 +31,7 @@ pub struct EnumPathParamsClientOptions {
 }
 
 impl EnumPathParamsClient {
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.bogus_url
     }

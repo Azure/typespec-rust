@@ -27,12 +27,12 @@ pub struct MethodSubscriptionIdTwoSubscriptionResourcesMethodLevelClient {
 }
 
 impl MethodSubscriptionIdTwoSubscriptionResourcesMethodLevelClient {
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of MethodSubscriptionIdTwoSubscriptionResourcesMethodLevelSubscriptionResource1OperationsClient.
+    /// Returns a new instance of [`MethodSubscriptionIdTwoSubscriptionResourcesMethodLevelSubscriptionResource1OperationsClient`].
     #[tracing::subclient]
     pub fn get_method_subscription_id_two_subscription_resources_method_level_subscription_resource1_operations_client(
         &self,
@@ -45,7 +45,7 @@ impl MethodSubscriptionIdTwoSubscriptionResourcesMethodLevelClient {
         }
     }
 
-    /// Returns a new instance of MethodSubscriptionIdTwoSubscriptionResourcesMethodLevelSubscriptionResource2OperationsClient.
+    /// Returns a new instance of [`MethodSubscriptionIdTwoSubscriptionResourcesMethodLevelSubscriptionResource2OperationsClient`].
     #[tracing::subclient]
     pub fn get_method_subscription_id_two_subscription_resources_method_level_subscription_resource2_operations_client(
         &self,

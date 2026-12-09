@@ -24,7 +24,7 @@ pub struct NotDiscriminatedClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`NotDiscriminatedClient`](NotDiscriminatedClient)
+/// Options used when creating a [`NotDiscriminatedClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct NotDiscriminatedClientOptions {
     /// Allows customization of the client.
@@ -32,7 +32,7 @@ pub struct NotDiscriminatedClientOptions {
 }
 
 impl NotDiscriminatedClient {
-    /// Creates a new NotDiscriminatedClient requiring no authentication.
+    /// Creates a new [`NotDiscriminatedClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -64,7 +64,7 @@ impl NotDiscriminatedClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

@@ -29,7 +29,7 @@ pub struct RenamedOperationClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`RenamedOperationClient`](RenamedOperationClient)
+/// Options used when creating a [`RenamedOperationClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct RenamedOperationClientOptions {
     /// Allows customization of the client.
@@ -37,7 +37,7 @@ pub struct RenamedOperationClientOptions {
 }
 
 impl RenamedOperationClient {
-    /// Creates a new RenamedOperationClient requiring no authentication.
+    /// Creates a new [`RenamedOperationClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -74,12 +74,12 @@ impl RenamedOperationClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of RenamedOperationGroupClient.
+    /// Returns a new instance of [`RenamedOperationGroupClient`].
     #[tracing::subclient]
     pub fn get_renamed_operation_group_client(&self) -> RenamedOperationGroupClient {
         RenamedOperationGroupClient {

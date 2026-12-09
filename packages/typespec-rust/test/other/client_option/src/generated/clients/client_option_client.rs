@@ -22,7 +22,7 @@ pub struct ClientOptionClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`ClientOptionClient`](ClientOptionClient)
+/// Options used when creating a [`ClientOptionClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct ClientOptionClientOptions {
     /// Allows customization of the client.
@@ -30,7 +30,7 @@ pub struct ClientOptionClientOptions {
 }
 
 impl ClientOptionClient {
-    /// Creates a new ClientOptionClient requiring no authentication.
+    /// Creates a new [`ClientOptionClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -92,7 +92,7 @@ impl ClientOptionClient {
         Ok(rsp.into())
     }
 
-    /// Returns a new instance of ClientOptionTestClient.
+    /// Returns a new instance of [`ClientOptionTestClient`].
     #[tracing::subclient]
     pub fn get_client_option_test_client(&self) -> ClientOptionTestClient {
         ClientOptionTestClient {

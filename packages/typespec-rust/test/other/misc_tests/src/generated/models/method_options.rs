@@ -64,7 +64,7 @@ pub struct MiscTestsClientFindTheWidgetsOptions<'a> {
 }
 
 impl MiscTestsClientFindTheWidgetsOptions<'_> {
-    /// Transforms this [`MiscTestsClientFindTheWidgetsOptions`] into a new `MiscTestsClientFindTheWidgetsOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`MiscTestsClientFindTheWidgetsOptions`] into a new [`MiscTestsClientFindTheWidgetsOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> MiscTestsClientFindTheWidgetsOptions<'static> {
         MiscTestsClientFindTheWidgetsOptions {
             method_options: PagerOptions {
@@ -140,7 +140,7 @@ pub(crate) struct MiscTestsClientListBlobLayoutOptions<'a> {
 }
 
 impl MiscTestsClientListBlobLayoutOptions<'_> {
-    /// Transforms this [`MiscTestsClientListBlobLayoutOptions`] into a new `MiscTestsClientListBlobLayoutOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`MiscTestsClientListBlobLayoutOptions`] into a new [`MiscTestsClientListBlobLayoutOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> MiscTestsClientListBlobLayoutOptions<'static> {
         MiscTestsClientListBlobLayoutOptions {
             method_options: PagerOptions {

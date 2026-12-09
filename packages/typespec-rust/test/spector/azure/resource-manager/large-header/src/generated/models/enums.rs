@@ -15,6 +15,6 @@ pub enum ResourceProvisioningState {
     /// Resource has been created.
     Succeeded,
 
-    /// Any other value not defined in `ResourceProvisioningState`.
+    /// Any other value not defined in [`ResourceProvisioningState`].
     UnknownValue(String),
 }

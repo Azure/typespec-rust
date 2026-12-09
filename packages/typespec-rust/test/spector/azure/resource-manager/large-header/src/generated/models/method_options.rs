@@ -13,7 +13,7 @@ pub struct LargeHeaderLargeHeadersClientBeginTwo6KOptions<'a> {
 }
 
 impl LargeHeaderLargeHeadersClientBeginTwo6KOptions<'_> {
-    /// Transforms this [`LargeHeaderLargeHeadersClientBeginTwo6KOptions`] into a new `LargeHeaderLargeHeadersClientBeginTwo6KOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`LargeHeaderLargeHeadersClientBeginTwo6KOptions`] into a new [`LargeHeaderLargeHeadersClientBeginTwo6KOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> LargeHeaderLargeHeadersClientBeginTwo6KOptions<'static> {
         LargeHeaderLargeHeadersClientBeginTwo6KOptions {
             method_options: PollerOptions {

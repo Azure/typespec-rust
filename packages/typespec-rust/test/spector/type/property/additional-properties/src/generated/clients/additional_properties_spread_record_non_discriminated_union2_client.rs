@@ -24,7 +24,7 @@ pub struct AdditionalPropertiesSpreadRecordNonDiscriminatedUnion2Client {
 }
 
 impl AdditionalPropertiesSpreadRecordNonDiscriminatedUnion2Client {
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

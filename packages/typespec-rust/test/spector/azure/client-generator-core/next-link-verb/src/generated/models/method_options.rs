@@ -13,7 +13,7 @@ pub struct NextLinkVerbClientListItemsOptions<'a> {
 }
 
 impl NextLinkVerbClientListItemsOptions<'_> {
-    /// Transforms this [`NextLinkVerbClientListItemsOptions`] into a new `NextLinkVerbClientListItemsOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`NextLinkVerbClientListItemsOptions`] into a new [`NextLinkVerbClientListItemsOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> NextLinkVerbClientListItemsOptions<'static> {
         NextLinkVerbClientListItemsOptions {
             method_options: PagerOptions {

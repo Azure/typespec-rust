@@ -16,7 +16,7 @@ pub struct ResourceManagerClientBeginAsyncResultOptions<'a> {
 }
 
 impl ResourceManagerClientBeginAsyncResultOptions<'_> {
-    /// Transforms this [`ResourceManagerClientBeginAsyncResultOptions`] into a new `ResourceManagerClientBeginAsyncResultOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourceManagerClientBeginAsyncResultOptions`] into a new [`ResourceManagerClientBeginAsyncResultOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourceManagerClientBeginAsyncResultOptions<'static> {
         ResourceManagerClientBeginAsyncResultOptions {
             method_options: PollerOptions {
@@ -35,7 +35,7 @@ pub struct ResourceManagerClientBeginEmptyResultOptions<'a> {
 }
 
 impl ResourceManagerClientBeginEmptyResultOptions<'_> {
-    /// Transforms this [`ResourceManagerClientBeginEmptyResultOptions`] into a new `ResourceManagerClientBeginEmptyResultOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourceManagerClientBeginEmptyResultOptions`] into a new [`ResourceManagerClientBeginEmptyResultOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourceManagerClientBeginEmptyResultOptions<'static> {
         ResourceManagerClientBeginEmptyResultOptions {
             method_options: PollerOptions {
@@ -54,7 +54,7 @@ pub struct ResourceManagerClientBeginExplicitEmptyResultOptions<'a> {
 }
 
 impl ResourceManagerClientBeginExplicitEmptyResultOptions<'_> {
-    /// Transforms this [`ResourceManagerClientBeginExplicitEmptyResultOptions`] into a new `ResourceManagerClientBeginExplicitEmptyResultOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourceManagerClientBeginExplicitEmptyResultOptions`] into a new [`ResourceManagerClientBeginExplicitEmptyResultOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourceManagerClientBeginExplicitEmptyResultOptions<'static> {
         ResourceManagerClientBeginExplicitEmptyResultOptions {
             method_options: PollerOptions {
@@ -73,7 +73,7 @@ pub struct ResourceManagerClientBeginInlineResultOptions<'a> {
 }
 
 impl ResourceManagerClientBeginInlineResultOptions<'_> {
-    /// Transforms this [`ResourceManagerClientBeginInlineResultOptions`] into a new `ResourceManagerClientBeginInlineResultOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourceManagerClientBeginInlineResultOptions`] into a new [`ResourceManagerClientBeginInlineResultOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourceManagerClientBeginInlineResultOptions<'static> {
         ResourceManagerClientBeginInlineResultOptions {
             method_options: PollerOptions {
@@ -92,7 +92,7 @@ pub struct ResourceManagerClientBeginOriginalResultOptions<'a> {
 }
 
 impl ResourceManagerClientBeginOriginalResultOptions<'_> {
-    /// Transforms this [`ResourceManagerClientBeginOriginalResultOptions`] into a new `ResourceManagerClientBeginOriginalResultOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourceManagerClientBeginOriginalResultOptions`] into a new [`ResourceManagerClientBeginOriginalResultOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourceManagerClientBeginOriginalResultOptions<'static> {
         ResourceManagerClientBeginOriginalResultOptions {
             method_options: PollerOptions {
@@ -113,7 +113,7 @@ pub struct ResourceManagerClientBeginSpreadOptions<'a> {
 }
 
 impl ResourceManagerClientBeginSpreadOptions<'_> {
-    /// Transforms this [`ResourceManagerClientBeginSpreadOptions`] into a new `ResourceManagerClientBeginSpreadOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourceManagerClientBeginSpreadOptions`] into a new [`ResourceManagerClientBeginSpreadOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourceManagerClientBeginSpreadOptions<'static> {
         ResourceManagerClientBeginSpreadOptions {
             method_options: PollerOptions {
@@ -140,7 +140,7 @@ pub struct ResourceManagerHsmConnectionsClientBeginDeleteOptions<'a> {
 }
 
 impl ResourceManagerHsmConnectionsClientBeginDeleteOptions<'_> {
-    /// Transforms this [`ResourceManagerHsmConnectionsClientBeginDeleteOptions`] into a new `ResourceManagerHsmConnectionsClientBeginDeleteOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourceManagerHsmConnectionsClientBeginDeleteOptions`] into a new [`ResourceManagerHsmConnectionsClientBeginDeleteOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourceManagerHsmConnectionsClientBeginDeleteOptions<'static> {
         ResourceManagerHsmConnectionsClientBeginDeleteOptions {
             method_options: PollerOptions {
@@ -159,7 +159,7 @@ pub struct ResourceManagerManagedHsmsClientBeginCreateOrUpdateOptions<'a> {
 }
 
 impl ResourceManagerManagedHsmsClientBeginCreateOrUpdateOptions<'_> {
-    /// Transforms this [`ResourceManagerManagedHsmsClientBeginCreateOrUpdateOptions`] into a new `ResourceManagerManagedHsmsClientBeginCreateOrUpdateOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourceManagerManagedHsmsClientBeginCreateOrUpdateOptions`] into a new [`ResourceManagerManagedHsmsClientBeginCreateOrUpdateOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourceManagerManagedHsmsClientBeginCreateOrUpdateOptions<'static> {
         ResourceManagerManagedHsmsClientBeginCreateOrUpdateOptions {
             method_options: PollerOptions {
@@ -178,7 +178,7 @@ pub struct ResourceManagerManagedHsmsClientBeginDeleteOptions<'a> {
 }
 
 impl ResourceManagerManagedHsmsClientBeginDeleteOptions<'_> {
-    /// Transforms this [`ResourceManagerManagedHsmsClientBeginDeleteOptions`] into a new `ResourceManagerManagedHsmsClientBeginDeleteOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourceManagerManagedHsmsClientBeginDeleteOptions`] into a new [`ResourceManagerManagedHsmsClientBeginDeleteOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourceManagerManagedHsmsClientBeginDeleteOptions<'static> {
         ResourceManagerManagedHsmsClientBeginDeleteOptions {
             method_options: PollerOptions {
@@ -197,7 +197,7 @@ pub struct ResourceManagerManagedHsmsClientBeginPurgeOptions<'a> {
 }
 
 impl ResourceManagerManagedHsmsClientBeginPurgeOptions<'_> {
-    /// Transforms this [`ResourceManagerManagedHsmsClientBeginPurgeOptions`] into a new `ResourceManagerManagedHsmsClientBeginPurgeOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourceManagerManagedHsmsClientBeginPurgeOptions`] into a new [`ResourceManagerManagedHsmsClientBeginPurgeOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourceManagerManagedHsmsClientBeginPurgeOptions<'static> {
         ResourceManagerManagedHsmsClientBeginPurgeOptions {
             method_options: PollerOptions {
@@ -216,7 +216,7 @@ pub struct ResourceManagerManagedHsmsClientBeginUpdateOptions<'a> {
 }
 
 impl ResourceManagerManagedHsmsClientBeginUpdateOptions<'_> {
-    /// Transforms this [`ResourceManagerManagedHsmsClientBeginUpdateOptions`] into a new `ResourceManagerManagedHsmsClientBeginUpdateOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourceManagerManagedHsmsClientBeginUpdateOptions`] into a new [`ResourceManagerManagedHsmsClientBeginUpdateOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourceManagerManagedHsmsClientBeginUpdateOptions<'static> {
         ResourceManagerManagedHsmsClientBeginUpdateOptions {
             method_options: PollerOptions {
@@ -235,7 +235,7 @@ pub struct ResourceManagerVaultConnectionsClientBeginDeleteOptions<'a> {
 }
 
 impl ResourceManagerVaultConnectionsClientBeginDeleteOptions<'_> {
-    /// Transforms this [`ResourceManagerVaultConnectionsClientBeginDeleteOptions`] into a new `ResourceManagerVaultConnectionsClientBeginDeleteOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourceManagerVaultConnectionsClientBeginDeleteOptions`] into a new [`ResourceManagerVaultConnectionsClientBeginDeleteOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourceManagerVaultConnectionsClientBeginDeleteOptions<'static> {
         ResourceManagerVaultConnectionsClientBeginDeleteOptions {
             method_options: PollerOptions {
@@ -254,7 +254,7 @@ pub struct ResourceManagerVaultsClientBeginCreateOrUpdateOptions<'a> {
 }
 
 impl ResourceManagerVaultsClientBeginCreateOrUpdateOptions<'_> {
-    /// Transforms this [`ResourceManagerVaultsClientBeginCreateOrUpdateOptions`] into a new `ResourceManagerVaultsClientBeginCreateOrUpdateOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourceManagerVaultsClientBeginCreateOrUpdateOptions`] into a new [`ResourceManagerVaultsClientBeginCreateOrUpdateOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourceManagerVaultsClientBeginCreateOrUpdateOptions<'static> {
         ResourceManagerVaultsClientBeginCreateOrUpdateOptions {
             method_options: PollerOptions {
@@ -273,7 +273,7 @@ pub struct ResourceManagerVaultsClientBeginGetLroOptions<'a> {
 }
 
 impl ResourceManagerVaultsClientBeginGetLroOptions<'_> {
-    /// Transforms this [`ResourceManagerVaultsClientBeginGetLroOptions`] into a new `ResourceManagerVaultsClientBeginGetLroOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourceManagerVaultsClientBeginGetLroOptions`] into a new [`ResourceManagerVaultsClientBeginGetLroOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourceManagerVaultsClientBeginGetLroOptions<'static> {
         ResourceManagerVaultsClientBeginGetLroOptions {
             method_options: PollerOptions {
@@ -292,7 +292,7 @@ pub struct ResourceManagerVaultsClientBeginPurgeOptions<'a> {
 }
 
 impl ResourceManagerVaultsClientBeginPurgeOptions<'_> {
-    /// Transforms this [`ResourceManagerVaultsClientBeginPurgeOptions`] into a new `ResourceManagerVaultsClientBeginPurgeOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`ResourceManagerVaultsClientBeginPurgeOptions`] into a new [`ResourceManagerVaultsClientBeginPurgeOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> ResourceManagerVaultsClientBeginPurgeOptions<'static> {
         ResourceManagerVaultsClientBeginPurgeOptions {
             method_options: PollerOptions {

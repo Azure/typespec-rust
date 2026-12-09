@@ -23,7 +23,7 @@ pub struct ArrayClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`ArrayClient`](ArrayClient)
+/// Options used when creating a [`ArrayClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct ArrayClientOptions {
     /// Allows customization of the client.
@@ -31,7 +31,7 @@ pub struct ArrayClientOptions {
 }
 
 impl ArrayClient {
-    /// Creates a new ArrayClient requiring no authentication.
+    /// Creates a new [`ArrayClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -60,12 +60,12 @@ impl ArrayClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of ArrayBooleanValueClient.
+    /// Returns a new instance of [`ArrayBooleanValueClient`].
     #[tracing::subclient]
     pub fn get_array_boolean_value_client(&self) -> ArrayBooleanValueClient {
         ArrayBooleanValueClient {
@@ -74,7 +74,7 @@ impl ArrayClient {
         }
     }
 
-    /// Returns a new instance of ArrayDatetimeValueClient.
+    /// Returns a new instance of [`ArrayDatetimeValueClient`].
     #[tracing::subclient]
     pub fn get_array_datetime_value_client(&self) -> ArrayDatetimeValueClient {
         ArrayDatetimeValueClient {
@@ -83,7 +83,7 @@ impl ArrayClient {
         }
     }
 
-    /// Returns a new instance of ArrayDurationValueClient.
+    /// Returns a new instance of [`ArrayDurationValueClient`].
     #[tracing::subclient]
     pub fn get_array_duration_value_client(&self) -> ArrayDurationValueClient {
         ArrayDurationValueClient {
@@ -92,7 +92,7 @@ impl ArrayClient {
         }
     }
 
-    /// Returns a new instance of ArrayFloat32ValueClient.
+    /// Returns a new instance of [`ArrayFloat32ValueClient`].
     #[tracing::subclient]
     pub fn get_array_float32_value_client(&self) -> ArrayFloat32ValueClient {
         ArrayFloat32ValueClient {
@@ -101,7 +101,7 @@ impl ArrayClient {
         }
     }
 
-    /// Returns a new instance of ArrayInt32ValueClient.
+    /// Returns a new instance of [`ArrayInt32ValueClient`].
     #[tracing::subclient]
     pub fn get_array_int32_value_client(&self) -> ArrayInt32ValueClient {
         ArrayInt32ValueClient {
@@ -110,7 +110,7 @@ impl ArrayClient {
         }
     }
 
-    /// Returns a new instance of ArrayInt64ValueClient.
+    /// Returns a new instance of [`ArrayInt64ValueClient`].
     #[tracing::subclient]
     pub fn get_array_int64_value_client(&self) -> ArrayInt64ValueClient {
         ArrayInt64ValueClient {
@@ -119,7 +119,7 @@ impl ArrayClient {
         }
     }
 
-    /// Returns a new instance of ArrayModelValueClient.
+    /// Returns a new instance of [`ArrayModelValueClient`].
     #[tracing::subclient]
     pub fn get_array_model_value_client(&self) -> ArrayModelValueClient {
         ArrayModelValueClient {
@@ -128,7 +128,7 @@ impl ArrayClient {
         }
     }
 
-    /// Returns a new instance of ArrayNullableBooleanValueClient.
+    /// Returns a new instance of [`ArrayNullableBooleanValueClient`].
     #[tracing::subclient]
     pub fn get_array_nullable_boolean_value_client(&self) -> ArrayNullableBooleanValueClient {
         ArrayNullableBooleanValueClient {
@@ -137,7 +137,7 @@ impl ArrayClient {
         }
     }
 
-    /// Returns a new instance of ArrayNullableFloatValueClient.
+    /// Returns a new instance of [`ArrayNullableFloatValueClient`].
     #[tracing::subclient]
     pub fn get_array_nullable_float_value_client(&self) -> ArrayNullableFloatValueClient {
         ArrayNullableFloatValueClient {
@@ -146,7 +146,7 @@ impl ArrayClient {
         }
     }
 
-    /// Returns a new instance of ArrayNullableInt32ValueClient.
+    /// Returns a new instance of [`ArrayNullableInt32ValueClient`].
     #[tracing::subclient]
     pub fn get_array_nullable_int32_value_client(&self) -> ArrayNullableInt32ValueClient {
         ArrayNullableInt32ValueClient {
@@ -155,7 +155,7 @@ impl ArrayClient {
         }
     }
 
-    /// Returns a new instance of ArrayNullableModelValueClient.
+    /// Returns a new instance of [`ArrayNullableModelValueClient`].
     #[tracing::subclient]
     pub fn get_array_nullable_model_value_client(&self) -> ArrayNullableModelValueClient {
         ArrayNullableModelValueClient {
@@ -164,7 +164,7 @@ impl ArrayClient {
         }
     }
 
-    /// Returns a new instance of ArrayNullableStringValueClient.
+    /// Returns a new instance of [`ArrayNullableStringValueClient`].
     #[tracing::subclient]
     pub fn get_array_nullable_string_value_client(&self) -> ArrayNullableStringValueClient {
         ArrayNullableStringValueClient {
@@ -173,7 +173,7 @@ impl ArrayClient {
         }
     }
 
-    /// Returns a new instance of ArrayStringValueClient.
+    /// Returns a new instance of [`ArrayStringValueClient`].
     #[tracing::subclient]
     pub fn get_array_string_value_client(&self) -> ArrayStringValueClient {
         ArrayStringValueClient {
@@ -182,7 +182,7 @@ impl ArrayClient {
         }
     }
 
-    /// Returns a new instance of ArrayUnknownValueClient.
+    /// Returns a new instance of [`ArrayUnknownValueClient`].
     #[tracing::subclient]
     pub fn get_array_unknown_value_client(&self) -> ArrayUnknownValueClient {
         ArrayUnknownValueClient {

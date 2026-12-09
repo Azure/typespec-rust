@@ -20,7 +20,7 @@ pub struct HierarchyBuildingClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`HierarchyBuildingClient`](HierarchyBuildingClient)
+/// Options used when creating a [`HierarchyBuildingClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct HierarchyBuildingClientOptions {
     /// Allows customization of the client.
@@ -28,7 +28,7 @@ pub struct HierarchyBuildingClientOptions {
 }
 
 impl HierarchyBuildingClient {
-    /// Creates a new HierarchyBuildingClient requiring no authentication.
+    /// Creates a new [`HierarchyBuildingClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -60,12 +60,12 @@ impl HierarchyBuildingClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of HierarchyBuildingAnimalOperationsClient.
+    /// Returns a new instance of [`HierarchyBuildingAnimalOperationsClient`].
     #[tracing::subclient]
     pub fn get_hierarchy_building_animal_operations_client(
         &self,
@@ -76,7 +76,7 @@ impl HierarchyBuildingClient {
         }
     }
 
-    /// Returns a new instance of HierarchyBuildingDogOperationsClient.
+    /// Returns a new instance of [`HierarchyBuildingDogOperationsClient`].
     #[tracing::subclient]
     pub fn get_hierarchy_building_dog_operations_client(
         &self,
@@ -87,7 +87,7 @@ impl HierarchyBuildingClient {
         }
     }
 
-    /// Returns a new instance of HierarchyBuildingPetOperationsClient.
+    /// Returns a new instance of [`HierarchyBuildingPetOperationsClient`].
     #[tracing::subclient]
     pub fn get_hierarchy_building_pet_operations_client(
         &self,

@@ -24,7 +24,7 @@ pub struct IndividuallyParentClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`IndividuallyParentClient`](IndividuallyParentClient)
+/// Options used when creating a [`IndividuallyParentClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct IndividuallyParentClientOptions {
     /// Allows customization of the client.
@@ -32,7 +32,7 @@ pub struct IndividuallyParentClientOptions {
 }
 
 impl IndividuallyParentClient {
-    /// Creates a new IndividuallyParentClient requiring no authentication.
+    /// Creates a new [`IndividuallyParentClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -66,12 +66,12 @@ impl IndividuallyParentClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of IndividuallyParentIndividuallyParentNestedWithHeaderClient.
+    /// Returns a new instance of [`IndividuallyParentIndividuallyParentNestedWithHeaderClient`].
     ///
     /// # Arguments
     ///
@@ -88,7 +88,7 @@ impl IndividuallyParentClient {
         }
     }
 
-    /// Returns a new instance of IndividuallyParentIndividuallyParentNestedWithMixedClient.
+    /// Returns a new instance of [`IndividuallyParentIndividuallyParentNestedWithMixedClient`].
     ///
     /// # Arguments
     ///
@@ -105,7 +105,7 @@ impl IndividuallyParentClient {
         }
     }
 
-    /// Returns a new instance of IndividuallyParentIndividuallyParentNestedWithMultipleClient.
+    /// Returns a new instance of [`IndividuallyParentIndividuallyParentNestedWithMultipleClient`].
     ///
     /// # Arguments
     ///
@@ -125,7 +125,7 @@ impl IndividuallyParentClient {
         }
     }
 
-    /// Returns a new instance of IndividuallyParentIndividuallyParentNestedWithParamAliasClient.
+    /// Returns a new instance of [`IndividuallyParentIndividuallyParentNestedWithParamAliasClient`].
     ///
     /// # Arguments
     ///
@@ -142,7 +142,7 @@ impl IndividuallyParentClient {
         }
     }
 
-    /// Returns a new instance of IndividuallyParentIndividuallyParentNestedWithPathClient.
+    /// Returns a new instance of [`IndividuallyParentIndividuallyParentNestedWithPathClient`].
     ///
     /// # Arguments
     ///
@@ -159,7 +159,7 @@ impl IndividuallyParentClient {
         }
     }
 
-    /// Returns a new instance of IndividuallyParentIndividuallyParentNestedWithQueryClient.
+    /// Returns a new instance of [`IndividuallyParentIndividuallyParentNestedWithQueryClient`].
     ///
     /// # Arguments
     ///

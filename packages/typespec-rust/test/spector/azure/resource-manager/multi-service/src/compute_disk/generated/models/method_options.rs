@@ -16,7 +16,7 @@ pub struct CombinedDisksClientBeginCreateOrUpdateOptions<'a> {
 }
 
 impl CombinedDisksClientBeginCreateOrUpdateOptions<'_> {
-    /// Transforms this [`CombinedDisksClientBeginCreateOrUpdateOptions`] into a new `CombinedDisksClientBeginCreateOrUpdateOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`CombinedDisksClientBeginCreateOrUpdateOptions`] into a new [`CombinedDisksClientBeginCreateOrUpdateOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> CombinedDisksClientBeginCreateOrUpdateOptions<'static> {
         CombinedDisksClientBeginCreateOrUpdateOptions {
             method_options: PollerOptions {

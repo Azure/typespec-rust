@@ -29,7 +29,7 @@ pub struct SingleDiscriminatorClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`SingleDiscriminatorClient`](SingleDiscriminatorClient)
+/// Options used when creating a [`SingleDiscriminatorClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct SingleDiscriminatorClientOptions {
     /// Allows customization of the client.
@@ -37,7 +37,7 @@ pub struct SingleDiscriminatorClientOptions {
 }
 
 impl SingleDiscriminatorClient {
-    /// Creates a new SingleDiscriminatorClient requiring no authentication.
+    /// Creates a new [`SingleDiscriminatorClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -69,7 +69,7 @@ impl SingleDiscriminatorClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

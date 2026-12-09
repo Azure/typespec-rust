@@ -14,7 +14,7 @@ pub struct PageClientListWithCustomPageModelOptions<'a> {
 }
 
 impl PageClientListWithCustomPageModelOptions<'_> {
-    /// Transforms this [`PageClientListWithCustomPageModelOptions`] into a new `PageClientListWithCustomPageModelOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`PageClientListWithCustomPageModelOptions`] into a new [`PageClientListWithCustomPageModelOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> PageClientListWithCustomPageModelOptions<'static> {
         PageClientListWithCustomPageModelOptions {
             method_options: PagerOptions {
@@ -33,7 +33,7 @@ pub struct PageClientListWithPageOptions<'a> {
 }
 
 impl PageClientListWithPageOptions<'_> {
-    /// Transforms this [`PageClientListWithPageOptions`] into a new `PageClientListWithPageOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`PageClientListWithPageOptions`] into a new [`PageClientListWithPageOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> PageClientListWithPageOptions<'static> {
         PageClientListWithPageOptions {
             method_options: PagerOptions {
@@ -54,7 +54,7 @@ pub struct PageClientListWithParameterizedNextLinkOptions<'a> {
 }
 
 impl PageClientListWithParameterizedNextLinkOptions<'_> {
-    /// Transforms this [`PageClientListWithParameterizedNextLinkOptions`] into a new `PageClientListWithParameterizedNextLinkOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`PageClientListWithParameterizedNextLinkOptions`] into a new [`PageClientListWithParameterizedNextLinkOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> PageClientListWithParameterizedNextLinkOptions<'static> {
         PageClientListWithParameterizedNextLinkOptions {
             include_pending: self.include_pending,
@@ -77,7 +77,7 @@ pub struct PageClientListWithParametersOptions<'a> {
 }
 
 impl PageClientListWithParametersOptions<'_> {
-    /// Transforms this [`PageClientListWithParametersOptions`] into a new `PageClientListWithParametersOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`PageClientListWithParametersOptions`] into a new [`PageClientListWithParametersOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> PageClientListWithParametersOptions<'static> {
         PageClientListWithParametersOptions {
             another: self.another,
@@ -97,7 +97,7 @@ pub struct PageClientListWithRelativeNextLinkOptions<'a> {
 }
 
 impl PageClientListWithRelativeNextLinkOptions<'_> {
-    /// Transforms this [`PageClientListWithRelativeNextLinkOptions`] into a new `PageClientListWithRelativeNextLinkOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`PageClientListWithRelativeNextLinkOptions`] into a new [`PageClientListWithRelativeNextLinkOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> PageClientListWithRelativeNextLinkOptions<'static> {
         PageClientListWithRelativeNextLinkOptions {
             method_options: PagerOptions {
@@ -116,7 +116,7 @@ pub struct PageTwoModelsAsPageItemClientListFirstItemOptions<'a> {
 }
 
 impl PageTwoModelsAsPageItemClientListFirstItemOptions<'_> {
-    /// Transforms this [`PageTwoModelsAsPageItemClientListFirstItemOptions`] into a new `PageTwoModelsAsPageItemClientListFirstItemOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`PageTwoModelsAsPageItemClientListFirstItemOptions`] into a new [`PageTwoModelsAsPageItemClientListFirstItemOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> PageTwoModelsAsPageItemClientListFirstItemOptions<'static> {
         PageTwoModelsAsPageItemClientListFirstItemOptions {
             method_options: PagerOptions {
@@ -135,7 +135,7 @@ pub struct PageTwoModelsAsPageItemClientListSecondItemOptions<'a> {
 }
 
 impl PageTwoModelsAsPageItemClientListSecondItemOptions<'_> {
-    /// Transforms this [`PageTwoModelsAsPageItemClientListSecondItemOptions`] into a new `PageTwoModelsAsPageItemClientListSecondItemOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`PageTwoModelsAsPageItemClientListSecondItemOptions`] into a new [`PageTwoModelsAsPageItemClientListSecondItemOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> PageTwoModelsAsPageItemClientListSecondItemOptions<'static> {
         PageTwoModelsAsPageItemClientListSecondItemOptions {
             method_options: PagerOptions {

@@ -25,7 +25,7 @@ pub struct IndividuallyParentIndividuallyParentNestedWithParamAliasClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`IndividuallyParentIndividuallyParentNestedWithParamAliasClient`](IndividuallyParentIndividuallyParentNestedWithParamAliasClient)
+/// Options used when creating a [`IndividuallyParentIndividuallyParentNestedWithParamAliasClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct IndividuallyParentIndividuallyParentNestedWithParamAliasClientOptions {
     /// Allows customization of the client.
@@ -33,7 +33,7 @@ pub struct IndividuallyParentIndividuallyParentNestedWithParamAliasClientOptions
 }
 
 impl IndividuallyParentIndividuallyParentNestedWithParamAliasClient {
-    /// Creates a new IndividuallyParentIndividuallyParentNestedWithParamAliasClient requiring no authentication.
+    /// Creates a new [`IndividuallyParentIndividuallyParentNestedWithParamAliasClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -68,7 +68,7 @@ impl IndividuallyParentIndividuallyParentNestedWithParamAliasClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

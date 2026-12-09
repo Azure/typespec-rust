@@ -24,7 +24,7 @@ pub struct UsageClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`UsageClient`](UsageClient)
+/// Options used when creating a [`UsageClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct UsageClientOptions {
     /// Allows customization of the client.
@@ -32,7 +32,7 @@ pub struct UsageClientOptions {
 }
 
 impl UsageClient {
-    /// Creates a new UsageClient requiring no authentication.
+    /// Creates a new [`UsageClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -61,7 +61,7 @@ impl UsageClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

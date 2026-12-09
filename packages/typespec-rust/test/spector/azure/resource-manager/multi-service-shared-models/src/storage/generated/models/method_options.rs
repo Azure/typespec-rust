@@ -16,7 +16,7 @@ pub struct CombinedStorageAccountsClientBeginCreateOrUpdateOptions<'a> {
 }
 
 impl CombinedStorageAccountsClientBeginCreateOrUpdateOptions<'_> {
-    /// Transforms this [`CombinedStorageAccountsClientBeginCreateOrUpdateOptions`] into a new `CombinedStorageAccountsClientBeginCreateOrUpdateOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`CombinedStorageAccountsClientBeginCreateOrUpdateOptions`] into a new [`CombinedStorageAccountsClientBeginCreateOrUpdateOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> CombinedStorageAccountsClientBeginCreateOrUpdateOptions<'static> {
         CombinedStorageAccountsClientBeginCreateOrUpdateOptions {
             method_options: PollerOptions {

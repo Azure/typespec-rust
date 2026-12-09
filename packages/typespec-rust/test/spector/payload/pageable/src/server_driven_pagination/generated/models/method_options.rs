@@ -13,7 +13,7 @@ pub struct PageableServerDrivenPaginationClientListLinkOptions<'a> {
 }
 
 impl PageableServerDrivenPaginationClientListLinkOptions<'_> {
-    /// Transforms this [`PageableServerDrivenPaginationClientListLinkOptions`] into a new `PageableServerDrivenPaginationClientListLinkOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`PageableServerDrivenPaginationClientListLinkOptions`] into a new [`PageableServerDrivenPaginationClientListLinkOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> PageableServerDrivenPaginationClientListLinkOptions<'static> {
         PageableServerDrivenPaginationClientListLinkOptions {
             method_options: PagerOptions {
@@ -32,7 +32,7 @@ pub struct PageableServerDrivenPaginationClientListLinkStringOptions<'a> {
 }
 
 impl PageableServerDrivenPaginationClientListLinkStringOptions<'_> {
-    /// Transforms this [`PageableServerDrivenPaginationClientListLinkStringOptions`] into a new `PageableServerDrivenPaginationClientListLinkStringOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`PageableServerDrivenPaginationClientListLinkStringOptions`] into a new [`PageableServerDrivenPaginationClientListLinkStringOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> PageableServerDrivenPaginationClientListLinkStringOptions<'static> {
         PageableServerDrivenPaginationClientListLinkStringOptions {
             method_options: PagerOptions {
@@ -51,7 +51,7 @@ pub struct PageableServerDrivenPaginationClientListNestedLinkOptions<'a> {
 }
 
 impl PageableServerDrivenPaginationClientListNestedLinkOptions<'_> {
-    /// Transforms this [`PageableServerDrivenPaginationClientListNestedLinkOptions`] into a new `PageableServerDrivenPaginationClientListNestedLinkOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`PageableServerDrivenPaginationClientListNestedLinkOptions`] into a new [`PageableServerDrivenPaginationClientListNestedLinkOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> PageableServerDrivenPaginationClientListNestedLinkOptions<'static> {
         PageableServerDrivenPaginationClientListNestedLinkOptions {
             method_options: PagerOptions {

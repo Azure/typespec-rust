@@ -25,7 +25,7 @@ impl
         '_,
     >
 {
-    /// Transforms this [`PageableServerDrivenPaginationContinuationTokenClientListRequestHeaderNestedResponseBodyOptions`] into a new `PageableServerDrivenPaginationContinuationTokenClientListRequestHeaderNestedResponseBodyOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`PageableServerDrivenPaginationContinuationTokenClientListRequestHeaderNestedResponseBodyOptions`] into a new [`PageableServerDrivenPaginationContinuationTokenClientListRequestHeaderNestedResponseBodyOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> PageableServerDrivenPaginationContinuationTokenClientListRequestHeaderNestedResponseBodyOptions<'static>{
         PageableServerDrivenPaginationContinuationTokenClientListRequestHeaderNestedResponseBodyOptions {
             bar: self.bar,
@@ -55,7 +55,7 @@ pub struct PageableServerDrivenPaginationContinuationTokenClientListRequestHeade
 }
 
 impl PageableServerDrivenPaginationContinuationTokenClientListRequestHeaderResponseBodyOptions<'_> {
-    /// Transforms this [`PageableServerDrivenPaginationContinuationTokenClientListRequestHeaderResponseBodyOptions`] into a new `PageableServerDrivenPaginationContinuationTokenClientListRequestHeaderResponseBodyOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`PageableServerDrivenPaginationContinuationTokenClientListRequestHeaderResponseBodyOptions`] into a new [`PageableServerDrivenPaginationContinuationTokenClientListRequestHeaderResponseBodyOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> PageableServerDrivenPaginationContinuationTokenClientListRequestHeaderResponseBodyOptions<'static>{
         PageableServerDrivenPaginationContinuationTokenClientListRequestHeaderResponseBodyOptions {
             bar: self.bar,
@@ -87,7 +87,7 @@ pub struct PageableServerDrivenPaginationContinuationTokenClientListRequestHeade
 impl
     PageableServerDrivenPaginationContinuationTokenClientListRequestHeaderResponseHeaderOptions<'_>
 {
-    /// Transforms this [`PageableServerDrivenPaginationContinuationTokenClientListRequestHeaderResponseHeaderOptions`] into a new `PageableServerDrivenPaginationContinuationTokenClientListRequestHeaderResponseHeaderOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`PageableServerDrivenPaginationContinuationTokenClientListRequestHeaderResponseHeaderOptions`] into a new [`PageableServerDrivenPaginationContinuationTokenClientListRequestHeaderResponseHeaderOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> PageableServerDrivenPaginationContinuationTokenClientListRequestHeaderResponseHeaderOptions<'static>{
         PageableServerDrivenPaginationContinuationTokenClientListRequestHeaderResponseHeaderOptions {
             bar: self.bar,
@@ -121,7 +121,7 @@ impl
         '_,
     >
 {
-    /// Transforms this [`PageableServerDrivenPaginationContinuationTokenClientListRequestQueryNestedResponseBodyOptions`] into a new `PageableServerDrivenPaginationContinuationTokenClientListRequestQueryNestedResponseBodyOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`PageableServerDrivenPaginationContinuationTokenClientListRequestQueryNestedResponseBodyOptions`] into a new [`PageableServerDrivenPaginationContinuationTokenClientListRequestQueryNestedResponseBodyOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> PageableServerDrivenPaginationContinuationTokenClientListRequestQueryNestedResponseBodyOptions<'static>{
         PageableServerDrivenPaginationContinuationTokenClientListRequestQueryNestedResponseBodyOptions {
             bar: self.bar,
@@ -151,7 +151,7 @@ pub struct PageableServerDrivenPaginationContinuationTokenClientListRequestQuery
 }
 
 impl PageableServerDrivenPaginationContinuationTokenClientListRequestQueryResponseBodyOptions<'_> {
-    /// Transforms this [`PageableServerDrivenPaginationContinuationTokenClientListRequestQueryResponseBodyOptions`] into a new `PageableServerDrivenPaginationContinuationTokenClientListRequestQueryResponseBodyOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`PageableServerDrivenPaginationContinuationTokenClientListRequestQueryResponseBodyOptions`] into a new [`PageableServerDrivenPaginationContinuationTokenClientListRequestQueryResponseBodyOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> PageableServerDrivenPaginationContinuationTokenClientListRequestQueryResponseBodyOptions<'static>{
         PageableServerDrivenPaginationContinuationTokenClientListRequestQueryResponseBodyOptions {
             bar: self.bar,
@@ -183,7 +183,7 @@ pub struct PageableServerDrivenPaginationContinuationTokenClientListRequestQuery
 impl
     PageableServerDrivenPaginationContinuationTokenClientListRequestQueryResponseHeaderOptions<'_>
 {
-    /// Transforms this [`PageableServerDrivenPaginationContinuationTokenClientListRequestQueryResponseHeaderOptions`] into a new `PageableServerDrivenPaginationContinuationTokenClientListRequestQueryResponseHeaderOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`PageableServerDrivenPaginationContinuationTokenClientListRequestQueryResponseHeaderOptions`] into a new [`PageableServerDrivenPaginationContinuationTokenClientListRequestQueryResponseHeaderOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> PageableServerDrivenPaginationContinuationTokenClientListRequestQueryResponseHeaderOptions<'static>{
         PageableServerDrivenPaginationContinuationTokenClientListRequestQueryResponseHeaderOptions {
             bar: self.bar,

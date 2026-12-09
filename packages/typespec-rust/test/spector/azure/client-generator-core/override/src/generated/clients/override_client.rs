@@ -20,7 +20,7 @@ pub struct OverrideClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`OverrideClient`](OverrideClient)
+/// Options used when creating a [`OverrideClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct OverrideClientOptions {
     /// Allows customization of the client.
@@ -28,7 +28,7 @@ pub struct OverrideClientOptions {
 }
 
 impl OverrideClient {
-    /// Creates a new OverrideClient requiring no authentication.
+    /// Creates a new [`OverrideClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -60,12 +60,12 @@ impl OverrideClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of OverrideGroupParametersClient.
+    /// Returns a new instance of [`OverrideGroupParametersClient`].
     #[tracing::subclient]
     pub fn get_override_group_parameters_client(&self) -> OverrideGroupParametersClient {
         OverrideGroupParametersClient {
@@ -74,7 +74,7 @@ impl OverrideClient {
         }
     }
 
-    /// Returns a new instance of OverrideRemoveOptionalParameterClient.
+    /// Returns a new instance of [`OverrideRemoveOptionalParameterClient`].
     #[tracing::subclient]
     pub fn get_override_remove_optional_parameter_client(
         &self,
@@ -85,7 +85,7 @@ impl OverrideClient {
         }
     }
 
-    /// Returns a new instance of OverrideReorderParametersClient.
+    /// Returns a new instance of [`OverrideReorderParametersClient`].
     #[tracing::subclient]
     pub fn get_override_reorder_parameters_client(&self) -> OverrideReorderParametersClient {
         OverrideReorderParametersClient {
@@ -94,7 +94,7 @@ impl OverrideClient {
         }
     }
 
-    /// Returns a new instance of OverrideRequireOptionalParameterClient.
+    /// Returns a new instance of [`OverrideRequireOptionalParameterClient`].
     #[tracing::subclient]
     pub fn get_override_require_optional_parameter_client(
         &self,

@@ -16,7 +16,7 @@ pub struct NClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`NClient`](NClient)
+/// Options used when creating a [`NClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct NClientOptions {
     /// Allows customization of the client.
@@ -24,7 +24,7 @@ pub struct NClientOptions {
 }
 
 impl NClient {
-    /// Creates a new NClient requiring no authentication.
+    /// Creates a new [`NClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -53,12 +53,12 @@ impl NClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of NIClient.
+    /// Returns a new instance of [`NIClient`].
     #[tracing::subclient]
     pub fn get_ni_client(&self) -> NIClient {
         NIClient {

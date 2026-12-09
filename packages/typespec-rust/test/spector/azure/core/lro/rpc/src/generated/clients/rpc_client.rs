@@ -30,7 +30,7 @@ pub struct RpcClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`RpcClient`](RpcClient)
+/// Options used when creating a [`RpcClient`]
 #[derive(Clone, SafeDebug)]
 pub struct RpcClientOptions {
     /// The API version to use for this operation.
@@ -40,7 +40,7 @@ pub struct RpcClientOptions {
 }
 
 impl RpcClient {
-    /// Creates a new RpcClient requiring no authentication.
+    /// Creates a new [`RpcClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -70,7 +70,7 @@ impl RpcClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

@@ -13,7 +13,7 @@ pub struct StandardClientBeginCreateOrReplaceOptions<'a> {
 }
 
 impl StandardClientBeginCreateOrReplaceOptions<'_> {
-    /// Transforms this [`StandardClientBeginCreateOrReplaceOptions`] into a new `StandardClientBeginCreateOrReplaceOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`StandardClientBeginCreateOrReplaceOptions`] into a new [`StandardClientBeginCreateOrReplaceOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> StandardClientBeginCreateOrReplaceOptions<'static> {
         StandardClientBeginCreateOrReplaceOptions {
             method_options: PollerOptions {
@@ -32,7 +32,7 @@ pub struct StandardClientBeginDeleteOptions<'a> {
 }
 
 impl StandardClientBeginDeleteOptions<'_> {
-    /// Transforms this [`StandardClientBeginDeleteOptions`] into a new `StandardClientBeginDeleteOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`StandardClientBeginDeleteOptions`] into a new [`StandardClientBeginDeleteOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> StandardClientBeginDeleteOptions<'static> {
         StandardClientBeginDeleteOptions {
             method_options: PollerOptions {
@@ -51,7 +51,7 @@ pub struct StandardClientBeginExportOptions<'a> {
 }
 
 impl StandardClientBeginExportOptions<'_> {
-    /// Transforms this [`StandardClientBeginExportOptions`] into a new `StandardClientBeginExportOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`StandardClientBeginExportOptions`] into a new [`StandardClientBeginExportOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> StandardClientBeginExportOptions<'static> {
         StandardClientBeginExportOptions {
             method_options: PollerOptions {

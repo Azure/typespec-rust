@@ -26,7 +26,7 @@ pub struct CombinedStorageAccountsClient {
 }
 
 impl CombinedStorageAccountsClient {
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
@@ -62,10 +62,10 @@ impl CombinedStorageAccountsClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`azure_async_operation`()](crate::generated::models::CombinedStorageAccountsClientBeginCreateOrUpdateOperationStatusHeaders::azure_async_operation) - azure-asyncoperation
-    /// * [`retry_after`()](crate::generated::models::CombinedStorageAccountsClientBeginCreateOrUpdateOperationStatusHeaders::retry_after) - retry-after
+    /// * [`azure_async_operation`()](crate::storage::generated::models::CombinedStorageAccountsClientBeginCreateOrUpdateOperationStatusHeaders::azure_async_operation) - azure-asyncoperation
+    /// * [`retry_after`()](crate::storage::generated::models::CombinedStorageAccountsClientBeginCreateOrUpdateOperationStatusHeaders::retry_after) - retry-after
     ///
-    /// [`CombinedStorageAccountsClientBeginCreateOrUpdateOperationStatusHeaders`]: crate::generated::models::CombinedStorageAccountsClientBeginCreateOrUpdateOperationStatusHeaders
+    /// [`CombinedStorageAccountsClientBeginCreateOrUpdateOperationStatusHeaders`]: crate::storage::generated::models::CombinedStorageAccountsClientBeginCreateOrUpdateOperationStatusHeaders
     #[tracing::function(
         "Azure.ResourceManager.MultiServiceSharedModels.Storage.StorageAccounts.createOrUpdate"
     )]

@@ -28,6 +28,6 @@ pub enum OperationState {
     /// The operation has completed successfully.
     Succeeded,
 
-    /// Any other value not defined in `OperationState`.
+    /// Any other value not defined in [`OperationState`].
     UnknownValue(String),
 }

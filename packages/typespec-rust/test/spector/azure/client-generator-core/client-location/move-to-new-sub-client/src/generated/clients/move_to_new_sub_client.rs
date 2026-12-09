@@ -19,7 +19,7 @@ pub struct MoveToNewSubClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`MoveToNewSubClient`](MoveToNewSubClient)
+/// Options used when creating a [`MoveToNewSubClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct MoveToNewSubClientOptions {
     /// Allows customization of the client.
@@ -27,7 +27,7 @@ pub struct MoveToNewSubClientOptions {
 }
 
 impl MoveToNewSubClient {
-    /// Creates a new MoveToNewSubClient requiring no authentication.
+    /// Creates a new [`MoveToNewSubClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -59,12 +59,12 @@ impl MoveToNewSubClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of MoveToNewSubArchiveOperationsClient.
+    /// Returns a new instance of [`MoveToNewSubArchiveOperationsClient`].
     #[tracing::subclient]
     pub fn get_move_to_new_sub_archive_operations_client(
         &self,
@@ -75,7 +75,7 @@ impl MoveToNewSubClient {
         }
     }
 
-    /// Returns a new instance of MoveToNewSubProductOperationsClient.
+    /// Returns a new instance of [`MoveToNewSubProductOperationsClient`].
     #[tracing::subclient]
     pub fn get_move_to_new_sub_product_operations_client(
         &self,

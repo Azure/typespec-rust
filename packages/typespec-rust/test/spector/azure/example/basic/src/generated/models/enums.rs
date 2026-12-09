@@ -7,6 +7,6 @@
 pub enum Enum {
     EnumValue1,
 
-    /// Any other value not defined in `Enum`.
+    /// Any other value not defined in [`Enum`].
     UnknownValue(String),
 }

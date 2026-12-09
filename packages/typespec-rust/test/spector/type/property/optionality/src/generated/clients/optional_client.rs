@@ -24,7 +24,7 @@ pub struct OptionalClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`OptionalClient`](OptionalClient)
+/// Options used when creating a [`OptionalClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct OptionalClientOptions {
     /// Allows customization of the client.
@@ -32,7 +32,7 @@ pub struct OptionalClientOptions {
 }
 
 impl OptionalClient {
-    /// Creates a new OptionalClient requiring no authentication.
+    /// Creates a new [`OptionalClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -64,12 +64,12 @@ impl OptionalClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of OptionalBooleanLiteralClient.
+    /// Returns a new instance of [`OptionalBooleanLiteralClient`].
     #[tracing::subclient]
     pub fn get_optional_boolean_literal_client(&self) -> OptionalBooleanLiteralClient {
         OptionalBooleanLiteralClient {
@@ -78,7 +78,7 @@ impl OptionalClient {
         }
     }
 
-    /// Returns a new instance of OptionalBytesClient.
+    /// Returns a new instance of [`OptionalBytesClient`].
     #[tracing::subclient]
     pub fn get_optional_bytes_client(&self) -> OptionalBytesClient {
         OptionalBytesClient {
@@ -87,7 +87,7 @@ impl OptionalClient {
         }
     }
 
-    /// Returns a new instance of OptionalCollectionsByteClient.
+    /// Returns a new instance of [`OptionalCollectionsByteClient`].
     #[tracing::subclient]
     pub fn get_optional_collections_byte_client(&self) -> OptionalCollectionsByteClient {
         OptionalCollectionsByteClient {
@@ -96,7 +96,7 @@ impl OptionalClient {
         }
     }
 
-    /// Returns a new instance of OptionalCollectionsModelClient.
+    /// Returns a new instance of [`OptionalCollectionsModelClient`].
     #[tracing::subclient]
     pub fn get_optional_collections_model_client(&self) -> OptionalCollectionsModelClient {
         OptionalCollectionsModelClient {
@@ -105,7 +105,7 @@ impl OptionalClient {
         }
     }
 
-    /// Returns a new instance of OptionalDatetimeClient.
+    /// Returns a new instance of [`OptionalDatetimeClient`].
     #[tracing::subclient]
     pub fn get_optional_datetime_client(&self) -> OptionalDatetimeClient {
         OptionalDatetimeClient {
@@ -114,7 +114,7 @@ impl OptionalClient {
         }
     }
 
-    /// Returns a new instance of OptionalDurationClient.
+    /// Returns a new instance of [`OptionalDurationClient`].
     #[tracing::subclient]
     pub fn get_optional_duration_client(&self) -> OptionalDurationClient {
         OptionalDurationClient {
@@ -123,7 +123,7 @@ impl OptionalClient {
         }
     }
 
-    /// Returns a new instance of OptionalFloatLiteralClient.
+    /// Returns a new instance of [`OptionalFloatLiteralClient`].
     #[tracing::subclient]
     pub fn get_optional_float_literal_client(&self) -> OptionalFloatLiteralClient {
         OptionalFloatLiteralClient {
@@ -132,7 +132,7 @@ impl OptionalClient {
         }
     }
 
-    /// Returns a new instance of OptionalIntLiteralClient.
+    /// Returns a new instance of [`OptionalIntLiteralClient`].
     #[tracing::subclient]
     pub fn get_optional_int_literal_client(&self) -> OptionalIntLiteralClient {
         OptionalIntLiteralClient {
@@ -141,7 +141,7 @@ impl OptionalClient {
         }
     }
 
-    /// Returns a new instance of OptionalPlainDateClient.
+    /// Returns a new instance of [`OptionalPlainDateClient`].
     #[tracing::subclient]
     pub fn get_optional_plain_date_client(&self) -> OptionalPlainDateClient {
         OptionalPlainDateClient {
@@ -150,7 +150,7 @@ impl OptionalClient {
         }
     }
 
-    /// Returns a new instance of OptionalPlainTimeClient.
+    /// Returns a new instance of [`OptionalPlainTimeClient`].
     #[tracing::subclient]
     pub fn get_optional_plain_time_client(&self) -> OptionalPlainTimeClient {
         OptionalPlainTimeClient {
@@ -159,7 +159,7 @@ impl OptionalClient {
         }
     }
 
-    /// Returns a new instance of OptionalRequiredAndOptionalClient.
+    /// Returns a new instance of [`OptionalRequiredAndOptionalClient`].
     #[tracing::subclient]
     pub fn get_optional_required_and_optional_client(&self) -> OptionalRequiredAndOptionalClient {
         OptionalRequiredAndOptionalClient {
@@ -168,7 +168,7 @@ impl OptionalClient {
         }
     }
 
-    /// Returns a new instance of OptionalStringClient.
+    /// Returns a new instance of [`OptionalStringClient`].
     #[tracing::subclient]
     pub fn get_optional_string_client(&self) -> OptionalStringClient {
         OptionalStringClient {
@@ -177,7 +177,7 @@ impl OptionalClient {
         }
     }
 
-    /// Returns a new instance of OptionalStringLiteralClient.
+    /// Returns a new instance of [`OptionalStringLiteralClient`].
     #[tracing::subclient]
     pub fn get_optional_string_literal_client(&self) -> OptionalStringLiteralClient {
         OptionalStringLiteralClient {
@@ -186,7 +186,7 @@ impl OptionalClient {
         }
     }
 
-    /// Returns a new instance of OptionalUnionFloatLiteralClient.
+    /// Returns a new instance of [`OptionalUnionFloatLiteralClient`].
     #[tracing::subclient]
     pub fn get_optional_union_float_literal_client(&self) -> OptionalUnionFloatLiteralClient {
         OptionalUnionFloatLiteralClient {
@@ -195,7 +195,7 @@ impl OptionalClient {
         }
     }
 
-    /// Returns a new instance of OptionalUnionIntLiteralClient.
+    /// Returns a new instance of [`OptionalUnionIntLiteralClient`].
     #[tracing::subclient]
     pub fn get_optional_union_int_literal_client(&self) -> OptionalUnionIntLiteralClient {
         OptionalUnionIntLiteralClient {
@@ -204,7 +204,7 @@ impl OptionalClient {
         }
     }
 
-    /// Returns a new instance of OptionalUnionStringLiteralClient.
+    /// Returns a new instance of [`OptionalUnionStringLiteralClient`].
     #[tracing::subclient]
     pub fn get_optional_union_string_literal_client(&self) -> OptionalUnionStringLiteralClient {
         OptionalUnionStringLiteralClient {

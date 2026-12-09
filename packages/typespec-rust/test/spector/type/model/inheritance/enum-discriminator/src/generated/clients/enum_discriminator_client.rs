@@ -30,7 +30,7 @@ pub struct EnumDiscriminatorClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`EnumDiscriminatorClient`](EnumDiscriminatorClient)
+/// Options used when creating a [`EnumDiscriminatorClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct EnumDiscriminatorClientOptions {
     /// Allows customization of the client.
@@ -38,7 +38,7 @@ pub struct EnumDiscriminatorClientOptions {
 }
 
 impl EnumDiscriminatorClient {
-    /// Creates a new EnumDiscriminatorClient requiring no authentication.
+    /// Creates a new [`EnumDiscriminatorClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -70,7 +70,7 @@ impl EnumDiscriminatorClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

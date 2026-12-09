@@ -25,7 +25,7 @@ pub struct CombinedDisksClient {
 }
 
 impl CombinedDisksClient {
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
@@ -61,10 +61,10 @@ impl CombinedDisksClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`azure_async_operation`()](crate::generated::models::CombinedDisksClientBeginCreateOrUpdateOperationStatusHeaders::azure_async_operation) - azure-asyncoperation
-    /// * [`retry_after`()](crate::generated::models::CombinedDisksClientBeginCreateOrUpdateOperationStatusHeaders::retry_after) - retry-after
+    /// * [`azure_async_operation`()](crate::compute_disk::generated::models::CombinedDisksClientBeginCreateOrUpdateOperationStatusHeaders::azure_async_operation) - azure-asyncoperation
+    /// * [`retry_after`()](crate::compute_disk::generated::models::CombinedDisksClientBeginCreateOrUpdateOperationStatusHeaders::retry_after) - retry-after
     ///
-    /// [`CombinedDisksClientBeginCreateOrUpdateOperationStatusHeaders`]: crate::generated::models::CombinedDisksClientBeginCreateOrUpdateOperationStatusHeaders
+    /// [`CombinedDisksClientBeginCreateOrUpdateOperationStatusHeaders`]: crate::compute_disk::generated::models::CombinedDisksClientBeginCreateOrUpdateOperationStatusHeaders
     #[tracing::function("Azure.ResourceManager.MultiService.ComputeDisk.Disks.createOrUpdate")]
     pub fn begin_create_or_update(
         &self,

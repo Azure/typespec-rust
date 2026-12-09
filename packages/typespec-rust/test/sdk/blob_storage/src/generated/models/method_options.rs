@@ -1109,7 +1109,7 @@ pub struct BlobContainerClientListBlobsOptions<'a> {
 }
 
 impl BlobContainerClientListBlobsOptions<'_> {
-    /// Transforms this [`BlobContainerClientListBlobsOptions`] into a new `BlobContainerClientListBlobsOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`BlobContainerClientListBlobsOptions`] into a new [`BlobContainerClientListBlobsOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> BlobContainerClientListBlobsOptions<'static> {
         BlobContainerClientListBlobsOptions {
             include: self.include,
@@ -1276,7 +1276,7 @@ pub struct BlobServiceClientListContainersOptions<'a> {
 }
 
 impl BlobServiceClientListContainersOptions<'_> {
-    /// Transforms this [`BlobServiceClientListContainersOptions`] into a new `BlobServiceClientListContainersOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`BlobServiceClientListContainersOptions`] into a new [`BlobServiceClientListContainersOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> BlobServiceClientListContainersOptions<'static> {
         BlobServiceClientListContainersOptions {
             include: self.include,
@@ -1937,7 +1937,7 @@ pub struct PageBlobClientListPageRangesOptions<'a> {
 }
 
 impl PageBlobClientListPageRangesOptions<'_> {
-    /// Transforms this [`PageBlobClientListPageRangesOptions`] into a new `PageBlobClientListPageRangesOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`PageBlobClientListPageRangesOptions`] into a new [`PageBlobClientListPageRangesOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> PageBlobClientListPageRangesOptions<'static> {
         PageBlobClientListPageRangesOptions {
             if_match: self.if_match,

@@ -29,7 +29,7 @@ pub struct CommonPropertiesClient {
     pub(crate) subscription_id: String,
 }
 
-/// Options used when creating a [`CommonPropertiesClient`](CommonPropertiesClient)
+/// Options used when creating a [`CommonPropertiesClient`]
 #[derive(Clone, SafeDebug)]
 pub struct CommonPropertiesClientOptions {
     /// The API version to use for this operation.
@@ -39,7 +39,7 @@ pub struct CommonPropertiesClientOptions {
 }
 
 impl CommonPropertiesClient {
-    /// Creates a new CommonPropertiesClient, using Entra ID authentication.
+    /// Creates a new [`CommonPropertiesClient`], using Entra ID authentication.
     ///
     /// Public cloud is used when no cloud configuration is supplied. For a custom cloud,
     /// set [`CustomConfiguration::endpoint`](azure_core::cloud::CustomConfiguration::endpoint)
@@ -90,12 +90,12 @@ impl CommonPropertiesClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of CommonPropertiesArmResourceIdentifiersClient.
+    /// Returns a new instance of [`CommonPropertiesArmResourceIdentifiersClient`].
     #[tracing::subclient]
     pub fn get_common_properties_arm_resource_identifiers_client(
         &self,
@@ -108,7 +108,7 @@ impl CommonPropertiesClient {
         }
     }
 
-    /// Returns a new instance of CommonPropertiesErrorClient.
+    /// Returns a new instance of [`CommonPropertiesErrorClient`].
     #[tracing::subclient]
     pub fn get_common_properties_error_client(&self) -> CommonPropertiesErrorClient {
         CommonPropertiesErrorClient {
@@ -119,7 +119,7 @@ impl CommonPropertiesClient {
         }
     }
 
-    /// Returns a new instance of CommonPropertiesManagedIdentityClient.
+    /// Returns a new instance of [`CommonPropertiesManagedIdentityClient`].
     #[tracing::subclient]
     pub fn get_common_properties_managed_identity_client(
         &self,

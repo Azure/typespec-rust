@@ -21,7 +21,7 @@ pub struct XmsClientRequestIdClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`XmsClientRequestIdClient`](XmsClientRequestIdClient)
+/// Options used when creating a [`XmsClientRequestIdClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct XmsClientRequestIdClientOptions {
     /// Allows customization of the client.
@@ -29,7 +29,7 @@ pub struct XmsClientRequestIdClientOptions {
 }
 
 impl XmsClientRequestIdClient {
-    /// Creates a new XmsClientRequestIdClient requiring no authentication.
+    /// Creates a new [`XmsClientRequestIdClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -61,7 +61,7 @@ impl XmsClientRequestIdClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }

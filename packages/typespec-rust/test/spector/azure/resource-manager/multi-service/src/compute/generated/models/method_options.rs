@@ -16,7 +16,7 @@ pub struct CombinedVirtualMachinesClientBeginCreateOrUpdateOptions<'a> {
 }
 
 impl CombinedVirtualMachinesClientBeginCreateOrUpdateOptions<'_> {
-    /// Transforms this [`CombinedVirtualMachinesClientBeginCreateOrUpdateOptions`] into a new `CombinedVirtualMachinesClientBeginCreateOrUpdateOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`CombinedVirtualMachinesClientBeginCreateOrUpdateOptions`] into a new [`CombinedVirtualMachinesClientBeginCreateOrUpdateOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> CombinedVirtualMachinesClientBeginCreateOrUpdateOptions<'static> {
         CombinedVirtualMachinesClientBeginCreateOrUpdateOptions {
             method_options: PollerOptions {
