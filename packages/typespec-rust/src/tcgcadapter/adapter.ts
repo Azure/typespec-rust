@@ -68,7 +68,7 @@ export class Adapter {
     // same as TypeSpec.Xml.@name. however, it's filtered out by default
     // so we need to add it to the allow list of decorators
     const ctx = await tcgc.createSdkContext(context, '@azure-tools/typespec-rust', {
-      additionalDecorators: ['TypeSpec\\.@encodedName', '@clientName', 'Azure.ClientGenerator.Core.@deserializeEmptyStringAsNull'],
+      additionalDecorators: ['TypeSpec\\.@encodedName', '@clientName', 'Azure.ClientGenerator.Core.@deserializeEmptyStringAsNull', 'Azure.Core.@lroStatus'],
       disableUsageAccessPropagationToBase: true,
     });
 
@@ -2456,6 +2456,9 @@ export class Adapter {
       }
 
       rustMethod.returns = new rust.Result(this.crate, poller);
+      if (this.crate.type !== 'azure-arm') {
+        (rustMethod as rust.LroMethod).polling = this.adaptLroPollingStrategy(method, statusType);
+      }
     } else if (method.response.type && responseFormat !== 'BinaryFormat') {
       const response = new rust.Response(this.crate, this.typeToWireType(this.getType(method.response.type)), responseFormat);
       rustMethod.returns = new rust.Result(this.crate, response);
@@ -2510,6 +2513,136 @@ export class Adapter {
         }
       }
     }
+  }
+
+  /** Selects declared DP monitor sources without searching unrelated initial resource children. */
+  private adaptLroPollingStrategy(method: tcgc.SdkLroServiceMethod<tcgc.SdkHttpOperation>, statusModel: rust.Model): rust.LroPollingStrategy {
+    const step = method.lroMetadata.statusMonitorStep;
+    const link = step?.kind === 'nextOperationLink' ? step.target : step?.target.link;
+    let pollingLink: rust.LroPollingStrategy['link'];
+    if (link?.location === 'ResponseHeader') {
+      const property = link.property;
+      const header = method.operation.responses.flatMap(response => response.headers).find(header =>
+        header.crossLanguageDefinitionId === property.crossLanguageDefinitionId || header.name === property.name);
+      if (!header) {
+        throw new AdapterError('UnsupportedTsp', `Cannot find the polling header for LRO ${method.name}`);
+      }
+      pollingLink = { kind: 'header', name: header.serializedName.toLowerCase() };
+    } else if (link?.location === 'ResponseBody') {
+      pollingLink = { kind: 'body', field: this.getModelField(tcgc.UsageFlags.Output, link.property, 'pubCrate', []) };
+    }
+    const termination = method.lroMetadata.pollingInfo.terminationStatus;
+    if (termination.kind !== 'model-property') {
+      return { link: pollingLink, termination: { kind: 'status-code' } };
+    }
+    const statusProperty = termination.property;
+    const matchesStatus = (property: tcgc.SdkModelPropertyType): boolean =>
+      property === statusProperty || (!!property.crossLanguageDefinitionId
+        && property.crossLanguageDefinitionId === statusProperty.crossLanguageDefinitionId);
+    const findPath = (model: tcgc.SdkModelType, parents = new Set<tcgc.SdkModelType>()): tcgc.SdkModelPropertyType[] | undefined => {
+      if (parents.has(model)) {
+        return undefined;
+      }
+      const visited = new Set(parents).add(model);
+      for (const property of model.properties) {
+        if (matchesStatus(property)) {
+          return [property];
+        }
+        let type = property.type;
+        while (type.kind === 'nullable') {
+          type = type.type;
+        }
+        if (type.kind === 'model') {
+          const nested = findPath(type, visited);
+          if (nested) {
+            return [property, ...nested];
+          }
+        }
+      }
+      return model.baseModel ? findPath(model.baseModel, visited) : undefined;
+    };
+    const pollingModel = method.lroMetadata.pollingInfo.responseModel;
+    // Legacy TCGC references can synthesize the termination property. Resolve it
+    // only within the declared polling model, never inside an initial resource.
+    const pollingPath = findPath(pollingModel)
+      ?? pollingModel.properties.filter(property => property.name === statusProperty.name);
+    if (pollingPath.length === 0) {
+      throw new AdapterError('UnsupportedTsp', `Cannot find the operation status property for LRO ${method.name}`);
+    }
+    const adaptSource = (model: tcgc.SdkModelType, path: tcgc.SdkModelPropertyType[], adapted = this.getModel(model, [])): rust.LroMonitorSource => ({
+      model: adapted,
+      path: path.map(property => this.fieldsMap.get(property)
+        ?? this.getModelField(tcgc.UsageFlags.Output, property, 'pubCrate', [])),
+    });
+    const source = adaptSource(pollingModel, pollingPath, statusModel);
+    const strategy: rust.LroPollingStrategy = { link: pollingLink, termination: { kind: 'model-property', source } };
+    if (method.operation.verb === 'post' && pollingLink?.kind === 'header' && pollingLink.name === 'azure-asyncoperation') {
+      strategy.initial = { kind: 'resource' };
+      return strategy;
+    }
+    const annotated = (property: tcgc.SdkModelPropertyType): boolean => {
+      let type = property.type;
+      while (type.kind === 'nullable') {
+        type = type.type;
+      }
+      return [...property.decorators, ...type.decorators].some(decorator => decorator.name === 'Azure.Core.@lroStatus');
+    };
+    const equivalent = (left?: rust.LroMonitorSource, right?: rust.LroMonitorSource): boolean =>
+      left === right || (!!left && !!right && left.path.length === right.path.length
+        && left.path.every((field, index) => {
+          const other = right.path[index];
+          return field.name === other.name && field.serde === other.serde && field.type === other.type
+            && field.flags === other.flags && field.xmlKind === other.xmlKind
+            && JSON.stringify(field.customizations) === JSON.stringify(other.customizations);
+        }));
+    const initialSource = (model: tcgc.SdkModelType): rust.LroMonitorSource | undefined => {
+      if (model === pollingModel) {
+        return source;
+      }
+      for (let current: tcgc.SdkModelType | undefined = model; current; current = current.baseModel) {
+        const property = current.properties.find(property => matchesStatus(property) || annotated(property));
+        if (property) {
+          const initial = adaptSource(model, [property]);
+          return equivalent(initial, source) ? source : initial;
+        }
+      }
+      return undefined;
+    };
+    const responses = method.operation.responses.map(response => ({
+      status: response.statusCodes,
+      source: response.type?.kind === 'model' ? initialSource(response.type) : undefined,
+    }));
+    const bounds = (status: number | { start: number; end: number }): [number, number] =>
+      typeof status === 'number' ? [status, status] : [status.start, status.end];
+    for (let i = 0; i < responses.length; ++i) {
+      const [start, end] = bounds(responses[i].status);
+      for (const other of responses.slice(i + 1)) {
+        const [otherStart, otherEnd] = bounds(other.status);
+        if (start <= otherEnd && otherStart <= end && !equivalent(responses[i].source, other.source)) {
+          throw new AdapterError('UnsupportedTsp', `LRO ${method.name} has ambiguous initial response roles for HTTP ${Math.max(start, otherStart)}`);
+        }
+      }
+    }
+    if (responses.every(response => equivalent(response.source, source))) {
+      return strategy;
+    }
+    if (responses.every(response => !response.source)) {
+      strategy.initial = { kind: 'resource' };
+    } else if (responses.every(response => equivalent(response.source, responses[0].source))) {
+      strategy.initial = { kind: 'monitor', source: responses[0].source! };
+    } else {
+      const selected: typeof responses = [];
+      for (const response of responses.sort((left, right) => bounds(left.status)[0] - bounds(right.status)[0])) {
+        const previous = selected[selected.length - 1];
+        if (previous && equivalent(previous.source, response.source) && bounds(response.status)[0] <= bounds(previous.status)[1] + 1) {
+          previous.status = { start: bounds(previous.status)[0], end: Math.max(bounds(previous.status)[1], bounds(response.status)[1]) };
+        } else {
+          selected.push({ ...response });
+        }
+      }
+      strategy.initial = { kind: 'mixed', responses: selected };
+    }
+    return strategy;
   }
 
   /**

@@ -228,6 +228,25 @@ export interface ResourceManagerFinalState {
   resultPath: Array<string>;
 }
 
+/** A selected operation-status path, using the existing adapted response fields. */
+export interface LroMonitorSource {
+  model: types.Model;
+  path: Array<types.ModelField>;
+}
+
+/** Initial responses need selection only when their handling differs from polling. */
+export type LroInitialResponse =
+  | { kind: 'resource' }
+  | { kind: 'monitor'; source: LroMonitorSource }
+  | { kind: 'mixed'; responses: Array<{ status: number | { start: number; end: number }; source?: LroMonitorSource }> };
+
+/** Data-plane polling facts selected by TCGC, independently of final retrieval. */
+export interface LroPollingStrategy {
+  link?: { kind: 'header'; name: string } | { kind: 'body'; field: types.ModelField };
+  termination: { kind: 'model-property'; source: LroMonitorSource } | { kind: 'status-code' };
+  initial?: LroInitialResponse;
+}
+
 /** LroMethod is a method that returns a long-running operation. */
 export interface LroMethod extends HTTPMethodBase {
   kind: 'lro';
@@ -243,6 +262,9 @@ export interface LroMethod extends HTTPMethodBase {
 
   /** Omission delegates final response selection to the Resource Manager runtime. */
   resourceManagerFinalState?: ResourceManagerFinalState;
+
+  /** Omission preserves legacy synthetic code-model inputs. ARM uses its runtime instead. */
+  polling?: LroPollingStrategy;
 }
 
 /** PageableStrategyContinuationToken indicates a pageable method uses the continuation token strategy */

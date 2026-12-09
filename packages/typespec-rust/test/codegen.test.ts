@@ -317,6 +317,93 @@ describe('typespec-rust: codegen', () => {
     }
   });
 
+  describe('selected operation monitors', () => {
+    function selectedMonitor(nested: boolean, optional: boolean, customize: boolean, customizeParent = false, initialMonitor = false): string {
+      const crate = new rust.Crate('test_crate', '1.2.3', 'data-plane');
+      const client = createClient(crate, 'WidgetClient');
+      const options = createMethodOptionsStruct(crate, 'WidgetClientBeginCreateOptions',
+        new rust.PollerOptions(crate, new rust.Lifetime('a')));
+      const model = new rust.Model('CreateStatus', 'pub', rust.ModelFlags.Output, crate);
+      const status = new rust.ModelField('operation_status', 'operationStatus', 'pub',
+        optional ? new rust.Option(new rust.StringType()) : new rust.StringType(), optional);
+      if (customize) {
+        status.flags |= rust.ModelFieldFlags.DeserializeEmptyStringAsNone;
+        status.customizations.push(new rust.DeserializeWith('crate::models::deserialize_status'));
+      }
+      const inner = nested ? new rust.Model('Details', 'pub', rust.ModelFlags.Output, crate) : model;
+      inner.fields.push(status, new rust.ModelField('unrelated', 'unrelated', 'pub', new rust.Option(new rust.StringType()), true));
+      const parent = new rust.ModelField('properties', 'properties', 'pub', new rust.Option(inner), true);
+      if (initialMonitor) {
+        parent.name = parent.serde = 'initial';
+      }
+      if (customizeParent) {
+        parent.customizations.push(new rust.DeserializeWith('crate::models::deserialize_details'));
+        model.fields.push(new rust.ModelField('other', 'other', 'pub', new rust.Option(new rust.StringType()), true));
+      }
+      if (nested) {
+        model.fields.push(parent);
+        crate.models.push(inner);
+      }
+      crate.models.push(model);
+      const method = new rust.LroMethod('begin_create', 'WidgetClient.beginCreate', client, 'pub', options, 'post', '/widgets',
+        new rust.LroFinalResultStrategyOriginalUri());
+      method.returns = new rust.Result(crate, new rust.Poller(crate, new rust.Response(crate, model, 'JsonFormat')));
+      method.statusCodes = [200];
+      method.polling = {
+        link: { kind: 'header', name: 'operation-location' },
+        termination: { kind: 'model-property', source: { model, path: nested ? [parent, status] : [status] } },
+      };
+      if (initialMonitor) {
+        method.polling.initial = { kind: 'monitor', source: { model: inner, path: [status] } };
+      }
+      client.methods.push(method);
+      return getClientContent(crate, 'generated/clients/widget_client.rs');
+    }
+
+    it('projects nested fields using adapted names and rejects missing optional parents or status', () => {
+      const content = selectedMonitor(true, true, false);
+      strictEqual(content.includes('struct WidgetClientBeginCreateMonitorProperties'), true);
+      strictEqual(content.includes('properties: Option<WidgetClientBeginCreateMonitorProperties>'), true);
+      strictEqual(content.includes('#[serde(rename = "operationStatus")]'), true);
+      strictEqual(content.includes('operation_status: Option<String>'), true);
+      strictEqual(content.includes('res.properties.as_ref().ok_or_else'), true);
+      strictEqual(content.includes('match &res.operation_status'), true);
+      strictEqual(content.includes('matches!(&poller_state'), false);
+    });
+
+    it('leaves required-field validation to the deserializer and wraps its errors', () => {
+      const content = selectedMonitor(false, false, false);
+      strictEqual(content.includes('operation_status: String'), true);
+      strictEqual(content.includes('Error::with_error(ErrorKind::DataConversion, error, "invalid long-running operation status monitor")'), true);
+      strictEqual(content.includes('missing an operation status'), false);
+      strictEqual(content.includes('PollerStatus::from(res.operation_status.as_ref())'), true);
+    });
+
+    it('shares rename and deserializer selection with public fields without losing override precedence', () => {
+      const content = selectedMonitor(false, true, true);
+      strictEqual(content.includes('#[serde(rename = "operationStatus", deserialize_with = "crate::models::deserialize_status")]'), true);
+      strictEqual(content.includes('empty_as_null'), false);
+      strictEqual(content.includes('std::borrow::Cow'), false);
+      strictEqual(content.includes('serde_json'), false);
+    });
+
+    it('preserves the original nested type expected by a custom parent deserializer', () => {
+      const content = selectedMonitor(true, true, false, true);
+      strictEqual(content.includes('#[serde(deserialize_with = "crate::models::deserialize_details")]'), true);
+      strictEqual(content.includes('properties: Option<Details>'), true);
+      strictEqual(content.includes('struct WidgetClientBeginCreateMonitorProperties'), false);
+      strictEqual(content.includes('res.properties.as_ref().ok_or_else'), true);
+    });
+
+    it('allocates initial helper names without colliding with nested polling helpers', () => {
+      const content = selectedMonitor(true, true, false, false, true);
+      const names = [...content.matchAll(/struct (WidgetClientBeginCreateMonitor\w*)/g)].map(match => match[1]);
+      strictEqual(names.length, 3);
+      strictEqual(new Set(names).size, names.length);
+      strictEqual(content.includes('let res: WidgetClientBeginCreateMonitorInitial_0 = body.json()'), true);
+    });
+  });
+
   it('pollers still deserialize the full status model when status is present', () => {
     const crate = new rust.Crate('test_crate', '1.2.3', 'data-plane');
     const client = createClient(crate, 'WidgetClient');
@@ -352,7 +439,8 @@ describe('typespec-rust: codegen', () => {
     strictEqual(clientContent.includes('struct WidgetClientBeginCreateMonitor {'), false);
     strictEqual(clientContent.includes('let res: CreateStatus = json::from_json(&body)?;'), true);
     strictEqual(clientContent.includes('let poller_status:'), false);
-    strictEqual(clientContent.includes('Ok(match res.status() {'), true);
+    strictEqual(clientContent.includes('let poller_status = res.status();'), true);
+    strictEqual(clientContent.includes('Ok(match poller_status {'), true);
   });
 
   it('pollers still deserialize the full status model when no status field is present', () => {
@@ -390,6 +478,7 @@ describe('typespec-rust: codegen', () => {
     strictEqual(clientContent.includes('struct WidgetClientBeginDeleteMonitor {'), false);
     strictEqual(clientContent.includes('let poller_status:'), false);
     strictEqual(clientContent.includes('let res: DeleteStatus = json::from_json(&body)?;'), true);
-    strictEqual(clientContent.includes('Ok(match res.status() {'), true);
+    strictEqual(clientContent.includes('let poller_status = res.status();'), true);
+    strictEqual(clientContent.includes('Ok(match poller_status {'), true);
   });
 });

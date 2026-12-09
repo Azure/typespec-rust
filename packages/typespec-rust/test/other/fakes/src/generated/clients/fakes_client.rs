@@ -11,7 +11,7 @@ use crate::generated::{
         FakesClientGetOptions, FakesClientGroupedOptions, FakesClientListOptionalOptions,
         FakesClientListOptions, FakesClientPutModelOptions, FakesClientPutNamedBodyOptions,
         FakesClientPutOptionalOptions, FakesClientPutOptions, FakesClientSpreadOptions,
-        GroupedInputs, Item, ItemPage, Mode, SpreadRequest, StartRequest,
+        GroupedInputs, Item, ItemPage, Mode, OperationState, SpreadRequest, StartRequest,
     },
 };
 use azure_core::{
@@ -20,10 +20,7 @@ use azure_core::{
     http::{
         headers::{HeaderName, RETRY_AFTER, RETRY_AFTER_MS, X_MS_RETRY_AFTER_MS},
         pager::{PagerContinuation, PagerResult, PagerState},
-        poller::{
-            get_retry_after, PollerContinuation, PollerResult, PollerState, PollerStatus,
-            StatusMonitor,
-        },
+        poller::{get_retry_after, PollerContinuation, PollerResult, PollerState, PollerStatus},
         ClientOptions, Method, NoFormat, Pager, Pipeline, PipelineSendOptions, Poller, RawResponse,
         Request, RequestContent, Response, Url, UrlExt,
     },
@@ -115,6 +112,11 @@ impl FakesClient {
         options: Option<FakesClientBeginStartOptions<'_>>,
     ) -> Result<Poller<FakesClientBeginStartOperationStatus>> {
         let options = options.unwrap_or_default().into_owned();
+        // Reads operation status without decoding unrelated response fields.
+        #[derive(serde::Deserialize)]
+        struct FakesClientBeginStartMonitor {
+            status: Option<OperationState>,
+        }
         #[cfg(all(feature = "test", feature = "unstable_fake"))]
         let options = {
             let mut options = options;
@@ -193,9 +195,31 @@ impl FakesClient {
                         )
                         .await?;
                     let (status, headers, body) = rsp.deconstruct();
-                    let continuation = if let Some(operation_location) =
-                        headers.get_optional_string(&HeaderName::from_static("operation-location"))
-                    {
+                    let retry_after = get_retry_after(
+                        &headers,
+                        &[X_MS_RETRY_AFTER_MS, RETRY_AFTER_MS, RETRY_AFTER],
+                        &poller_options,
+                    );
+                    let poller_status = {
+                        let res: FakesClientBeginStartMonitor = body.json().map_err(|error| {
+                            Error::with_error(
+                                ErrorKind::DataConversion,
+                                error,
+                                "invalid long-running operation status monitor",
+                            )
+                        })?;
+                        match &res.status { Some(v) => PollerStatus::from(v.as_ref()), None => return Err(Error::with_message(ErrorKind::DataConversion, "long-running operation status monitor is missing an operation status")) }
+                    };
+                    let continuation = if let Some(operation_location) = headers
+                        .get_optional_string(&HeaderName::from_static("operation-location"))
+                        .filter(|_| {
+                            !matches!(
+                                &poller_status,
+                                PollerStatus::Succeeded
+                                    | PollerStatus::Failed
+                                    | PollerStatus::Canceled
+                            )
+                        }) {
                         let next_link = Url::parse(&operation_location)?;
                         match continuation {
                             PollerContinuation::Links { final_link, .. } => {
@@ -211,29 +235,15 @@ impl FakesClient {
                     } else {
                         continuation
                     };
-                    let retry_after = get_retry_after(
-                        &headers,
-                        &[X_MS_RETRY_AFTER_MS, RETRY_AFTER_MS, RETRY_AFTER],
-                        &poller_options,
-                    );
-                    let res: FakesClientBeginStartOperationStatus = json::from_json(&body)?;
                     let mut final_rsp: Option<RawResponse> = None;
-                    if res.status() == PollerStatus::Succeeded {
+                    if poller_status == PollerStatus::Succeeded {
                         let body = azure_core::http::response::ResponseBody::from_bytes(
-                            serde_json::from_str::<azure_core::Value>(
-                                body.clone().into_string()?.as_str(),
-                            )?["result"]
-                                .to_string(),
+                            body.json::<azure_core::Value>()?["result"].to_string(),
                         );
                         final_rsp = Some(RawResponse::from_bytes(status, headers.clone(), body));
                     }
                     let rsp = RawResponse::from_bytes(status, headers, body).into();
-                    Ok(match res.status() {
-                        PollerStatus::InProgress => PollerResult::InProgress {
-                            response: rsp,
-                            retry_after,
-                            continuation,
-                        },
+                    Ok(match poller_status {
                         PollerStatus::Succeeded => PollerResult::Succeeded {
                             response: rsp,
                             target: Box::new(move || {
@@ -246,7 +256,14 @@ impl FakesClient {
                                 })
                             }),
                         },
-                        _ => PollerResult::Done { response: rsp },
+                        PollerStatus::Failed | PollerStatus::Canceled => {
+                            PollerResult::Done { response: rsp }
+                        }
+                        _ => PollerResult::InProgress {
+                            response: rsp,
+                            retry_after,
+                            continuation,
+                        },
                     })
                 })
             },

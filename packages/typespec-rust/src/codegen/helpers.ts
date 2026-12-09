@@ -532,14 +532,15 @@ export function getStatusField(model: rust.Model): rust.ModelField | undefined {
  *
  * @param receiver the variable name to read the status field from
  * @param statusField the status field if the model defines one
+ * @param missingStatus the expression used when the selected status is absent
  * @returns a Rust expression that evaluates to PollerStatus
  */
-export function getPollerStatusExpression(receiver: string, statusField?: rust.ModelField): string {
+export function getPollerStatusExpression(receiver: string, statusField?: rust.ModelField, missingStatus = 'PollerStatus::InProgress'): string {
   if (statusField) {
     if (statusField.type.kind === 'option') {
-      return `match &${receiver}.${statusField.name} { Some(v) => PollerStatus::from(v.as_ref()), None => PollerStatus::InProgress }`;
+      return `match &${receiver}.${statusField.name} { Some(v) => PollerStatus::from(v.as_ref()), None => ${missingStatus} }`;
     }
-    return `${receiver}.${statusField.name}.as_deref().map(Into::into).unwrap_or(PollerStatus::InProgress)`;
+    return `PollerStatus::from(${receiver}.${statusField.name}.as_ref())`;
   }
   return 'PollerStatus::Succeeded';
 }
