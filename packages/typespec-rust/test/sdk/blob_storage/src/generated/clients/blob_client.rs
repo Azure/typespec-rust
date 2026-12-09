@@ -46,7 +46,7 @@ pub struct BlobClientOptions {
 }
 
 impl BlobClient {
-    /// Returns the [`Url`] associated with this client.
+    /// Returns the `Url` associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
@@ -62,7 +62,7 @@ impl BlobClient {
     ///
     /// ## Response Headers
     ///
-    /// The returned [`Response`](azure_core::http::Response) implements the [`BlobClientAcquireLeaseResultHeaders`] trait, which provides
+    /// The returned `Response` implements the `BlobClientAcquireLeaseResultHeaders` trait, which provides
     /// access to response headers. For example:
     ///
     /// ```no_run
@@ -85,11 +85,9 @@ impl BlobClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`etag`()](crate::generated::models::BlobClientAcquireLeaseResultHeaders::etag) - etag
-    /// * [`last_modified`()](crate::generated::models::BlobClientAcquireLeaseResultHeaders::last_modified) - last-modified
-    /// * [`lease_id`()](crate::generated::models::BlobClientAcquireLeaseResultHeaders::lease_id) - x-ms-lease-id
-    ///
-    /// [`BlobClientAcquireLeaseResultHeaders`]: crate::generated::models::BlobClientAcquireLeaseResultHeaders
+    /// * `etag()` - etag
+    /// * `last_modified()` - last-modified
+    /// * `lease_id()` - x-ms-lease-id
     #[tracing::function("Storage.Blob.BlobClient.acquireLease")]
     pub async fn acquire_lease(
         &self,
@@ -152,7 +150,7 @@ impl BlobClient {
     ///
     /// ## Response Headers
     ///
-    /// The returned [`Response`](azure_core::http::Response) implements the [`BlobClientBreakLeaseResultHeaders`] trait, which provides
+    /// The returned `Response` implements the `BlobClientBreakLeaseResultHeaders` trait, which provides
     /// access to response headers. For example:
     ///
     /// ```no_run
@@ -175,11 +173,9 @@ impl BlobClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`etag`()](crate::generated::models::BlobClientBreakLeaseResultHeaders::etag) - etag
-    /// * [`last_modified`()](crate::generated::models::BlobClientBreakLeaseResultHeaders::last_modified) - last-modified
-    /// * [`lease_time`()](crate::generated::models::BlobClientBreakLeaseResultHeaders::lease_time) - x-ms-lease-time
-    ///
-    /// [`BlobClientBreakLeaseResultHeaders`]: crate::generated::models::BlobClientBreakLeaseResultHeaders
+    /// * `etag()` - etag
+    /// * `last_modified()` - last-modified
+    /// * `lease_time()` - x-ms-lease-time
     #[tracing::function("Storage.Blob.BlobClient.breakLease")]
     pub async fn break_lease(
         &self,
@@ -242,7 +238,7 @@ impl BlobClient {
     ///
     /// ## Response Headers
     ///
-    /// The returned [`Response`](azure_core::http::Response) implements the [`BlobClientChangeLeaseResultHeaders`] trait, which provides
+    /// The returned `Response` implements the `BlobClientChangeLeaseResultHeaders` trait, which provides
     /// access to response headers. For example:
     ///
     /// ```no_run
@@ -265,11 +261,9 @@ impl BlobClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`etag`()](crate::generated::models::BlobClientChangeLeaseResultHeaders::etag) - etag
-    /// * [`last_modified`()](crate::generated::models::BlobClientChangeLeaseResultHeaders::last_modified) - last-modified
-    /// * [`lease_id`()](crate::generated::models::BlobClientChangeLeaseResultHeaders::lease_id) - x-ms-lease-id
-    ///
-    /// [`BlobClientChangeLeaseResultHeaders`]: crate::generated::models::BlobClientChangeLeaseResultHeaders
+    /// * `etag()` - etag
+    /// * `last_modified()` - last-modified
+    /// * `lease_id()` - x-ms-lease-id
     #[tracing::function("Storage.Blob.BlobClient.changeLease")]
     pub async fn change_lease(
         &self,
@@ -330,7 +324,7 @@ impl BlobClient {
     ///
     /// ## Response Headers
     ///
-    /// The returned [`Response`](azure_core::http::Response) implements the [`BlobClientCreateSnapshotResultHeaders`] trait, which provides
+    /// The returned `Response` implements the `BlobClientCreateSnapshotResultHeaders` trait, which provides
     /// access to response headers. For example:
     ///
     /// ```no_run
@@ -353,13 +347,11 @@ impl BlobClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`etag`()](crate::generated::models::BlobClientCreateSnapshotResultHeaders::etag) - etag
-    /// * [`last_modified`()](crate::generated::models::BlobClientCreateSnapshotResultHeaders::last_modified) - last-modified
-    /// * [`is_server_encrypted`()](crate::generated::models::BlobClientCreateSnapshotResultHeaders::is_server_encrypted) - x-ms-request-server-encrypted
-    /// * [`snapshot`()](crate::generated::models::BlobClientCreateSnapshotResultHeaders::snapshot) - x-ms-snapshot
-    /// * [`version_id`()](crate::generated::models::BlobClientCreateSnapshotResultHeaders::version_id) - x-ms-version-id
-    ///
-    /// [`BlobClientCreateSnapshotResultHeaders`]: crate::generated::models::BlobClientCreateSnapshotResultHeaders
+    /// * `etag()` - etag
+    /// * `last_modified()` - last-modified
+    /// * `is_server_encrypted()` - x-ms-request-server-encrypted
+    /// * `snapshot()` - x-ms-snapshot
+    /// * `version_id()` - x-ms-version-id
     #[tracing::function("Storage.Blob.BlobClient.createSnapshot")]
     pub async fn create_snapshot(
         &self,
@@ -568,7 +560,7 @@ impl BlobClient {
     ///
     /// ## Response Headers
     ///
-    /// The returned [`AsyncResponse`](azure_core::http::AsyncResponse) implements the [`BlobClientDownloadInternalResultHeaders`] trait, which provides
+    /// The returned `AsyncResponse` implements the `BlobClientDownloadInternalResultHeaders` trait, which provides
     /// access to response headers. For example:
     ///
     /// ```no_run
@@ -591,46 +583,44 @@ impl BlobClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`cache_control`()](crate::generated::models::BlobClientDownloadInternalResultHeaders::cache_control) - cache-control
-    /// * [`content_disposition`()](crate::generated::models::BlobClientDownloadInternalResultHeaders::content_disposition) - content-disposition
-    /// * [`content_encoding`()](crate::generated::models::BlobClientDownloadInternalResultHeaders::content_encoding) - content-encoding
-    /// * [`content_language`()](crate::generated::models::BlobClientDownloadInternalResultHeaders::content_language) - content-language
-    /// * [`content_length`()](crate::generated::models::BlobClientDownloadInternalResultHeaders::content_length) - content-length
-    /// * [`content_md5`()](crate::generated::models::BlobClientDownloadInternalResultHeaders::content_md5) - content-md5
-    /// * [`content_range`()](crate::generated::models::BlobClientDownloadInternalResultHeaders::content_range) - content-range
-    /// * [`etag`()](crate::generated::models::BlobClientDownloadInternalResultHeaders::etag) - etag
-    /// * [`last_modified`()](crate::generated::models::BlobClientDownloadInternalResultHeaders::last_modified) - last-modified
-    /// * [`blob_committed_block_count`()](crate::generated::models::BlobClientDownloadInternalResultHeaders::blob_committed_block_count) - x-ms-blob-committed-block-count
-    /// * [`blob_content_md5`()](crate::generated::models::BlobClientDownloadInternalResultHeaders::blob_content_md5) - x-ms-blob-content-md5
-    /// * [`is_sealed`()](crate::generated::models::BlobClientDownloadInternalResultHeaders::is_sealed) - x-ms-blob-sealed
-    /// * [`blob_sequence_number`()](crate::generated::models::BlobClientDownloadInternalResultHeaders::blob_sequence_number) - x-ms-blob-sequence-number
-    /// * [`blob_type`()](crate::generated::models::BlobClientDownloadInternalResultHeaders::blob_type) - x-ms-blob-type
-    /// * [`content_crc64`()](crate::generated::models::BlobClientDownloadInternalResultHeaders::content_crc64) - x-ms-content-crc64
-    /// * [`copy_completion_time`()](crate::generated::models::BlobClientDownloadInternalResultHeaders::copy_completion_time) - x-ms-copy-completion-time
-    /// * [`copy_id`()](crate::generated::models::BlobClientDownloadInternalResultHeaders::copy_id) - x-ms-copy-id
-    /// * [`copy_progress`()](crate::generated::models::BlobClientDownloadInternalResultHeaders::copy_progress) - x-ms-copy-progress
-    /// * [`copy_source`()](crate::generated::models::BlobClientDownloadInternalResultHeaders::copy_source) - x-ms-copy-source
-    /// * [`copy_status`()](crate::generated::models::BlobClientDownloadInternalResultHeaders::copy_status) - x-ms-copy-status
-    /// * [`copy_status_description`()](crate::generated::models::BlobClientDownloadInternalResultHeaders::copy_status_description) - x-ms-copy-status-description
-    /// * [`creation_time`()](crate::generated::models::BlobClientDownloadInternalResultHeaders::creation_time) - x-ms-creation-time
-    /// * [`encryption_key_sha256`()](crate::generated::models::BlobClientDownloadInternalResultHeaders::encryption_key_sha256) - x-ms-encryption-key-sha256
-    /// * [`encryption_scope`()](crate::generated::models::BlobClientDownloadInternalResultHeaders::encryption_scope) - x-ms-encryption-scope
-    /// * [`immutability_policy_mode`()](crate::generated::models::BlobClientDownloadInternalResultHeaders::immutability_policy_mode) - x-ms-immutability-policy-mode
-    /// * [`immutability_policy_expires_on`()](crate::generated::models::BlobClientDownloadInternalResultHeaders::immutability_policy_expires_on) - x-ms-immutability-policy-until-date
-    /// * [`is_current_version`()](crate::generated::models::BlobClientDownloadInternalResultHeaders::is_current_version) - x-ms-is-current-version
-    /// * [`last_accessed`()](crate::generated::models::BlobClientDownloadInternalResultHeaders::last_accessed) - x-ms-last-access-time
-    /// * [`duration`()](crate::generated::models::BlobClientDownloadInternalResultHeaders::duration) - x-ms-lease-duration
-    /// * [`lease_state`()](crate::generated::models::BlobClientDownloadInternalResultHeaders::lease_state) - x-ms-lease-state
-    /// * [`lease_status`()](crate::generated::models::BlobClientDownloadInternalResultHeaders::lease_status) - x-ms-lease-status
-    /// * [`legal_hold`()](crate::generated::models::BlobClientDownloadInternalResultHeaders::legal_hold) - x-ms-legal-hold
-    /// * [`metadata`()](crate::generated::models::BlobClientDownloadInternalResultHeaders::metadata) - x-ms-meta
-    /// * [`object_replication_rules`()](crate::generated::models::BlobClientDownloadInternalResultHeaders::object_replication_rules) - x-ms-or
-    /// * [`object_replication_policy_id`()](crate::generated::models::BlobClientDownloadInternalResultHeaders::object_replication_policy_id) - x-ms-or-policy-id
-    /// * [`is_server_encrypted`()](crate::generated::models::BlobClientDownloadInternalResultHeaders::is_server_encrypted) - x-ms-server-encrypted
-    /// * [`tag_count`()](crate::generated::models::BlobClientDownloadInternalResultHeaders::tag_count) - x-ms-tag-count
-    /// * [`version_id`()](crate::generated::models::BlobClientDownloadInternalResultHeaders::version_id) - x-ms-version-id
-    ///
-    /// [`BlobClientDownloadInternalResultHeaders`]: crate::generated::models::BlobClientDownloadInternalResultHeaders
+    /// * `cache_control()` - cache-control
+    /// * `content_disposition()` - content-disposition
+    /// * `content_encoding()` - content-encoding
+    /// * `content_language()` - content-language
+    /// * `content_length()` - content-length
+    /// * `content_md5()` - content-md5
+    /// * `content_range()` - content-range
+    /// * `etag()` - etag
+    /// * `last_modified()` - last-modified
+    /// * `blob_committed_block_count()` - x-ms-blob-committed-block-count
+    /// * `blob_content_md5()` - x-ms-blob-content-md5
+    /// * `is_sealed()` - x-ms-blob-sealed
+    /// * `blob_sequence_number()` - x-ms-blob-sequence-number
+    /// * `blob_type()` - x-ms-blob-type
+    /// * `content_crc64()` - x-ms-content-crc64
+    /// * `copy_completion_time()` - x-ms-copy-completion-time
+    /// * `copy_id()` - x-ms-copy-id
+    /// * `copy_progress()` - x-ms-copy-progress
+    /// * `copy_source()` - x-ms-copy-source
+    /// * `copy_status()` - x-ms-copy-status
+    /// * `copy_status_description()` - x-ms-copy-status-description
+    /// * `creation_time()` - x-ms-creation-time
+    /// * `encryption_key_sha256()` - x-ms-encryption-key-sha256
+    /// * `encryption_scope()` - x-ms-encryption-scope
+    /// * `immutability_policy_mode()` - x-ms-immutability-policy-mode
+    /// * `immutability_policy_expires_on()` - x-ms-immutability-policy-until-date
+    /// * `is_current_version()` - x-ms-is-current-version
+    /// * `last_accessed()` - x-ms-last-access-time
+    /// * `duration()` - x-ms-lease-duration
+    /// * `lease_state()` - x-ms-lease-state
+    /// * `lease_status()` - x-ms-lease-status
+    /// * `legal_hold()` - x-ms-legal-hold
+    /// * `metadata()` - x-ms-meta
+    /// * `object_replication_rules()` - x-ms-or
+    /// * `object_replication_policy_id()` - x-ms-or-policy-id
+    /// * `is_server_encrypted()` - x-ms-server-encrypted
+    /// * `tag_count()` - x-ms-tag-count
+    /// * `version_id()` - x-ms-version-id
     #[tracing::function("Storage.Blob.BlobClient.download")]
     pub async fn download_internal(
         &self,
@@ -725,7 +715,7 @@ impl BlobClient {
     ///
     /// ## Response Headers
     ///
-    /// The returned [`Response`](azure_core::http::Response) implements the [`BlobClientGetAccountInfoResultHeaders`] trait, which provides
+    /// The returned `Response` implements the `BlobClientGetAccountInfoResultHeaders` trait, which provides
     /// access to response headers. For example:
     ///
     /// ```no_run
@@ -748,11 +738,9 @@ impl BlobClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`account_kind`()](crate::generated::models::BlobClientGetAccountInfoResultHeaders::account_kind) - x-ms-account-kind
-    /// * [`is_hierarchical_namespace_enabled`()](crate::generated::models::BlobClientGetAccountInfoResultHeaders::is_hierarchical_namespace_enabled) - x-ms-is-hns-enabled
-    /// * [`sku_name`()](crate::generated::models::BlobClientGetAccountInfoResultHeaders::sku_name) - x-ms-sku-name
-    ///
-    /// [`BlobClientGetAccountInfoResultHeaders`]: crate::generated::models::BlobClientGetAccountInfoResultHeaders
+    /// * `account_kind()` - x-ms-account-kind
+    /// * `is_hierarchical_namespace_enabled()` - x-ms-is-hns-enabled
+    /// * `sku_name()` - x-ms-sku-name
     #[tracing::function("Storage.Blob.BlobClient.getAccountInfo")]
     pub async fn get_account_info(
         &self,
@@ -796,7 +784,7 @@ impl BlobClient {
     ///
     /// ## Response Headers
     ///
-    /// The returned [`Response`](azure_core::http::Response) implements the [`BlobClientGetPropertiesResultHeaders`] trait, which provides
+    /// The returned `Response` implements the `BlobClientGetPropertiesResultHeaders` trait, which provides
     /// access to response headers. For example:
     ///
     /// ```no_run
@@ -819,53 +807,51 @@ impl BlobClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`cache_control`()](crate::generated::models::BlobClientGetPropertiesResultHeaders::cache_control) - cache-control
-    /// * [`content_disposition`()](crate::generated::models::BlobClientGetPropertiesResultHeaders::content_disposition) - content-disposition
-    /// * [`content_encoding`()](crate::generated::models::BlobClientGetPropertiesResultHeaders::content_encoding) - content-encoding
-    /// * [`content_language`()](crate::generated::models::BlobClientGetPropertiesResultHeaders::content_language) - content-language
-    /// * [`content_length`()](crate::generated::models::BlobClientGetPropertiesResultHeaders::content_length) - content-length
-    /// * [`content_md5`()](crate::generated::models::BlobClientGetPropertiesResultHeaders::content_md5) - content-md5
-    /// * [`content_type`()](crate::generated::models::BlobClientGetPropertiesResultHeaders::content_type) - content-type
-    /// * [`etag`()](crate::generated::models::BlobClientGetPropertiesResultHeaders::etag) - etag
-    /// * [`last_modified`()](crate::generated::models::BlobClientGetPropertiesResultHeaders::last_modified) - last-modified
-    /// * [`access_tier`()](crate::generated::models::BlobClientGetPropertiesResultHeaders::access_tier) - x-ms-access-tier
-    /// * [`access_tier_change_time`()](crate::generated::models::BlobClientGetPropertiesResultHeaders::access_tier_change_time) - x-ms-access-tier-change-time
-    /// * [`access_tier_inferred`()](crate::generated::models::BlobClientGetPropertiesResultHeaders::access_tier_inferred) - x-ms-access-tier-inferred
-    /// * [`archive_status`()](crate::generated::models::BlobClientGetPropertiesResultHeaders::archive_status) - x-ms-archive-status
-    /// * [`blob_committed_block_count`()](crate::generated::models::BlobClientGetPropertiesResultHeaders::blob_committed_block_count) - x-ms-blob-committed-block-count
-    /// * [`is_sealed`()](crate::generated::models::BlobClientGetPropertiesResultHeaders::is_sealed) - x-ms-blob-sealed
-    /// * [`blob_sequence_number`()](crate::generated::models::BlobClientGetPropertiesResultHeaders::blob_sequence_number) - x-ms-blob-sequence-number
-    /// * [`blob_type`()](crate::generated::models::BlobClientGetPropertiesResultHeaders::blob_type) - x-ms-blob-type
-    /// * [`copy_completion_time`()](crate::generated::models::BlobClientGetPropertiesResultHeaders::copy_completion_time) - x-ms-copy-completion-time
-    /// * [`destination_snapshot`()](crate::generated::models::BlobClientGetPropertiesResultHeaders::destination_snapshot) - x-ms-copy-destination-snapshot
-    /// * [`copy_id`()](crate::generated::models::BlobClientGetPropertiesResultHeaders::copy_id) - x-ms-copy-id
-    /// * [`copy_progress`()](crate::generated::models::BlobClientGetPropertiesResultHeaders::copy_progress) - x-ms-copy-progress
-    /// * [`copy_source`()](crate::generated::models::BlobClientGetPropertiesResultHeaders::copy_source) - x-ms-copy-source
-    /// * [`copy_status`()](crate::generated::models::BlobClientGetPropertiesResultHeaders::copy_status) - x-ms-copy-status
-    /// * [`copy_status_description`()](crate::generated::models::BlobClientGetPropertiesResultHeaders::copy_status_description) - x-ms-copy-status-description
-    /// * [`creation_time`()](crate::generated::models::BlobClientGetPropertiesResultHeaders::creation_time) - x-ms-creation-time
-    /// * [`encryption_key_sha256`()](crate::generated::models::BlobClientGetPropertiesResultHeaders::encryption_key_sha256) - x-ms-encryption-key-sha256
-    /// * [`encryption_scope`()](crate::generated::models::BlobClientGetPropertiesResultHeaders::encryption_scope) - x-ms-encryption-scope
-    /// * [`expires_on`()](crate::generated::models::BlobClientGetPropertiesResultHeaders::expires_on) - x-ms-expiry-time
-    /// * [`immutability_policy_mode`()](crate::generated::models::BlobClientGetPropertiesResultHeaders::immutability_policy_mode) - x-ms-immutability-policy-mode
-    /// * [`immutability_policy_expires_on`()](crate::generated::models::BlobClientGetPropertiesResultHeaders::immutability_policy_expires_on) - x-ms-immutability-policy-until-date
-    /// * [`is_incremental_copy`()](crate::generated::models::BlobClientGetPropertiesResultHeaders::is_incremental_copy) - x-ms-incremental-copy
-    /// * [`is_current_version`()](crate::generated::models::BlobClientGetPropertiesResultHeaders::is_current_version) - x-ms-is-current-version
-    /// * [`last_accessed`()](crate::generated::models::BlobClientGetPropertiesResultHeaders::last_accessed) - x-ms-last-access-time
-    /// * [`duration`()](crate::generated::models::BlobClientGetPropertiesResultHeaders::duration) - x-ms-lease-duration
-    /// * [`lease_state`()](crate::generated::models::BlobClientGetPropertiesResultHeaders::lease_state) - x-ms-lease-state
-    /// * [`lease_status`()](crate::generated::models::BlobClientGetPropertiesResultHeaders::lease_status) - x-ms-lease-status
-    /// * [`legal_hold`()](crate::generated::models::BlobClientGetPropertiesResultHeaders::legal_hold) - x-ms-legal-hold
-    /// * [`metadata`()](crate::generated::models::BlobClientGetPropertiesResultHeaders::metadata) - x-ms-meta
-    /// * [`object_replication_rules`()](crate::generated::models::BlobClientGetPropertiesResultHeaders::object_replication_rules) - x-ms-or
-    /// * [`object_replication_policy_id`()](crate::generated::models::BlobClientGetPropertiesResultHeaders::object_replication_policy_id) - x-ms-or-policy-id
-    /// * [`rehydrate_priority`()](crate::generated::models::BlobClientGetPropertiesResultHeaders::rehydrate_priority) - x-ms-rehydrate-priority
-    /// * [`is_server_encrypted`()](crate::generated::models::BlobClientGetPropertiesResultHeaders::is_server_encrypted) - x-ms-server-encrypted
-    /// * [`smart_access_tier`()](crate::generated::models::BlobClientGetPropertiesResultHeaders::smart_access_tier) - x-ms-smart-access-tier
-    /// * [`tag_count`()](crate::generated::models::BlobClientGetPropertiesResultHeaders::tag_count) - x-ms-tag-count
-    /// * [`version_id`()](crate::generated::models::BlobClientGetPropertiesResultHeaders::version_id) - x-ms-version-id
-    ///
-    /// [`BlobClientGetPropertiesResultHeaders`]: crate::generated::models::BlobClientGetPropertiesResultHeaders
+    /// * `cache_control()` - cache-control
+    /// * `content_disposition()` - content-disposition
+    /// * `content_encoding()` - content-encoding
+    /// * `content_language()` - content-language
+    /// * `content_length()` - content-length
+    /// * `content_md5()` - content-md5
+    /// * `content_type()` - content-type
+    /// * `etag()` - etag
+    /// * `last_modified()` - last-modified
+    /// * `access_tier()` - x-ms-access-tier
+    /// * `access_tier_change_time()` - x-ms-access-tier-change-time
+    /// * `access_tier_inferred()` - x-ms-access-tier-inferred
+    /// * `archive_status()` - x-ms-archive-status
+    /// * `blob_committed_block_count()` - x-ms-blob-committed-block-count
+    /// * `is_sealed()` - x-ms-blob-sealed
+    /// * `blob_sequence_number()` - x-ms-blob-sequence-number
+    /// * `blob_type()` - x-ms-blob-type
+    /// * `copy_completion_time()` - x-ms-copy-completion-time
+    /// * `destination_snapshot()` - x-ms-copy-destination-snapshot
+    /// * `copy_id()` - x-ms-copy-id
+    /// * `copy_progress()` - x-ms-copy-progress
+    /// * `copy_source()` - x-ms-copy-source
+    /// * `copy_status()` - x-ms-copy-status
+    /// * `copy_status_description()` - x-ms-copy-status-description
+    /// * `creation_time()` - x-ms-creation-time
+    /// * `encryption_key_sha256()` - x-ms-encryption-key-sha256
+    /// * `encryption_scope()` - x-ms-encryption-scope
+    /// * `expires_on()` - x-ms-expiry-time
+    /// * `immutability_policy_mode()` - x-ms-immutability-policy-mode
+    /// * `immutability_policy_expires_on()` - x-ms-immutability-policy-until-date
+    /// * `is_incremental_copy()` - x-ms-incremental-copy
+    /// * `is_current_version()` - x-ms-is-current-version
+    /// * `last_accessed()` - x-ms-last-access-time
+    /// * `duration()` - x-ms-lease-duration
+    /// * `lease_state()` - x-ms-lease-state
+    /// * `lease_status()` - x-ms-lease-status
+    /// * `legal_hold()` - x-ms-legal-hold
+    /// * `metadata()` - x-ms-meta
+    /// * `object_replication_rules()` - x-ms-or
+    /// * `object_replication_policy_id()` - x-ms-or-policy-id
+    /// * `rehydrate_priority()` - x-ms-rehydrate-priority
+    /// * `is_server_encrypted()` - x-ms-server-encrypted
+    /// * `smart_access_tier()` - x-ms-smart-access-tier
+    /// * `tag_count()` - x-ms-tag-count
+    /// * `version_id()` - x-ms-version-id
     #[tracing::function("Storage.Blob.BlobClient.getProperties")]
     pub async fn get_properties(
         &self,
@@ -1012,7 +998,7 @@ impl BlobClient {
     ///
     /// ## Response Headers
     ///
-    /// The returned [`Response`](azure_core::http::Response) implements the [`BlobClientReleaseLeaseResultHeaders`] trait, which provides
+    /// The returned `Response` implements the `BlobClientReleaseLeaseResultHeaders` trait, which provides
     /// access to response headers. For example:
     ///
     /// ```no_run
@@ -1032,10 +1018,8 @@ impl BlobClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`etag`()](crate::generated::models::BlobClientReleaseLeaseResultHeaders::etag) - etag
-    /// * [`last_modified`()](crate::generated::models::BlobClientReleaseLeaseResultHeaders::last_modified) - last-modified
-    ///
-    /// [`BlobClientReleaseLeaseResultHeaders`]: crate::generated::models::BlobClientReleaseLeaseResultHeaders
+    /// * `etag()` - etag
+    /// * `last_modified()` - last-modified
     #[tracing::function("Storage.Blob.BlobClient.releaseLease")]
     pub async fn release_lease(
         &self,
@@ -1096,7 +1080,7 @@ impl BlobClient {
     ///
     /// ## Response Headers
     ///
-    /// The returned [`Response`](azure_core::http::Response) implements the [`BlobClientRenewLeaseResultHeaders`] trait, which provides
+    /// The returned `Response` implements the `BlobClientRenewLeaseResultHeaders` trait, which provides
     /// access to response headers. For example:
     ///
     /// ```no_run
@@ -1119,11 +1103,9 @@ impl BlobClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`etag`()](crate::generated::models::BlobClientRenewLeaseResultHeaders::etag) - etag
-    /// * [`last_modified`()](crate::generated::models::BlobClientRenewLeaseResultHeaders::last_modified) - last-modified
-    /// * [`lease_id`()](crate::generated::models::BlobClientRenewLeaseResultHeaders::lease_id) - x-ms-lease-id
-    ///
-    /// [`BlobClientRenewLeaseResultHeaders`]: crate::generated::models::BlobClientRenewLeaseResultHeaders
+    /// * `etag()` - etag
+    /// * `last_modified()` - last-modified
+    /// * `lease_id()` - x-ms-lease-id
     #[tracing::function("Storage.Blob.BlobClient.renewLease")]
     pub async fn renew_lease(
         &self,
@@ -1595,7 +1577,7 @@ impl BlobClient {
     }
 }
 
-/// Default value for [`BlobClientOptions::version`].
+/// Default value for `BlobClientOptions::version`.
 pub(crate) const DEFAULT_VERSION: &str = "2026-06-06";
 
 impl Default for BlobClientOptions {

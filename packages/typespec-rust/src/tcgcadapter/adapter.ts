@@ -134,6 +134,7 @@ export class Adapter {
 
     this.crate = new rust.Crate(this.options['crate-name'], this.options['crate-version'] ?? '0.1.0', serviceType);
     this.crate.generateFakes = this.options['generate-fakes'] === true;
+    this.crate.omitDocLinks = this.options['temp-omit-doc-links'] === true;
   }
 
   /** performs all the steps to convert tcgc to a crate */
@@ -1820,14 +1821,16 @@ export class Adapter {
     }
     const ctorTokenCredential = new rust.Constructor('new');
     const tokenCredParam = new rust.ClientCredentialParameter('credential', new rust.Arc(new rust.TokenCredential(this.crate, scopes)));
-    tokenCredParam.docs.summary = `An implementation of [\`TokenCredential\`](azure_core::credentials::TokenCredential) that can provide an Entra ID token to use when authenticating.`;
+    tokenCredParam.docs.summary = `An implementation of ${this.asDocLink('TokenCredential', 'azure_core::credentials::TokenCredential')} that can provide an Entra ID token to use when authenticating.`;
     ctorTokenCredential.params.push(tokenCredParam);
     ctorTokenCredential.docs.summary = `Creates a new ${this.asDocLink(rustClient.name)}, using Entra ID authentication.`;
     if (this.crate.type === 'azure-arm') {
+      const customConfigurationEndpoint = this.asDocLink('CustomConfiguration::endpoint', 'azure_core::cloud::CustomConfiguration::endpoint');
+      const audience = this.asDocLink('Audience', 'azure_core::cloud::resource_manager::Audience');
       ctorTokenCredential.docs.description = 'Public cloud is used when no cloud configuration is supplied. For a custom cloud,\n'
-        + 'set [`CustomConfiguration::endpoint`](azure_core::cloud::CustomConfiguration::endpoint)\n'
+        + `set ${customConfigurationEndpoint}\n`
         + 'and register its authentication audience using the shared\n'
-        + '[`Audience`](azure_core::cloud::resource_manager::Audience) marker.\n'
+        + `${audience} marker.\n`
         + "Configure the credential's cloud separately to use its identity authority.\n\n"
         + '# Errors\n\n'
         + 'Returns an error if a custom cloud has no endpoint or Resource Manager audience,\n'

@@ -278,6 +278,38 @@ describe('fake generation', () => {
     expect(child).not.toContain('struct FakesChildClientTransport');
   });
 
+  it('omits generated fake docs links when temp-omit-doc-links is enabled', async () => {
+    const adapter = await Adapter.create({
+      program,
+      options: { ...options, 'temp-omit-doc-links': true },
+      emitterOutputDir: '',
+      perf: createPerfReporter(),
+    });
+    const fake = new CodeGenerator(adapter.tcgcToCrate()).emitContent().find(file => file.name.endsWith('fake/fakes_client.rs'))!.content;
+    expect(fake).toContain('Fake server for `FakesClient`.');
+    expect(fake).toContain('Default operation and accessor implementations call `unimplemented!()`.');
+    expect(fake).toContain('Returns the fake server for `FakesChildClient`.');
+    expect(fake).toContain('Handles `FakesClient::get()`.');
+    expect(fake).not.toContain('](crate::');
+    expect(fake).not.toContain('[`unimplemented!()`]');
+  }, 30000);
+
+  it('uses linked fake docs by default when temp-omit-doc-links is unset', async () => {
+    const defaultedOptions = { ...options };
+    delete (defaultedOptions as Partial<RustEmitterOptions>)['temp-omit-doc-links'];
+    const adapter = await Adapter.create({
+      program,
+      options: defaultedOptions,
+      emitterOutputDir: '',
+      perf: createPerfReporter(),
+    });
+    const fake = new CodeGenerator(adapter.tcgcToCrate()).emitContent().find(file => file.name.endsWith('fake/fakes_client.rs'))!.content;
+    expect(fake).toContain('Fake server for [`FakesClient`](crate::clients::FakesClient).');
+    expect(fake).toContain('Default operation and accessor implementations call [`unimplemented!()`].');
+    expect(fake).toContain('Returns the fake server for [`FakesChildClient`](crate::clients::FakesChildClient).');
+    expect(fake).toContain('Handles [`FakesClient::get()`](crate::clients::FakesClient::get).');
+  }, 30000);
+
   it('routes nested servers across namespaces and avoids operation name collisions', async () => {
     const adapter = await Adapter.create({ program, options, emitterOutputDir: '', perf: createPerfReporter() });
     const nested = adapter.tcgcToCrate();

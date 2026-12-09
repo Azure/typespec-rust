@@ -151,7 +151,11 @@ function emitEnumPublicDefinitions(indent: helpers.indentation, rustEnum: rust.E
     body += indent.get() + `${value.name},\n`;
     body += '\n';
     if (rustEnum.extensible && i + 1 === rustEnum.values.length) {
-      body += indent.get() + `/// Any other value not defined in [\`${rustEnum.name}\`].\n`;
+      if (helpers.getCrate(rustEnum.module).omitDocLinks) {
+        body += indent.get() + `/// Any other value not defined in \`${rustEnum.name}\`.\n`;
+      } else {
+        body += indent.get() + `/// Any other value not defined in [\`${rustEnum.name}\`].\n`;
+      }
       body += indent.get() + `UnknownValue(${rustEnum.type}),\n`;
     }
   }

@@ -164,6 +164,7 @@ function traitPath(client: rust.Client): string {
 }
 
 export function emitFakes(module: rust.ModuleContainer): Array<helpers.Module> {
+  const omitDocLinks = helpers.getCrate(module).omitDocLinks;
   return module.clients.map(client => {
     const use = new FakeUse(module);
     let body = '';
@@ -185,12 +186,12 @@ export function emitFakes(module: rust.ModuleContainer): Array<helpers.Module> {
     }
 
     const children = childAccessors(client);
-    body += `/// Fake server for [\`${client.name}\`](${publicPath(module)}::clients::${client.name}).\n`
+    body += `/// Fake server for ${omitDocLinks ? `\`${client.name}\`` : `[\`${client.name}\`](${publicPath(module)}::clients::${client.name})`}.\n`
       + '///\n/// Implement the operations and child server accessors used by your test.\n'
-      + '///\n/// # Panics\n/// Default operation and accessor implementations call [`unimplemented!()`].\n'
+      + `///\n/// # Panics\n/// Default operation and accessor implementations call ${omitDocLinks ? '`unimplemented!()`' : '[`unimplemented!()`]'}.\n`
       + `${methods.length ? '#[async_trait]\n' : ''}pub trait ${serverName(client)}: Send + Sync {\n`;
     for (const { child, name } of children) {
-      body += `/// Returns the fake server for [\`${child.returns.name}\`](${publicPath(child.returns.module)}::clients::${child.returns.name}).\n`
+      body += `/// Returns the fake server for ${omitDocLinks ? `\`${child.returns.name}\`` : `[\`${child.returns.name}\`](${publicPath(child.returns.module)}::clients::${child.returns.name})`}.\n`
         + '///\n/// # Panics\n/// Panics unless overridden.\n'
         + `fn ${name}(&self) -> &dyn ${traitPath(child.returns)} {\n`
         + `unimplemented!("${serverName(client)}::${name} is not implemented")\n}\n`;
@@ -221,7 +222,7 @@ export function emitFakes(module: rust.ModuleContainer): Array<helpers.Module> {
       use.addForType(method.options.type);
       use.addForType(method.options.type.type.fields.find(f => f.name === 'method_options')!.type);
       params.push(`${method.options.name}: ${declaration(method.options.type, module)}`);
-      body += `/// Handles [\`${client.name}::${method.name}()\`](${publicPath(module)}::clients::${client.name}::${method.name}).\n`;
+      body += `/// Handles ${omitDocLinks ? `\`${client.name}::${method.name}()\`` : `[\`${client.name}::${method.name}()\`](${publicPath(module)}::clients::${client.name}::${method.name})`}.\n`;
       if (method.kind === 'lro') body += '/// The request and opaque content belong to the current HTTP step, not necessarily initiation.\n';
       if (method.name.startsWith('from_')) body += '#[allow(clippy::wrong_self_convention)]\n';
       body += helpers.emitAllowTooManyArguments(params.length + 1);

@@ -38,7 +38,7 @@ pub struct AppendBlobClientOptions {
 }
 
 impl AppendBlobClient {
-    /// Returns the [`Url`] associated with this client.
+    /// Returns the `Url` associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
@@ -53,7 +53,7 @@ impl AppendBlobClient {
     ///
     /// ## Response Headers
     ///
-    /// The returned [`Response`](azure_core::http::Response) implements the [`AppendBlobClientAppendBlockResultHeaders`] trait, which provides
+    /// The returned `Response` implements the `AppendBlobClientAppendBlockResultHeaders` trait, which provides
     /// access to response headers. For example:
     ///
     /// ```no_run
@@ -76,17 +76,15 @@ impl AppendBlobClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`content_md5`()](crate::generated::models::AppendBlobClientAppendBlockResultHeaders::content_md5) - content-md5
-    /// * [`etag`()](crate::generated::models::AppendBlobClientAppendBlockResultHeaders::etag) - etag
-    /// * [`last_modified`()](crate::generated::models::AppendBlobClientAppendBlockResultHeaders::last_modified) - last-modified
-    /// * [`blob_append_offset`()](crate::generated::models::AppendBlobClientAppendBlockResultHeaders::blob_append_offset) - x-ms-blob-append-offset
-    /// * [`blob_committed_block_count`()](crate::generated::models::AppendBlobClientAppendBlockResultHeaders::blob_committed_block_count) - x-ms-blob-committed-block-count
-    /// * [`content_crc64`()](crate::generated::models::AppendBlobClientAppendBlockResultHeaders::content_crc64) - x-ms-content-crc64
-    /// * [`encryption_key_sha256`()](crate::generated::models::AppendBlobClientAppendBlockResultHeaders::encryption_key_sha256) - x-ms-encryption-key-sha256
-    /// * [`encryption_scope`()](crate::generated::models::AppendBlobClientAppendBlockResultHeaders::encryption_scope) - x-ms-encryption-scope
-    /// * [`is_server_encrypted`()](crate::generated::models::AppendBlobClientAppendBlockResultHeaders::is_server_encrypted) - x-ms-request-server-encrypted
-    ///
-    /// [`AppendBlobClientAppendBlockResultHeaders`]: crate::generated::models::AppendBlobClientAppendBlockResultHeaders
+    /// * `content_md5()` - content-md5
+    /// * `etag()` - etag
+    /// * `last_modified()` - last-modified
+    /// * `blob_append_offset()` - x-ms-blob-append-offset
+    /// * `blob_committed_block_count()` - x-ms-blob-committed-block-count
+    /// * `content_crc64()` - x-ms-content-crc64
+    /// * `encryption_key_sha256()` - x-ms-encryption-key-sha256
+    /// * `encryption_scope()` - x-ms-encryption-scope
+    /// * `is_server_encrypted()` - x-ms-request-server-encrypted
     #[tracing::function("Storage.Blob.AppendBlobClient.appendBlock")]
     pub async fn append_block(
         &self,
@@ -192,7 +190,7 @@ impl AppendBlobClient {
     ///
     /// ## Response Headers
     ///
-    /// The returned [`Response`](azure_core::http::Response) implements the [`AppendBlobClientAppendBlockFromUrlResultHeaders`] trait, which provides
+    /// The returned `Response` implements the `AppendBlobClientAppendBlockFromUrlResultHeaders` trait, which provides
     /// access to response headers. For example:
     ///
     /// ```no_run
@@ -215,17 +213,15 @@ impl AppendBlobClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`content_md5`()](crate::generated::models::AppendBlobClientAppendBlockFromUrlResultHeaders::content_md5) - content-md5
-    /// * [`etag`()](crate::generated::models::AppendBlobClientAppendBlockFromUrlResultHeaders::etag) - etag
-    /// * [`last_modified`()](crate::generated::models::AppendBlobClientAppendBlockFromUrlResultHeaders::last_modified) - last-modified
-    /// * [`blob_append_offset`()](crate::generated::models::AppendBlobClientAppendBlockFromUrlResultHeaders::blob_append_offset) - x-ms-blob-append-offset
-    /// * [`blob_committed_block_count`()](crate::generated::models::AppendBlobClientAppendBlockFromUrlResultHeaders::blob_committed_block_count) - x-ms-blob-committed-block-count
-    /// * [`content_crc64`()](crate::generated::models::AppendBlobClientAppendBlockFromUrlResultHeaders::content_crc64) - x-ms-content-crc64
-    /// * [`encryption_key_sha256`()](crate::generated::models::AppendBlobClientAppendBlockFromUrlResultHeaders::encryption_key_sha256) - x-ms-encryption-key-sha256
-    /// * [`encryption_scope`()](crate::generated::models::AppendBlobClientAppendBlockFromUrlResultHeaders::encryption_scope) - x-ms-encryption-scope
-    /// * [`is_server_encrypted`()](crate::generated::models::AppendBlobClientAppendBlockFromUrlResultHeaders::is_server_encrypted) - x-ms-request-server-encrypted
-    ///
-    /// [`AppendBlobClientAppendBlockFromUrlResultHeaders`]: crate::generated::models::AppendBlobClientAppendBlockFromUrlResultHeaders
+    /// * `content_md5()` - content-md5
+    /// * `etag()` - etag
+    /// * `last_modified()` - last-modified
+    /// * `blob_append_offset()` - x-ms-blob-append-offset
+    /// * `blob_committed_block_count()` - x-ms-blob-committed-block-count
+    /// * `content_crc64()` - x-ms-content-crc64
+    /// * `encryption_key_sha256()` - x-ms-encryption-key-sha256
+    /// * `encryption_scope()` - x-ms-encryption-scope
+    /// * `is_server_encrypted()` - x-ms-request-server-encrypted
     #[tracing::function("Storage.Blob.AppendBlobClient.appendBlockFromUrl")]
     pub async fn append_block_from_url(
         &self,
@@ -369,7 +365,7 @@ impl AppendBlobClient {
     ///
     /// ## Response Headers
     ///
-    /// The returned [`Response`](azure_core::http::Response) implements the [`AppendBlobClientCreateResultHeaders`] trait, which provides
+    /// The returned `Response` implements the `AppendBlobClientCreateResultHeaders` trait, which provides
     /// access to response headers. For example:
     ///
     /// ```no_run
@@ -392,15 +388,13 @@ impl AppendBlobClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`content_md5`()](crate::generated::models::AppendBlobClientCreateResultHeaders::content_md5) - content-md5
-    /// * [`etag`()](crate::generated::models::AppendBlobClientCreateResultHeaders::etag) - etag
-    /// * [`last_modified`()](crate::generated::models::AppendBlobClientCreateResultHeaders::last_modified) - last-modified
-    /// * [`encryption_key_sha256`()](crate::generated::models::AppendBlobClientCreateResultHeaders::encryption_key_sha256) - x-ms-encryption-key-sha256
-    /// * [`encryption_scope`()](crate::generated::models::AppendBlobClientCreateResultHeaders::encryption_scope) - x-ms-encryption-scope
-    /// * [`is_server_encrypted`()](crate::generated::models::AppendBlobClientCreateResultHeaders::is_server_encrypted) - x-ms-request-server-encrypted
-    /// * [`version_id`()](crate::generated::models::AppendBlobClientCreateResultHeaders::version_id) - x-ms-version-id
-    ///
-    /// [`AppendBlobClientCreateResultHeaders`]: crate::generated::models::AppendBlobClientCreateResultHeaders
+    /// * `content_md5()` - content-md5
+    /// * `etag()` - etag
+    /// * `last_modified()` - last-modified
+    /// * `encryption_key_sha256()` - x-ms-encryption-key-sha256
+    /// * `encryption_scope()` - x-ms-encryption-scope
+    /// * `is_server_encrypted()` - x-ms-request-server-encrypted
+    /// * `version_id()` - x-ms-version-id
     #[tracing::function("Storage.Blob.AppendBlobClient.create")]
     pub async fn create(
         &self,
@@ -517,7 +511,7 @@ impl AppendBlobClient {
     ///
     /// ## Response Headers
     ///
-    /// The returned [`Response`](azure_core::http::Response) implements the [`AppendBlobClientSealResultHeaders`] trait, which provides
+    /// The returned `Response` implements the `AppendBlobClientSealResultHeaders` trait, which provides
     /// access to response headers. For example:
     ///
     /// ```no_run
@@ -540,11 +534,9 @@ impl AppendBlobClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`etag`()](crate::generated::models::AppendBlobClientSealResultHeaders::etag) - etag
-    /// * [`last_modified`()](crate::generated::models::AppendBlobClientSealResultHeaders::last_modified) - last-modified
-    /// * [`is_sealed`()](crate::generated::models::AppendBlobClientSealResultHeaders::is_sealed) - x-ms-blob-sealed
-    ///
-    /// [`AppendBlobClientSealResultHeaders`]: crate::generated::models::AppendBlobClientSealResultHeaders
+    /// * `etag()` - etag
+    /// * `last_modified()` - last-modified
+    /// * `is_sealed()` - x-ms-blob-sealed
     #[tracing::function("Storage.Blob.AppendBlobClient.seal")]
     pub async fn seal(
         &self,
@@ -596,7 +588,7 @@ impl AppendBlobClient {
     }
 }
 
-/// Default value for [`AppendBlobClientOptions::version`].
+/// Default value for `AppendBlobClientOptions::version`.
 pub(crate) const DEFAULT_VERSION: &str = "2026-06-06";
 
 impl Default for AppendBlobClientOptions {

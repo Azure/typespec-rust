@@ -46,7 +46,7 @@ pub struct BlobContainerClientOptions {
 }
 
 impl BlobContainerClient {
-    /// Returns the [`Url`] associated with this client.
+    /// Returns the `Url` associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
@@ -62,7 +62,7 @@ impl BlobContainerClient {
     ///
     /// ## Response Headers
     ///
-    /// The returned [`Response`](azure_core::http::Response) implements the [`BlobContainerClientAcquireLeaseResultHeaders`] trait, which provides
+    /// The returned `Response` implements the `BlobContainerClientAcquireLeaseResultHeaders` trait, which provides
     /// access to response headers. For example:
     ///
     /// ```no_run
@@ -85,11 +85,9 @@ impl BlobContainerClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`etag`()](crate::generated::models::BlobContainerClientAcquireLeaseResultHeaders::etag) - etag
-    /// * [`last_modified`()](crate::generated::models::BlobContainerClientAcquireLeaseResultHeaders::last_modified) - last-modified
-    /// * [`lease_id`()](crate::generated::models::BlobContainerClientAcquireLeaseResultHeaders::lease_id) - x-ms-lease-id
-    ///
-    /// [`BlobContainerClientAcquireLeaseResultHeaders`]: crate::generated::models::BlobContainerClientAcquireLeaseResultHeaders
+    /// * `etag()` - etag
+    /// * `last_modified()` - last-modified
+    /// * `lease_id()` - x-ms-lease-id
     #[tracing::function("Storage.Blob.BlobContainerClient.acquireLease")]
     pub async fn acquire_lease(
         &self,
@@ -145,7 +143,7 @@ impl BlobContainerClient {
     ///
     /// ## Response Headers
     ///
-    /// The returned [`Response`](azure_core::http::Response) implements the [`BlobContainerClientBreakLeaseResultHeaders`] trait, which provides
+    /// The returned `Response` implements the `BlobContainerClientBreakLeaseResultHeaders` trait, which provides
     /// access to response headers. For example:
     ///
     /// ```no_run
@@ -168,11 +166,9 @@ impl BlobContainerClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`etag`()](crate::generated::models::BlobContainerClientBreakLeaseResultHeaders::etag) - etag
-    /// * [`last_modified`()](crate::generated::models::BlobContainerClientBreakLeaseResultHeaders::last_modified) - last-modified
-    /// * [`lease_time`()](crate::generated::models::BlobContainerClientBreakLeaseResultHeaders::lease_time) - x-ms-lease-time
-    ///
-    /// [`BlobContainerClientBreakLeaseResultHeaders`]: crate::generated::models::BlobContainerClientBreakLeaseResultHeaders
+    /// * `etag()` - etag
+    /// * `last_modified()` - last-modified
+    /// * `lease_time()` - x-ms-lease-time
     #[tracing::function("Storage.Blob.BlobContainerClient.breakLease")]
     pub async fn break_lease(
         &self,
@@ -228,7 +224,7 @@ impl BlobContainerClient {
     ///
     /// ## Response Headers
     ///
-    /// The returned [`Response`](azure_core::http::Response) implements the [`BlobContainerClientChangeLeaseResultHeaders`] trait, which provides
+    /// The returned `Response` implements the `BlobContainerClientChangeLeaseResultHeaders` trait, which provides
     /// access to response headers. For example:
     ///
     /// ```no_run
@@ -251,11 +247,9 @@ impl BlobContainerClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`etag`()](crate::generated::models::BlobContainerClientChangeLeaseResultHeaders::etag) - etag
-    /// * [`last_modified`()](crate::generated::models::BlobContainerClientChangeLeaseResultHeaders::last_modified) - last-modified
-    /// * [`lease_id`()](crate::generated::models::BlobContainerClientChangeLeaseResultHeaders::lease_id) - x-ms-lease-id
-    ///
-    /// [`BlobContainerClientChangeLeaseResultHeaders`]: crate::generated::models::BlobContainerClientChangeLeaseResultHeaders
+    /// * `etag()` - etag
+    /// * `last_modified()` - last-modified
+    /// * `lease_id()` - x-ms-lease-id
     #[tracing::function("Storage.Blob.BlobContainerClient.changeLease")]
     pub async fn change_lease(
         &self,
@@ -471,7 +465,7 @@ impl BlobContainerClient {
     ///
     /// ## Response Headers
     ///
-    /// The returned [`Response`](azure_core::http::Response) implements the [`SignedIdentifiersHeaders`] trait, which provides
+    /// The returned `Response` implements the `SignedIdentifiersHeaders` trait, which provides
     /// access to response headers. For example:
     ///
     /// ```no_run
@@ -494,11 +488,9 @@ impl BlobContainerClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`etag`()](crate::generated::models::SignedIdentifiersHeaders::etag) - etag
-    /// * [`last_modified`()](crate::generated::models::SignedIdentifiersHeaders::last_modified) - last-modified
-    /// * [`access`()](crate::generated::models::SignedIdentifiersHeaders::access) - x-ms-blob-public-access
-    ///
-    /// [`SignedIdentifiersHeaders`]: crate::generated::models::SignedIdentifiersHeaders
+    /// * `etag()` - etag
+    /// * `last_modified()` - last-modified
+    /// * `access()` - x-ms-blob-public-access
     #[tracing::function("Storage.Blob.BlobContainerClient.getAccessPolicy")]
     pub async fn get_access_policy(
         &self,
@@ -545,7 +537,7 @@ impl BlobContainerClient {
     ///
     /// ## Response Headers
     ///
-    /// The returned [`Response`](azure_core::http::Response) implements the [`BlobContainerClientGetAccountInfoResultHeaders`] trait, which provides
+    /// The returned `Response` implements the `BlobContainerClientGetAccountInfoResultHeaders` trait, which provides
     /// access to response headers. For example:
     ///
     /// ```no_run
@@ -568,11 +560,9 @@ impl BlobContainerClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`account_kind`()](crate::generated::models::BlobContainerClientGetAccountInfoResultHeaders::account_kind) - x-ms-account-kind
-    /// * [`is_hierarchical_namespace_enabled`()](crate::generated::models::BlobContainerClientGetAccountInfoResultHeaders::is_hierarchical_namespace_enabled) - x-ms-is-hns-enabled
-    /// * [`sku_name`()](crate::generated::models::BlobContainerClientGetAccountInfoResultHeaders::sku_name) - x-ms-sku-name
-    ///
-    /// [`BlobContainerClientGetAccountInfoResultHeaders`]: crate::generated::models::BlobContainerClientGetAccountInfoResultHeaders
+    /// * `account_kind()` - x-ms-account-kind
+    /// * `is_hierarchical_namespace_enabled()` - x-ms-is-hns-enabled
+    /// * `sku_name()` - x-ms-sku-name
     #[tracing::function("Storage.Blob.BlobContainerClient.getAccountInfo")]
     pub async fn get_account_info(
         &self,
@@ -616,7 +606,7 @@ impl BlobContainerClient {
     ///
     /// ## Response Headers
     ///
-    /// The returned [`Response`](azure_core::http::Response) implements the [`BlobContainerClientGetPropertiesResultHeaders`] trait, which provides
+    /// The returned `Response` implements the `BlobContainerClientGetPropertiesResultHeaders` trait, which provides
     /// access to response headers. For example:
     ///
     /// ```no_run
@@ -639,20 +629,18 @@ impl BlobContainerClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`etag`()](crate::generated::models::BlobContainerClientGetPropertiesResultHeaders::etag) - etag
-    /// * [`last_modified`()](crate::generated::models::BlobContainerClientGetPropertiesResultHeaders::last_modified) - last-modified
-    /// * [`access`()](crate::generated::models::BlobContainerClientGetPropertiesResultHeaders::access) - x-ms-blob-public-access
-    /// * [`default_encryption_scope`()](crate::generated::models::BlobContainerClientGetPropertiesResultHeaders::default_encryption_scope) - x-ms-default-encryption-scope
-    /// * [`prevent_encryption_scope_override`()](crate::generated::models::BlobContainerClientGetPropertiesResultHeaders::prevent_encryption_scope_override) - x-ms-deny-encryption-scope-override
-    /// * [`has_immutability_policy`()](crate::generated::models::BlobContainerClientGetPropertiesResultHeaders::has_immutability_policy) - x-ms-has-immutability-policy
-    /// * [`has_legal_hold`()](crate::generated::models::BlobContainerClientGetPropertiesResultHeaders::has_legal_hold) - x-ms-has-legal-hold
-    /// * [`is_immutable_storage_with_versioning_enabled`()](crate::generated::models::BlobContainerClientGetPropertiesResultHeaders::is_immutable_storage_with_versioning_enabled) - x-ms-immutable-storage-with-versioning-enabled
-    /// * [`duration`()](crate::generated::models::BlobContainerClientGetPropertiesResultHeaders::duration) - x-ms-lease-duration
-    /// * [`lease_state`()](crate::generated::models::BlobContainerClientGetPropertiesResultHeaders::lease_state) - x-ms-lease-state
-    /// * [`lease_status`()](crate::generated::models::BlobContainerClientGetPropertiesResultHeaders::lease_status) - x-ms-lease-status
-    /// * [`metadata`()](crate::generated::models::BlobContainerClientGetPropertiesResultHeaders::metadata) - x-ms-meta
-    ///
-    /// [`BlobContainerClientGetPropertiesResultHeaders`]: crate::generated::models::BlobContainerClientGetPropertiesResultHeaders
+    /// * `etag()` - etag
+    /// * `last_modified()` - last-modified
+    /// * `access()` - x-ms-blob-public-access
+    /// * `default_encryption_scope()` - x-ms-default-encryption-scope
+    /// * `prevent_encryption_scope_override()` - x-ms-deny-encryption-scope-override
+    /// * `has_immutability_policy()` - x-ms-has-immutability-policy
+    /// * `has_legal_hold()` - x-ms-has-legal-hold
+    /// * `is_immutable_storage_with_versioning_enabled()` - x-ms-immutable-storage-with-versioning-enabled
+    /// * `duration()` - x-ms-lease-duration
+    /// * `lease_state()` - x-ms-lease-state
+    /// * `lease_status()` - x-ms-lease-status
+    /// * `metadata()` - x-ms-meta
     #[tracing::function("Storage.Blob.BlobContainerClient.getProperties")]
     pub async fn get_properties(
         &self,
@@ -790,7 +778,7 @@ impl BlobContainerClient {
     ///
     /// ## Response Headers
     ///
-    /// The returned [`Response`](azure_core::http::Response) implements the [`BlobContainerClientReleaseLeaseResultHeaders`] trait, which provides
+    /// The returned `Response` implements the `BlobContainerClientReleaseLeaseResultHeaders` trait, which provides
     /// access to response headers. For example:
     ///
     /// ```no_run
@@ -810,10 +798,8 @@ impl BlobContainerClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`etag`()](crate::generated::models::BlobContainerClientReleaseLeaseResultHeaders::etag) - etag
-    /// * [`last_modified`()](crate::generated::models::BlobContainerClientReleaseLeaseResultHeaders::last_modified) - last-modified
-    ///
-    /// [`BlobContainerClientReleaseLeaseResultHeaders`]: crate::generated::models::BlobContainerClientReleaseLeaseResultHeaders
+    /// * `etag()` - etag
+    /// * `last_modified()` - last-modified
     #[tracing::function("Storage.Blob.BlobContainerClient.releaseLease")]
     pub async fn release_lease(
         &self,
@@ -867,7 +853,7 @@ impl BlobContainerClient {
     ///
     /// ## Response Headers
     ///
-    /// The returned [`Response`](azure_core::http::Response) implements the [`BlobContainerClientRenewLeaseResultHeaders`] trait, which provides
+    /// The returned `Response` implements the `BlobContainerClientRenewLeaseResultHeaders` trait, which provides
     /// access to response headers. For example:
     ///
     /// ```no_run
@@ -890,11 +876,9 @@ impl BlobContainerClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`etag`()](crate::generated::models::BlobContainerClientRenewLeaseResultHeaders::etag) - etag
-    /// * [`last_modified`()](crate::generated::models::BlobContainerClientRenewLeaseResultHeaders::last_modified) - last-modified
-    /// * [`lease_id`()](crate::generated::models::BlobContainerClientRenewLeaseResultHeaders::lease_id) - x-ms-lease-id
-    ///
-    /// [`BlobContainerClientRenewLeaseResultHeaders`]: crate::generated::models::BlobContainerClientRenewLeaseResultHeaders
+    /// * `etag()` - etag
+    /// * `last_modified()` - last-modified
+    /// * `lease_id()` - x-ms-lease-id
     #[tracing::function("Storage.Blob.BlobContainerClient.renewLease")]
     pub async fn renew_lease(
         &self,
@@ -1045,7 +1029,7 @@ impl BlobContainerClient {
     }
 }
 
-/// Default value for [`BlobContainerClientOptions::version`].
+/// Default value for `BlobContainerClientOptions::version`.
 pub(crate) const DEFAULT_VERSION: &str = "2026-06-06";
 
 impl Default for BlobContainerClientOptions {
