@@ -31,7 +31,7 @@ pub struct PageBlobClient {
     pub(crate) version: String,
 }
 
-/// Options used when creating a `PageBlobClient`
+/// Options used when creating a [`PageBlobClient`]
 #[derive(Clone, SafeDebug)]
 pub struct PageBlobClientOptions {
     /// Allows customization of the client.
@@ -41,7 +41,7 @@ pub struct PageBlobClientOptions {
 }
 
 impl PageBlobClient {
-    /// Returns the `Url` associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
@@ -55,7 +55,7 @@ impl PageBlobClient {
     ///
     /// ## Response Headers
     ///
-    /// The returned `Response` implements the `PageBlobClientClearPagesResultHeaders` trait, which provides
+    /// The returned [`Response`](azure_core::http::Response) implements the [`PageBlobClientClearPagesResultHeaders`] trait, which provides
     /// access to response headers. For example:
     ///
     /// ```no_run
@@ -78,11 +78,13 @@ impl PageBlobClient {
     /// ```
     ///
     /// ### Available headers
-    /// * `content_md5()` - content-md5
-    /// * `etag()` - etag
-    /// * `last_modified()` - last-modified
-    /// * `blob_sequence_number()` - x-ms-blob-sequence-number
-    /// * `content_crc64()` - x-ms-content-crc64
+    /// * [`content_md5`()](crate::generated::models::PageBlobClientClearPagesResultHeaders::content_md5) - content-md5
+    /// * [`etag`()](crate::generated::models::PageBlobClientClearPagesResultHeaders::etag) - etag
+    /// * [`last_modified`()](crate::generated::models::PageBlobClientClearPagesResultHeaders::last_modified) - last-modified
+    /// * [`blob_sequence_number`()](crate::generated::models::PageBlobClientClearPagesResultHeaders::blob_sequence_number) - x-ms-blob-sequence-number
+    /// * [`content_crc64`()](crate::generated::models::PageBlobClientClearPagesResultHeaders::content_crc64) - x-ms-content-crc64
+    ///
+    /// [`PageBlobClientClearPagesResultHeaders`]: crate::generated::models::PageBlobClientClearPagesResultHeaders
     #[tracing::function("Storage.Blob.PageBlobClient.clearPages")]
     pub async fn clear_pages(
         &self,
@@ -182,7 +184,7 @@ impl PageBlobClient {
     ///
     /// ## Response Headers
     ///
-    /// The returned `Response` implements the `PageBlobClientCreateResultHeaders` trait, which provides
+    /// The returned [`Response`](azure_core::http::Response) implements the [`PageBlobClientCreateResultHeaders`] trait, which provides
     /// access to response headers. For example:
     ///
     /// ```no_run
@@ -205,13 +207,15 @@ impl PageBlobClient {
     /// ```
     ///
     /// ### Available headers
-    /// * `content_md5()` - content-md5
-    /// * `etag()` - etag
-    /// * `last_modified()` - last-modified
-    /// * `encryption_key_sha256()` - x-ms-encryption-key-sha256
-    /// * `encryption_scope()` - x-ms-encryption-scope
-    /// * `is_server_encrypted()` - x-ms-request-server-encrypted
-    /// * `version_id()` - x-ms-version-id
+    /// * [`content_md5`()](crate::generated::models::PageBlobClientCreateResultHeaders::content_md5) - content-md5
+    /// * [`etag`()](crate::generated::models::PageBlobClientCreateResultHeaders::etag) - etag
+    /// * [`last_modified`()](crate::generated::models::PageBlobClientCreateResultHeaders::last_modified) - last-modified
+    /// * [`encryption_key_sha256`()](crate::generated::models::PageBlobClientCreateResultHeaders::encryption_key_sha256) - x-ms-encryption-key-sha256
+    /// * [`encryption_scope`()](crate::generated::models::PageBlobClientCreateResultHeaders::encryption_scope) - x-ms-encryption-scope
+    /// * [`is_server_encrypted`()](crate::generated::models::PageBlobClientCreateResultHeaders::is_server_encrypted) - x-ms-request-server-encrypted
+    /// * [`version_id`()](crate::generated::models::PageBlobClientCreateResultHeaders::version_id) - x-ms-version-id
+    ///
+    /// [`PageBlobClientCreateResultHeaders`]: crate::generated::models::PageBlobClientCreateResultHeaders
     #[tracing::function("Storage.Blob.PageBlobClient.create")]
     pub async fn create(
         &self,
@@ -338,7 +342,7 @@ impl PageBlobClient {
     ///
     /// ## Response Headers
     ///
-    /// The returned `Response` implements the `PageListHeaders` trait, which provides
+    /// The returned [`Response`](azure_core::http::Response) implements the [`PageListHeaders`] trait, which provides
     /// access to response headers. For example:
     ///
     /// ```no_run
@@ -361,9 +365,11 @@ impl PageBlobClient {
     /// ```
     ///
     /// ### Available headers
-    /// * `etag()` - etag
-    /// * `last_modified()` - last-modified
-    /// * `blob_content_length()` - x-ms-blob-content-length
+    /// * [`etag`()](crate::generated::models::PageListHeaders::etag) - etag
+    /// * [`last_modified`()](crate::generated::models::PageListHeaders::last_modified) - last-modified
+    /// * [`blob_content_length`()](crate::generated::models::PageListHeaders::blob_content_length) - x-ms-blob-content-length
+    ///
+    /// [`PageListHeaders`]: crate::generated::models::PageListHeaders
     #[tracing::function("Storage.Blob.PageBlobClient.getPageRanges")]
     pub fn list_page_ranges(
         &self,
@@ -466,7 +472,7 @@ impl PageBlobClient {
     ///
     /// ## Response Headers
     ///
-    /// The returned `Response` implements the `PageBlobClientResizeResultHeaders` trait, which provides
+    /// The returned [`Response`](azure_core::http::Response) implements the [`PageBlobClientResizeResultHeaders`] trait, which provides
     /// access to response headers. For example:
     ///
     /// ```no_run
@@ -489,9 +495,11 @@ impl PageBlobClient {
     /// ```
     ///
     /// ### Available headers
-    /// * `etag()` - etag
-    /// * `last_modified()` - last-modified
-    /// * `blob_sequence_number()` - x-ms-blob-sequence-number
+    /// * [`etag`()](crate::generated::models::PageBlobClientResizeResultHeaders::etag) - etag
+    /// * [`last_modified`()](crate::generated::models::PageBlobClientResizeResultHeaders::last_modified) - last-modified
+    /// * [`blob_sequence_number`()](crate::generated::models::PageBlobClientResizeResultHeaders::blob_sequence_number) - x-ms-blob-sequence-number
+    ///
+    /// [`PageBlobClientResizeResultHeaders`]: crate::generated::models::PageBlobClientResizeResultHeaders
     #[tracing::function("Storage.Blob.PageBlobClient.resize")]
     pub async fn resize(
         &self,
@@ -570,7 +578,7 @@ impl PageBlobClient {
     ///
     /// ## Response Headers
     ///
-    /// The returned `Response` implements the `PageBlobClientSetSequenceNumberResultHeaders` trait, which provides
+    /// The returned [`Response`](azure_core::http::Response) implements the [`PageBlobClientSetSequenceNumberResultHeaders`] trait, which provides
     /// access to response headers. For example:
     ///
     /// ```no_run
@@ -593,9 +601,11 @@ impl PageBlobClient {
     /// ```
     ///
     /// ### Available headers
-    /// * `etag()` - etag
-    /// * `last_modified()` - last-modified
-    /// * `blob_sequence_number()` - x-ms-blob-sequence-number
+    /// * [`etag`()](crate::generated::models::PageBlobClientSetSequenceNumberResultHeaders::etag) - etag
+    /// * [`last_modified`()](crate::generated::models::PageBlobClientSetSequenceNumberResultHeaders::last_modified) - last-modified
+    /// * [`blob_sequence_number`()](crate::generated::models::PageBlobClientSetSequenceNumberResultHeaders::blob_sequence_number) - x-ms-blob-sequence-number
+    ///
+    /// [`PageBlobClientSetSequenceNumberResultHeaders`]: crate::generated::models::PageBlobClientSetSequenceNumberResultHeaders
     #[tracing::function("Storage.Blob.PageBlobClient.setSequenceNumber")]
     pub async fn set_sequence_number(
         &self,
@@ -668,7 +678,7 @@ impl PageBlobClient {
     ///
     /// ## Response Headers
     ///
-    /// The returned `Response` implements the `PageBlobClientUploadPagesResultHeaders` trait, which provides
+    /// The returned [`Response`](azure_core::http::Response) implements the [`PageBlobClientUploadPagesResultHeaders`] trait, which provides
     /// access to response headers. For example:
     ///
     /// ```no_run
@@ -691,14 +701,16 @@ impl PageBlobClient {
     /// ```
     ///
     /// ### Available headers
-    /// * `content_md5()` - content-md5
-    /// * `etag()` - etag
-    /// * `last_modified()` - last-modified
-    /// * `blob_sequence_number()` - x-ms-blob-sequence-number
-    /// * `content_crc64()` - x-ms-content-crc64
-    /// * `encryption_key_sha256()` - x-ms-encryption-key-sha256
-    /// * `encryption_scope()` - x-ms-encryption-scope
-    /// * `is_server_encrypted()` - x-ms-request-server-encrypted
+    /// * [`content_md5`()](crate::generated::models::PageBlobClientUploadPagesResultHeaders::content_md5) - content-md5
+    /// * [`etag`()](crate::generated::models::PageBlobClientUploadPagesResultHeaders::etag) - etag
+    /// * [`last_modified`()](crate::generated::models::PageBlobClientUploadPagesResultHeaders::last_modified) - last-modified
+    /// * [`blob_sequence_number`()](crate::generated::models::PageBlobClientUploadPagesResultHeaders::blob_sequence_number) - x-ms-blob-sequence-number
+    /// * [`content_crc64`()](crate::generated::models::PageBlobClientUploadPagesResultHeaders::content_crc64) - x-ms-content-crc64
+    /// * [`encryption_key_sha256`()](crate::generated::models::PageBlobClientUploadPagesResultHeaders::encryption_key_sha256) - x-ms-encryption-key-sha256
+    /// * [`encryption_scope`()](crate::generated::models::PageBlobClientUploadPagesResultHeaders::encryption_scope) - x-ms-encryption-scope
+    /// * [`is_server_encrypted`()](crate::generated::models::PageBlobClientUploadPagesResultHeaders::is_server_encrypted) - x-ms-request-server-encrypted
+    ///
+    /// [`PageBlobClientUploadPagesResultHeaders`]: crate::generated::models::PageBlobClientUploadPagesResultHeaders
     #[tracing::function("Storage.Blob.PageBlobClient.uploadPages")]
     pub async fn upload_pages(
         &self,
@@ -822,7 +834,7 @@ impl PageBlobClient {
     ///
     /// ## Response Headers
     ///
-    /// The returned `Response` implements the `PageBlobClientUploadPagesFromUrlResultHeaders` trait, which provides
+    /// The returned [`Response`](azure_core::http::Response) implements the [`PageBlobClientUploadPagesFromUrlResultHeaders`] trait, which provides
     /// access to response headers. For example:
     ///
     /// ```no_run
@@ -845,14 +857,16 @@ impl PageBlobClient {
     /// ```
     ///
     /// ### Available headers
-    /// * `content_md5()` - content-md5
-    /// * `etag()` - etag
-    /// * `last_modified()` - last-modified
-    /// * `blob_sequence_number()` - x-ms-blob-sequence-number
-    /// * `content_crc64()` - x-ms-content-crc64
-    /// * `encryption_key_sha256()` - x-ms-encryption-key-sha256
-    /// * `encryption_scope()` - x-ms-encryption-scope
-    /// * `is_server_encrypted()` - x-ms-request-server-encrypted
+    /// * [`content_md5`()](crate::generated::models::PageBlobClientUploadPagesFromUrlResultHeaders::content_md5) - content-md5
+    /// * [`etag`()](crate::generated::models::PageBlobClientUploadPagesFromUrlResultHeaders::etag) - etag
+    /// * [`last_modified`()](crate::generated::models::PageBlobClientUploadPagesFromUrlResultHeaders::last_modified) - last-modified
+    /// * [`blob_sequence_number`()](crate::generated::models::PageBlobClientUploadPagesFromUrlResultHeaders::blob_sequence_number) - x-ms-blob-sequence-number
+    /// * [`content_crc64`()](crate::generated::models::PageBlobClientUploadPagesFromUrlResultHeaders::content_crc64) - x-ms-content-crc64
+    /// * [`encryption_key_sha256`()](crate::generated::models::PageBlobClientUploadPagesFromUrlResultHeaders::encryption_key_sha256) - x-ms-encryption-key-sha256
+    /// * [`encryption_scope`()](crate::generated::models::PageBlobClientUploadPagesFromUrlResultHeaders::encryption_scope) - x-ms-encryption-scope
+    /// * [`is_server_encrypted`()](crate::generated::models::PageBlobClientUploadPagesFromUrlResultHeaders::is_server_encrypted) - x-ms-request-server-encrypted
+    ///
+    /// [`PageBlobClientUploadPagesFromUrlResultHeaders`]: crate::generated::models::PageBlobClientUploadPagesFromUrlResultHeaders
     #[tracing::function("Storage.Blob.PageBlobClient.uploadPagesFromUrl")]
     pub async fn upload_pages_from_url(
         &self,
@@ -1002,7 +1016,7 @@ impl PageBlobClient {
     }
 }
 
-/// Default value for `PageBlobClientOptions::version`.
+/// Default value for [`PageBlobClientOptions::version`].
 pub(crate) const DEFAULT_VERSION: &str = "2026-06-06";
 
 impl Default for PageBlobClientOptions {

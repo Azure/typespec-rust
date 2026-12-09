@@ -28,7 +28,7 @@ pub struct BlobServiceClient {
     pub(crate) version: String,
 }
 
-/// Options used when creating a `BlobServiceClient`
+/// Options used when creating a [`BlobServiceClient`]
 #[derive(Clone, SafeDebug)]
 pub struct BlobServiceClientOptions {
     /// Allows customization of the client.
@@ -38,7 +38,7 @@ pub struct BlobServiceClientOptions {
 }
 
 impl BlobServiceClient {
-    /// Returns the `Url` associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
@@ -108,7 +108,7 @@ impl BlobServiceClient {
     ///
     /// ## Response Headers
     ///
-    /// The returned `Response` implements the `BlobServiceClientGetAccountInfoResultHeaders` trait, which provides
+    /// The returned [`Response`](azure_core::http::Response) implements the [`BlobServiceClientGetAccountInfoResultHeaders`] trait, which provides
     /// access to response headers. For example:
     ///
     /// ```no_run
@@ -131,9 +131,11 @@ impl BlobServiceClient {
     /// ```
     ///
     /// ### Available headers
-    /// * `account_kind()` - x-ms-account-kind
-    /// * `is_hierarchical_namespace_enabled()` - x-ms-is-hns-enabled
-    /// * `sku_name()` - x-ms-sku-name
+    /// * [`account_kind`()](crate::generated::models::BlobServiceClientGetAccountInfoResultHeaders::account_kind) - x-ms-account-kind
+    /// * [`is_hierarchical_namespace_enabled`()](crate::generated::models::BlobServiceClientGetAccountInfoResultHeaders::is_hierarchical_namespace_enabled) - x-ms-is-hns-enabled
+    /// * [`sku_name`()](crate::generated::models::BlobServiceClientGetAccountInfoResultHeaders::sku_name) - x-ms-sku-name
+    ///
+    /// [`BlobServiceClientGetAccountInfoResultHeaders`]: crate::generated::models::BlobServiceClientGetAccountInfoResultHeaders
     #[tracing::function("Storage.Blob.BlobServiceClient.getAccountInfo")]
     pub async fn get_account_info(
         &self,
@@ -381,7 +383,7 @@ impl BlobServiceClient {
     }
 }
 
-/// Default value for `BlobServiceClientOptions::version`.
+/// Default value for [`BlobServiceClientOptions::version`].
 pub(crate) const DEFAULT_VERSION: &str = "2026-06-06";
 
 impl Default for BlobServiceClientOptions {

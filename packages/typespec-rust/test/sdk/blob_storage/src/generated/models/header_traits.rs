@@ -105,7 +105,7 @@ const SNAPSHOT: HeaderName = HeaderName::from_static("x-ms-snapshot");
 const TAG_COUNT: HeaderName = HeaderName::from_static("x-ms-tag-count");
 const VERSION_ID: HeaderName = HeaderName::from_static("x-ms-version-id");
 
-/// Provides access to typed response headers for `AppendBlobClient::append_block_from_url()`
+/// Provides access to typed response headers for [`AppendBlobClient::append_block_from_url()`](crate::generated::clients::AppendBlobClient::append_block_from_url())
 ///
 /// # Examples
 ///
@@ -198,7 +198,7 @@ impl AppendBlobClientAppendBlockFromUrlResultHeaders
     }
 }
 
-/// Provides access to typed response headers for `AppendBlobClient::append_block()`
+/// Provides access to typed response headers for [`AppendBlobClient::append_block()`](crate::generated::clients::AppendBlobClient::append_block())
 ///
 /// # Examples
 ///
@@ -291,7 +291,7 @@ impl AppendBlobClientAppendBlockResultHeaders
     }
 }
 
-/// Provides access to typed response headers for `AppendBlobClient::create()`
+/// Provides access to typed response headers for [`AppendBlobClient::create()`](crate::generated::clients::AppendBlobClient::create())
 ///
 /// # Examples
 ///
@@ -368,7 +368,7 @@ impl AppendBlobClientCreateResultHeaders for Response<AppendBlobClientCreateResu
     }
 }
 
-/// Provides access to typed response headers for `AppendBlobClient::seal()`
+/// Provides access to typed response headers for [`AppendBlobClient::seal()`](crate::generated::clients::AppendBlobClient::seal())
 ///
 /// # Examples
 ///
@@ -415,7 +415,7 @@ impl AppendBlobClientSealResultHeaders for Response<AppendBlobClientSealResult, 
     }
 }
 
-/// Provides access to typed response headers for `BlobClient::acquire_lease()`
+/// Provides access to typed response headers for [`BlobClient::acquire_lease()`](crate::generated::clients::BlobClient::acquire_lease())
 ///
 /// # Examples
 ///
@@ -462,7 +462,7 @@ impl BlobClientAcquireLeaseResultHeaders for Response<BlobClientAcquireLeaseResu
     }
 }
 
-/// Provides access to typed response headers for `BlobClient::break_lease()`
+/// Provides access to typed response headers for [`BlobClient::break_lease()`](crate::generated::clients::BlobClient::break_lease())
 ///
 /// # Examples
 ///
@@ -509,7 +509,7 @@ impl BlobClientBreakLeaseResultHeaders for Response<BlobClientBreakLeaseResult, 
     }
 }
 
-/// Provides access to typed response headers for `BlobClient::change_lease()`
+/// Provides access to typed response headers for [`BlobClient::change_lease()`](crate::generated::clients::BlobClient::change_lease())
 ///
 /// # Examples
 ///
@@ -556,7 +556,7 @@ impl BlobClientChangeLeaseResultHeaders for Response<BlobClientChangeLeaseResult
     }
 }
 
-/// Provides access to typed response headers for `BlobClient::create_snapshot()`
+/// Provides access to typed response headers for [`BlobClient::create_snapshot()`](crate::generated::clients::BlobClient::create_snapshot())
 ///
 /// # Examples
 ///
@@ -618,7 +618,7 @@ impl BlobClientCreateSnapshotResultHeaders for Response<BlobClientCreateSnapshot
     }
 }
 
-/// Provides access to typed response headers for `BlobClient::download_internal()`
+/// Provides access to typed response headers for [`BlobClient::download_internal()`](crate::generated::clients::BlobClient::download_internal())
 ///
 /// # Examples
 ///
@@ -928,7 +928,7 @@ impl BlobClientDownloadInternalResultHeaders for AsyncResponse<BlobClientDownloa
     }
 }
 
-/// Provides access to typed response headers for `BlobClient::get_account_info()`
+/// Provides access to typed response headers for [`BlobClient::get_account_info()`](crate::generated::clients::BlobClient::get_account_info())
 ///
 /// # Examples
 ///
@@ -973,7 +973,7 @@ impl BlobClientGetAccountInfoResultHeaders for Response<BlobClientGetAccountInfo
     }
 }
 
-/// Provides access to typed response headers for `BlobClient::get_properties()`
+/// Provides access to typed response headers for [`BlobClient::get_properties()`](crate::generated::clients::BlobClient::get_properties())
 ///
 /// # Examples
 ///
@@ -1327,7 +1327,7 @@ impl BlobClientGetPropertiesResultHeaders for Response<BlobClientGetPropertiesRe
     }
 }
 
-/// Provides access to typed response headers for `BlobClient::release_lease()`
+/// Provides access to typed response headers for [`BlobClient::release_lease()`](crate::generated::clients::BlobClient::release_lease())
 ///
 /// # Examples
 ///
@@ -1365,7 +1365,7 @@ impl BlobClientReleaseLeaseResultHeaders for Response<BlobClientReleaseLeaseResu
     }
 }
 
-/// Provides access to typed response headers for `BlobClient::renew_lease()`
+/// Provides access to typed response headers for [`BlobClient::renew_lease()`](crate::generated::clients::BlobClient::renew_lease())
 ///
 /// # Examples
 ///
@@ -1412,7 +1412,7 @@ impl BlobClientRenewLeaseResultHeaders for Response<BlobClientRenewLeaseResult, 
     }
 }
 
-/// Provides access to typed response headers for `BlobContainerClient::acquire_lease()`
+/// Provides access to typed response headers for [`BlobContainerClient::acquire_lease()`](crate::generated::clients::BlobContainerClient::acquire_lease())
 ///
 /// # Examples
 ///
@@ -1461,7 +1461,7 @@ impl BlobContainerClientAcquireLeaseResultHeaders
     }
 }
 
-/// Provides access to typed response headers for `BlobContainerClient::break_lease()`
+/// Provides access to typed response headers for [`BlobContainerClient::break_lease()`](crate::generated::clients::BlobContainerClient::break_lease())
 ///
 /// # Examples
 ///
@@ -1510,7 +1510,7 @@ impl BlobContainerClientBreakLeaseResultHeaders
     }
 }
 
-/// Provides access to typed response headers for `BlobContainerClient::change_lease()`
+/// Provides access to typed response headers for [`BlobContainerClient::change_lease()`](crate::generated::clients::BlobContainerClient::change_lease())
 ///
 /// # Examples
 ///
@@ -1559,7 +1559,7 @@ impl BlobContainerClientChangeLeaseResultHeaders
     }
 }
 
-/// Provides access to typed response headers for `BlobContainerClient::get_account_info()`
+/// Provides access to typed response headers for [`BlobContainerClient::get_account_info()`](crate::generated::clients::BlobContainerClient::get_account_info())
 ///
 /// # Examples
 ///
@@ -1606,7 +1606,7 @@ impl BlobContainerClientGetAccountInfoResultHeaders
     }
 }
 
-/// Provides access to typed response headers for `BlobContainerClient::get_properties()`
+/// Provides access to typed response headers for [`BlobContainerClient::get_properties()`](crate::generated::clients::BlobContainerClient::get_properties())
 ///
 /// # Examples
 ///
@@ -1718,7 +1718,7 @@ impl BlobContainerClientGetPropertiesResultHeaders
     }
 }
 
-/// Provides access to typed response headers for `BlobContainerClient::release_lease()`
+/// Provides access to typed response headers for [`BlobContainerClient::release_lease()`](crate::generated::clients::BlobContainerClient::release_lease())
 ///
 /// # Examples
 ///
@@ -1758,7 +1758,7 @@ impl BlobContainerClientReleaseLeaseResultHeaders
     }
 }
 
-/// Provides access to typed response headers for `BlobContainerClient::renew_lease()`
+/// Provides access to typed response headers for [`BlobContainerClient::renew_lease()`](crate::generated::clients::BlobContainerClient::renew_lease())
 ///
 /// # Examples
 ///
@@ -1807,7 +1807,7 @@ impl BlobContainerClientRenewLeaseResultHeaders
     }
 }
 
-/// Provides access to typed response headers for `BlobServiceClient::get_account_info()`
+/// Provides access to typed response headers for [`BlobServiceClient::get_account_info()`](crate::generated::clients::BlobServiceClient::get_account_info())
 ///
 /// # Examples
 ///
@@ -1854,7 +1854,7 @@ impl BlobServiceClientGetAccountInfoResultHeaders
     }
 }
 
-/// Provides access to typed response headers for `BlockBlobClient::commit_block_list()`
+/// Provides access to typed response headers for [`BlockBlobClient::commit_block_list()`](crate::generated::clients::BlockBlobClient::commit_block_list())
 ///
 /// # Examples
 ///
@@ -1941,7 +1941,7 @@ impl BlockBlobClientCommitBlockListResultHeaders
     }
 }
 
-/// Provides access to typed response headers for `BlockBlobClient::stage_block_from_url()`
+/// Provides access to typed response headers for [`BlockBlobClient::stage_block_from_url()`](crate::generated::clients::BlockBlobClient::stage_block_from_url())
 ///
 /// # Examples
 ///
@@ -2007,7 +2007,7 @@ impl BlockBlobClientStageBlockFromUrlResultHeaders
     }
 }
 
-/// Provides access to typed response headers for `BlockBlobClient::stage_block()`
+/// Provides access to typed response headers for [`BlockBlobClient::stage_block()`](crate::generated::clients::BlockBlobClient::stage_block())
 ///
 /// # Examples
 ///
@@ -2073,7 +2073,7 @@ impl BlockBlobClientStageBlockResultHeaders
     }
 }
 
-/// Provides access to typed response headers for `BlockBlobClient::upload_blob_from_url()`
+/// Provides access to typed response headers for [`BlockBlobClient::upload_blob_from_url()`](crate::generated::clients::BlockBlobClient::upload_blob_from_url())
 ///
 /// # Examples
 ///
@@ -2152,7 +2152,7 @@ impl BlockBlobClientUploadBlobFromUrlResultHeaders
     }
 }
 
-/// Provides access to typed response headers for `BlockBlobClient::upload_internal()`
+/// Provides access to typed response headers for [`BlockBlobClient::upload_internal()`](crate::generated::clients::BlockBlobClient::upload_internal())
 ///
 /// # Examples
 ///
@@ -2239,7 +2239,7 @@ impl BlockBlobClientUploadInternalResultHeaders
     }
 }
 
-/// Provides access to typed response headers for `BlockBlobClient::get_block_list()`
+/// Provides access to typed response headers for [`BlockBlobClient::get_block_list()`](crate::generated::clients::BlockBlobClient::get_block_list())
 ///
 /// # Examples
 ///
@@ -2286,7 +2286,7 @@ impl BlockListHeaders for Response<BlockList, XmlFormat> {
     }
 }
 
-/// Provides access to typed response headers for `PageBlobClient::clear_pages()`
+/// Provides access to typed response headers for [`PageBlobClient::clear_pages()`](crate::generated::clients::PageBlobClient::clear_pages())
 ///
 /// # Examples
 ///
@@ -2348,7 +2348,7 @@ impl PageBlobClientClearPagesResultHeaders for Response<PageBlobClientClearPages
     }
 }
 
-/// Provides access to typed response headers for `PageBlobClient::create()`
+/// Provides access to typed response headers for [`PageBlobClient::create()`](crate::generated::clients::PageBlobClient::create())
 ///
 /// # Examples
 ///
@@ -2425,7 +2425,7 @@ impl PageBlobClientCreateResultHeaders for Response<PageBlobClientCreateResult, 
     }
 }
 
-/// Provides access to typed response headers for `PageBlobClient::resize()`
+/// Provides access to typed response headers for [`PageBlobClient::resize()`](crate::generated::clients::PageBlobClient::resize())
 ///
 /// # Examples
 ///
@@ -2472,7 +2472,7 @@ impl PageBlobClientResizeResultHeaders for Response<PageBlobClientResizeResult, 
     }
 }
 
-/// Provides access to typed response headers for `PageBlobClient::set_sequence_number()`
+/// Provides access to typed response headers for [`PageBlobClient::set_sequence_number()`](crate::generated::clients::PageBlobClient::set_sequence_number())
 ///
 /// # Examples
 ///
@@ -2521,7 +2521,7 @@ impl PageBlobClientSetSequenceNumberResultHeaders
     }
 }
 
-/// Provides access to typed response headers for `PageBlobClient::upload_pages_from_url()`
+/// Provides access to typed response headers for [`PageBlobClient::upload_pages_from_url()`](crate::generated::clients::PageBlobClient::upload_pages_from_url())
 ///
 /// # Examples
 ///
@@ -2607,7 +2607,7 @@ impl PageBlobClientUploadPagesFromUrlResultHeaders
     }
 }
 
-/// Provides access to typed response headers for `PageBlobClient::upload_pages()`
+/// Provides access to typed response headers for [`PageBlobClient::upload_pages()`](crate::generated::clients::PageBlobClient::upload_pages())
 ///
 /// # Examples
 ///
@@ -2693,7 +2693,7 @@ impl PageBlobClientUploadPagesResultHeaders
     }
 }
 
-/// Provides access to typed response headers for `PageBlobClient::list_page_ranges()`
+/// Provides access to typed response headers for [`PageBlobClient::list_page_ranges()`](crate::generated::clients::PageBlobClient::list_page_ranges())
 ///
 /// # Examples
 ///
@@ -2740,7 +2740,7 @@ impl PageListHeaders for Response<PageList, XmlFormat> {
     }
 }
 
-/// Provides access to typed response headers for `BlobContainerClient::get_access_policy()`
+/// Provides access to typed response headers for [`BlobContainerClient::get_access_policy()`](crate::generated::clients::BlobContainerClient::get_access_policy())
 ///
 /// # Examples
 ///

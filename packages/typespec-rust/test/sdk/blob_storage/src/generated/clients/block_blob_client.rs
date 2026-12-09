@@ -30,7 +30,7 @@ pub struct BlockBlobClient {
     pub(crate) version: String,
 }
 
-/// Options used when creating a `BlockBlobClient`
+/// Options used when creating a [`BlockBlobClient`]
 #[derive(Clone, SafeDebug)]
 pub struct BlockBlobClientOptions {
     /// Allows customization of the client.
@@ -40,7 +40,7 @@ pub struct BlockBlobClientOptions {
 }
 
 impl BlockBlobClient {
-    /// Returns the `Url` associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
@@ -59,7 +59,7 @@ impl BlockBlobClient {
     ///
     /// ## Response Headers
     ///
-    /// The returned `Response` implements the `BlockBlobClientCommitBlockListResultHeaders` trait, which provides
+    /// The returned [`Response`](azure_core::http::Response) implements the [`BlockBlobClientCommitBlockListResultHeaders`] trait, which provides
     /// access to response headers. For example:
     ///
     /// ```no_run
@@ -82,14 +82,16 @@ impl BlockBlobClient {
     /// ```
     ///
     /// ### Available headers
-    /// * `content_md5()` - content-md5
-    /// * `etag()` - etag
-    /// * `last_modified()` - last-modified
-    /// * `content_crc64()` - x-ms-content-crc64
-    /// * `encryption_key_sha256()` - x-ms-encryption-key-sha256
-    /// * `encryption_scope()` - x-ms-encryption-scope
-    /// * `is_server_encrypted()` - x-ms-request-server-encrypted
-    /// * `version_id()` - x-ms-version-id
+    /// * [`content_md5`()](crate::generated::models::BlockBlobClientCommitBlockListResultHeaders::content_md5) - content-md5
+    /// * [`etag`()](crate::generated::models::BlockBlobClientCommitBlockListResultHeaders::etag) - etag
+    /// * [`last_modified`()](crate::generated::models::BlockBlobClientCommitBlockListResultHeaders::last_modified) - last-modified
+    /// * [`content_crc64`()](crate::generated::models::BlockBlobClientCommitBlockListResultHeaders::content_crc64) - x-ms-content-crc64
+    /// * [`encryption_key_sha256`()](crate::generated::models::BlockBlobClientCommitBlockListResultHeaders::encryption_key_sha256) - x-ms-encryption-key-sha256
+    /// * [`encryption_scope`()](crate::generated::models::BlockBlobClientCommitBlockListResultHeaders::encryption_scope) - x-ms-encryption-scope
+    /// * [`is_server_encrypted`()](crate::generated::models::BlockBlobClientCommitBlockListResultHeaders::is_server_encrypted) - x-ms-request-server-encrypted
+    /// * [`version_id`()](crate::generated::models::BlockBlobClientCommitBlockListResultHeaders::version_id) - x-ms-version-id
+    ///
+    /// [`BlockBlobClientCommitBlockListResultHeaders`]: crate::generated::models::BlockBlobClientCommitBlockListResultHeaders
     #[tracing::function("Storage.Blob.BlockBlobClient.commitBlockList")]
     pub async fn commit_block_list(
         &self,
@@ -221,7 +223,7 @@ impl BlockBlobClient {
     ///
     /// ## Response Headers
     ///
-    /// The returned `Response` implements the `BlockListHeaders` trait, which provides
+    /// The returned [`Response`](azure_core::http::Response) implements the [`BlockListHeaders`] trait, which provides
     /// access to response headers. For example:
     ///
     /// ```no_run
@@ -244,9 +246,11 @@ impl BlockBlobClient {
     /// ```
     ///
     /// ### Available headers
-    /// * `etag()` - etag
-    /// * `last_modified()` - last-modified
-    /// * `blob_content_length()` - x-ms-blob-content-length
+    /// * [`etag`()](crate::generated::models::BlockListHeaders::etag) - etag
+    /// * [`last_modified`()](crate::generated::models::BlockListHeaders::last_modified) - last-modified
+    /// * [`blob_content_length`()](crate::generated::models::BlockListHeaders::blob_content_length) - x-ms-blob-content-length
+    ///
+    /// [`BlockListHeaders`]: crate::generated::models::BlockListHeaders
     #[tracing::function("Storage.Blob.BlockBlobClient.getBlockList")]
     pub async fn get_block_list(
         &self,
@@ -304,7 +308,7 @@ impl BlockBlobClient {
     ///
     /// ## Response Headers
     ///
-    /// The returned `Response` implements the `BlockBlobClientStageBlockResultHeaders` trait, which provides
+    /// The returned [`Response`](azure_core::http::Response) implements the [`BlockBlobClientStageBlockResultHeaders`] trait, which provides
     /// access to response headers. For example:
     ///
     /// ```no_run
@@ -327,11 +331,13 @@ impl BlockBlobClient {
     /// ```
     ///
     /// ### Available headers
-    /// * `content_md5()` - content-md5
-    /// * `content_crc64()` - x-ms-content-crc64
-    /// * `encryption_key_sha256()` - x-ms-encryption-key-sha256
-    /// * `encryption_scope()` - x-ms-encryption-scope
-    /// * `is_server_encrypted()` - x-ms-request-server-encrypted
+    /// * [`content_md5`()](crate::generated::models::BlockBlobClientStageBlockResultHeaders::content_md5) - content-md5
+    /// * [`content_crc64`()](crate::generated::models::BlockBlobClientStageBlockResultHeaders::content_crc64) - x-ms-content-crc64
+    /// * [`encryption_key_sha256`()](crate::generated::models::BlockBlobClientStageBlockResultHeaders::encryption_key_sha256) - x-ms-encryption-key-sha256
+    /// * [`encryption_scope`()](crate::generated::models::BlockBlobClientStageBlockResultHeaders::encryption_scope) - x-ms-encryption-scope
+    /// * [`is_server_encrypted`()](crate::generated::models::BlockBlobClientStageBlockResultHeaders::is_server_encrypted) - x-ms-request-server-encrypted
+    ///
+    /// [`BlockBlobClientStageBlockResultHeaders`]: crate::generated::models::BlockBlobClientStageBlockResultHeaders
     #[tracing::function("Storage.Blob.BlockBlobClient.stageBlock")]
     pub async fn stage_block(
         &self,
@@ -421,7 +427,7 @@ impl BlockBlobClient {
     ///
     /// ## Response Headers
     ///
-    /// The returned `Response` implements the `BlockBlobClientStageBlockFromUrlResultHeaders` trait, which provides
+    /// The returned [`Response`](azure_core::http::Response) implements the [`BlockBlobClientStageBlockFromUrlResultHeaders`] trait, which provides
     /// access to response headers. For example:
     ///
     /// ```no_run
@@ -444,11 +450,13 @@ impl BlockBlobClient {
     /// ```
     ///
     /// ### Available headers
-    /// * `content_md5()` - content-md5
-    /// * `content_crc64()` - x-ms-content-crc64
-    /// * `encryption_key_sha256()` - x-ms-encryption-key-sha256
-    /// * `encryption_scope()` - x-ms-encryption-scope
-    /// * `is_server_encrypted()` - x-ms-request-server-encrypted
+    /// * [`content_md5`()](crate::generated::models::BlockBlobClientStageBlockFromUrlResultHeaders::content_md5) - content-md5
+    /// * [`content_crc64`()](crate::generated::models::BlockBlobClientStageBlockFromUrlResultHeaders::content_crc64) - x-ms-content-crc64
+    /// * [`encryption_key_sha256`()](crate::generated::models::BlockBlobClientStageBlockFromUrlResultHeaders::encryption_key_sha256) - x-ms-encryption-key-sha256
+    /// * [`encryption_scope`()](crate::generated::models::BlockBlobClientStageBlockFromUrlResultHeaders::encryption_scope) - x-ms-encryption-scope
+    /// * [`is_server_encrypted`()](crate::generated::models::BlockBlobClientStageBlockFromUrlResultHeaders::is_server_encrypted) - x-ms-request-server-encrypted
+    ///
+    /// [`BlockBlobClientStageBlockFromUrlResultHeaders`]: crate::generated::models::BlockBlobClientStageBlockFromUrlResultHeaders
     #[tracing::function("Storage.Blob.BlockBlobClient.stageBlockFromUrl")]
     pub async fn stage_block_from_url(
         &self,
@@ -576,7 +584,7 @@ impl BlockBlobClient {
     ///
     /// ## Response Headers
     ///
-    /// The returned `Response` implements the `BlockBlobClientUploadBlobFromUrlResultHeaders` trait, which provides
+    /// The returned [`Response`](azure_core::http::Response) implements the [`BlockBlobClientUploadBlobFromUrlResultHeaders`] trait, which provides
     /// access to response headers. For example:
     ///
     /// ```no_run
@@ -599,13 +607,15 @@ impl BlockBlobClient {
     /// ```
     ///
     /// ### Available headers
-    /// * `content_md5()` - content-md5
-    /// * `etag()` - etag
-    /// * `last_modified()` - last-modified
-    /// * `encryption_key_sha256()` - x-ms-encryption-key-sha256
-    /// * `encryption_scope()` - x-ms-encryption-scope
-    /// * `is_server_encrypted()` - x-ms-request-server-encrypted
-    /// * `version_id()` - x-ms-version-id
+    /// * [`content_md5`()](crate::generated::models::BlockBlobClientUploadBlobFromUrlResultHeaders::content_md5) - content-md5
+    /// * [`etag`()](crate::generated::models::BlockBlobClientUploadBlobFromUrlResultHeaders::etag) - etag
+    /// * [`last_modified`()](crate::generated::models::BlockBlobClientUploadBlobFromUrlResultHeaders::last_modified) - last-modified
+    /// * [`encryption_key_sha256`()](crate::generated::models::BlockBlobClientUploadBlobFromUrlResultHeaders::encryption_key_sha256) - x-ms-encryption-key-sha256
+    /// * [`encryption_scope`()](crate::generated::models::BlockBlobClientUploadBlobFromUrlResultHeaders::encryption_scope) - x-ms-encryption-scope
+    /// * [`is_server_encrypted`()](crate::generated::models::BlockBlobClientUploadBlobFromUrlResultHeaders::is_server_encrypted) - x-ms-request-server-encrypted
+    /// * [`version_id`()](crate::generated::models::BlockBlobClientUploadBlobFromUrlResultHeaders::version_id) - x-ms-version-id
+    ///
+    /// [`BlockBlobClientUploadBlobFromUrlResultHeaders`]: crate::generated::models::BlockBlobClientUploadBlobFromUrlResultHeaders
     #[tracing::function("Storage.Blob.BlockBlobClient.uploadBlobFromUrl")]
     pub async fn upload_blob_from_url(
         &self,
@@ -779,7 +789,7 @@ impl BlockBlobClient {
     ///
     /// ## Response Headers
     ///
-    /// The returned `Response` implements the `BlockBlobClientUploadInternalResultHeaders` trait, which provides
+    /// The returned [`Response`](azure_core::http::Response) implements the [`BlockBlobClientUploadInternalResultHeaders`] trait, which provides
     /// access to response headers. For example:
     ///
     /// ```no_run
@@ -802,14 +812,16 @@ impl BlockBlobClient {
     /// ```
     ///
     /// ### Available headers
-    /// * `content_md5()` - content-md5
-    /// * `etag()` - etag
-    /// * `last_modified()` - last-modified
-    /// * `content_crc64()` - x-ms-content-crc64
-    /// * `encryption_key_sha256()` - x-ms-encryption-key-sha256
-    /// * `encryption_scope()` - x-ms-encryption-scope
-    /// * `is_server_encrypted()` - x-ms-request-server-encrypted
-    /// * `version_id()` - x-ms-version-id
+    /// * [`content_md5`()](crate::generated::models::BlockBlobClientUploadInternalResultHeaders::content_md5) - content-md5
+    /// * [`etag`()](crate::generated::models::BlockBlobClientUploadInternalResultHeaders::etag) - etag
+    /// * [`last_modified`()](crate::generated::models::BlockBlobClientUploadInternalResultHeaders::last_modified) - last-modified
+    /// * [`content_crc64`()](crate::generated::models::BlockBlobClientUploadInternalResultHeaders::content_crc64) - x-ms-content-crc64
+    /// * [`encryption_key_sha256`()](crate::generated::models::BlockBlobClientUploadInternalResultHeaders::encryption_key_sha256) - x-ms-encryption-key-sha256
+    /// * [`encryption_scope`()](crate::generated::models::BlockBlobClientUploadInternalResultHeaders::encryption_scope) - x-ms-encryption-scope
+    /// * [`is_server_encrypted`()](crate::generated::models::BlockBlobClientUploadInternalResultHeaders::is_server_encrypted) - x-ms-request-server-encrypted
+    /// * [`version_id`()](crate::generated::models::BlockBlobClientUploadInternalResultHeaders::version_id) - x-ms-version-id
+    ///
+    /// [`BlockBlobClientUploadInternalResultHeaders`]: crate::generated::models::BlockBlobClientUploadInternalResultHeaders
     #[tracing::function("Storage.Blob.BlockBlobClient.upload")]
     pub async fn upload_internal(
         &self,
@@ -943,7 +955,7 @@ impl BlockBlobClient {
     }
 }
 
-/// Default value for `BlockBlobClientOptions::version`.
+/// Default value for [`BlockBlobClientOptions::version`].
 pub(crate) const DEFAULT_VERSION: &str = "2026-06-06";
 
 impl Default for BlockBlobClientOptions {
