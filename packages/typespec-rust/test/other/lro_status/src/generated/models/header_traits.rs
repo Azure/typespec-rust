@@ -7,6 +7,7 @@ use super::{
     LroStatusTestSnapshotsClientBeginAsyncActionOperationStatus,
     LroStatusTestSnapshotsClientBeginAsyncMonitorOperationStatus,
     LroStatusTestSnapshotsClientBeginCollisionOperationStatus,
+    LroStatusTestSnapshotsClientBeginHeaderMonitorOperationStatus,
     LroStatusTestSnapshotsClientBeginMinimalOperationStatus,
     LroStatusTestSnapshotsClientBeginMixedOperationStatus,
     LroStatusTestSnapshotsClientBeginMonitorOperationStatus,
@@ -21,6 +22,7 @@ use azure_core::{
 };
 
 const AZURE_ASYNCOPERATION: HeaderName = HeaderName::from_static("azure-asyncoperation");
+const LOCATION: HeaderName = HeaderName::from_static("location");
 const OPERATION_LOCATION: HeaderName = HeaderName::from_static("operation-location");
 
 /// Provides access to typed response headers for [`LroStatusTestSnapshotsClient::begin_async_action()`](crate::generated::clients::LroStatusTestSnapshotsClient::begin_async_action())
@@ -110,6 +112,44 @@ impl LroStatusTestSnapshotsClientBeginCollisionOperationStatusHeaders
 {
     /// The location for monitoring the operation state.
     fn operation_location(&self) -> Result<Option<String>> {
+        Headers::get_optional_as(self.headers(), &OPERATION_LOCATION)
+    }
+}
+
+/// Provides access to typed response headers for [`LroStatusTestSnapshotsClient::begin_header_monitor()`](crate::generated::clients::LroStatusTestSnapshotsClient::begin_header_monitor())
+///
+/// # Examples
+///
+/// ```no_run
+/// use azure_core::{Result, http::Response};
+/// use lro_status::models::{LroStatusTestSnapshotsClientBeginHeaderMonitorOperationStatus, LroStatusTestSnapshotsClientBeginHeaderMonitorOperationStatusHeaders};
+/// async fn example() -> Result<()> {
+///     let response: Response<LroStatusTestSnapshotsClientBeginHeaderMonitorOperationStatus> = unimplemented!();
+///     // Access response headers
+///     if let Some(result_url) = response.result_url()? {
+///         println!("location: {:?}", result_url);
+///     }
+///     if let Some(polling_url) = response.polling_url()? {
+///         println!("operation-location: {:?}", polling_url);
+///     }
+///     Ok(())
+/// }
+/// ```
+pub trait LroStatusTestSnapshotsClientBeginHeaderMonitorOperationStatusHeaders:
+    private::Sealed
+{
+    fn result_url(&self) -> Result<Option<String>>;
+    fn polling_url(&self) -> Result<Option<String>>;
+}
+
+impl LroStatusTestSnapshotsClientBeginHeaderMonitorOperationStatusHeaders
+    for Response<LroStatusTestSnapshotsClientBeginHeaderMonitorOperationStatus>
+{
+    fn result_url(&self) -> Result<Option<String>> {
+        Headers::get_optional_as(self.headers(), &LOCATION)
+    }
+
+    fn polling_url(&self) -> Result<Option<String>> {
         Headers::get_optional_as(self.headers(), &OPERATION_LOCATION)
     }
 }
@@ -237,6 +277,7 @@ mod private {
         LroStatusTestSnapshotsClientBeginAsyncActionOperationStatus,
         LroStatusTestSnapshotsClientBeginAsyncMonitorOperationStatus,
         LroStatusTestSnapshotsClientBeginCollisionOperationStatus,
+        LroStatusTestSnapshotsClientBeginHeaderMonitorOperationStatus,
         LroStatusTestSnapshotsClientBeginMinimalOperationStatus,
         LroStatusTestSnapshotsClientBeginMixedOperationStatus,
         LroStatusTestSnapshotsClientBeginMonitorOperationStatus,
@@ -249,6 +290,7 @@ mod private {
     impl Sealed for Response<LroStatusTestSnapshotsClientBeginAsyncActionOperationStatus> {}
     impl Sealed for Response<LroStatusTestSnapshotsClientBeginAsyncMonitorOperationStatus> {}
     impl Sealed for Response<LroStatusTestSnapshotsClientBeginCollisionOperationStatus> {}
+    impl Sealed for Response<LroStatusTestSnapshotsClientBeginHeaderMonitorOperationStatus> {}
     impl Sealed for Response<LroStatusTestSnapshotsClientBeginMinimalOperationStatus> {}
     impl Sealed for Response<LroStatusTestSnapshotsClientBeginMixedOperationStatus> {}
     impl Sealed for Response<LroStatusTestSnapshotsClientBeginMonitorOperationStatus> {}

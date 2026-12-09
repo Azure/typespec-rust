@@ -12,7 +12,9 @@ use lro_status::{
     models::{
         LroStatusTestSnapshotsClientBeginAsyncActionOptions,
         LroStatusTestSnapshotsClientBeginAsyncMonitorOptions,
+        LroStatusTestSnapshotsClientBeginBodyMonitorOptions,
         LroStatusTestSnapshotsClientBeginCollisionOptions,
+        LroStatusTestSnapshotsClientBeginHeaderMonitorOptions,
         LroStatusTestSnapshotsClientBeginMinimalOptions,
         LroStatusTestSnapshotsClientBeginMixedOptions,
         LroStatusTestSnapshotsClientBeginMonitorOptions,
@@ -105,6 +107,245 @@ fn options() -> PollerOptions<'static> {
         frequency: azure_core::time::Duration::seconds(1),
         ..Default::default()
     }
+}
+
+#[derive(Debug)]
+struct LinkedClient {
+    responses: Mutex<VecDeque<AsyncRawResponse>>,
+    requests: Mutex<Vec<(String, String)>>,
+}
+
+#[async_trait::async_trait]
+impl HttpClient for LinkedClient {
+    async fn execute_request(
+        &self,
+        request: &azure_core::http::Request,
+    ) -> Result<AsyncRawResponse> {
+        self.requests.lock().unwrap().push((
+            request.method().as_str().to_owned(),
+            request.url().path().to_owned(),
+        ));
+        Ok(self
+            .responses
+            .lock()
+            .unwrap()
+            .pop_front()
+            .expect("unexpected request"))
+    }
+}
+
+fn linked_response(body: String, polling: Option<&str>, result: Option<&str>) -> AsyncRawResponse {
+    let mut headers = Headers::new();
+    if let Some(polling) = polling {
+        headers.insert("operation-location", polling.to_owned());
+    }
+    if let Some(result) = result {
+        headers.insert("location", result.to_owned());
+    }
+    AsyncRawResponse::from_bytes(StatusCode::Ok, headers, body)
+}
+
+fn linked(responses: Vec<AsyncRawResponse>) -> (LroStatusTestSnapshotsClient, Arc<LinkedClient>) {
+    let script = Arc::new(LinkedClient {
+        responses: Mutex::new(responses.into()),
+        requests: Mutex::new(Vec::new()),
+    });
+    (client_with_transport(script.clone()), script)
+}
+
+#[tokio::test]
+async fn terminal_monitors_ignore_missing_or_malformed_unused_links() {
+    for body_link in [false, true] {
+        for subsequent in [false, true] {
+            for link in [None, Some("http://[")] {
+                for status in ["Succeeded", "Failed", "Canceled", "Cancelled"] {
+                    let mut responses = vec![];
+                    if subsequent {
+                        responses.push(linked_response(
+                            r#"{"status":"Running","location":"http://localhost/operations/first"}"#.into(),
+                            Some("http://localhost/operations/first"),
+                            Some("http://localhost/result"),
+                        ));
+                    }
+                    let monitor = match link {
+                        Some(link) => format!(r#"{{"status":"{status}","location":"{link}"}}"#),
+                        None => format!(r#"{{"status":"{status}"}}"#),
+                    };
+                    responses.push(linked_response(
+                        monitor.clone(),
+                        link,
+                        Some(if status == "Succeeded" {
+                            "http://localhost/result"
+                        } else {
+                            "http://["
+                        }),
+                    ));
+                    if !body_link && status == "Succeeded" {
+                        responses.push(linked_response(
+                            r#"{"id":"snapshot","status":"ready"}"#.into(),
+                            None,
+                            None,
+                        ));
+                    }
+                    let (client, script) = linked(responses);
+                    let result = if body_link {
+                        client
+                            .begin_body_monitor(Some(
+                                LroStatusTestSnapshotsClientBeginBodyMonitorOptions {
+                                    method_options: options(),
+                                },
+                            ))
+                            .unwrap()
+                            .await
+                            .map(|response| response.to_raw_response())
+                    } else {
+                        client
+                            .begin_header_monitor(Some(
+                                LroStatusTestSnapshotsClientBeginHeaderMonitorOptions {
+                                    method_options: options(),
+                                },
+                            ))
+                            .unwrap()
+                            .await
+                            .map(|response| response.to_raw_response())
+                    };
+                    if status == "Succeeded" {
+                        let response = result.unwrap();
+                        assert_eq!(
+                            response.body().as_ref(),
+                            if body_link {
+                                monitor.as_bytes()
+                            } else {
+                                br#"{"id":"snapshot","status":"ready"}"#
+                            }
+                        );
+                    } else {
+                        let error = result.unwrap_err();
+                        assert!(
+                            !matches!(error.kind(), azure_core::error::ErrorKind::DataConversion),
+                            "{error:?}"
+                        );
+                    }
+                    let requests = script.requests.lock().unwrap();
+                    assert_eq!(
+                        requests[0],
+                        (
+                            "POST".into(),
+                            if body_link {
+                                "/snapshots/body-monitor"
+                            } else {
+                                "/snapshots/header-monitor"
+                            }
+                            .into()
+                        )
+                    );
+                    if subsequent {
+                        assert_eq!(requests[1], ("GET".into(), "/operations/first".into()));
+                    }
+                    if !body_link && status == "Succeeded" {
+                        assert_eq!(requests.last().unwrap(), &("GET".into(), "/result".into()));
+                    }
+                    assert_eq!(
+                        requests.len(),
+                        1 + usize::from(subsequent)
+                            + usize::from(!body_link && status == "Succeeded")
+                    );
+                    assert!(script.responses.lock().unwrap().is_empty());
+                }
+            }
+        }
+    }
+}
+
+#[tokio::test]
+async fn progressing_body_monitors_require_a_usable_initial_link() {
+    for body in [
+        r#"{"status":"Running"}"#,
+        r#"{"status":"future-state","location":"http://["}"#,
+    ] {
+        let (client, script) = linked(vec![linked_response(body.into(), None, None)]);
+        assert!(client.begin_body_monitor(None).unwrap().await.is_err());
+        assert_eq!(script.requests.lock().unwrap().len(), 1);
+    }
+}
+
+#[tokio::test]
+async fn progressing_headers_follow_updates_and_reuse_previous_links() {
+    let (client, script) = linked(vec![
+        linked_response(
+            r#"{"status":"Running"}"#.into(),
+            Some("http://localhost/operations/first"),
+            Some("http://localhost/result"),
+        ),
+        linked_response(
+            r#"{"status":"future-state"}"#.into(),
+            Some("http://localhost/operations/second"),
+            None,
+        ),
+        linked_response(r#"{"status":"Running"}"#.into(), None, None),
+        linked_response(r#"{"status":"Succeeded"}"#.into(), Some("http://["), None),
+        linked_response(r#"{"id":"snapshot"}"#.into(), None, None),
+    ]);
+    client
+        .begin_header_monitor(Some(
+            LroStatusTestSnapshotsClientBeginHeaderMonitorOptions {
+                method_options: options(),
+            },
+        ))
+        .unwrap()
+        .await
+        .unwrap();
+    assert_eq!(
+        *script.requests.lock().unwrap(),
+        [
+            ("POST".into(), "/snapshots/header-monitor".into()),
+            ("GET".into(), "/operations/first".into()),
+            ("GET".into(), "/operations/second".into()),
+            ("GET".into(), "/operations/second".into()),
+            ("GET".into(), "/result".into()),
+        ]
+    );
+    assert!(script.responses.lock().unwrap().is_empty());
+}
+
+#[tokio::test]
+async fn required_polling_and_final_result_headers_are_still_validated() {
+    for (status, polling, result) in [
+        ("Running", Some("http://["), None),
+        ("Succeeded", None, Some("http://[")),
+    ] {
+        let (client, script) = linked(vec![linked_response(
+            format!(r#"{{"status":"{status}"}}"#),
+            polling,
+            result,
+        )]);
+        assert!(client.begin_header_monitor(None).unwrap().await.is_err());
+        assert_eq!(script.requests.lock().unwrap().len(), 1);
+    }
+}
+
+#[tokio::test]
+async fn terminal_monitor_with_bad_polling_header_still_fetches_original_result() {
+    let (client, script) = linked(vec![
+        linked_response(r#"{"status":"Succeeded"}"#.into(), Some("http://["), None),
+        linked_response(r#"{"id":"snapshot"}"#.into(), None, None),
+    ]);
+    let result = client
+        .begin_monitor("1.0", None)
+        .unwrap()
+        .await
+        .unwrap()
+        .into_model()
+        .unwrap();
+    assert_eq!(result.id.as_deref(), Some("snapshot"));
+    assert_eq!(
+        *script.requests.lock().unwrap(),
+        [
+            ("POST".into(), "/snapshots/monitor".into()),
+            ("GET".into(), "/snapshots/monitor".into()),
+        ]
+    );
+    assert!(script.responses.lock().unwrap().is_empty());
 }
 
 #[derive(Debug)]

@@ -8,8 +8,12 @@ use crate::generated::models::{
     LroStatusTestSnapshotsClientBeginAsyncActionOptions,
     LroStatusTestSnapshotsClientBeginAsyncMonitorOperationStatus,
     LroStatusTestSnapshotsClientBeginAsyncMonitorOptions,
+    LroStatusTestSnapshotsClientBeginBodyMonitorOperationStatus,
+    LroStatusTestSnapshotsClientBeginBodyMonitorOptions,
     LroStatusTestSnapshotsClientBeginCollisionOperationStatus,
     LroStatusTestSnapshotsClientBeginCollisionOptions,
+    LroStatusTestSnapshotsClientBeginHeaderMonitorOperationStatus,
+    LroStatusTestSnapshotsClientBeginHeaderMonitorOptions,
     LroStatusTestSnapshotsClientBeginMinimalOperationStatus,
     LroStatusTestSnapshotsClientBeginMinimalOptions,
     LroStatusTestSnapshotsClientBeginMixedOperationStatus,
@@ -138,24 +142,6 @@ impl LroStatusTestSnapshotsClient {
                         )
                         .await?;
                     let (status, headers, body) = rsp.deconstruct();
-                    let continuation = if let Some(operation_location) = headers
-                        .get_optional_string(&HeaderName::from_static("azure-asyncoperation"))
-                    {
-                        let next_link = Url::parse(&operation_location)?;
-                        match continuation {
-                            PollerContinuation::Links { final_link, .. } => {
-                                PollerContinuation::Links {
-                                    next_link,
-                                    final_link,
-                                }
-                            }
-                            _ => {
-                                unreachable!()
-                            }
-                        }
-                    } else {
-                        continuation
-                    };
                     let retry_after = get_retry_after(
                         &headers,
                         &[X_MS_RETRY_AFTER_MS, RETRY_AFTER_MS, RETRY_AFTER],
@@ -175,6 +161,31 @@ impl LroStatusTestSnapshotsClient {
                                 })?;
                             match &res.status { Some(v) => PollerStatus::from(v.as_ref()), None => return Err(Error::with_message(ErrorKind::DataConversion, "long-running operation status monitor is missing an operation status")) }
                         }
+                    };
+                    let continuation = if let Some(operation_location) = headers
+                        .get_optional_string(&HeaderName::from_static("azure-asyncoperation"))
+                        .filter(|_| {
+                            !matches!(
+                                &poller_status,
+                                PollerStatus::Succeeded
+                                    | PollerStatus::Failed
+                                    | PollerStatus::Canceled
+                            )
+                        }) {
+                        let next_link = Url::parse(&operation_location)?;
+                        match continuation {
+                            PollerContinuation::Links { final_link, .. } => {
+                                PollerContinuation::Links {
+                                    next_link,
+                                    final_link,
+                                }
+                            }
+                            _ => {
+                                unreachable!()
+                            }
+                        }
+                    } else {
+                        continuation
                     };
                     let rsp = RawResponse::from_bytes(status, headers, body).into();
                     Ok(match poller_status {
@@ -296,24 +307,6 @@ impl LroStatusTestSnapshotsClient {
                         )
                         .await?;
                     let (status, headers, body) = rsp.deconstruct();
-                    let continuation = if let Some(operation_location) = headers
-                        .get_optional_string(&HeaderName::from_static("azure-asyncoperation"))
-                    {
-                        let next_link = Url::parse(&operation_location)?;
-                        match continuation {
-                            PollerContinuation::Links { final_link, .. } => {
-                                PollerContinuation::Links {
-                                    next_link,
-                                    final_link,
-                                }
-                            }
-                            _ => {
-                                unreachable!()
-                            }
-                        }
-                    } else {
-                        continuation
-                    };
                     let retry_after = get_retry_after(
                         &headers,
                         &[X_MS_RETRY_AFTER_MS, RETRY_AFTER_MS, RETRY_AFTER],
@@ -330,6 +323,31 @@ impl LroStatusTestSnapshotsClient {
                             })?;
                         match &res.status { Some(v) => PollerStatus::from(v.as_ref()), None => return Err(Error::with_message(ErrorKind::DataConversion, "long-running operation status monitor is missing an operation status")) }
                     };
+                    let continuation = if let Some(operation_location) = headers
+                        .get_optional_string(&HeaderName::from_static("azure-asyncoperation"))
+                        .filter(|_| {
+                            !matches!(
+                                &poller_status,
+                                PollerStatus::Succeeded
+                                    | PollerStatus::Failed
+                                    | PollerStatus::Canceled
+                            )
+                        }) {
+                        let next_link = Url::parse(&operation_location)?;
+                        match continuation {
+                            PollerContinuation::Links { final_link, .. } => {
+                                PollerContinuation::Links {
+                                    next_link,
+                                    final_link,
+                                }
+                            }
+                            _ => {
+                                unreachable!()
+                            }
+                        }
+                    } else {
+                        continuation
+                    };
                     let rsp = RawResponse::from_bytes(status, headers, body).into();
                     Ok(match poller_status {
                         PollerStatus::Succeeded => PollerResult::Succeeded {
@@ -339,6 +357,161 @@ impl LroStatusTestSnapshotsClient {
                                     let mut request = Request::new(final_link, Method::Get);
                                     request.insert_header("accept", "application/json");
                                     Ok(pipeline.send(&ctx, &mut request, None).await?.into())
+                                })
+                            }),
+                        },
+                        PollerStatus::Failed | PollerStatus::Canceled => {
+                            PollerResult::Done { response: rsp }
+                        }
+                        _ => PollerResult::InProgress {
+                            response: rsp,
+                            retry_after,
+                            continuation,
+                        },
+                    })
+                })
+            },
+            Some(options.method_options),
+        ))
+    }
+
+    ///
+    /// # Arguments
+    ///
+    /// * `options` - Optional parameters for the request.
+    #[tracing::function("LroStatusTest.Snapshots.bodyMonitor")]
+    pub fn begin_body_monitor(
+        &self,
+        options: Option<LroStatusTestSnapshotsClientBeginBodyMonitorOptions<'_>>,
+    ) -> Result<Poller<LroStatusTestSnapshotsClientBeginBodyMonitorOperationStatus>> {
+        let options = options.unwrap_or_default().into_owned();
+        // Reads operation status without decoding unrelated response fields.
+        #[derive(serde::Deserialize)]
+        struct LroStatusTestSnapshotsClientBeginBodyMonitorMonitor {
+            status: Option<OperationState>,
+        }
+        let pipeline = self.pipeline.clone();
+        let mut url = self.endpoint.clone();
+        url.append_path("/snapshots/body-monitor");
+        Ok(Poller::new(
+            move |poller_state: PollerState, poller_options| {
+                let is_initial = matches!(&poller_state, PollerState::Initial);
+                let (mut request, continuation) = match poller_state {
+                    PollerState::More(continuation) => {
+                        let (next_link, final_link) = match continuation.clone() {
+                            PollerContinuation::Links {
+                                next_link,
+                                final_link,
+                            } => (next_link, final_link),
+                            _ => {
+                                unreachable!()
+                            }
+                        };
+                        let mut request = Request::new(next_link.clone(), Method::Get);
+                        request.insert_header("accept", "application/json");
+                        (
+                            request,
+                            PollerContinuation::Links {
+                                next_link,
+                                final_link,
+                            },
+                        )
+                    }
+                    PollerState::Initial => {
+                        let mut request = Request::new(url.clone(), Method::Post);
+                        request.insert_header("accept", "application/json");
+                        (
+                            request,
+                            PollerContinuation::Links {
+                                next_link: url.clone(),
+                                final_link: None,
+                            },
+                        )
+                    }
+                };
+                let ctx = poller_options.context.clone();
+                let pipeline = pipeline.clone();
+                Box::pin(async move {
+                    let rsp = pipeline
+                        .send(
+                            &ctx,
+                            &mut request,
+                            Some(PipelineSendOptions {
+                                check_success: CheckSuccessOptions {
+                                    success_codes: &[200],
+                                },
+                                ..Default::default()
+                            }),
+                        )
+                        .await?;
+                    let (status, headers, body) = rsp.deconstruct();
+                    let retry_after = get_retry_after(
+                        &headers,
+                        &[X_MS_RETRY_AFTER_MS, RETRY_AFTER_MS, RETRY_AFTER],
+                        &poller_options,
+                    );
+                    let poller_status = {
+                        let res: LroStatusTestSnapshotsClientBeginBodyMonitorMonitor =
+                            body.json().map_err(|error| {
+                                Error::with_error(
+                                    ErrorKind::DataConversion,
+                                    error,
+                                    "invalid long-running operation status monitor",
+                                )
+                            })?;
+                        match &res.status { Some(v) => PollerStatus::from(v.as_ref()), None => return Err(Error::with_message(ErrorKind::DataConversion, "long-running operation status monitor is missing an operation status")) }
+                    };
+                    let continuation = if is_initial
+                        && !matches!(
+                            &poller_status,
+                            PollerStatus::Succeeded | PollerStatus::Failed | PollerStatus::Canceled
+                        ) {
+                        #[derive(serde::Deserialize)]
+                        struct LroStatusTestSnapshotsClientBeginBodyMonitorMonitorLink {
+                            location: Option<String>,
+                        }
+                        let polling_link: LroStatusTestSnapshotsClientBeginBodyMonitorMonitorLink =
+                            body.json()?;
+                        let next_link = Url::parse(
+                            (polling_link.location.ok_or_else(|| {
+                                azure_core::Error::with_message(
+                                    azure_core::error::ErrorKind::DataConversion,
+                                    "missing polling link",
+                                )
+                            })?)
+                            .as_ref(),
+                        )?;
+                        match continuation {
+                            PollerContinuation::Links { final_link, .. } => {
+                                PollerContinuation::Links {
+                                    next_link,
+                                    final_link,
+                                }
+                            }
+                            _ => unreachable!(),
+                        }
+                    } else {
+                        continuation
+                    };
+                    let mut final_rsp: Option<RawResponse> = None;
+                    if poller_status == PollerStatus::Succeeded {
+                        final_rsp = Some(RawResponse::from_bytes(
+                            status,
+                            headers.clone(),
+                            body.clone(),
+                        ));
+                    }
+                    let rsp = RawResponse::from_bytes(status, headers, body).into();
+                    Ok(match poller_status {
+                        PollerStatus::Succeeded => PollerResult::Succeeded {
+                            response: rsp,
+                            target: Box::new(move || {
+                                Box::pin(async move {
+                                    Ok(final_rsp
+                                        .ok_or_else(|| {
+                                            Error::new(ErrorKind::Other, "missing final response")
+                                        })?
+                                        .into())
                                 })
                             }),
                         },
@@ -459,24 +632,6 @@ impl LroStatusTestSnapshotsClient {
                         )
                         .await?;
                     let (status, headers, body) = rsp.deconstruct();
-                    let continuation = if let Some(operation_location) =
-                        headers.get_optional_string(&HeaderName::from_static("operation-location"))
-                    {
-                        let next_link = Url::parse(&operation_location)?;
-                        match continuation {
-                            PollerContinuation::Links { final_link, .. } => {
-                                PollerContinuation::Links {
-                                    next_link,
-                                    final_link,
-                                }
-                            }
-                            _ => {
-                                unreachable!()
-                            }
-                        }
-                    } else {
-                        continuation
-                    };
                     let retry_after = get_retry_after(
                         &headers,
                         &[X_MS_RETRY_AFTER_MS, RETRY_AFTER_MS, RETRY_AFTER],
@@ -507,6 +662,31 @@ impl LroStatusTestSnapshotsClient {
                             match &res.status { Some(v) => PollerStatus::from(v.as_ref()), None => return Err(Error::with_message(ErrorKind::DataConversion, "long-running operation status monitor is missing an operation status")) }
                         }
                     };
+                    let continuation = if let Some(operation_location) = headers
+                        .get_optional_string(&HeaderName::from_static("operation-location"))
+                        .filter(|_| {
+                            !matches!(
+                                &operation_status,
+                                PollerStatus::Succeeded
+                                    | PollerStatus::Failed
+                                    | PollerStatus::Canceled
+                            )
+                        }) {
+                        let next_link = Url::parse(&operation_location)?;
+                        match continuation {
+                            PollerContinuation::Links { final_link, .. } => {
+                                PollerContinuation::Links {
+                                    next_link,
+                                    final_link,
+                                }
+                            }
+                            _ => {
+                                unreachable!()
+                            }
+                        }
+                    } else {
+                        continuation
+                    };
                     let rsp = RawResponse::from_bytes(status, headers, body).into();
                     Ok(match operation_status {
                         PollerStatus::Succeeded => PollerResult::Succeeded {
@@ -517,6 +697,202 @@ impl LroStatusTestSnapshotsClient {
                                     request.insert_header("accept", "application/json");
                                     request.insert_header("x-is-initial", &is_initial);
                                     request.insert_header("x-poller-status", &poller_status);
+                                    Ok(pipeline.send(&ctx, &mut request, None).await?.into())
+                                })
+                            }),
+                        },
+                        PollerStatus::Failed | PollerStatus::Canceled => {
+                            PollerResult::Done { response: rsp }
+                        }
+                        _ => PollerResult::InProgress {
+                            response: rsp,
+                            retry_after,
+                            continuation,
+                        },
+                    })
+                })
+            },
+            Some(options.method_options),
+        ))
+    }
+
+    ///
+    /// # Arguments
+    ///
+    /// * `options` - Optional parameters for the request.
+    ///
+    /// ## Response Headers
+    ///
+    /// The returned [`Response`](azure_core::http::Response) implements the [`LroStatusTestSnapshotsClientBeginHeaderMonitorOperationStatusHeaders`] trait, which provides
+    /// access to response headers. For example:
+    ///
+    /// ```no_run
+    /// use azure_core::{Result, http::Response};
+    /// use lro_status::models::{LroStatusTestSnapshotsClientBeginHeaderMonitorOperationStatus, LroStatusTestSnapshotsClientBeginHeaderMonitorOperationStatusHeaders};
+    /// async fn example() -> Result<()> {
+    ///     let response: Response<LroStatusTestSnapshotsClientBeginHeaderMonitorOperationStatus> = unimplemented!();
+    ///     // Access response headers
+    ///     if let Some(result_url) = response.result_url()? {
+    ///         println!("location: {:?}", result_url);
+    ///     }
+    ///     if let Some(polling_url) = response.polling_url()? {
+    ///         println!("operation-location: {:?}", polling_url);
+    ///     }
+    ///     Ok(())
+    /// }
+    /// ```
+    ///
+    /// ### Available headers
+    /// * [`result_url`()](crate::generated::models::LroStatusTestSnapshotsClientBeginHeaderMonitorOperationStatusHeaders::result_url) - location
+    /// * [`polling_url`()](crate::generated::models::LroStatusTestSnapshotsClientBeginHeaderMonitorOperationStatusHeaders::polling_url) - operation-location
+    ///
+    /// [`LroStatusTestSnapshotsClientBeginHeaderMonitorOperationStatusHeaders`]: crate::generated::models::LroStatusTestSnapshotsClientBeginHeaderMonitorOperationStatusHeaders
+    #[tracing::function("LroStatusTest.Snapshots.headerMonitor")]
+    pub fn begin_header_monitor(
+        &self,
+        options: Option<LroStatusTestSnapshotsClientBeginHeaderMonitorOptions<'_>>,
+    ) -> Result<Poller<LroStatusTestSnapshotsClientBeginHeaderMonitorOperationStatus>> {
+        let options = options.unwrap_or_default().into_owned();
+        // Reads operation status without decoding unrelated response fields.
+        #[derive(serde::Deserialize)]
+        struct LroStatusTestSnapshotsClientBeginHeaderMonitorMonitor {
+            status: Option<OperationState>,
+        }
+        let pipeline = self.pipeline.clone();
+        let mut url = self.endpoint.clone();
+        url.append_path("/snapshots/header-monitor");
+        Ok(Poller::new(
+            move |poller_state: PollerState, poller_options| {
+                let (mut request, continuation) = match poller_state {
+                    PollerState::More(continuation) => {
+                        let (next_link, final_link) = match continuation.clone() {
+                            PollerContinuation::Links {
+                                next_link,
+                                final_link,
+                            } => (next_link, final_link),
+                            _ => {
+                                unreachable!()
+                            }
+                        };
+                        let mut request = Request::new(next_link.clone(), Method::Get);
+                        request.insert_header("accept", "application/json");
+                        (
+                            request,
+                            PollerContinuation::Links {
+                                next_link,
+                                final_link,
+                            },
+                        )
+                    }
+                    PollerState::Initial => {
+                        let mut request = Request::new(url.clone(), Method::Post);
+                        request.insert_header("accept", "application/json");
+                        (
+                            request,
+                            PollerContinuation::Links {
+                                next_link: url.clone(),
+                                final_link: None,
+                            },
+                        )
+                    }
+                };
+                let ctx = poller_options.context.clone();
+                let pipeline = pipeline.clone();
+                let url = url.clone();
+                Box::pin(async move {
+                    let rsp = pipeline
+                        .send(
+                            &ctx,
+                            &mut request,
+                            Some(PipelineSendOptions {
+                                check_success: CheckSuccessOptions {
+                                    success_codes: &[200],
+                                },
+                                ..Default::default()
+                            }),
+                        )
+                        .await?;
+                    let (status, headers, body) = rsp.deconstruct();
+                    let retry_after = get_retry_after(
+                        &headers,
+                        &[X_MS_RETRY_AFTER_MS, RETRY_AFTER_MS, RETRY_AFTER],
+                        &poller_options,
+                    );
+                    let poller_status = {
+                        let res: LroStatusTestSnapshotsClientBeginHeaderMonitorMonitor =
+                            body.json().map_err(|error| {
+                                Error::with_error(
+                                    ErrorKind::DataConversion,
+                                    error,
+                                    "invalid long-running operation status monitor",
+                                )
+                            })?;
+                        match &res.status { Some(v) => PollerStatus::from(v.as_ref()), None => return Err(Error::with_message(ErrorKind::DataConversion, "long-running operation status monitor is missing an operation status")) }
+                    };
+                    let continuation = if let Some(operation_location) = headers
+                        .get_optional_string(&HeaderName::from_static("operation-location"))
+                        .filter(|_| {
+                            !matches!(
+                                &poller_status,
+                                PollerStatus::Succeeded
+                                    | PollerStatus::Failed
+                                    | PollerStatus::Canceled
+                            )
+                        }) {
+                        let next_link = Url::parse(&operation_location)?;
+                        match continuation {
+                            PollerContinuation::Links { final_link, .. } => {
+                                PollerContinuation::Links {
+                                    next_link,
+                                    final_link,
+                                }
+                            }
+                            _ => {
+                                unreachable!()
+                            }
+                        }
+                    } else {
+                        continuation
+                    };
+                    let continuation = if let Some(final_link) = headers
+                        .get_optional_string(&HeaderName::from_static("location"))
+                        .filter(|_| {
+                            !matches!(
+                                &poller_status,
+                                PollerStatus::Failed | PollerStatus::Canceled
+                            )
+                        }) {
+                        let final_link = Url::parse(&final_link)?;
+                        match continuation {
+                            PollerContinuation::Links { next_link, .. } => {
+                                PollerContinuation::Links {
+                                    next_link,
+                                    final_link: Some(final_link),
+                                }
+                            }
+                            _ => {
+                                unreachable!()
+                            }
+                        }
+                    } else {
+                        continuation
+                    };
+                    let final_link = match &continuation {
+                        PollerContinuation::Links { final_link, .. } => {
+                            final_link.clone().unwrap_or_else(|| url.clone())
+                        }
+                        _ => {
+                            unreachable!()
+                        }
+                    };
+                    let rsp = RawResponse::from_bytes(status, headers, body).into();
+                    Ok(match poller_status {
+                        PollerStatus::Succeeded => PollerResult::Succeeded {
+                            response: rsp,
+                            target: Box::new(move || {
+                                Box::pin(async move {
+                                    let mut request = Request::new(final_link, Method::Get);
+                                    request.insert_header("accept", "application/json");
                                     Ok(pipeline.send(&ctx, &mut request, None).await?.into())
                                 })
                             }),
@@ -630,24 +1006,6 @@ impl LroStatusTestSnapshotsClient {
                         )
                         .await?;
                     let (status, headers, body) = rsp.deconstruct();
-                    let continuation = if let Some(operation_location) =
-                        headers.get_optional_string(&HeaderName::from_static("operation-location"))
-                    {
-                        let next_link = Url::parse(&operation_location)?;
-                        match continuation {
-                            PollerContinuation::Links { final_link, .. } => {
-                                PollerContinuation::Links {
-                                    next_link,
-                                    final_link,
-                                }
-                            }
-                            _ => {
-                                unreachable!()
-                            }
-                        }
-                    } else {
-                        continuation
-                    };
                     let retry_after = get_retry_after(
                         &headers,
                         &[X_MS_RETRY_AFTER_MS, RETRY_AFTER_MS, RETRY_AFTER],
@@ -663,6 +1021,31 @@ impl LroStatusTestSnapshotsClient {
                                 )
                             })?;
                         match &res.status { Some(v) => PollerStatus::from(v.as_ref()), None => return Err(Error::with_message(ErrorKind::DataConversion, "long-running operation status monitor is missing an operation status")) }
+                    };
+                    let continuation = if let Some(operation_location) = headers
+                        .get_optional_string(&HeaderName::from_static("operation-location"))
+                        .filter(|_| {
+                            !matches!(
+                                &poller_status,
+                                PollerStatus::Succeeded
+                                    | PollerStatus::Failed
+                                    | PollerStatus::Canceled
+                            )
+                        }) {
+                        let next_link = Url::parse(&operation_location)?;
+                        match continuation {
+                            PollerContinuation::Links { final_link, .. } => {
+                                PollerContinuation::Links {
+                                    next_link,
+                                    final_link,
+                                }
+                            }
+                            _ => {
+                                unreachable!()
+                            }
+                        }
+                    } else {
+                        continuation
                     };
                     let rsp = RawResponse::from_bytes(status, headers, body).into();
                     Ok(match poller_status {
@@ -789,24 +1172,6 @@ impl LroStatusTestSnapshotsClient {
                         )
                         .await?;
                     let (status, headers, body) = rsp.deconstruct();
-                    let continuation = if let Some(operation_location) =
-                        headers.get_optional_string(&HeaderName::from_static("operation-location"))
-                    {
-                        let next_link = Url::parse(&operation_location)?;
-                        match continuation {
-                            PollerContinuation::Links { final_link, .. } => {
-                                PollerContinuation::Links {
-                                    next_link,
-                                    final_link,
-                                }
-                            }
-                            _ => {
-                                unreachable!()
-                            }
-                        }
-                    } else {
-                        continuation
-                    };
                     let retry_after = get_retry_after(
                         &headers,
                         &[X_MS_RETRY_AFTER_MS, RETRY_AFTER_MS, RETRY_AFTER],
@@ -852,6 +1217,31 @@ impl LroStatusTestSnapshotsClient {
                                 })?;
                             match &res.status { Some(v) => PollerStatus::from(v.as_ref()), None => return Err(Error::with_message(ErrorKind::DataConversion, "long-running operation status monitor is missing an operation status")) }
                         }
+                    };
+                    let continuation = if let Some(operation_location) = headers
+                        .get_optional_string(&HeaderName::from_static("operation-location"))
+                        .filter(|_| {
+                            !matches!(
+                                &poller_status,
+                                PollerStatus::Succeeded
+                                    | PollerStatus::Failed
+                                    | PollerStatus::Canceled
+                            )
+                        }) {
+                        let next_link = Url::parse(&operation_location)?;
+                        match continuation {
+                            PollerContinuation::Links { final_link, .. } => {
+                                PollerContinuation::Links {
+                                    next_link,
+                                    final_link,
+                                }
+                            }
+                            _ => {
+                                unreachable!()
+                            }
+                        }
+                    } else {
+                        continuation
                     };
                     let rsp = RawResponse::from_bytes(status, headers, body).into();
                     Ok(match poller_status {
@@ -980,24 +1370,6 @@ impl LroStatusTestSnapshotsClient {
                         )
                         .await?;
                     let (status, headers, body) = rsp.deconstruct();
-                    let continuation = if let Some(operation_location) =
-                        headers.get_optional_string(&HeaderName::from_static("operation-location"))
-                    {
-                        let next_link = Url::parse(&operation_location)?;
-                        match continuation {
-                            PollerContinuation::Links { final_link, .. } => {
-                                PollerContinuation::Links {
-                                    next_link,
-                                    final_link,
-                                }
-                            }
-                            _ => {
-                                unreachable!()
-                            }
-                        }
-                    } else {
-                        continuation
-                    };
                     let retry_after = get_retry_after(
                         &headers,
                         &[X_MS_RETRY_AFTER_MS, RETRY_AFTER_MS, RETRY_AFTER],
@@ -1013,6 +1385,31 @@ impl LroStatusTestSnapshotsClient {
                                 )
                             })?;
                         match &res.status { Some(v) => PollerStatus::from(v.as_ref()), None => return Err(Error::with_message(ErrorKind::DataConversion, "long-running operation status monitor is missing an operation status")) }
+                    };
+                    let continuation = if let Some(operation_location) = headers
+                        .get_optional_string(&HeaderName::from_static("operation-location"))
+                        .filter(|_| {
+                            !matches!(
+                                &poller_status,
+                                PollerStatus::Succeeded
+                                    | PollerStatus::Failed
+                                    | PollerStatus::Canceled
+                            )
+                        }) {
+                        let next_link = Url::parse(&operation_location)?;
+                        match continuation {
+                            PollerContinuation::Links { final_link, .. } => {
+                                PollerContinuation::Links {
+                                    next_link,
+                                    final_link,
+                                }
+                            }
+                            _ => {
+                                unreachable!()
+                            }
+                        }
+                    } else {
+                        continuation
                     };
                     let rsp = RawResponse::from_bytes(status, headers, body).into();
                     Ok(match poller_status {
@@ -1141,24 +1538,6 @@ impl LroStatusTestSnapshotsClient {
                         )
                         .await?;
                     let (status, headers, body) = rsp.deconstruct();
-                    let continuation = if let Some(operation_location) =
-                        headers.get_optional_string(&HeaderName::from_static("operation-location"))
-                    {
-                        let next_link = Url::parse(&operation_location)?;
-                        match continuation {
-                            PollerContinuation::Links { final_link, .. } => {
-                                PollerContinuation::Links {
-                                    next_link,
-                                    final_link,
-                                }
-                            }
-                            _ => {
-                                unreachable!()
-                            }
-                        }
-                    } else {
-                        continuation
-                    };
                     let retry_after = get_retry_after(
                         &headers,
                         &[X_MS_RETRY_AFTER_MS, RETRY_AFTER_MS, RETRY_AFTER],
@@ -1188,6 +1567,31 @@ impl LroStatusTestSnapshotsClient {
                                 })?;
                             match &res.status { Some(v) => PollerStatus::from(v.as_ref()), None => return Err(Error::with_message(ErrorKind::DataConversion, "long-running operation status monitor is missing an operation status")) }
                         }
+                    };
+                    let continuation = if let Some(operation_location) = headers
+                        .get_optional_string(&HeaderName::from_static("operation-location"))
+                        .filter(|_| {
+                            !matches!(
+                                &poller_status,
+                                PollerStatus::Succeeded
+                                    | PollerStatus::Failed
+                                    | PollerStatus::Canceled
+                            )
+                        }) {
+                        let next_link = Url::parse(&operation_location)?;
+                        match continuation {
+                            PollerContinuation::Links { final_link, .. } => {
+                                PollerContinuation::Links {
+                                    next_link,
+                                    final_link,
+                                }
+                            }
+                            _ => {
+                                unreachable!()
+                            }
+                        }
+                    } else {
+                        continuation
                     };
                     let rsp = RawResponse::from_bytes(status, headers, body).into();
                     Ok(match poller_status {

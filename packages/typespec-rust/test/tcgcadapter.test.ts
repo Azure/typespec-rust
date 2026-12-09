@@ -110,12 +110,14 @@ describe('operation status response sources', () => {
       expect(body).not.toContain('body.json()');
       expect(body).not.toContain('matches!(&poller_state');
       expect(body).toContain('StatusCode::Accepted');
+      expect(body.indexOf('let poller_status =')).toBeLessThan(body.indexOf('Url::parse(&operation_location)'));
+      expect(body).toContain('.filter(|_| !matches!(&poller_status, PollerStatus::Succeeded | PollerStatus::Failed | PollerStatus::Canceled))');
     } finally {
       method.polling = previous;
     }
   });
 
-  it('initializes a body polling link independently of monitor status classification', () => {
+  it('initializes a body polling link only when another poll is needed', () => {
     const method = crate.clients.flatMap(client => client.methods).find(method => method.name === 'begin_minimal');
     if (method?.kind !== 'lro' || !method.polling) {
       throw new Error('expected LRO metadata');
@@ -132,6 +134,8 @@ describe('operation status response sources', () => {
       const body = content.slice(content.indexOf('pub fn begin_minimal('), content.indexOf('pub fn begin_mixed('));
       expect(body).toContain('let is_initial = matches!(&poller_state, PollerState::Initial)');
       expect(body).toContain('let continuation = if is_initial');
+      expect(body).toContain('if is_initial && !matches!(&poller_status, PollerStatus::Succeeded | PollerStatus::Failed | PollerStatus::Canceled)');
+      expect(body.indexOf('let poller_status =')).toBeLessThan(body.indexOf('let continuation = if is_initial'));
       expect(body).toContain('#[serde(rename = "location")]');
       expect(body).not.toContain('if false');
       expect(body.match(/if is_initial/g)).toHaveLength(1);
@@ -143,6 +147,16 @@ describe('operation status response sources', () => {
       method.polling = previous;
       method.finalResultStrategy = previousFinal;
     }
+  });
+
+  it('adapts an optional body polling link from the declared monitor', () => {
+    const method = crate.clients.flatMap(client => client.methods).find(method => method.name === 'begin_body_monitor');
+    if (method?.kind !== 'lro') {
+      throw new Error('expected LRO metadata');
+    }
+    expect(method.polling?.link?.kind).toBe('body');
+    expect(method.polling?.initial).toBeUndefined();
+    expect(method.polling?.termination.kind).toBe('model-property');
   });
 
   it('selects only the modeled initial monitor and avoids shadowing operation inputs', () => {

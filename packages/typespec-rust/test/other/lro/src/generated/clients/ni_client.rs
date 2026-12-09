@@ -122,7 +122,31 @@ impl NIClient {
                         )
                         .await?;
                     let (status, headers, body) = rsp.deconstruct();
-                    let continuation = if is_initial {
+                    let retry_after = get_retry_after(
+                        &headers,
+                        &[X_MS_RETRY_AFTER_MS, RETRY_AFTER_MS, RETRY_AFTER],
+                        &poller_options,
+                    );
+                    let poller_status = {
+                        if is_initial {
+                            PollerStatus::InProgress
+                        } else {
+                            let res: NIClientBeginCustomLinkMonitor =
+                                body.json().map_err(|error| {
+                                    Error::with_error(
+                                        ErrorKind::DataConversion,
+                                        error,
+                                        "invalid long-running operation status monitor",
+                                    )
+                                })?;
+                            match &res.status { Some(v) => PollerStatus::from(v.as_ref()), None => return Err(Error::with_message(ErrorKind::DataConversion, "long-running operation status monitor is missing an operation status")) }
+                        }
+                    };
+                    let continuation = if is_initial
+                        && !matches!(
+                            &poller_status,
+                            PollerStatus::Succeeded | PollerStatus::Failed | PollerStatus::Canceled
+                        ) {
                         #[derive(serde::Deserialize)]
                         struct NIClientBeginCustomLinkMonitorLink {
                             location: Option<String>,
@@ -148,26 +172,6 @@ impl NIClient {
                         }
                     } else {
                         continuation
-                    };
-                    let retry_after = get_retry_after(
-                        &headers,
-                        &[X_MS_RETRY_AFTER_MS, RETRY_AFTER_MS, RETRY_AFTER],
-                        &poller_options,
-                    );
-                    let poller_status = {
-                        if is_initial {
-                            PollerStatus::InProgress
-                        } else {
-                            let res: NIClientBeginCustomLinkMonitor =
-                                body.json().map_err(|error| {
-                                    Error::with_error(
-                                        ErrorKind::DataConversion,
-                                        error,
-                                        "invalid long-running operation status monitor",
-                                    )
-                                })?;
-                            match &res.status { Some(v) => PollerStatus::from(v.as_ref()), None => return Err(Error::with_message(ErrorKind::DataConversion, "long-running operation status monitor is missing an operation status")) }
-                        }
                     };
                     let mut final_rsp: Option<RawResponse> = None;
                     if poller_status == PollerStatus::Succeeded {
@@ -305,24 +309,6 @@ impl NIClient {
                         )
                         .await?;
                     let (status, headers, body) = rsp.deconstruct();
-                    let continuation = if let Some(operation_location) =
-                        headers.get_optional_string(&HeaderName::from_static("operation-location"))
-                    {
-                        let next_link = Url::parse(&operation_location)?;
-                        match continuation {
-                            PollerContinuation::Links { final_link, .. } => {
-                                PollerContinuation::Links {
-                                    next_link,
-                                    final_link,
-                                }
-                            }
-                            _ => {
-                                unreachable!()
-                            }
-                        }
-                    } else {
-                        continuation
-                    };
                     let retry_after = get_retry_after(
                         &headers,
                         &[X_MS_RETRY_AFTER_MS, RETRY_AFTER_MS, RETRY_AFTER],
@@ -352,6 +338,31 @@ impl NIClient {
                                 })?;
                             match &res.status { Some(v) => PollerStatus::from(v.as_ref()), None => return Err(Error::with_message(ErrorKind::DataConversion, "long-running operation status monitor is missing an operation status")) }
                         }
+                    };
+                    let continuation = if let Some(operation_location) = headers
+                        .get_optional_string(&HeaderName::from_static("operation-location"))
+                        .filter(|_| {
+                            !matches!(
+                                &poller_status,
+                                PollerStatus::Succeeded
+                                    | PollerStatus::Failed
+                                    | PollerStatus::Canceled
+                            )
+                        }) {
+                        let next_link = Url::parse(&operation_location)?;
+                        match continuation {
+                            PollerContinuation::Links { final_link, .. } => {
+                                PollerContinuation::Links {
+                                    next_link,
+                                    final_link,
+                                }
+                            }
+                            _ => {
+                                unreachable!()
+                            }
+                        }
+                    } else {
+                        continuation
                     };
                     let mut final_rsp: Option<RawResponse> = None;
                     if poller_status == PollerStatus::Succeeded {
@@ -501,24 +512,6 @@ impl NIClient {
                         )
                         .await?;
                     let (status, headers, body) = rsp.deconstruct();
-                    let continuation = if let Some(operation_location) =
-                        headers.get_optional_string(&HeaderName::from_static("operation-location"))
-                    {
-                        let next_link = Url::parse(&operation_location)?;
-                        match continuation {
-                            PollerContinuation::Links { final_link, .. } => {
-                                PollerContinuation::Links {
-                                    next_link,
-                                    final_link,
-                                }
-                            }
-                            _ => {
-                                unreachable!()
-                            }
-                        }
-                    } else {
-                        continuation
-                    };
                     let retry_after = get_retry_after(
                         &headers,
                         &[X_MS_RETRY_AFTER_MS, RETRY_AFTER_MS, RETRY_AFTER],
@@ -548,6 +541,31 @@ impl NIClient {
                                 })?;
                             match &res.status { Some(v) => PollerStatus::from(v.as_ref()), None => return Err(Error::with_message(ErrorKind::DataConversion, "long-running operation status monitor is missing an operation status")) }
                         }
+                    };
+                    let continuation = if let Some(operation_location) = headers
+                        .get_optional_string(&HeaderName::from_static("operation-location"))
+                        .filter(|_| {
+                            !matches!(
+                                &poller_status,
+                                PollerStatus::Succeeded
+                                    | PollerStatus::Failed
+                                    | PollerStatus::Canceled
+                            )
+                        }) {
+                        let next_link = Url::parse(&operation_location)?;
+                        match continuation {
+                            PollerContinuation::Links { final_link, .. } => {
+                                PollerContinuation::Links {
+                                    next_link,
+                                    final_link,
+                                }
+                            }
+                            _ => {
+                                unreachable!()
+                            }
+                        }
+                    } else {
+                        continuation
                     };
                     let mut final_rsp: Option<RawResponse> = None;
                     if poller_status == PollerStatus::Succeeded {
@@ -743,24 +761,6 @@ impl NIClient {
                         )
                         .await?;
                     let (status, headers, body) = rsp.deconstruct();
-                    let continuation = if let Some(operation_location) =
-                        headers.get_optional_string(&HeaderName::from_static("operation-location"))
-                    {
-                        let next_link = Url::parse(&operation_location)?;
-                        match continuation {
-                            PollerContinuation::Links { final_link, .. } => {
-                                PollerContinuation::Links {
-                                    next_link,
-                                    final_link,
-                                }
-                            }
-                            _ => {
-                                unreachable!()
-                            }
-                        }
-                    } else {
-                        continuation
-                    };
                     let retry_after = get_retry_after(
                         &headers,
                         &[X_MS_RETRY_AFTER_MS, RETRY_AFTER_MS, RETRY_AFTER],
@@ -790,6 +790,31 @@ impl NIClient {
                                 })?;
                             match &res.status { Some(v) => PollerStatus::from(v.as_ref()), None => return Err(Error::with_message(ErrorKind::DataConversion, "long-running operation status monitor is missing an operation status")) }
                         }
+                    };
+                    let continuation = if let Some(operation_location) = headers
+                        .get_optional_string(&HeaderName::from_static("operation-location"))
+                        .filter(|_| {
+                            !matches!(
+                                &poller_status,
+                                PollerStatus::Succeeded
+                                    | PollerStatus::Failed
+                                    | PollerStatus::Canceled
+                            )
+                        }) {
+                        let next_link = Url::parse(&operation_location)?;
+                        match continuation {
+                            PollerContinuation::Links { final_link, .. } => {
+                                PollerContinuation::Links {
+                                    next_link,
+                                    final_link,
+                                }
+                            }
+                            _ => {
+                                unreachable!()
+                            }
+                        }
+                    } else {
+                        continuation
                     };
                     let mut final_rsp: Option<RawResponse> = None;
                     if poller_status == PollerStatus::Succeeded {

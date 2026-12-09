@@ -6,7 +6,9 @@
 use super::{
     LroStatusTestSnapshotsClientBeginAsyncActionOperationStatus,
     LroStatusTestSnapshotsClientBeginAsyncMonitorOperationStatus,
+    LroStatusTestSnapshotsClientBeginBodyMonitorOperationStatus,
     LroStatusTestSnapshotsClientBeginCollisionOperationStatus,
+    LroStatusTestSnapshotsClientBeginHeaderMonitorOperationStatus,
     LroStatusTestSnapshotsClientBeginMinimalOperationStatus,
     LroStatusTestSnapshotsClientBeginMixedOperationStatus,
     LroStatusTestSnapshotsClientBeginMonitorOperationStatus,
@@ -39,7 +41,29 @@ impl StatusMonitor for LroStatusTestSnapshotsClientBeginAsyncMonitorOperationSta
     }
 }
 
+impl StatusMonitor for LroStatusTestSnapshotsClientBeginBodyMonitorOperationStatus {
+    type Output = ();
+    type Format = JsonFormat;
+    fn status(&self) -> PollerStatus {
+        match &self.status {
+            Some(v) => PollerStatus::from(v.as_ref()),
+            None => PollerStatus::InProgress,
+        }
+    }
+}
+
 impl StatusMonitor for LroStatusTestSnapshotsClientBeginCollisionOperationStatus {
+    type Output = Snapshot;
+    type Format = JsonFormat;
+    fn status(&self) -> PollerStatus {
+        match &self.status {
+            Some(v) => PollerStatus::from(v.as_ref()),
+            None => PollerStatus::InProgress,
+        }
+    }
+}
+
+impl StatusMonitor for LroStatusTestSnapshotsClientBeginHeaderMonitorOperationStatus {
     type Output = Snapshot;
     type Format = JsonFormat;
     fn status(&self) -> PollerStatus {

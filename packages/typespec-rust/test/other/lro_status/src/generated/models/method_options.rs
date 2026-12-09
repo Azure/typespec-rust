@@ -46,6 +46,25 @@ impl LroStatusTestSnapshotsClientBeginAsyncMonitorOptions<'_> {
     }
 }
 
+/// Options to be passed to [`LroStatusTestSnapshotsClient::begin_body_monitor()`](crate::generated::clients::LroStatusTestSnapshotsClient::begin_body_monitor())
+#[derive(Clone, Default, SafeDebug)]
+pub struct LroStatusTestSnapshotsClientBeginBodyMonitorOptions<'a> {
+    /// Allows customization of the method call.
+    pub method_options: PollerOptions<'a>,
+}
+
+impl LroStatusTestSnapshotsClientBeginBodyMonitorOptions<'_> {
+    /// Transforms this [`LroStatusTestSnapshotsClientBeginBodyMonitorOptions`] into a new `LroStatusTestSnapshotsClientBeginBodyMonitorOptions` that owns the underlying data, cloning it if necessary.
+    pub fn into_owned(self) -> LroStatusTestSnapshotsClientBeginBodyMonitorOptions<'static> {
+        LroStatusTestSnapshotsClientBeginBodyMonitorOptions {
+            method_options: PollerOptions {
+                context: self.method_options.context.into_owned(),
+                ..self.method_options
+            },
+        }
+    }
+}
+
 /// Options to be passed to [`LroStatusTestSnapshotsClient::begin_collision()`](crate::generated::clients::LroStatusTestSnapshotsClient::begin_collision())
 #[derive(Clone, Default, SafeDebug)]
 pub struct LroStatusTestSnapshotsClientBeginCollisionOptions<'a> {
@@ -57,6 +76,25 @@ impl LroStatusTestSnapshotsClientBeginCollisionOptions<'_> {
     /// Transforms this [`LroStatusTestSnapshotsClientBeginCollisionOptions`] into a new `LroStatusTestSnapshotsClientBeginCollisionOptions` that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> LroStatusTestSnapshotsClientBeginCollisionOptions<'static> {
         LroStatusTestSnapshotsClientBeginCollisionOptions {
+            method_options: PollerOptions {
+                context: self.method_options.context.into_owned(),
+                ..self.method_options
+            },
+        }
+    }
+}
+
+/// Options to be passed to [`LroStatusTestSnapshotsClient::begin_header_monitor()`](crate::generated::clients::LroStatusTestSnapshotsClient::begin_header_monitor())
+#[derive(Clone, Default, SafeDebug)]
+pub struct LroStatusTestSnapshotsClientBeginHeaderMonitorOptions<'a> {
+    /// Allows customization of the method call.
+    pub method_options: PollerOptions<'a>,
+}
+
+impl LroStatusTestSnapshotsClientBeginHeaderMonitorOptions<'_> {
+    /// Transforms this [`LroStatusTestSnapshotsClientBeginHeaderMonitorOptions`] into a new `LroStatusTestSnapshotsClientBeginHeaderMonitorOptions` that owns the underlying data, cloning it if necessary.
+    pub fn into_owned(self) -> LroStatusTestSnapshotsClientBeginHeaderMonitorOptions<'static> {
+        LroStatusTestSnapshotsClientBeginHeaderMonitorOptions {
             method_options: PollerOptions {
                 context: self.method_options.context.into_owned(),
                 ..self.method_options

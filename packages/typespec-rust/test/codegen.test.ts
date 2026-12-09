@@ -439,7 +439,8 @@ describe('typespec-rust: codegen', () => {
     strictEqual(clientContent.includes('struct WidgetClientBeginCreateMonitor {'), false);
     strictEqual(clientContent.includes('let res: CreateStatus = json::from_json(&body)?;'), true);
     strictEqual(clientContent.includes('let poller_status:'), false);
-    strictEqual(clientContent.includes('Ok(match res.status() {'), true);
+    strictEqual(clientContent.includes('let poller_status = res.status();'), true);
+    strictEqual(clientContent.includes('Ok(match poller_status {'), true);
   });
 
   it('pollers still deserialize the full status model when no status field is present', () => {
@@ -477,6 +478,7 @@ describe('typespec-rust: codegen', () => {
     strictEqual(clientContent.includes('struct WidgetClientBeginDeleteMonitor {'), false);
     strictEqual(clientContent.includes('let poller_status:'), false);
     strictEqual(clientContent.includes('let res: DeleteStatus = json::from_json(&body)?;'), true);
-    strictEqual(clientContent.includes('Ok(match res.status() {'), true);
+    strictEqual(clientContent.includes('let poller_status = res.status();'), true);
+    strictEqual(clientContent.includes('Ok(match poller_status {'), true);
   });
 });

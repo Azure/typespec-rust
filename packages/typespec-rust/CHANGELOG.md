@@ -4,6 +4,10 @@
 
 ### Bugs Fixed
 
+- Data-plane long-running operations classify terminal monitors before validating
+  continuation URLs, allowing missing or malformed unused body and header links
+  without masking success, failure, or cancellation. Required final-result URLs
+  are still validated.
 - Data-plane long-running operations use declared polling metadata and read only
   applicable operation-status fields, ignoring unrelated resource lifecycle and
   monitor fields. Unrecognized statuses keep polling, including empty strings.

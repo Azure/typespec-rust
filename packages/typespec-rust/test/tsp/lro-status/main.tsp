@@ -37,9 +37,32 @@ model MinimalMonitor {
   status?: Foundations.OperationState;
 }
 
+model Monitor {
+  status: Foundations.OperationState;
+
+  @pollingLocation(StatusMonitorPollingOptions<Monitor>)
+  location?: ResourceLocation<Monitor>;
+}
+
 alias operations = ResourceOperations<NoClientRequestId & NoConditionalRequests & NoRepeatableRequests, Foundations.ErrorResponse>;
 
 interface Snapshots {
+  @route("/snapshots/body-monitor")
+  @post
+  op bodyMonitor(): Monitor | Foundations.ErrorResponse;
+
+  @route("/snapshots/header-monitor")
+  @post
+  op headerMonitor(): {
+    @body body: Monitor;
+    @header("operation-location")
+    @pollingLocation(StatusMonitorPollingOptions<Monitor>)
+    pollingUrl?: string;
+    @finalLocation
+    @header("location")
+    resultUrl?: ResourceLocation<Snapshot>;
+  } | Foundations.ErrorResponse;
+
   get is operations.ResourceRead<Snapshot>;
 
   @route("/operations/{operationId}")

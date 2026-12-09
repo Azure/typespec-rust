@@ -1977,72 +1977,82 @@ function getLroMethodBody(crate: rust.Crate, indent: helpers.indentation, use: U
 
   body += `${indent.get()}let (status, headers, body) = rsp.deconstruct();\n`
 
-  if (pollingStepHeaderName !== undefined) {
-    body += `${indent.get()}let continuation = ${helpers.buildIfBlock(indent, {
-      condition: `let Some(operation_location) = headers.get_optional_string(&HeaderName::from_static("${pollingStepHeaderName}"))`,
-      body: (indent) => {
-        let body = `${indent.get()}let next_link = Url::parse(&operation_location)?;\n`;
-        body += `${indent.get()}${helpers.buildMatch(indent, 'continuation', [{
-          pattern: 'PollerContinuation::Links { final_link, .. }',
-          body: (indent) => `${indent.get()}PollerContinuation::Links { next_link, final_link }\n`,
-        }, {
-          pattern: '_',
-          body: (indent) => `${indent.get()}unreachable!()\n`,
-        }])}\n`;
-        return body;
-      }
-    }, {
-      body: (indent) => `${indent.get()}continuation\n`
-    })};\n`;
-  }
+  const getContinuation = (statusExpression: string): string => {
+    let body = '';
+    const needsPoll = `!matches!(&${statusExpression}, PollerStatus::Succeeded | PollerStatus::Failed | PollerStatus::Canceled)`;
+    if (pollingStepHeaderName !== undefined) {
+      body += `${indent.get()}let continuation = ${helpers.buildIfBlock(indent, {
+        condition: `let Some(operation_location) = headers.get_optional_string(&HeaderName::from_static("${pollingStepHeaderName}")).filter(|_| ${needsPoll})`,
+        body: (indent) => {
+          let body = `${indent.get()}let next_link = Url::parse(&operation_location)?;\n`;
+          body += `${indent.get()}${helpers.buildMatch(indent, 'continuation', [{
+            pattern: 'PollerContinuation::Links { final_link, .. }',
+            body: (indent) => `${indent.get()}PollerContinuation::Links { next_link, final_link }\n`,
+          }, {
+            pattern: '_',
+            body: (indent) => `${indent.get()}unreachable!()\n`,
+          }])}\n`;
+          return body;
+        }
+      }, {
+        body: (indent) => `${indent.get()}continuation\n`
+      })};\n`;
+    }
 
-  if (method.polling?.link?.kind === 'body') {
-    const field = method.polling.link.field;
-    const linkVar = helpers.getUniqueVarName(method.params, ['polling_link']);
-    const linkType = `${getMethodHelperTypeName(client, method, 'Monitor')}Link`;
-    body += `${indent.get()}let continuation = if ${initialVar} {\n`;
-    indent.push();
-    body += emitHelperStruct(indent, { name: linkType, fields: [{
-      name: field.name, serdeName: field.serde, type: helpers.getTypeDeclaration(field.type),
-    }] });
-    body += `${indent.get()}let ${linkVar}: ${linkType} = body.${bodyFormat}()?;\n`;
-    const value = field.type.kind === 'option' ? `${linkVar}.${field.name}.ok_or_else(|| azure_core::Error::with_message(azure_core::error::ErrorKind::DataConversion, "missing polling link"))?` : `${linkVar}.${field.name}`;
-    body += `${indent.get()}let next_link = Url::parse((${value}).as_ref())?;\n`;
-    body += `${indent.get()}match continuation { PollerContinuation::Links { final_link, .. } => PollerContinuation::Links { next_link, final_link }, _ => unreachable!() }\n`;
-    body += `${indent.pop().get()}} else { continuation };\n`;
-  }
+    if (method.polling?.link?.kind === 'body') {
+      const field = method.polling.link.field;
+      const linkVar = helpers.getUniqueVarName(method.params, ['polling_link']);
+      const linkType = `${getMethodHelperTypeName(client, method, 'Monitor')}Link`;
+      body += `${indent.get()}let continuation = if ${initialVar} && ${needsPoll} {\n`;
+      indent.push();
+      body += emitHelperStruct(indent, { name: linkType, fields: [{
+        name: field.name, serdeName: field.serde, type: helpers.getTypeDeclaration(field.type),
+      }] });
+      body += `${indent.get()}let ${linkVar}: ${linkType} = body.${bodyFormat}()?;\n`;
+      const value = field.type.kind === 'option' ? `${linkVar}.${field.name}.ok_or_else(|| azure_core::Error::with_message(azure_core::error::ErrorKind::DataConversion, "missing polling link"))?` : `${linkVar}.${field.name}`;
+      body += `${indent.get()}let next_link = Url::parse((${value}).as_ref())?;\n`;
+      body += `${indent.get()}match continuation { PollerContinuation::Links { final_link, .. } => PollerContinuation::Links { next_link, final_link }, _ => unreachable!() }\n`;
+      body += `${indent.pop().get()}} else { continuation };\n`;
+    }
 
-  if (method.finalResultStrategy.kind === 'header' && !inlineResult) { // separate link for picking up the result
-    body += `${indent.get()}let continuation = ${helpers.buildIfBlock(indent, {
-      condition: `let Some(final_link) = headers.get_optional_string(&HeaderName::from_static("${method.finalResultStrategy.headerName}"))`,
-      body: (indent) => {
-        let body = `${indent.get()}let final_link = Url::parse(&final_link)?;\n`;
-        body += `${indent.get()}${helpers.buildMatch(indent, 'continuation', [{
-          pattern: 'PollerContinuation::Links { next_link, .. }',
-          body: (indent) => `${indent.get()}PollerContinuation::Links { next_link, final_link: Some(final_link) }\n`,
-        }, {
-          pattern: '_',
-          body: (indent) => `${indent.get()}unreachable!()\n`,
-        }])}\n`;
-        return body;
-      }
-    }, {
-      body: (indent) => `${indent.get()}continuation\n`
-    })};\n`;
-    body += `${indent.get()}let final_link = ${helpers.buildMatch(indent, '&continuation', [{
-      pattern: 'PollerContinuation::Links { final_link, .. }',
-      body: (indent) => `${indent.get()}final_link.clone().unwrap_or_else(|| url.clone())\n`,
-    }, {
-      pattern: '_',
-      body: (indent) => `${indent.get()}unreachable!()\n`,
-    }])};\n`;
-  }
+    return body;
+  };
+
+  const getFinalContinuation = (statusExpression: string): string => {
+    let body = '';
+    if (method.finalResultStrategy.kind === 'header' && !inlineResult) { // separate link for picking up the result
+      body += `${indent.get()}let continuation = ${helpers.buildIfBlock(indent, {
+        condition: `let Some(final_link) = headers.get_optional_string(&HeaderName::from_static("${method.finalResultStrategy.headerName}")).filter(|_| !matches!(&${statusExpression}, PollerStatus::Failed | PollerStatus::Canceled))`,
+        body: (indent) => {
+          let body = `${indent.get()}let final_link = Url::parse(&final_link)?;\n`;
+          body += `${indent.get()}${helpers.buildMatch(indent, 'continuation', [{
+            pattern: 'PollerContinuation::Links { next_link, .. }',
+            body: (indent) => `${indent.get()}PollerContinuation::Links { next_link, final_link: Some(final_link) }\n`,
+          }, {
+            pattern: '_',
+            body: (indent) => `${indent.get()}unreachable!()\n`,
+          }])}\n`;
+          return body;
+        }
+      }, {
+        body: (indent) => `${indent.get()}continuation\n`
+      })};\n`;
+      body += `${indent.get()}let final_link = ${helpers.buildMatch(indent, '&continuation', [{
+        pattern: 'PollerContinuation::Links { final_link, .. }',
+        body: (indent) => `${indent.get()}final_link.clone().unwrap_or_else(|| url.clone())\n`,
+      }, {
+        pattern: '_',
+        body: (indent) => `${indent.get()}unreachable!()\n`,
+      }])};\n`;
+    }
+    return body;
+  };
 
   body += `${indent.get()}let retry_after = get_retry_after(&headers, &[X_MS_RETRY_AFTER_MS, RETRY_AFTER_MS, RETRY_AFTER], &poller_options);\n`
 
   const deserialize = `${bodyFormat}::from_${bodyFormat}`;
   indent.push();
-  let statusExpression = 'res.status()';
+  const statusExpression = statusVar;
   if (method.polling) {
     const decodeStatus = (source: rust.LroMonitorSource): string => {
       use.add('azure_core::error', 'Error', 'ErrorKind');
@@ -2105,11 +2115,14 @@ function getLroMethodBody(crate: rust.Crate, indent: helpers.indentation, use: U
       body += pollingStatus();
     }
     body += `${indent.pop().get()}};\n`;
-    statusExpression = statusVar;
   } else {
     use.add('azure_core', bodyFormat);
     body += `${indent.get()}let res: ${helpers.getTypeDeclaration(helpers.unwrapType(method.returns.type))} = ${deserialize}(&body)?;\n`;
+    body += `${indent.get()}let ${statusVar} = res.status();\n`;
   }
+
+  body += getContinuation(statusExpression);
+  body += getFinalContinuation(statusExpression);
 
   if (method.finalResultStrategy.kind === 'header' && inlineResult) {
     body += `${indent.get()}let mut final_rsp: Option<RawResponse> = None;\n`
