@@ -3,8 +3,24 @@
 
 ## 0.43.0 (Unreleased)
 
+### Bugs Fixed
+
+- Data-plane long-running operations classify terminal monitors before validating
+  continuation URLs, allowing missing or malformed unused body and header links
+  without masking success, failure, or cancellation. Required final-result URLs
+  are still validated.
+- Data-plane long-running operations use declared polling metadata and read only
+  applicable operation-status fields, ignoring unrelated resource lifecycle and
+  monitor fields. Unrecognized statuses keep polling, including empty strings.
+  Initial Azure-AsyncOperation POST responses do not complete the action based
+  on the resource's provisioning state.
+
 ### Breaking Changes
 
+- Data-plane pollers now return an error when an applicable operation monitor has
+  a missing or null status, instead of continuing to poll. This applies to initial
+  and subsequent monitors, not unrelated initial resource responses. Invalid
+  monitor bodies report polling-specific context and preserve decoding errors.
 - Use dynamic dispatch for server traits that support subclients.
 
 ### Bugs Fixed
