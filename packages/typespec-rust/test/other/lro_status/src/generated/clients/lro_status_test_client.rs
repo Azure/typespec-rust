@@ -16,7 +16,7 @@ pub struct LroStatusTestClient {
     pub(crate) pipeline: Pipeline,
 }
 
-/// Options used when creating a [`LroStatusTestClient`](LroStatusTestClient)
+/// Options used when creating a [`LroStatusTestClient`]
 #[derive(Clone, Default, SafeDebug)]
 pub struct LroStatusTestClientOptions {
     /// Allows customization of the client.
@@ -24,7 +24,7 @@ pub struct LroStatusTestClientOptions {
 }
 
 impl LroStatusTestClient {
-    /// Creates a new LroStatusTestClient requiring no authentication.
+    /// Creates a new [`LroStatusTestClient`] requiring no authentication.
     ///
     /// # Arguments
     ///
@@ -56,12 +56,12 @@ impl LroStatusTestClient {
         })
     }
 
-    /// Returns the Url associated with this client.
+    /// Returns the [`Url`] associated with this client.
     pub fn endpoint(&self) -> &Url {
         &self.endpoint
     }
 
-    /// Returns a new instance of LroStatusTestSnapshotsClient.
+    /// Returns a new instance of [`LroStatusTestSnapshotsClient`].
     #[tracing::subclient]
     pub fn get_lro_status_test_snapshots_client(&self) -> LroStatusTestSnapshotsClient {
         LroStatusTestSnapshotsClient {

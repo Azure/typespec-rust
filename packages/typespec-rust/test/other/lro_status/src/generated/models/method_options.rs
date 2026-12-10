@@ -16,7 +16,7 @@ pub struct LroStatusTestSnapshotsClientBeginAsyncActionOptions<'a> {
 }
 
 impl LroStatusTestSnapshotsClientBeginAsyncActionOptions<'_> {
-    /// Transforms this [`LroStatusTestSnapshotsClientBeginAsyncActionOptions`] into a new `LroStatusTestSnapshotsClientBeginAsyncActionOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`LroStatusTestSnapshotsClientBeginAsyncActionOptions`] into a new [`LroStatusTestSnapshotsClientBeginAsyncActionOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> LroStatusTestSnapshotsClientBeginAsyncActionOptions<'static> {
         LroStatusTestSnapshotsClientBeginAsyncActionOptions {
             method_options: PollerOptions {
@@ -35,7 +35,7 @@ pub struct LroStatusTestSnapshotsClientBeginAsyncMonitorOptions<'a> {
 }
 
 impl LroStatusTestSnapshotsClientBeginAsyncMonitorOptions<'_> {
-    /// Transforms this [`LroStatusTestSnapshotsClientBeginAsyncMonitorOptions`] into a new `LroStatusTestSnapshotsClientBeginAsyncMonitorOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`LroStatusTestSnapshotsClientBeginAsyncMonitorOptions`] into a new [`LroStatusTestSnapshotsClientBeginAsyncMonitorOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> LroStatusTestSnapshotsClientBeginAsyncMonitorOptions<'static> {
         LroStatusTestSnapshotsClientBeginAsyncMonitorOptions {
             method_options: PollerOptions {
@@ -54,7 +54,7 @@ pub struct LroStatusTestSnapshotsClientBeginBodyMonitorOptions<'a> {
 }
 
 impl LroStatusTestSnapshotsClientBeginBodyMonitorOptions<'_> {
-    /// Transforms this [`LroStatusTestSnapshotsClientBeginBodyMonitorOptions`] into a new `LroStatusTestSnapshotsClientBeginBodyMonitorOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`LroStatusTestSnapshotsClientBeginBodyMonitorOptions`] into a new [`LroStatusTestSnapshotsClientBeginBodyMonitorOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> LroStatusTestSnapshotsClientBeginBodyMonitorOptions<'static> {
         LroStatusTestSnapshotsClientBeginBodyMonitorOptions {
             method_options: PollerOptions {
@@ -73,7 +73,7 @@ pub struct LroStatusTestSnapshotsClientBeginCollisionOptions<'a> {
 }
 
 impl LroStatusTestSnapshotsClientBeginCollisionOptions<'_> {
-    /// Transforms this [`LroStatusTestSnapshotsClientBeginCollisionOptions`] into a new `LroStatusTestSnapshotsClientBeginCollisionOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`LroStatusTestSnapshotsClientBeginCollisionOptions`] into a new [`LroStatusTestSnapshotsClientBeginCollisionOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> LroStatusTestSnapshotsClientBeginCollisionOptions<'static> {
         LroStatusTestSnapshotsClientBeginCollisionOptions {
             method_options: PollerOptions {
@@ -92,7 +92,7 @@ pub struct LroStatusTestSnapshotsClientBeginHeaderMonitorOptions<'a> {
 }
 
 impl LroStatusTestSnapshotsClientBeginHeaderMonitorOptions<'_> {
-    /// Transforms this [`LroStatusTestSnapshotsClientBeginHeaderMonitorOptions`] into a new `LroStatusTestSnapshotsClientBeginHeaderMonitorOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`LroStatusTestSnapshotsClientBeginHeaderMonitorOptions`] into a new [`LroStatusTestSnapshotsClientBeginHeaderMonitorOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> LroStatusTestSnapshotsClientBeginHeaderMonitorOptions<'static> {
         LroStatusTestSnapshotsClientBeginHeaderMonitorOptions {
             method_options: PollerOptions {
@@ -111,7 +111,7 @@ pub struct LroStatusTestSnapshotsClientBeginMinimalOptions<'a> {
 }
 
 impl LroStatusTestSnapshotsClientBeginMinimalOptions<'_> {
-    /// Transforms this [`LroStatusTestSnapshotsClientBeginMinimalOptions`] into a new `LroStatusTestSnapshotsClientBeginMinimalOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`LroStatusTestSnapshotsClientBeginMinimalOptions`] into a new [`LroStatusTestSnapshotsClientBeginMinimalOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> LroStatusTestSnapshotsClientBeginMinimalOptions<'static> {
         LroStatusTestSnapshotsClientBeginMinimalOptions {
             method_options: PollerOptions {
@@ -130,7 +130,7 @@ pub struct LroStatusTestSnapshotsClientBeginMixedOptions<'a> {
 }
 
 impl LroStatusTestSnapshotsClientBeginMixedOptions<'_> {
-    /// Transforms this [`LroStatusTestSnapshotsClientBeginMixedOptions`] into a new `LroStatusTestSnapshotsClientBeginMixedOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`LroStatusTestSnapshotsClientBeginMixedOptions`] into a new [`LroStatusTestSnapshotsClientBeginMixedOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> LroStatusTestSnapshotsClientBeginMixedOptions<'static> {
         LroStatusTestSnapshotsClientBeginMixedOptions {
             method_options: PollerOptions {
@@ -149,7 +149,7 @@ pub struct LroStatusTestSnapshotsClientBeginMonitorOptions<'a> {
 }
 
 impl LroStatusTestSnapshotsClientBeginMonitorOptions<'_> {
-    /// Transforms this [`LroStatusTestSnapshotsClientBeginMonitorOptions`] into a new `LroStatusTestSnapshotsClientBeginMonitorOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`LroStatusTestSnapshotsClientBeginMonitorOptions`] into a new [`LroStatusTestSnapshotsClientBeginMonitorOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> LroStatusTestSnapshotsClientBeginMonitorOptions<'static> {
         LroStatusTestSnapshotsClientBeginMonitorOptions {
             method_options: PollerOptions {
@@ -168,7 +168,7 @@ pub struct LroStatusTestSnapshotsClientBeginStatusFlowOptions<'a> {
 }
 
 impl LroStatusTestSnapshotsClientBeginStatusFlowOptions<'_> {
-    /// Transforms this [`LroStatusTestSnapshotsClientBeginStatusFlowOptions`] into a new `LroStatusTestSnapshotsClientBeginStatusFlowOptions` that owns the underlying data, cloning it if necessary.
+    /// Transforms this [`LroStatusTestSnapshotsClientBeginStatusFlowOptions`] into a new [`LroStatusTestSnapshotsClientBeginStatusFlowOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> LroStatusTestSnapshotsClientBeginStatusFlowOptions<'static> {
         LroStatusTestSnapshotsClientBeginStatusFlowOptions {
             method_options: PollerOptions {

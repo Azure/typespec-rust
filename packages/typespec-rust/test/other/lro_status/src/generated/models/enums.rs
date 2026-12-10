@@ -21,7 +21,7 @@ pub enum OperationState {
     /// The operation has completed successfully.
     Succeeded,
 
-    /// Any other value not defined in `OperationState`.
+    /// Any other value not defined in [`OperationState`].
     UnknownValue(String),
 }
 
@@ -35,6 +35,6 @@ pub enum SnapshotStatus {
 
     Ready,
 
-    /// Any other value not defined in `SnapshotStatus`.
+    /// Any other value not defined in [`SnapshotStatus`].
     UnknownValue(String),
 }
