@@ -212,7 +212,6 @@ describe('fixed non-body inputs', () => {
     'omit-constructors': false,
     'overwrite-cargo-toml': false,
     'overwrite-lib-rs': false,
-    'temp-omit-doc-links': false,
     'emit-error-traits': false,
   };
   beforeAll(async () => {
@@ -247,22 +246,25 @@ describe('fixed non-body inputs', () => {
     expect(client).toContain('[`location`()](crate::generated::models::MiscTestsClientAvoidDupeHeadersOneResultHeaders::location)');
   });
 
-  it('preserves the option to omit adapter-generated documentation links', async () => {
+  it.each([true, false, undefined])('ignores temp-omit-doc-links=%s and warns only when configured', async value => {
     const program = await compile(NodeHost, resolve('test/tsp/MiscTests/main.tsp'), { noEmit: true });
     expect(program.diagnostics.filter(d => d.severity === 'error')).toEqual([]);
     const adapter = await Adapter.create({
       program,
-      options: { ...emitterOptions, 'temp-omit-doc-links': true },
+      options: value === undefined ? emitterOptions : { ...emitterOptions, 'temp-omit-doc-links': value },
       emitterOutputDir: '',
       perf: createPerfReporter(),
     });
-    const unlinkedFiles = new CodeGenerator(adapter.tcgcToCrate()).emitContent();
-    const client = unlinkedFiles.find(file => file.name.endsWith('clients/misc_tests_client.rs'))!.content;
-    expect(client).toContain('Creates a new `MiscTestsClient` requiring no authentication.');
-    expect(client).toContain('Options used when creating a `MiscTestsClient`');
-    const options = unlinkedFiles.find(file => file.name.endsWith('models/method_options.rs'))!.content;
-    expect(options).toContain('Options to be passed to `MiscTestsClient::avoid_dupe_headers_one()`');
-    expect(options).not.toContain('](crate::');
+    expect(new CodeGenerator(adapter.tcgcToCrate()).emitContent()).toEqual(files);
+    expect(program.diagnostics.filter(d => d.severity === 'error')).toEqual([]);
+    const warnings = program.diagnostics.filter(d => d.code === '@azure-tools/typespec-rust/DeprecatedOption');
+    if (value === undefined) {
+      expect(warnings).toEqual([]);
+    } else {
+      expect(warnings).toHaveLength(1);
+      expect(warnings[0].severity).toBe('warning');
+      expect(warnings[0].message).toContain('"temp-omit-doc-links" emitter option is deprecated and has no effect');
+    }
   }, 30000);
 
   it('links imported subclients in nested namespaces without private module paths', async () => {

@@ -11,7 +11,7 @@ import { CodeGenerator } from '../src/codegen/codeGenerator.js';
 import * as rust from '../src/codemodel/index.js';
 import { RustEmitterOptions } from '../src/lib.js';
 
-async function compileFixture(version?: string, transform?: (source: string) => string): Promise<rust.Crate> {
+async function compileFixture(version?: string, transform?: (source: string) => string, deprecatedDocOption?: boolean): Promise<rust.Crate> {
   const main = resolve('test/tsp/ResourceManager/main.tsp');
   const program = await compile({
     ...NodeHost,
@@ -26,9 +26,11 @@ async function compileFixture(version?: string, transform?: (source: string) => 
     'omit-constructors': false,
     'overwrite-cargo-toml': false,
     'overwrite-lib-rs': false,
-    'temp-omit-doc-links': false,
     'emit-error-traits': false,
   };
+  if (deprecatedDocOption !== undefined) {
+    options['temp-omit-doc-links'] = deprecatedDocOption;
+  }
   const commonOptions = { ...options, 'api-version': version };
   const adapter = await Adapter.create({ program, options: commonOptions, emitterOutputDir: '', perf: createPerfReporter() });
   return adapter.tcgcToCrate();
@@ -57,13 +59,22 @@ describe('Resource Manager generation', () => {
   it('links constructor and subclient references', () => {
     const client = content('clients/resource_manager_client.rs');
     expect(client).toContain('Creates a new [`ResourceManagerClient`], using Entra ID authentication.');
+    expect(client).toContain('An implementation of [`TokenCredential`](azure_core::credentials::TokenCredential) that can provide an');
+    expect(client).toContain('set [`CustomConfiguration::endpoint`](azure_core::cloud::CustomConfiguration::endpoint)');
+    expect(client).toContain('[`Audience`](azure_core::cloud::resource_manager::Audience) marker.');
     expect(client).toContain(
       'Returns a new instance of [`ResourceManagerVaultsClient`].',
     );
+    expect(client).toContain('Default value for [`ResourceManagerClientOptions::api_version`].');
     expect(content('models/method_options.rs')).toContain(
       'into a new [`ResourceManagerClientBeginEmptyResultOptions`] that owns the underlying data',
     );
   });
+
+  it('ignores the deprecated documentation option for ARM clients', async () => {
+    const linkedFiles = new CodeGenerator(await compileFixture('2026-05-15', undefined, true)).emitContent();
+    expect(linkedFiles).toEqual(files);
+  }, 30000);
 
   it('distinguishes omitted and explicit final-state selectors on empty outputs', () => {
     expect(method('begin_empty_result').resourceManagerFinalState).toBeUndefined();

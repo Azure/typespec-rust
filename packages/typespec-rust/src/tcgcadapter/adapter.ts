@@ -9,11 +9,10 @@ import * as tsp from '@typespec/compiler';
 import * as http from '@typespec/http';
 import * as helpers from './helpers.js';
 import * as naming from './naming.js';
-import {RustEmitterOptions} from '../lib.js';
+import {reportDiagnostic, RustEmitterOptions} from '../lib.js';
 import * as utils from '../utils/utils.js';
 import * as tcgc from '@azure-tools/typespec-client-generator-core';
 import * as rust from '../codemodel/index.js';
-import { wrapInBackTicks } from '../codegen/helpers.js';
 import {FinalStateValue} from "@azure-tools/typespec-azure-core";
 
 /** ErrorCode defines the types of adapter errors */
@@ -64,6 +63,13 @@ export class Adapter {
    * @returns 
    */
   static async create(context: tsp.EmitContext<RustEmitterOptions>): Promise<Adapter> {
+    if (context.options['temp-omit-doc-links'] !== undefined) {
+      reportDiagnostic(context.program, {
+        code: 'DeprecatedOption',
+        target: tsp.NoTarget,
+      });
+    }
+
     // @encodedName can be used in XML scenarios, it is effectively the
     // same as TypeSpec.Xml.@name. however, it's filtered out by default
     // so we need to add it to the allow list of decorators
@@ -1468,23 +1474,6 @@ export class Adapter {
   }
 
   /**
-   * formats input as a doc link.
-   * e.g. [`${id}`](${link})
-   * if doc links are disabled, id is returned
-   *
-   * @param id the ID of the doc link
-   * @param link the target of the doc link, if different from id
-   * @returns the doc link or id
-   */
-  private asDocLink(id: string, link?: string): string {
-    const text = wrapInBackTicks(id);
-    if (this.options['temp-omit-doc-links'] === true) {
-      return text;
-    }
-    return link && link !== id ? `[${text}](${link})` : `[${text}]`;
-  }
-
-  /**
    * recursively converts a client and its methods.
    * this simplifies the case for hierarchical clients.
    *
@@ -1541,7 +1530,7 @@ export class Adapter {
       clientOptionsField.defaultValue = 'ClientOptions::default()';
       clientOptionsStruct.fields.push(clientOptionsField);
       rustClient.constructable = new rust.ClientConstruction(new rust.ClientOptions(clientOptionsStruct));
-      clientOptionsStruct.docs.summary = `Options used when creating a ${this.asDocLink(rustClient.name)}`;
+      clientOptionsStruct.docs.summary = `Options used when creating a [\`${rustClient.name}\`]`;
 
       if (this.options['omit-constructors']) {
         rustClient.constructable.suppressed = 'yes';
@@ -1701,7 +1690,7 @@ export class Adapter {
 
       if (authType === AuthTypes.Default || (authType & AuthTypes.NoAuth) !== 0) {
         const ctorWithNoCredential = new rust.Constructor('with_no_credential');
-        ctorWithNoCredential.docs.summary = `Creates a new ${this.asDocLink(rustClient.name)} requiring no authentication.`;
+        ctorWithNoCredential.docs.summary = `Creates a new [\`${rustClient.name}\`] requiring no authentication.`;
         rustClient.constructable.constructors.push(ctorWithNoCredential);
       }
 
@@ -1820,9 +1809,9 @@ export class Adapter {
     }
     const ctorTokenCredential = new rust.Constructor('new');
     const tokenCredParam = new rust.ClientCredentialParameter('credential', new rust.Arc(new rust.TokenCredential(this.crate, scopes)));
-    tokenCredParam.docs.summary = `An implementation of [\`TokenCredential\`](azure_core::credentials::TokenCredential) that can provide an Entra ID token to use when authenticating.`;
+    tokenCredParam.docs.summary = 'An implementation of [`TokenCredential`](azure_core::credentials::TokenCredential) that can provide an Entra ID token to use when authenticating.';
     ctorTokenCredential.params.push(tokenCredParam);
-    ctorTokenCredential.docs.summary = `Creates a new ${this.asDocLink(rustClient.name)}, using Entra ID authentication.`;
+    ctorTokenCredential.docs.summary = `Creates a new [\`${rustClient.name}\`], using Entra ID authentication.`;
     if (this.crate.type === 'azure-arm') {
       ctorTokenCredential.docs.description = 'Public cloud is used when no cloud configuration is supplied. For a custom cloud,\n'
         + 'set [`CustomConfiguration::endpoint`](azure_core::cloud::CustomConfiguration::endpoint)\n'
@@ -1890,7 +1879,7 @@ export class Adapter {
    */
   private adaptClientAccessor(parentClient: tcgc.SdkClientType<tcgc.SdkHttpOperation>, childClient: tcgc.SdkClientType<tcgc.SdkHttpOperation>, rustClient: rust.Client, subClient: rust.Client): void {
     const clientAccessor = new rust.ClientAccessor(`get_${utils.snakeCaseName(subClient.name)}`, rustClient, subClient);
-    clientAccessor.docs.summary = `Returns a new instance of ${this.asDocLink(subClient.name)}.`;
+    clientAccessor.docs.summary = `Returns a new instance of [\`${subClient.name}\`].`;
     for (const param of childClient.clientInitialization.parameters) {
       if (param.kind === 'method' && isRequiredFixedInput(param)) {
         continue;
@@ -1967,7 +1956,7 @@ export class Adapter {
     const optionsLifetime = new rust.Lifetime('a');
     const methodOptionsStruct = new rust.Struct(`${rustClient.name}${utils.pascalCase(srcMethodName, false)}Options`, pub);
     methodOptionsStruct.lifetime = optionsLifetime;
-    methodOptionsStruct.docs.summary = `Options to be passed to ${this.asDocLink(`${rustClient.name}::${methodName}()`, `${utils.buildImportPath(rustClient.module, rustClient.module)}::clients::${rustClient.name}::${methodName}()`)}`;
+    methodOptionsStruct.docs.summary = `Options to be passed to [\`${rustClient.name}::${methodName}()\`](${utils.buildImportPath(rustClient.module, rustClient.module)}::clients::${rustClient.name}::${methodName}())`;
 
     let clientMethodOptions: rust.ClientMethodOptions | rust.PagerOptions | rust.PollerOptions;
     switch (method.kind) {
@@ -2466,7 +2455,7 @@ export class Adapter {
       // for methods that don't return a modeled type but return headers,
       // we need to return a marker type
       const markerType = new rust.MarkerType(`${rustClient.name}${utils.pascalCase(method.name, false)}Result`, rustMethod.visibility);
-      markerType.docs.summary = `Contains results for ${this.asDocLink(`${rustClient.name}::${methodName}()`, `${utils.buildImportPath(rustClient.module, rustClient.module)}::clients::${rustClient.name}::${methodName}()`)}`;
+      markerType.docs.summary = `Contains results for [\`${rustClient.name}::${methodName}()\`](${utils.buildImportPath(rustClient.module, rustClient.module)}::clients::${rustClient.name}::${methodName}())`;
       rustClient.module.models.push(markerType);
       let resultType: rust.ResultTypes;
       if (responseFormat === 'BinaryFormat') {
@@ -2791,7 +2780,7 @@ export class Adapter {
     const traitName = `${recursiveTypeName(implFor.kind === 'asyncResponse' ? implFor.type : implFor.content)}Headers`;
 
     // NOTE: the complete doc text will be emitted at codegen time
-    const docs = this.asDocLink(`${client.name}::${method.name}()`, `${utils.buildImportPath(client.module, client.module)}::clients::${client.name}::${method.name}()`);
+    const docs = `[\`${client.name}::${method.name}()\`](${utils.buildImportPath(client.module, client.module)}::clients::${client.name}::${method.name}())`;
     const responseHeadersTrait = new rust.ResponseHeadersTrait(traitName, implFor, docs, method.visibility, client.module);
     responseHeadersTrait.headers.push(...responseHeaders);
 

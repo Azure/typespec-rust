@@ -63,7 +63,6 @@ describe('fake generation', () => {
     'omit-constructors': false,
     'overwrite-cargo-toml': false,
     'overwrite-lib-rs': false,
-    'temp-omit-doc-links': false,
     'emit-error-traits': false,
   };
   let program: Program;
@@ -154,7 +153,7 @@ describe('fake generation', () => {
       'crate-name': 'azure_resourcemanager_test',
       'generate-fakes': true,
       'omit-constructors': false, 'overwrite-cargo-toml': false, 'overwrite-lib-rs': false,
-      'temp-omit-doc-links': false, 'emit-error-traits': false,
+      'emit-error-traits': false,
     };
     const adapter = await Adapter.create({ program, options, emitterOutputDir: '', perf: createPerfReporter() });
     const arm = adapter.tcgcToCrate();
@@ -277,6 +276,24 @@ describe('fake generation', () => {
     expect(child).not.toContain('pub fn with_fake(');
     expect(child).not.toContain('struct FakesChildClientTransport');
   });
+
+  it('ignores the deprecated documentation option for fake servers', async () => {
+    const adapter = await Adapter.create({
+      program,
+      options: { ...options, 'temp-omit-doc-links': true },
+      emitterOutputDir: '',
+      perf: createPerfReporter(),
+    });
+    expect(new CodeGenerator(adapter.tcgcToCrate()).emitContent()).toEqual(files);
+  }, 30000);
+
+  it('links fake server documentation', () => {
+    const fake = content('fake/fakes_client.rs');
+    expect(fake).toContain('Fake server for [`FakesClient`](crate::clients::FakesClient).');
+    expect(fake).toContain('Default operation and accessor implementations call [`unimplemented!()`].');
+    expect(fake).toContain('Returns the fake server for [`FakesChildClient`](crate::clients::FakesChildClient).');
+    expect(fake).toContain('Handles [`FakesClient::get()`](crate::clients::FakesClient::get).');
+  }, 30000);
 
   it('routes nested servers across namespaces and avoids operation name collisions', async () => {
     const adapter = await Adapter.create({ program, options, emitterOutputDir: '', perf: createPerfReporter() });
