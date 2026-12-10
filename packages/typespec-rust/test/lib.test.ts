@@ -95,6 +95,5 @@ describe('typespec-rust: lib', () => {
     // Check that boolean options have default values
     expect(properties['overwrite-cargo-toml']).toHaveProperty('default', false);
     expect(properties['overwrite-lib-rs']).toHaveProperty('default', false);
-    expect(properties['temp-omit-doc-links']).toHaveProperty('default', false);
   });
 });

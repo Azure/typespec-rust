@@ -26,7 +26,6 @@ describe('fixed non-body inputs', () => {
     'omit-constructors': false,
     'overwrite-cargo-toml': false,
     'overwrite-lib-rs': false,
-    'temp-omit-doc-links': false,
     'emit-error-traits': false,
   };
   beforeAll(async () => {
@@ -61,51 +60,25 @@ describe('fixed non-body inputs', () => {
     expect(client).toContain('[`location`()](crate::generated::models::MiscTestsClientAvoidDupeHeadersOneResultHeaders::location)');
   });
 
-  it('preserves the option to omit adapter-generated documentation links', async () => {
+  it.each([true, false, undefined])('ignores temp-omit-doc-links=%s and warns only when configured', async value => {
     const program = await compile(NodeHost, resolve('test/tsp/MiscTests/main.tsp'), { noEmit: true });
     expect(program.diagnostics.filter(d => d.severity === 'error')).toEqual([]);
     const adapter = await Adapter.create({
       program,
-      options: { ...emitterOptions, 'temp-omit-doc-links': true },
+      options: value === undefined ? emitterOptions : { ...emitterOptions, 'temp-omit-doc-links': value },
       emitterOutputDir: '',
       perf: createPerfReporter(),
     });
-    const unlinkedFiles = new CodeGenerator(adapter.tcgcToCrate()).emitContent();
-    const client = unlinkedFiles.find(file => file.name.endsWith('clients/misc_tests_client.rs'))!.content;
-    expect(client).toContain('Creates a new `MiscTestsClient` requiring no authentication.');
-    expect(client).toContain('Returns the `Url` associated with this client.');
-    expect(client).toContain('Options used when creating a `MiscTestsClient`');
-    expect(client).toContain('The returned `Response` implements the `MiscTestsClientAvoidDupeHeadersOneResultHeaders` trait');
-    expect(client).toContain('* `location()` - location');
-    expect(client).not.toContain('](azure_core::http::');
-    expect(client).not.toContain('](crate::generated::');
-    expect(client).not.toContain('/// [`MiscTestsClientAvoidDupeHeadersOneResultHeaders`]:');
-    const options = unlinkedFiles.find(file => file.name.endsWith('models/method_options.rs'))!.content;
-    expect(options).toContain('Options to be passed to `MiscTestsClient::avoid_dupe_headers_one()`');
-    const enums = unlinkedFiles.find(file => file.name.endsWith('models/enums.rs'))!.content;
-    expect(enums).toContain('Any other value not defined in `Colors`.');
-    expect(enums).not.toContain('Any other value not defined in [`Colors`].');
-    expect(options).not.toContain('](crate::');
-  }, 30000);
-
-  it('uses linked docs by default when temp-omit-doc-links is unset', async () => {
-    const program = await compile(NodeHost, resolve('test/tsp/MiscTests/main.tsp'), { noEmit: true });
+    expect(new CodeGenerator(adapter.tcgcToCrate()).emitContent()).toEqual(files);
     expect(program.diagnostics.filter(d => d.severity === 'error')).toEqual([]);
-    const defaultedOptions = { ...emitterOptions };
-    delete (defaultedOptions as Partial<RustEmitterOptions>)['temp-omit-doc-links'];
-    const adapter = await Adapter.create({
-      program,
-      options: defaultedOptions,
-      emitterOutputDir: '',
-      perf: createPerfReporter(),
-    });
-    const linkedFiles = new CodeGenerator(adapter.tcgcToCrate()).emitContent();
-    const client = linkedFiles.find(file => file.name.endsWith('clients/misc_tests_client.rs'))!.content;
-    expect(client).toContain('Creates a new [`MiscTestsClient`] requiring no authentication.');
-    expect(client).toContain('[`location`()](crate::generated::models::MiscTestsClientAvoidDupeHeadersOneResultHeaders::location)');
-    expect(client).toContain('/// [`MiscTestsClientAvoidDupeHeadersOneResultHeaders`]: crate::generated::models::MiscTestsClientAvoidDupeHeadersOneResultHeaders');
-    const enums = linkedFiles.find(file => file.name.endsWith('models/enums.rs'))!.content;
-    expect(enums).toContain('Any other value not defined in [`Colors`].');
+    const warnings = program.diagnostics.filter(d => d.code === '@azure-tools/typespec-rust/DeprecatedOption');
+    if (value === undefined) {
+      expect(warnings).toEqual([]);
+    } else {
+      expect(warnings).toHaveLength(1);
+      expect(warnings[0].severity).toBe('warning');
+      expect(warnings[0].message).toContain('"temp-omit-doc-links" emitter option is deprecated and has no effect');
+    }
   }, 30000);
 
   it('links imported subclients in nested namespaces without private module paths', async () => {

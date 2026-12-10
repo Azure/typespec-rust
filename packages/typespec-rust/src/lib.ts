@@ -19,8 +19,8 @@ export interface RustEmitterOptions {
   'overwrite-cargo-toml': boolean;
   /** Whether to overwrite an existing lib.rs file. Defaults to false */
   'overwrite-lib-rs': boolean;
-  /** Whether to omit documentation links in generated code. Defaults to false */
-  'temp-omit-doc-links': boolean;
+  /** Deprecated. Documentation links are always generated. This option has no effect. */
+  'temp-omit-doc-links'?: boolean;
   /** Whether to emit TryFrom for error types */
   'emit-error-traits': boolean;
 }
@@ -66,9 +66,8 @@ const EmitterOptionsSchema: JSONSchemaType<RustEmitterOptions> = {
     },
     'temp-omit-doc-links': { 
       type: 'boolean', 
-      nullable: false, 
-      default: false,
-      description: 'Whether to omit documentation links in generated code. Defaults to false'
+      nullable: true,
+      description: 'Deprecated. Documentation links are always generated. This option has no effect.'
     },
     'emit-error-traits': {
       type: 'boolean',
@@ -85,6 +84,12 @@ const EmitterOptionsSchema: JSONSchemaType<RustEmitterOptions> = {
 const libDef = {
   name: '@azure-tools/typespec-rust',
   diagnostics: {
+    'DeprecatedOption': {
+      severity: 'warning',
+      messages: {
+        default: 'The "temp-omit-doc-links" emitter option is deprecated and has no effect. Documentation links are always generated. Remove this option from your configuration.'
+      }
+    },
     'InternalError': {
       severity: 'error',
       messages: {

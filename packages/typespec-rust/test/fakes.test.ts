@@ -63,7 +63,6 @@ describe('fake generation', () => {
     'omit-constructors': false,
     'overwrite-cargo-toml': false,
     'overwrite-lib-rs': false,
-    'temp-omit-doc-links': false,
     'emit-error-traits': false,
   };
   let program: Program;
@@ -154,7 +153,7 @@ describe('fake generation', () => {
       'crate-name': 'azure_resourcemanager_test',
       'generate-fakes': true,
       'omit-constructors': false, 'overwrite-cargo-toml': false, 'overwrite-lib-rs': false,
-      'temp-omit-doc-links': false, 'emit-error-traits': false,
+      'emit-error-traits': false,
     };
     const adapter = await Adapter.create({ program, options, emitterOutputDir: '', perf: createPerfReporter() });
     const arm = adapter.tcgcToCrate();
@@ -278,32 +277,18 @@ describe('fake generation', () => {
     expect(child).not.toContain('struct FakesChildClientTransport');
   });
 
-  it('omits generated fake docs links when temp-omit-doc-links is enabled', async () => {
+  it('ignores the deprecated documentation option for fake servers', async () => {
     const adapter = await Adapter.create({
       program,
       options: { ...options, 'temp-omit-doc-links': true },
       emitterOutputDir: '',
       perf: createPerfReporter(),
     });
-    const fake = new CodeGenerator(adapter.tcgcToCrate()).emitContent().find(file => file.name.endsWith('fake/fakes_client.rs'))!.content;
-    expect(fake).toContain('Fake server for `FakesClient`.');
-    expect(fake).toContain('Default operation and accessor implementations call `unimplemented!()`.');
-    expect(fake).toContain('Returns the fake server for `FakesChildClient`.');
-    expect(fake).toContain('Handles `FakesClient::get()`.');
-    expect(fake).not.toContain('](crate::');
-    expect(fake).not.toContain('[`unimplemented!()`]');
+    expect(new CodeGenerator(adapter.tcgcToCrate()).emitContent()).toEqual(files);
   }, 30000);
 
-  it('uses linked fake docs by default when temp-omit-doc-links is unset', async () => {
-    const defaultedOptions = { ...options };
-    delete (defaultedOptions as Partial<RustEmitterOptions>)['temp-omit-doc-links'];
-    const adapter = await Adapter.create({
-      program,
-      options: defaultedOptions,
-      emitterOutputDir: '',
-      perf: createPerfReporter(),
-    });
-    const fake = new CodeGenerator(adapter.tcgcToCrate()).emitContent().find(file => file.name.endsWith('fake/fakes_client.rs'))!.content;
+  it('links fake server documentation', () => {
+    const fake = content('fake/fakes_client.rs');
     expect(fake).toContain('Fake server for [`FakesClient`](crate::clients::FakesClient).');
     expect(fake).toContain('Default operation and accessor implementations call [`unimplemented!()`].');
     expect(fake).toContain('Returns the fake server for [`FakesChildClient`](crate::clients::FakesChildClient).');

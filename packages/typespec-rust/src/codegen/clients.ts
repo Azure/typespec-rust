@@ -34,7 +34,6 @@ export function emitClients(module: rust.ModuleContainer): ClientModules | undef
   if (module.clients.length === 0) {
     return undefined;
   }
-  const omitDocLinks = helpers.getCrate(module).omitDocLinks;
 
   // returns true if the client options type needs to explicitly implement Default
   const clientOptionsImplDefault = function (constructable: rust.ClientConstruction): boolean {
@@ -203,7 +202,7 @@ export function emitClients(module: rust.ModuleContainer): ClientModules | undef
     // emit the endpoint method before the rest of the methods.
     // we don't model this as the implementation isn't dynamic.
     if (!client.omitEndpointMethod) {
-      body += `${indent.get()}/// Returns the ${omitDocLinks ? '`Url`' : '[`Url`]'} associated with this client.\n`;
+      body += `${indent.get()}/// Returns the [\`Url\`] associated with this client.\n`;
       body += `${indent.get()}pub fn endpoint(&self) -> &Url {\n`;
       body += `${indent.push().get()}&self.${client.endpoint.name}\n`;
       body += `${indent.pop().get()}}\n\n`;
@@ -306,8 +305,6 @@ export function emitClients(module: rust.ModuleContainer): ClientModules | undef
             body += `/// SDK author provides a custom options type and should reference this constant\n`;
             body += `/// in their \`Default\` implementation rather than hardcoding the value.\n`;
             body += `#[allow(dead_code)]\n`;
-          } else if (omitDocLinks) {
-            body += `/// Default value for \`${client.constructable.options.type.name}::${field.name}\`.\n`;
           } else {
             // Intra-doc link — the options type exists and the link resolves.
             body += `/// Default value for [\`${client.constructable.options.type.name}::${field.name}\`].\n`;
@@ -377,7 +374,6 @@ export function emitClients(module: rust.ModuleContainer): ClientModules | undef
 }
 
 function getMethodOptions(module: rust.ModuleContainer): helpers.Module | undefined {
-  const omitDocLinks = helpers.getCrate(module).omitDocLinks;
   const use = new Use(module, 'modelsOther');
   const indent = new helpers.indentation();
   const visTracker = new helpers.VisibilityTracker();
@@ -422,11 +418,7 @@ function getMethodOptions(module: rust.ModuleContainer): helpers.Module | undefi
         block += '\n';
         block += `impl ${helpers.getTypeDeclaration(optionsStruct, 'anonymous')} {\n`;
         const wrappedTypeName = helpers.wrapInBackTicks(helpers.getTypeDeclaration(optionsStruct, 'omit'));
-        if (omitDocLinks) {
-          block += `${indent.get()}/// Transforms this ${wrappedTypeName} into a new ${wrappedTypeName} that owns the underlying data, cloning it if necessary.\n`;
-        } else {
-          block += `${indent.get()}/// Transforms this [${wrappedTypeName}] into a new [${wrappedTypeName}] that owns the underlying data, cloning it if necessary.\n`;
-        }
+        block += `${indent.get()}/// Transforms this [${wrappedTypeName}] into a new [${wrappedTypeName}] that owns the underlying data, cloning it if necessary.\n`;
         block += `${indent.get()}pub fn into_owned(self) -> ${optionsStruct.name}<'static> {\n`;
         block += `${indent.push().get()}${optionsStruct.name} {\n`;
         indent.push();
@@ -636,7 +628,6 @@ function getHeaderTraitDocComment(indent: helpers.indentation, module: rust.Modu
   if (!method.responseHeaders) {
     return '';
   }
-  const omitDocLinks = helpers.getCrate(module).omitDocLinks;
 
   const traitName = method.responseHeaders.name;
   let headerDocs = `${indent.get()}///\n`;
@@ -653,11 +644,7 @@ function getHeaderTraitDocComment(indent: helpers.indentation, module: rust.Modu
       returnType = method.returns.type.type.name;
       break;
   }
-  if (omitDocLinks) {
-    headerDocs += `${indent.get()}/// The returned ${helpers.wrapInBackTicks(returnType)} implements the ${helpers.wrapInBackTicks(traitName)} trait, which provides\n`;
-  } else {
-    headerDocs += `${indent.get()}/// The returned [${helpers.wrapInBackTicks(returnType)}](azure_core::http::${returnType}) implements the [${helpers.wrapInBackTicks(traitName)}] trait, which provides\n`;
-  }
+  headerDocs += `${indent.get()}/// The returned [${helpers.wrapInBackTicks(returnType)}](azure_core::http::${returnType}) implements the [${helpers.wrapInBackTicks(traitName)}] trait, which provides\n`;
   headerDocs += `${indent.get()}/// access to response headers. For example:\n`;
   headerDocs += `${indent.get()}///\n`;
   headerDocs += emitHeaderTraitDocExample(method.responseHeaders, indent);
@@ -666,17 +653,11 @@ function getHeaderTraitDocComment(indent: helpers.indentation, module: rust.Modu
 
   // List all available headers
   for (const header of method.responseHeaders.headers) {
-    if (omitDocLinks) {
-      headerDocs += `${indent.get()}/// * ${helpers.wrapInBackTicks(`${header.name}()`)} - ${header.header}\n`;
-    } else {
-      headerDocs += `${indent.get()}/// * [${helpers.wrapInBackTicks(header.name)}()](${utils.buildImportPath(module, module)}::models::${traitName}::${header.name}) - ${header.header}\n`;
-    }
+    headerDocs += `${indent.get()}/// * [${helpers.wrapInBackTicks(header.name)}()](${utils.buildImportPath(module, module)}::models::${traitName}::${header.name}) - ${header.header}\n`;
   }
 
-  if (!omitDocLinks) {
-    headerDocs += `${indent.get()}///\n`;
-    headerDocs += `${indent.get()}/// [${helpers.wrapInBackTicks(traitName)}]: ${utils.buildImportPath(module, module)}::models::${traitName}\n`;
-  }
+  headerDocs += `${indent.get()}///\n`;
+  headerDocs += `${indent.get()}/// [${helpers.wrapInBackTicks(traitName)}]: ${utils.buildImportPath(module, module)}::models::${traitName}\n`;
 
   return headerDocs;
 }

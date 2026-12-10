@@ -27,9 +27,6 @@ export interface Crate extends ModuleBase {
   /** Whether to generate fake servers */
   generateFakes: boolean;
 
-  /** Whether to omit generated Rustdoc links */
-  omitDocLinks: boolean;
-
   /** the Crates on which this Crate depends */
   dependencies: Array<CrateDependency>;
 
@@ -116,7 +113,6 @@ export class Crate extends ModuleBase implements Crate {
     this.version = version;
     this.type = type;
     this.generateFakes = false;
-    this.omitDocLinks = false;
     this.dependencies = new Array<CrateDependency>();
     this.subModules = new Array<SubModule>();
   }

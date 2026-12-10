@@ -11,8 +11,11 @@
 
 - Linked emitter-authored type, field, and function references in Rust documentation.
   Preserved `()` in function link targets to disambiguate them from fields.
-- Honored `temp-omit-doc-links` across generated Rustdoc blocks, including ARM constructor docs, client/header/method-options docs, enum fallback docs, and fake server docs while preserving non-link documentation text.
 - Re-enabled standard Rustdoc link generation for the Blob Storage fixture in test regeneration by removing the temporary `temp-omit-doc-links` invocation override.
+
+### Other Changes
+
+- Deprecated `temp-omit-doc-links`. The option is still accepted with a warning but has no effect; documentation links are always generated.
 
 ## 0.42.1 (2026-11-17)
 
