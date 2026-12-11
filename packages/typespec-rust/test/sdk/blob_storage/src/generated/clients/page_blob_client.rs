@@ -342,12 +342,12 @@ impl PageBlobClient {
     ///
     /// ## Response Headers
     ///
-    /// The returned [`Response`](azure_core::http::Response) implements the [`PageListHeaders`] trait, which provides
+    /// The returned [`Response`](azure_core::http::Response) implements the [`PageListXmlHeaders`] trait, which provides
     /// access to response headers. For example:
     ///
     /// ```no_run
     /// use azure_core::{Result, http::{Response, XmlFormat}};
-    /// use blob_storage::models::{PageList, PageListHeaders};
+    /// use blob_storage::models::{PageList, PageListXmlHeaders};
     /// async fn example() -> Result<()> {
     ///     let response: Response<PageList, XmlFormat> = unimplemented!();
     ///     // Access response headers
@@ -365,11 +365,11 @@ impl PageBlobClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`etag`()](crate::generated::models::PageListHeaders::etag) - etag
-    /// * [`last_modified`()](crate::generated::models::PageListHeaders::last_modified) - last-modified
-    /// * [`blob_content_length`()](crate::generated::models::PageListHeaders::blob_content_length) - x-ms-blob-content-length
+    /// * [`etag`()](crate::generated::models::PageListXmlHeaders::etag) - etag
+    /// * [`last_modified`()](crate::generated::models::PageListXmlHeaders::last_modified) - last-modified
+    /// * [`blob_content_length`()](crate::generated::models::PageListXmlHeaders::blob_content_length) - x-ms-blob-content-length
     ///
-    /// [`PageListHeaders`]: crate::generated::models::PageListHeaders
+    /// [`PageListXmlHeaders`]: crate::generated::models::PageListXmlHeaders
     #[tracing::function("Storage.Blob.PageBlobClient.getPageRanges")]
     pub fn list_page_ranges(
         &self,

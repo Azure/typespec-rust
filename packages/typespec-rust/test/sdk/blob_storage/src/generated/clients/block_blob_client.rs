@@ -223,12 +223,12 @@ impl BlockBlobClient {
     ///
     /// ## Response Headers
     ///
-    /// The returned [`Response`](azure_core::http::Response) implements the [`BlockListHeaders`] trait, which provides
+    /// The returned [`Response`](azure_core::http::Response) implements the [`BlockListXmlHeaders`] trait, which provides
     /// access to response headers. For example:
     ///
     /// ```no_run
     /// use azure_core::{Result, http::{Response, XmlFormat}};
-    /// use blob_storage::models::{BlockList, BlockListHeaders};
+    /// use blob_storage::models::{BlockList, BlockListXmlHeaders};
     /// async fn example() -> Result<()> {
     ///     let response: Response<BlockList, XmlFormat> = unimplemented!();
     ///     // Access response headers
@@ -246,11 +246,11 @@ impl BlockBlobClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`etag`()](crate::generated::models::BlockListHeaders::etag) - etag
-    /// * [`last_modified`()](crate::generated::models::BlockListHeaders::last_modified) - last-modified
-    /// * [`blob_content_length`()](crate::generated::models::BlockListHeaders::blob_content_length) - x-ms-blob-content-length
+    /// * [`etag`()](crate::generated::models::BlockListXmlHeaders::etag) - etag
+    /// * [`last_modified`()](crate::generated::models::BlockListXmlHeaders::last_modified) - last-modified
+    /// * [`blob_content_length`()](crate::generated::models::BlockListXmlHeaders::blob_content_length) - x-ms-blob-content-length
     ///
-    /// [`BlockListHeaders`]: crate::generated::models::BlockListHeaders
+    /// [`BlockListXmlHeaders`]: crate::generated::models::BlockListXmlHeaders
     #[tracing::function("Storage.Blob.BlockBlobClient.getBlockList")]
     pub async fn get_block_list(
         &self,
