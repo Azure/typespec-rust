@@ -1,0 +1,22 @@
+# Uses locked cspell dependencies to check changed PR files.
+# Set Skip.SpellCheck to true to disable this check.
+parameters:
+  - name: ContinueOnError
+    type: boolean
+    default: true
+  - name: CspellConfigPath
+    type: string
+    default: ./.vscode/cspell.json
+
+steps:
+  - ${{ if eq(variables['Build.Reason'], 'PullRequest') }}:
+    - template: /eng/common/pipelines/templates/steps/create-authenticated-npmrc.yml
+    - task: PowerShell@2
+      displayName: Check spelling (cspell)
+      condition: and(succeeded(), ne(variables['Skip.SpellCheck'],'true'))
+      continueOnError: ${{ parameters.ContinueOnError }}
+      inputs:
+        targetType: filePath
+        filePath: eng/common/scripts/check-spelling-in-changed-files.ps1
+        arguments: -CspellConfigPath "${{ parameters.CspellConfigPath }}" -PullRequestMerge
+        pwsh: true

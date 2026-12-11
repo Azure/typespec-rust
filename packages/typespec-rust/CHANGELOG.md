@@ -31,6 +31,7 @@
 
 ### Other Changes
 
+- CI spell checking uses the shared Azure SDK template and locked cspell dependencies.
 - Deprecated `temp-omit-doc-links`. The option is still accepted with a warning but has no effect; documentation links are always generated.
 
 ## 0.42.1 (2026-11-17)

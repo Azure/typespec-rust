@@ -17,10 +17,9 @@ steps:
     displayName: Run Lint
     workingDirectory: $(TypeSpecRustPkgDir)
 
-  - script: |
-      cspell -c .vscode/cspell.json .
-    displayName: Run Spell Check
-    workingDirectory: $(System.DefaultWorkingDirectory)
+  - template: /eng/common/pipelines/templates/steps/check-spelling.yml
+    parameters:
+      ContinueOnError: false
 
   - script: pnpm run test-ci
     displayName: Run TypeScript Tests
