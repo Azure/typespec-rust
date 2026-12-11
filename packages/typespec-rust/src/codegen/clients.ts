@@ -1538,7 +1538,7 @@ function getPageableMethodBody(indent: helpers.indentation, use: Use, client: ru
   const nextLinkMethod = method.strategy?.kind === 'nextLink' ? method.strategy.httpMethod : method.httpMethod;
   const separateNextLinkRequest = nextLinkMethod !== method.httpMethod;
   const nextLinkFields = method.strategy?.kind === 'nextLink' ? method.strategy.nextLinkPath : [];
-  const initialPageVar = helpers.getUniqueVarName([...method.params, ...nextLinkFields], ['is_initial']);
+  const initialPageVar = helpers.getUniqueVarName([...method.params, ...methodParameters(method), ...nextLinkFields], ['is_initial']);
   const urlVar = method.strategy ? 'first_url' : helpers.getUniqueVarName(method.params, ['url', 'url_var']);
   const pageableResponseHelperStruct = getPageableResponseHelperStruct(indent, client, method);
 
