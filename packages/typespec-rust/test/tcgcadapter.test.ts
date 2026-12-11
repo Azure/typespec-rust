@@ -65,6 +65,44 @@ describe('external response body headers', () => {
     }
     expect(files.some(file => new RegExp(`struct\\s+${typeName}\\b`).test(file.content))).toBe(!!internalType);
   });
+
+  it.each([false, true])('uses a concise JSON name or symmetric fallback when reserved=%s', async reserved => {
+    const program = await compile(NodeHost, resolve('test/tsp/AlternateTypes/main.tsp'), { noEmit: true });
+    expect(program.diagnostics.filter(d => d.severity === 'error')).toEqual([]);
+    const adapter = await Adapter.create({
+      program,
+      options: {
+        'crate-name': 'alternate_types',
+        'omit-constructors': false,
+        'overwrite-cargo-toml': false,
+        'overwrite-lib-rs': false,
+        'emit-error-traits': false,
+      },
+      emitterOutputDir: '',
+      perf: createPerfReporter(),
+    });
+    const crate = adapter.tcgcToCrate();
+    const client = crate.clients[0];
+    const original = client.methods.find(method => method.name === 'external_json_response')!;
+    if (original.kind !== 'async' || !original.responseHeaders) {
+      throw new Error('expected async method with response headers');
+    }
+
+    const response = new rust.Response(crate, new rust.ExternalType(crate, 'Duration', 'other'), 'JsonFormat');
+    const trait = new rust.ResponseHeadersTrait('DurationHeaders', response, '', 'pub', crate);
+    client.methods.push({ ...original, name: 'other_json_response', responseHeaders: trait });
+    if (reserved) {
+      const method = client.methods.find(method => method.name === 'handwritten_response')!;
+      if (method.kind !== 'async' || !method.responseHeaders) {
+        throw new Error('expected async method with response headers');
+      }
+      method.responseHeaders.name = 'DurationJsonHeaders';
+    }
+
+    adapter['disambiguateResponseHeaderTraitNames']();
+    expect(trait.name).toBe('DurationHeaders');
+    expect(original.responseHeaders.name).toBe(reserved ? 'DurationJsonResponseHeaders' : 'DurationJsonHeaders');
+  });
 });
 
 describe('operation status response sources', () => {

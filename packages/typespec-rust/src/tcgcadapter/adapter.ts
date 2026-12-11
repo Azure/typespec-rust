@@ -233,7 +233,7 @@ export class Adapter {
           const format = identity.substring(0, identity.indexOf(':'));
           const formatName = format === 'JsonFormat' ? 'Json' : format.replace(/Format$/, '');
           const candidates = format === 'JsonFormat'
-            ? [baseName, `${typeName}JsonHeaders`]
+            ? [baseName, `${typeName}JsonHeaders`, `${typeName}JsonResponseHeaders`]
             : [`${typeName}${formatName}Headers`, `${typeName}${formatName}ResponseHeaders`];
           const name = utils.getUniqueName(usedNames, candidates);
           usedNames.push(name);
