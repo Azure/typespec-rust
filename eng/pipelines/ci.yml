@@ -36,6 +36,9 @@ extends:
               os: linux
 
             steps:
+              - checkout: self
+                fetchDepth: 2
+
               - template: /eng/pipelines/templates/steps/set-env.yaml
 
               - template: /eng/pipelines/templates/steps/build-test.yaml

@@ -18,5 +18,5 @@ steps:
       inputs:
         targetType: filePath
         filePath: eng/common/scripts/check-spelling-in-changed-files.ps1
-        arguments: -CspellConfigPath "${{ parameters.CspellConfigPath }}"
+        arguments: -CspellConfigPath "${{ parameters.CspellConfigPath }}" -PullRequestMerge
         pwsh: true
