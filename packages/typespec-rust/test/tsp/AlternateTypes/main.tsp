@@ -25,6 +25,10 @@ model ExternalTypeToReplace{};
 
 model ExternalXmlTypeToReplace {}
 
+model ExternalJsonTypeToReplace {}
+
+model RootHandWrittenTypeToReplace {}
+
 scalar HttpRangeString extends string;
 
 model ReplaceScalarType {
@@ -51,11 +55,27 @@ op externalResponse(): {
 };
 
 @get
+@route("/external-json-response")
+op externalJsonResponse(): {
+    @header contentType: "application/json";
+    @header("x-ms-request-priority") effectiveRequestPriority?: string;
+    @body body: ExternalJsonTypeToReplace;
+};
+
+@get
 @route("/handwritten-response")
 op handwrittenResponse(): {
     @header contentType: "application/json";
     @header("x-ms-request-priority") effectiveRequestPriority?: string;
     @body body: CrateTypeToReplace;
+};
+
+@get
+@route("/root-handwritten-response")
+op rootHandwrittenResponse(): {
+    @header contentType: "application/json";
+    @header("x-ms-request-priority") effectiveRequestPriority?: string;
+    @body body: RootHandWrittenTypeToReplace;
 };
 
 @@access(AlternateTypes.CrateAlternateType, Access.public);
@@ -84,6 +104,20 @@ op handwrittenResponse(): {
 @@alternateType(ExternalXmlTypeToReplace,
   {
     identity: "time::Duration",
+  },
+  "rust"
+);
+
+@@alternateType(ExternalJsonTypeToReplace,
+  {
+    identity: "time::Duration",
+  },
+  "rust"
+);
+
+@@alternateType(RootHandWrittenTypeToReplace,
+  {
+    identity: "crate::RootHandWrittenType",
   },
   "rust"
 );

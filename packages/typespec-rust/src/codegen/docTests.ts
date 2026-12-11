@@ -45,7 +45,7 @@ export function emitHeaderTraitDocExample(trait: rust.ResponseHeadersTrait, inde
 
   const crateName = helpers.getCrate(trait.module).name;
   if (targetType.kind === 'external') {
-    const path = targetType.path.replace(/^crate::/, `${crateName}::`);
+    const path = targetType.path.replace(/^crate(::|$)/, `${crateName}$1`);
     headerDocs += `${indent.get()}/// use ${path}::${targetType.name};\n`;
     headerDocs += `${indent.get()}/// use ${utils.buildImportPath(trait.module, trait.module, crateName)}::models::${trait.name};\n`;
   } else if (targetType.kind !== 'model' || targetType.module === trait.module) {

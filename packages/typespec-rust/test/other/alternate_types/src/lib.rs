@@ -7,6 +7,8 @@
 
 mod generated;
 pub mod models;
+#[derive(Clone, Default, serde::Deserialize, serde::Serialize)]
+pub struct RootHandWrittenType {}
 pub mod clients {
     pub use super::generated::clients::*;
 }

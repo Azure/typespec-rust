@@ -2779,7 +2779,10 @@ export class Adapter {
         break;
     }
 
-    const traitName = `${recursiveTypeName(implFor.kind === 'asyncResponse' ? implFor.type : implFor.content)}Headers`;
+    const responseFormat = implFor.kind === 'response' && implFor.format !== 'JsonFormat' && implFor.format !== 'NoFormat'
+      ? utils.capitalize(implFor.format.replace(/Format$/, ''))
+      : '';
+    const traitName = `${recursiveTypeName(implFor.kind === 'asyncResponse' ? implFor.type : implFor.content)}${responseFormat}Headers`;
 
     // NOTE: the complete doc text will be emitted at codegen time
     const docs = `[\`${client.name}::${method.name}()\`](${utils.buildImportPath(client.module, client.module)}::clients::${client.name}::${method.name}())`;

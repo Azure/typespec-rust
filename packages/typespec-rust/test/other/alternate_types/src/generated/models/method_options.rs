@@ -26,6 +26,13 @@ pub struct AlternateTypesClientExternalHeaderParamOptions<'a> {
     pub method_options: ClientMethodOptions<'a>,
 }
 
+/// Options to be passed to [`AlternateTypesClient::external_json_response()`](crate::generated::clients::AlternateTypesClient::external_json_response())
+#[derive(Clone, Default, SafeDebug)]
+pub struct AlternateTypesClientExternalJsonResponseOptions<'a> {
+    /// Allows customization of the method call.
+    pub method_options: ClientMethodOptions<'a>,
+}
+
 /// Options to be passed to [`AlternateTypesClient::external_response()`](crate::generated::clients::AlternateTypesClient::external_response())
 #[derive(Clone, Default, SafeDebug)]
 pub struct AlternateTypesClientExternalResponseOptions<'a> {
@@ -36,6 +43,13 @@ pub struct AlternateTypesClientExternalResponseOptions<'a> {
 /// Options to be passed to [`AlternateTypesClient::handwritten_response()`](crate::generated::clients::AlternateTypesClient::handwritten_response())
 #[derive(Clone, Default, SafeDebug)]
 pub struct AlternateTypesClientHandwrittenResponseOptions<'a> {
+    /// Allows customization of the method call.
+    pub method_options: ClientMethodOptions<'a>,
+}
+
+/// Options to be passed to [`AlternateTypesClient::root_handwritten_response()`](crate::generated::clients::AlternateTypesClient::root_handwritten_response())
+#[derive(Clone, Default, SafeDebug)]
+pub struct AlternateTypesClientRootHandwrittenResponseOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
