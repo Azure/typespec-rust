@@ -2818,7 +2818,7 @@ export class Adapter {
       // TODO: https://github.com/Azure/autorest.rust/issues/103
       throw new AdapterError('UnsupportedTsp', 'next page operation NYI', method.__raw?.node);
     } else if (method.pagingMetadata.nextLinkSegments) {
-      return new rust.PageableStrategyNextLink(buildNextLinkPath(method.pagingMetadata.nextLinkSegments));
+      return new rust.PageableStrategyNextLink(buildNextLinkPath(method.pagingMetadata.nextLinkSegments), method.pagingMetadata.nextLinkVerb === 'POST' ? 'post' : 'get');
     } else if (method.pagingMetadata.continuationTokenParameterSegments && method.pagingMetadata.continuationTokenResponseSegments) {
       const tokenReq = method.pagingMetadata.continuationTokenParameterSegments[0];
       const tokenResp = method.pagingMetadata.continuationTokenResponseSegments[0];

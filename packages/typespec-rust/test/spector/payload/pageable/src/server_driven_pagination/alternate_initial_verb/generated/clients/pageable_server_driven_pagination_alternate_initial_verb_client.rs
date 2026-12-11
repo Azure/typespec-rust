@@ -52,14 +52,22 @@ impl PageableServerDrivenPaginationAlternateInitialVerbClient {
 
         Ok(Pager::new(
             move |next: PagerState, pager_options| {
+                let is_initial = matches!(&next, PagerState::Initial);
                 let url = match next {
                     PagerState::More(next) => next.try_into().expect("expected Url"),
                     PagerState::Initial => first_url.clone(),
                 };
-                let mut request = Request::new(url, Method::Post);
-                request.insert_header("accept", "application/json");
-                request.insert_header("content-type", "application/json");
-                request.set_body(body.clone());
+                let mut request = if is_initial {
+                    let mut request = Request::new(url, Method::Post);
+                    request.insert_header("accept", "application/json");
+                    request.insert_header("content-type", "application/json");
+                    request.set_body(body.clone());
+                    request
+                } else {
+                    let mut request = Request::new(url, Method::Get);
+                    request.insert_header("accept", "application/json");
+                    request
+                };
                 let pipeline = pipeline.clone();
                 Box::pin({
                     let first_url = first_url.clone();

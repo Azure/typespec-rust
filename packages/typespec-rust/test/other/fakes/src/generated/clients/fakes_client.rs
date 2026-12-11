@@ -664,16 +664,24 @@ impl FakesClient {
 
         Ok(Pager::new(
             move |next_link: PagerState, pager_options| {
+                let is_initial = matches!(&next_link, PagerState::Initial);
                 let url = match next_link {
                     PagerState::More(next_link) => next_link.try_into().expect("expected Url"),
                     PagerState::Initial => first_url.clone(),
                 };
-                let mut request = Request::new(url, Method::Post);
-                request.insert_header("accept", "application/json");
-                if let Some(payload) = options.payload.clone() {
-                    request.insert_header("content-type", "application/octet-stream");
-                    request.set_body(payload.clone());
-                }
+                let mut request = if is_initial {
+                    let mut request = Request::new(url, Method::Post);
+                    request.insert_header("accept", "application/json");
+                    if let Some(payload) = options.payload.clone() {
+                        request.insert_header("content-type", "application/octet-stream");
+                        request.set_body(payload.clone());
+                    }
+                    request
+                } else {
+                    let mut request = Request::new(url, Method::Get);
+                    request.insert_header("accept", "application/json");
+                    request
+                };
                 let pipeline = pipeline.clone();
                 Box::pin({
                     let first_url = first_url.clone();

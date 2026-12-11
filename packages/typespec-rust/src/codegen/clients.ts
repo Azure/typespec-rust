@@ -1535,6 +1535,10 @@ function getPageableMethodBody(indent: helpers.indentation, use: Use, client: ru
   use.addForType(helpers.unwrapType(method.returns.type));
 
   const paramGroups = getMethodParamGroup(method);
+  const nextLinkMethod = method.strategy?.kind === 'nextLink' ? method.strategy.httpMethod ?? 'get' : method.httpMethod;
+  const separateNextLinkRequest = nextLinkMethod !== method.httpMethod;
+  const nextLinkFields = method.strategy?.kind === 'nextLink' ? method.strategy.nextLinkPath : [];
+  const initialPageVar = helpers.getUniqueVarName([...method.params, ...nextLinkFields], ['is_initial']);
   const urlVar = method.strategy ? 'first_url' : helpers.getUniqueVarName(method.params, ['url', 'url_var']);
   const pageableResponseHelperStruct = getPageableResponseHelperStruct(indent, client, method);
 
@@ -1589,7 +1593,11 @@ function getPageableMethodBody(indent: helpers.indentation, use: Use, client: ru
         const nextLinkName = method.strategy.nextLinkPath[method.strategy.nextLinkPath.length - 1].name;
         const reinjectedParams = method.strategy.reinjectedParams;
         body += `${indent.get()}Ok(${method.returns.type.name}::new(move |${nextLinkName}: PagerState, pager_options| {\n`;
-        body += `${indent.push().get()}let url = ` + helpers.buildMatch(indent, nextLinkName, [{
+        indent.push();
+        if (separateNextLinkRequest) {
+          body += `${indent.get()}let ${initialPageVar} = matches!(&${nextLinkName}, PagerState::Initial);\n`;
+        }
+        body += `${indent.get()}let url = ` + helpers.buildMatch(indent, nextLinkName, [{
           pattern: `PagerState::More(${nextLinkName})`,
           body: (indent) => {
             const cloneNextLink = `${indent.get()}let mut ${nextLinkName}: Url = ${nextLinkName}.try_into().expect("expected Url");\n`;
@@ -1655,8 +1663,25 @@ function getPageableMethodBody(indent: helpers.indentation, use: Use, client: ru
     rspInto = '.into()';
   }
 
-  const requestResult = constructRequest(indent, use, method, paramGroups, true, srcUrlVar, cloneUrl);
-  body += requestResult.content;
+  let requestResult: ReturnType<typeof constructRequest>;
+  if (separateNextLinkRequest) {
+    body += `${indent.get()}let mut ${helpers.getUniqueVarName(method.params, ['request', 'core_req'])} = if ${initialPageVar} {\n`;
+    requestResult = constructRequest(indent.push(), use, method, paramGroups, true, srcUrlVar, cloneUrl);
+    body += requestResult.content + `${indent.get()}${requestResult.requestVarName}\n`;
+    body += `${indent.pop().get()}} else {\n`;
+    const nextParamGroups = nextLinkMethod === 'get' ? {
+      ...paramGroups,
+      body: undefined,
+      partialBody: [],
+      header: paramGroups.header.filter(param => param.header.toLowerCase() !== 'content-type'),
+    } : paramGroups;
+    const nextRequest = constructRequest(indent.push(), use, { ...method, httpMethod: nextLinkMethod }, nextParamGroups, true, srcUrlVar, cloneUrl);
+    body += nextRequest.content + `${indent.get()}${nextRequest.requestVarName}\n`;
+    body += `${indent.pop().get()}};\n`;
+  } else {
+    requestResult = constructRequest(indent, use, method, paramGroups, true, srcUrlVar, cloneUrl);
+    body += requestResult.content;
+  }
   body += `${indent.get()}let pipeline = pipeline.clone();\n`;
   body += `${indent.get()}Box::pin(`;
   if (method.strategy?.kind === 'nextLink') {
