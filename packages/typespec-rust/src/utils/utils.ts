@@ -344,6 +344,26 @@ export function snakeCaseName(name: string): string {
 }
 
 /**
+ * returns a name that's unique with respect to the provided names.
+ * the candidates are selected in order. if all candidates collide then
+ * the last candidate is selected and a number appended to the end.
+ *
+ * @param names the names that are already in use
+ * @param candidates the candidate names in ascending order
+ * @returns one of candidates or the last candidate with a suffix
+ */
+export function getUniqueName(names: Array<string>, candidates: Array<string>): string {
+  let i = 0;
+  while (true) {
+    const candidate = i < candidates.length ? candidates[i] : `${candidates[candidates.length - 1]}_${i - candidates.length}`;
+    if (!names.includes(candidate)) {
+      return candidate;
+    }
+    ++i;
+  }
+}
+
+/**
  * deduplicated fieldName by adding the client name as a prefix.
  * if the client name has the suffix 'Client', the suffix is removed.
  * 

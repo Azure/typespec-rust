@@ -19,6 +19,13 @@ pub struct AlternateTypesClientBodyWithHandwrittenTypeOptions<'a> {
     pub method_options: ClientMethodOptions<'a>,
 }
 
+/// Options to be passed to [`AlternateTypesClient::duration_xml_response()`](crate::generated::clients::AlternateTypesClient::duration_xml_response())
+#[derive(Clone, Default, SafeDebug)]
+pub struct AlternateTypesClientDurationXmlResponseOptions<'a> {
+    /// Allows customization of the method call.
+    pub method_options: ClientMethodOptions<'a>,
+}
+
 /// Options to be passed to [`AlternateTypesClient::external_header_param()`](crate::generated::clients::AlternateTypesClient::external_header_param())
 #[derive(Clone, Default, SafeDebug)]
 pub struct AlternateTypesClientExternalHeaderParamOptions<'a> {

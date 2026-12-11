@@ -146,6 +146,7 @@ export class Adapter {
   tcgcToCrate(): rust.Crate {
     this.adaptTypes();
     this.adaptClients();
+    this.disambiguateResponseHeaderTraitNames();
 
     // Register before CodeGenerator sorts dependencies, including nested clients.
     const hasClients = (module: rust.ModuleContainer): boolean =>
@@ -155,6 +156,97 @@ export class Adapter {
     }
 
     return this.crate;
+  }
+
+  private disambiguateResponseHeaderTraitNames(): void {
+    const getModulePath = (module: rust.ModuleContainer): string => {
+      const path = new Array<string>();
+      while (module.kind !== 'crate') {
+        path.unshift(module.name);
+        module = module.parent;
+      }
+      return path.join('::');
+    };
+
+    const getTypeIdentity = (type: rust.ExternalType | rust.MarkerType | rust.Model): string => {
+      switch (type.kind) {
+        case 'external':
+          return `${type.path}::${type.name}`;
+        case 'marker':
+          return type.name;
+        case 'model':
+          return `${getModulePath(type.module)}::${type.name}`;
+      }
+    };
+
+    const visitModule = (module: rust.ModuleContainer): void => {
+      const traits = new Map<string, Map<string, Array<rust.ResponseHeadersTrait>>>();
+      for (const client of module.clients) {
+        for (const method of client.methods) {
+          if (method.kind === 'clientaccessor') {
+            continue;
+          }
+          const trait = method.responseHeaders;
+          if (!trait) {
+            continue;
+          }
+
+          const implFor = trait.implFor;
+          const responseType = implFor.kind === 'response' ? implFor.content : implFor.type;
+          const format = implFor.kind === 'response' ? implFor.format : 'AsyncResponse';
+          const identity = `${format}:${getTypeIdentity(responseType)}`;
+          let implementations = traits.get(trait.name);
+          if (!implementations) {
+            implementations = new Map<string, Array<rust.ResponseHeadersTrait>>();
+            traits.set(trait.name, implementations);
+          }
+          let matchingTraits = implementations.get(identity);
+          if (!matchingTraits) {
+            matchingTraits = [];
+            implementations.set(identity, matchingTraits);
+          }
+          matchingTraits.push(trait);
+        }
+      }
+
+      const usedNames = new Array<string>();
+      const conflicts = new Array<[string, Map<string, Array<rust.ResponseHeadersTrait>>]>();
+      for (const [baseName, implementations] of traits) {
+        if (implementations.size === 1) {
+          const name = utils.getUniqueName(usedNames, [baseName]);
+          usedNames.push(name);
+          implementations.values().next().value!.forEach(trait => trait.name = name);
+        } else {
+          conflicts.push([baseName, implementations]);
+        }
+      }
+
+      conflicts.sort(([a], [b]) => utils.sortAscending(a, b));
+      for (const [baseName, implementations] of conflicts) {
+        const typeName = baseName.replace(/Headers$/, '');
+        const orderedImplementations = Array.from(implementations.entries()).sort(([a], [b]) => {
+          const aIsJson = a.startsWith('JsonFormat:');
+          const bIsJson = b.startsWith('JsonFormat:');
+          return aIsJson === bIsJson ? utils.sortAscending(a, b) : aIsJson ? -1 : 1;
+        });
+        for (const [identity, matchingTraits] of orderedImplementations) {
+          const format = identity.substring(0, identity.indexOf(':'));
+          const formatName = format === 'JsonFormat' ? 'Json' : format.replace(/Format$/, '');
+          const candidates = format === 'JsonFormat'
+            ? [baseName, `${typeName}JsonHeaders`, `${typeName}JsonFormatHeaders`]
+            : [`${typeName}${formatName}Headers`, `${typeName}${formatName}FormatHeaders`, baseName];
+          const name = utils.getUniqueName(usedNames, candidates);
+          usedNames.push(name);
+          matchingTraits.forEach(trait => trait.name = name);
+        }
+      }
+
+      for (const subModule of module.subModules) {
+        visitModule(subModule);
+      }
+    };
+
+    visitModule(this.crate);
   }
 
   /** converts tcgc docs to formatted rust.Docs */
@@ -2779,10 +2871,7 @@ export class Adapter {
         break;
     }
 
-    const responseFormat = implFor.kind === 'response' && implFor.format !== 'JsonFormat' && implFor.format !== 'NoFormat'
-      ? utils.capitalize(implFor.format.replace(/Format$/, ''))
-      : '';
-    const traitName = `${recursiveTypeName(implFor.kind === 'asyncResponse' ? implFor.type : implFor.content)}${responseFormat}Headers`;
+    const traitName = `${recursiveTypeName(implFor.kind === 'asyncResponse' ? implFor.type : implFor.content)}Headers`;
 
     // NOTE: the complete doc text will be emitted at codegen time
     const docs = `[\`${client.name}::${method.name}()\`](${utils.buildImportPath(client.module, client.module)}::clients::${client.name}::${method.name}())`;

@@ -29,6 +29,8 @@ model ExternalJsonTypeToReplace {}
 
 model RootHandWrittenTypeToReplace {}
 
+model DurationXml {}
+
 scalar HttpRangeString extends string;
 
 model ReplaceScalarType {
@@ -60,6 +62,14 @@ op externalJsonResponse(): {
     @header contentType: "application/json";
     @header("x-ms-request-priority") effectiveRequestPriority?: string;
     @body body: ExternalJsonTypeToReplace;
+};
+
+@get
+@route("/duration-xml-response")
+op durationXmlResponse(): {
+    @header contentType: "application/json";
+    @header("x-ms-request-priority") effectiveRequestPriority?: string;
+    @body body: DurationXml;
 };
 
 @get

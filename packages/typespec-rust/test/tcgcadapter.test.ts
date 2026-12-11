@@ -20,11 +20,12 @@ import { beforeAll, describe, expect, it } from 'vitest';
 
 describe('external response body headers', () => {
   it.each([
-    { methodName: 'external_response', typeName: 'Duration', traitName: 'DurationXmlHeaders', format: ', XmlFormat', importPath: 'time' },
-    { methodName: 'external_json_response', typeName: 'Duration', traitName: 'DurationHeaders', format: '', importPath: 'time' },
-    { methodName: 'handwritten_response', typeName: 'HandWrittenType', traitName: 'HandWrittenTypeHeaders', format: '', importPath: 'alternate_types::models' },
-    { methodName: 'root_handwritten_response', typeName: 'RootHandWrittenType', traitName: 'RootHandWrittenTypeHeaders', format: '', importPath: 'alternate_types' },
-  ])('generates accessors on $methodName response types', async ({ methodName, typeName, traitName, format, importPath }) => {
+    { methodName: 'external_response', typeName: 'Duration', traitName: 'DurationXmlFormatHeaders', format: ', XmlFormat', importPath: 'time', internalType: false },
+    { methodName: 'external_json_response', typeName: 'Duration', traitName: 'DurationHeaders', format: '', importPath: 'time', internalType: false },
+    { methodName: 'duration_xml_response', typeName: 'DurationXml', traitName: 'DurationXmlHeaders', format: '', importPath: 'alternate_types::models', internalType: true },
+    { methodName: 'handwritten_response', typeName: 'HandWrittenType', traitName: 'HandWrittenTypeHeaders', format: '', importPath: 'alternate_types::models', internalType: false },
+    { methodName: 'root_handwritten_response', typeName: 'RootHandWrittenType', traitName: 'RootHandWrittenTypeHeaders', format: '', importPath: 'alternate_types', internalType: false },
+  ])('generates accessors on $methodName response types', async ({ methodName, typeName, traitName, format, importPath, internalType }) => {
     const program = await compile(NodeHost, resolve('test/tsp/AlternateTypes/main.tsp'), { noEmit: true });
     expect(program.diagnostics.filter(d => d.severity === 'error')).toEqual([]);
     const adapter = await Adapter.create({
@@ -52,10 +53,16 @@ describe('external response body headers', () => {
     expect(headers).toContain(`impl ${traitName} for Response<${typeName}${format}>`);
     expect(headers).toContain('HeaderName::from_static("x-ms-request-priority")');
     expect(headers).toContain('fn effective_request_priority(&self) -> Result<Option<String>>');
-    expect(headers).toContain(`/// use ${importPath}::${typeName};`);
-    expect(headers).toContain(`/// use alternate_types::models::${traitName};`);
-    expect(headers).not.toContain(`models::{${typeName},`);
-    expect(files.some(file => file.content.includes(`struct ${typeName}`))).toBe(false);
+    if (methodName === 'duration_xml_response') {
+      expect(headers).toContain(`/// use ${importPath}::{${typeName}, ${traitName}};`);
+    } else {
+      expect(headers).toContain(`/// use ${importPath}::${typeName};`);
+      expect(headers).toContain(`/// use alternate_types::models::${traitName};`);
+    }
+    if (!internalType) {
+      expect(headers).not.toContain(`models::{${typeName},`);
+    }
+    expect(files.some(file => new RegExp(`struct\\s+${typeName}\\b`).test(file.content))).toBe(!!internalType);
   });
 });
 

@@ -7,11 +7,12 @@ use crate::{
     generated::models::{
         AlternateTypesClientBodyWithExternalTypeOptions,
         AlternateTypesClientBodyWithHandwrittenTypeOptions,
+        AlternateTypesClientDurationXmlResponseOptions,
         AlternateTypesClientExternalHeaderParamOptions,
         AlternateTypesClientExternalJsonResponseOptions,
         AlternateTypesClientExternalResponseOptions,
         AlternateTypesClientHandwrittenResponseOptions,
-        AlternateTypesClientRootHandwrittenResponseOptions,
+        AlternateTypesClientRootHandwrittenResponseOptions, DurationXml,
     },
     models::HandWrittenType,
     RootHandWrittenType,
@@ -148,6 +149,60 @@ impl AlternateTypesClient {
     /// # Arguments
     ///
     /// * `options` - Optional parameters for the request.
+    ///
+    /// ## Response Headers
+    ///
+    /// The returned [`Response`](azure_core::http::Response) implements the [`DurationXmlHeaders`] trait, which provides
+    /// access to response headers. For example:
+    ///
+    /// ```no_run
+    /// use azure_core::{Result, http::Response};
+    /// use alternate_types::models::{DurationXml, DurationXmlHeaders};
+    /// async fn example() -> Result<()> {
+    ///     let response: Response<DurationXml> = unimplemented!();
+    ///     // Access response headers
+    ///     if let Some(effective_request_priority) = response.effective_request_priority()? {
+    ///         println!("x-ms-request-priority: {:?}", effective_request_priority);
+    ///     }
+    ///     Ok(())
+    /// }
+    /// ```
+    ///
+    /// ### Available headers
+    /// * [`effective_request_priority`()](crate::generated::models::DurationXmlHeaders::effective_request_priority) - x-ms-request-priority
+    ///
+    /// [`DurationXmlHeaders`]: crate::generated::models::DurationXmlHeaders
+    #[tracing::function("AlternateTypes.durationXmlResponse")]
+    pub async fn duration_xml_response(
+        &self,
+        options: Option<AlternateTypesClientDurationXmlResponseOptions<'_>>,
+    ) -> Result<Response<DurationXml>> {
+        let options = options.unwrap_or_default();
+        let ctx = options.method_options.context.to_borrowed();
+        let mut url = self.endpoint.clone();
+        url.append_path("/duration-xml-response");
+        let mut request = Request::new(url, Method::Get);
+        request.insert_header("accept", "application/json");
+        let rsp = self
+            .pipeline
+            .send(
+                &ctx,
+                &mut request,
+                Some(PipelineSendOptions {
+                    check_success: CheckSuccessOptions {
+                        success_codes: &[200],
+                    },
+                    ..Default::default()
+                }),
+            )
+            .await?;
+        Ok(rsp.into())
+    }
+
+    ///
+    /// # Arguments
+    ///
+    /// * `options` - Optional parameters for the request.
     #[tracing::function("AlternateTypes.externalHeaderParam")]
     pub async fn external_header_param(
         &self,
@@ -238,13 +293,13 @@ impl AlternateTypesClient {
     ///
     /// ## Response Headers
     ///
-    /// The returned [`Response`](azure_core::http::Response) implements the [`DurationXmlHeaders`] trait, which provides
+    /// The returned [`Response`](azure_core::http::Response) implements the [`DurationXmlFormatHeaders`] trait, which provides
     /// access to response headers. For example:
     ///
     /// ```no_run
     /// use azure_core::{Result, http::{Response, XmlFormat}};
     /// use time::Duration;
-    /// use alternate_types::models::DurationXmlHeaders;
+    /// use alternate_types::models::DurationXmlFormatHeaders;
     /// async fn example() -> Result<()> {
     ///     let response: Response<Duration, XmlFormat> = unimplemented!();
     ///     // Access response headers
@@ -256,9 +311,9 @@ impl AlternateTypesClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`effective_request_priority`()](crate::generated::models::DurationXmlHeaders::effective_request_priority) - x-ms-request-priority
+    /// * [`effective_request_priority`()](crate::generated::models::DurationXmlFormatHeaders::effective_request_priority) - x-ms-request-priority
     ///
-    /// [`DurationXmlHeaders`]: crate::generated::models::DurationXmlHeaders
+    /// [`DurationXmlFormatHeaders`]: crate::generated::models::DurationXmlFormatHeaders
     #[tracing::function("AlternateTypes.externalResponse")]
     pub async fn external_response(
         &self,

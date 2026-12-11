@@ -471,12 +471,12 @@ impl BlobContainerClient {
     ///
     /// ## Response Headers
     ///
-    /// The returned [`Response`](azure_core::http::Response) implements the [`SignedIdentifiersXmlHeaders`] trait, which provides
+    /// The returned [`Response`](azure_core::http::Response) implements the [`SignedIdentifiersHeaders`] trait, which provides
     /// access to response headers. For example:
     ///
     /// ```no_run
     /// use azure_core::{Result, http::{Response, XmlFormat}};
-    /// use blob_storage::models::{SignedIdentifiers, SignedIdentifiersXmlHeaders};
+    /// use blob_storage::models::{SignedIdentifiers, SignedIdentifiersHeaders};
     /// async fn example() -> Result<()> {
     ///     let response: Response<SignedIdentifiers, XmlFormat> = unimplemented!();
     ///     // Access response headers
@@ -494,11 +494,11 @@ impl BlobContainerClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`etag`()](crate::generated::models::SignedIdentifiersXmlHeaders::etag) - etag
-    /// * [`last_modified`()](crate::generated::models::SignedIdentifiersXmlHeaders::last_modified) - last-modified
-    /// * [`access`()](crate::generated::models::SignedIdentifiersXmlHeaders::access) - x-ms-blob-public-access
+    /// * [`etag`()](crate::generated::models::SignedIdentifiersHeaders::etag) - etag
+    /// * [`last_modified`()](crate::generated::models::SignedIdentifiersHeaders::last_modified) - last-modified
+    /// * [`access`()](crate::generated::models::SignedIdentifiersHeaders::access) - x-ms-blob-public-access
     ///
-    /// [`SignedIdentifiersXmlHeaders`]: crate::generated::models::SignedIdentifiersXmlHeaders
+    /// [`SignedIdentifiersHeaders`]: crate::generated::models::SignedIdentifiersHeaders
     #[tracing::function("Storage.Blob.BlobContainerClient.getAccessPolicy")]
     pub async fn get_access_policy(
         &self,

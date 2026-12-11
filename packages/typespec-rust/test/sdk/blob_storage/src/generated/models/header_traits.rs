@@ -2245,7 +2245,7 @@ impl BlockBlobClientUploadInternalResultHeaders
 ///
 /// ```no_run
 /// use azure_core::{Result, http::{Response, XmlFormat}};
-/// use blob_storage::models::{BlockList, BlockListXmlHeaders};
+/// use blob_storage::models::{BlockList, BlockListHeaders};
 /// async fn example() -> Result<()> {
 ///     let response: Response<BlockList, XmlFormat> = unimplemented!();
 ///     // Access response headers
@@ -2261,13 +2261,13 @@ impl BlockBlobClientUploadInternalResultHeaders
 ///     Ok(())
 /// }
 /// ```
-pub trait BlockListXmlHeaders: private::Sealed {
+pub trait BlockListHeaders: private::Sealed {
     fn etag(&self) -> Result<Option<Etag>>;
     fn last_modified(&self) -> Result<Option<OffsetDateTime>>;
     fn blob_content_length(&self) -> Result<Option<i64>>;
 }
 
-impl BlockListXmlHeaders for Response<BlockList, XmlFormat> {
+impl BlockListHeaders for Response<BlockList, XmlFormat> {
     /// The ETag contains a value that you can use to perform operations conditionally.
     fn etag(&self) -> Result<Option<Etag>> {
         Headers::get_optional_as(self.headers(), &ETAG)
@@ -2699,7 +2699,7 @@ impl PageBlobClientUploadPagesResultHeaders
 ///
 /// ```no_run
 /// use azure_core::{Result, http::{Response, XmlFormat}};
-/// use blob_storage::models::{PageList, PageListXmlHeaders};
+/// use blob_storage::models::{PageList, PageListHeaders};
 /// async fn example() -> Result<()> {
 ///     let response: Response<PageList, XmlFormat> = unimplemented!();
 ///     // Access response headers
@@ -2715,13 +2715,13 @@ impl PageBlobClientUploadPagesResultHeaders
 ///     Ok(())
 /// }
 /// ```
-pub trait PageListXmlHeaders: private::Sealed {
+pub trait PageListHeaders: private::Sealed {
     fn etag(&self) -> Result<Option<Etag>>;
     fn last_modified(&self) -> Result<Option<OffsetDateTime>>;
     fn blob_content_length(&self) -> Result<Option<i64>>;
 }
 
-impl PageListXmlHeaders for Response<PageList, XmlFormat> {
+impl PageListHeaders for Response<PageList, XmlFormat> {
     /// The ETag contains a value that you can use to perform operations conditionally.
     fn etag(&self) -> Result<Option<Etag>> {
         Headers::get_optional_as(self.headers(), &ETAG)
@@ -2746,7 +2746,7 @@ impl PageListXmlHeaders for Response<PageList, XmlFormat> {
 ///
 /// ```no_run
 /// use azure_core::{Result, http::{Response, XmlFormat}};
-/// use blob_storage::models::{SignedIdentifiers, SignedIdentifiersXmlHeaders};
+/// use blob_storage::models::{SignedIdentifiers, SignedIdentifiersHeaders};
 /// async fn example() -> Result<()> {
 ///     let response: Response<SignedIdentifiers, XmlFormat> = unimplemented!();
 ///     // Access response headers
@@ -2762,13 +2762,13 @@ impl PageListXmlHeaders for Response<PageList, XmlFormat> {
 ///     Ok(())
 /// }
 /// ```
-pub trait SignedIdentifiersXmlHeaders: private::Sealed {
+pub trait SignedIdentifiersHeaders: private::Sealed {
     fn etag(&self) -> Result<Option<Etag>>;
     fn last_modified(&self) -> Result<Option<OffsetDateTime>>;
     fn access(&self) -> Result<Option<PublicAccessType>>;
 }
 
-impl SignedIdentifiersXmlHeaders for Response<SignedIdentifiers, XmlFormat> {
+impl SignedIdentifiersHeaders for Response<SignedIdentifiers, XmlFormat> {
     /// The ETag contains a value that you can use to perform operations conditionally.
     fn etag(&self) -> Result<Option<Etag>> {
         Headers::get_optional_as(self.headers(), &ETAG)
