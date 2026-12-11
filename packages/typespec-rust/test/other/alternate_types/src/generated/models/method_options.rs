@@ -25,3 +25,17 @@ pub struct AlternateTypesClientExternalHeaderParamOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
+
+/// Options to be passed to [`AlternateTypesClient::external_response()`](crate::generated::clients::AlternateTypesClient::external_response())
+#[derive(Clone, Default, SafeDebug)]
+pub struct AlternateTypesClientExternalResponseOptions<'a> {
+    /// Allows customization of the method call.
+    pub method_options: ClientMethodOptions<'a>,
+}
+
+/// Options to be passed to [`AlternateTypesClient::handwritten_response()`](crate::generated::clients::AlternateTypesClient::handwritten_response())
+#[derive(Clone, Default, SafeDebug)]
+pub struct AlternateTypesClientHandwrittenResponseOptions<'a> {
+    /// Allows customization of the method call.
+    pub method_options: ClientMethodOptions<'a>,
+}

@@ -2728,6 +2728,7 @@ export class Adapter {
     const recursiveTypeName = function (type: rust.MarkerType | rust.Option<rust.WireType> | rust.WireType): string {
       switch (type.kind) {
         case 'enum':
+        case 'external':
         case 'marker':
         case 'model':
           return type.name;
@@ -2749,7 +2750,7 @@ export class Adapter {
     };
 
     // response header traits are only ever for marker types and payloads
-    let implFor: rust.AsyncResponse<rust.MarkerType> | rust.Response<rust.MarkerType | rust.Model>;
+    let implFor: rust.AsyncResponse<rust.MarkerType> | rust.Response<rust.ExternalType | rust.MarkerType | rust.Model>;
     switch (method.returns.type.kind) {
       case 'pageIterator':
       case 'pager':
@@ -2758,9 +2759,10 @@ export class Adapter {
         break;
       case 'response':
         switch (method.returns.type.content.kind) {
+          case 'external':
           case 'marker':
           case 'model':
-            implFor = <rust.Response<rust.MarkerType | rust.Model>>method.returns.type;
+            implFor = <rust.Response<rust.ExternalType | rust.MarkerType | rust.Model>>method.returns.type;
             break;
           default:
             throw new AdapterError('InternalError', `unexpected trait impl content kind ${method.returns.type.content.kind}`);

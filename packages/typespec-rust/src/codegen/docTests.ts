@@ -20,7 +20,7 @@ export function emitHeaderTraitDocExample(trait: rust.ResponseHeadersTrait, inde
     indent = new helpers.indentation(0);
   }
 
-  let targetType: rust.MarkerType | rust.Model;
+  let targetType: rust.ExternalType | rust.MarkerType | rust.Model;
   let useFromHttp = 'http::Response';
   switch (trait.implFor.kind) {
     case 'asyncResponse':
@@ -44,7 +44,11 @@ export function emitHeaderTraitDocExample(trait: rust.ResponseHeadersTrait, inde
   headerDocs += `${indent.get()}/// use azure_core::{Result, ${useFromHttp}};\n`;
 
   const crateName = helpers.getCrate(trait.module).name;
-  if (targetType.kind !== 'model' || targetType.module === trait.module) {
+  if (targetType.kind === 'external') {
+    const path = targetType.path.replace(/^crate::/, `${crateName}::`);
+    headerDocs += `${indent.get()}/// use ${path}::${targetType.name};\n`;
+    headerDocs += `${indent.get()}/// use ${utils.buildImportPath(trait.module, trait.module, crateName)}::models::${trait.name};\n`;
+  } else if (targetType.kind !== 'model' || targetType.module === trait.module) {
     // this is either a marker type or a model in the same module as the trait.
     // either way, we can combine them into a single import statement.
     headerDocs += `${indent.get()}/// use ${utils.buildImportPath(trait.module, trait.module, crateName)}::models::{${helpers.getTypeDeclaration(targetType)}, ${trait.name}};\n`;

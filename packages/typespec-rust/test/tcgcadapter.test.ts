@@ -18,6 +18,45 @@ import { deepEqual, strictEqual } from 'assert';
 import { resolve } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 
+describe('external response body headers', () => {
+  it.each([
+    { methodName: 'external_response', typeName: 'Duration', format: ', XmlFormat', importPath: 'time' },
+    { methodName: 'handwritten_response', typeName: 'HandWrittenType', format: '', importPath: 'alternate_types::models' },
+  ])('generates accessors on $methodName response types', async ({ methodName, typeName, format, importPath }) => {
+    const program = await compile(NodeHost, resolve('test/tsp/AlternateTypes/main.tsp'), { noEmit: true });
+    expect(program.diagnostics.filter(d => d.severity === 'error')).toEqual([]);
+    const adapter = await Adapter.create({
+      program,
+      options: {
+        'crate-name': 'alternate_types',
+        'omit-constructors': false,
+        'overwrite-cargo-toml': false,
+        'overwrite-lib-rs': false,
+        'emit-error-traits': false,
+      },
+      emitterOutputDir: '',
+      perf: createPerfReporter(),
+    });
+    const crate = adapter.tcgcToCrate();
+    const method = crate.clients.flatMap(client => client.methods).find(method => method.name === methodName)!;
+    if (method.kind !== 'async') {
+      throw new Error('expected async method');
+    }
+    expect(method.responseHeaders?.name).toBe(`${typeName}Headers`);
+    expect(method.responseHeaders?.implFor).toBe(method.returns.type);
+    expect(method.responseHeaders?.headers.map(header => header.name)).toEqual(['effective_request_priority']);
+    const files = new CodeGenerator(crate).emitContent();
+    const headers = files.find(file => file.name.endsWith('models/header_traits.rs'))!.content;
+    expect(headers).toContain(`impl ${typeName}Headers for Response<${typeName}${format}>`);
+    expect(headers).toContain('HeaderName::from_static("x-ms-request-priority")');
+    expect(headers).toContain('fn effective_request_priority(&self) -> Result<Option<String>>');
+    expect(headers).toContain(`/// use ${importPath}::${typeName};`);
+    expect(headers).toContain(`/// use alternate_types::models::${typeName}Headers;`);
+    expect(headers).not.toContain(`models::{${typeName},`);
+    expect(files.some(file => file.content.includes(`struct ${typeName}`))).toBe(false);
+  });
+});
+
 describe('operation status response sources', () => {
   let crate: rust.Crate;
   let createAdapter: () => Promise<Adapter>;
