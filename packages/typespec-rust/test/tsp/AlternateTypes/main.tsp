@@ -29,6 +29,8 @@ model ExternalJsonTypeToReplace {}
 
 model RootHandWrittenTypeToReplace {}
 
+model RootHandWrittenXmlTypeToReplace {}
+
 model DurationXml {}
 
 scalar HttpRangeString extends string;
@@ -88,6 +90,14 @@ op rootHandwrittenResponse(): {
     @body body: RootHandWrittenTypeToReplace;
 };
 
+@get
+@route("/root-handwritten-xml-response")
+op rootHandwrittenXmlResponse(): {
+    @header contentType: "application/xml";
+    @header("x-ms-request-priority") effectiveRequestPriority?: string;
+    @body body: RootHandWrittenXmlTypeToReplace;
+};
+
 @@access(AlternateTypes.CrateAlternateType, Access.public);
 @@usage(AlternateTypes.CrateAlternateType, Usage.output);
 
@@ -126,6 +136,13 @@ op rootHandwrittenResponse(): {
 );
 
 @@alternateType(RootHandWrittenTypeToReplace,
+  {
+    identity: "crate::RootHandWrittenType",
+  },
+  "rust"
+);
+
+@@alternateType(RootHandWrittenXmlTypeToReplace,
   {
     identity: "crate::RootHandWrittenType",
   },

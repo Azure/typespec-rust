@@ -20,11 +20,12 @@ import { beforeAll, describe, expect, it } from 'vitest';
 
 describe('external response body headers', () => {
   it.each([
-    { methodName: 'external_response', typeName: 'Duration', traitName: 'DurationXmlFormatHeaders', format: ', XmlFormat', importPath: 'time', internalType: false },
+    { methodName: 'external_response', typeName: 'Duration', traitName: 'DurationXmlResponseHeaders', format: ', XmlFormat', importPath: 'time', internalType: false },
     { methodName: 'external_json_response', typeName: 'Duration', traitName: 'DurationHeaders', format: '', importPath: 'time', internalType: false },
     { methodName: 'duration_xml_response', typeName: 'DurationXml', traitName: 'DurationXmlHeaders', format: '', importPath: 'alternate_types::models', internalType: true },
     { methodName: 'handwritten_response', typeName: 'HandWrittenType', traitName: 'HandWrittenTypeHeaders', format: '', importPath: 'alternate_types::models', internalType: false },
     { methodName: 'root_handwritten_response', typeName: 'RootHandWrittenType', traitName: 'RootHandWrittenTypeHeaders', format: '', importPath: 'alternate_types', internalType: false },
+    { methodName: 'root_handwritten_xml_response', typeName: 'RootHandWrittenType', traitName: 'RootHandWrittenTypeXmlHeaders', format: ', XmlFormat', importPath: 'alternate_types', internalType: false },
   ])('generates accessors on $methodName response types', async ({ methodName, typeName, traitName, format, importPath, internalType }) => {
     const program = await compile(NodeHost, resolve('test/tsp/AlternateTypes/main.tsp'), { noEmit: true });
     expect(program.diagnostics.filter(d => d.severity === 'error')).toEqual([]);

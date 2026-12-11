@@ -12,7 +12,8 @@ use crate::{
         AlternateTypesClientExternalJsonResponseOptions,
         AlternateTypesClientExternalResponseOptions,
         AlternateTypesClientHandwrittenResponseOptions,
-        AlternateTypesClientRootHandwrittenResponseOptions, DurationXml,
+        AlternateTypesClientRootHandwrittenResponseOptions,
+        AlternateTypesClientRootHandwrittenXmlResponseOptions, DurationXml,
     },
     models::HandWrittenType,
     RootHandWrittenType,
@@ -293,13 +294,13 @@ impl AlternateTypesClient {
     ///
     /// ## Response Headers
     ///
-    /// The returned [`Response`](azure_core::http::Response) implements the [`DurationXmlFormatHeaders`] trait, which provides
+    /// The returned [`Response`](azure_core::http::Response) implements the [`DurationXmlResponseHeaders`] trait, which provides
     /// access to response headers. For example:
     ///
     /// ```no_run
     /// use azure_core::{Result, http::{Response, XmlFormat}};
     /// use time::Duration;
-    /// use alternate_types::models::DurationXmlFormatHeaders;
+    /// use alternate_types::models::DurationXmlResponseHeaders;
     /// async fn example() -> Result<()> {
     ///     let response: Response<Duration, XmlFormat> = unimplemented!();
     ///     // Access response headers
@@ -311,9 +312,9 @@ impl AlternateTypesClient {
     /// ```
     ///
     /// ### Available headers
-    /// * [`effective_request_priority`()](crate::generated::models::DurationXmlFormatHeaders::effective_request_priority) - x-ms-request-priority
+    /// * [`effective_request_priority`()](crate::generated::models::DurationXmlResponseHeaders::effective_request_priority) - x-ms-request-priority
     ///
-    /// [`DurationXmlFormatHeaders`]: crate::generated::models::DurationXmlFormatHeaders
+    /// [`DurationXmlResponseHeaders`]: crate::generated::models::DurationXmlResponseHeaders
     #[tracing::function("AlternateTypes.externalResponse")]
     pub async fn external_response(
         &self,
@@ -435,6 +436,61 @@ impl AlternateTypesClient {
         url.append_path("/root-handwritten-response");
         let mut request = Request::new(url, Method::Get);
         request.insert_header("accept", "application/json");
+        let rsp = self
+            .pipeline
+            .send(
+                &ctx,
+                &mut request,
+                Some(PipelineSendOptions {
+                    check_success: CheckSuccessOptions {
+                        success_codes: &[200],
+                    },
+                    ..Default::default()
+                }),
+            )
+            .await?;
+        Ok(rsp.into())
+    }
+
+    ///
+    /// # Arguments
+    ///
+    /// * `options` - Optional parameters for the request.
+    ///
+    /// ## Response Headers
+    ///
+    /// The returned [`Response`](azure_core::http::Response) implements the [`RootHandWrittenTypeXmlHeaders`] trait, which provides
+    /// access to response headers. For example:
+    ///
+    /// ```no_run
+    /// use azure_core::{Result, http::{Response, XmlFormat}};
+    /// use alternate_types::RootHandWrittenType;
+    /// use alternate_types::models::RootHandWrittenTypeXmlHeaders;
+    /// async fn example() -> Result<()> {
+    ///     let response: Response<RootHandWrittenType, XmlFormat> = unimplemented!();
+    ///     // Access response headers
+    ///     if let Some(effective_request_priority) = response.effective_request_priority()? {
+    ///         println!("x-ms-request-priority: {:?}", effective_request_priority);
+    ///     }
+    ///     Ok(())
+    /// }
+    /// ```
+    ///
+    /// ### Available headers
+    /// * [`effective_request_priority`()](crate::generated::models::RootHandWrittenTypeXmlHeaders::effective_request_priority) - x-ms-request-priority
+    ///
+    /// [`RootHandWrittenTypeXmlHeaders`]: crate::generated::models::RootHandWrittenTypeXmlHeaders
+    #[tracing::function("AlternateTypes.rootHandwrittenXmlResponse")]
+    pub async fn root_handwritten_xml_response(
+        &self,
+        options: Option<AlternateTypesClientRootHandwrittenXmlResponseOptions<'_>>,
+    ) -> Result<Response<RootHandWrittenType, XmlFormat>> {
+        let options = options.unwrap_or_default();
+        let ctx = options.method_options.context.to_borrowed();
+        let mut url = self.endpoint.clone();
+        url.append_path("/root-handwritten-xml-response");
+        let mut request = Request::new(url, Method::Get);
+        request.insert_header("accept", "application/xml");
         let rsp = self
             .pipeline
             .send(

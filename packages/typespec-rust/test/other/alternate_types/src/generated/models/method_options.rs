@@ -60,3 +60,10 @@ pub struct AlternateTypesClientRootHandwrittenResponseOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
+
+/// Options to be passed to [`AlternateTypesClient::root_handwritten_xml_response()`](crate::generated::clients::AlternateTypesClient::root_handwritten_xml_response())
+#[derive(Clone, Default, SafeDebug)]
+pub struct AlternateTypesClientRootHandwrittenXmlResponseOptions<'a> {
+    /// Allows customization of the method call.
+    pub method_options: ClientMethodOptions<'a>,
+}

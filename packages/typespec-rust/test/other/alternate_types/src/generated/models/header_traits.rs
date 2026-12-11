@@ -43,33 +43,6 @@ impl DurationHeaders for Response<Duration> {
     }
 }
 
-/// Provides access to typed response headers for [`AlternateTypesClient::external_response()`](crate::generated::clients::AlternateTypesClient::external_response())
-///
-/// # Examples
-///
-/// ```no_run
-/// use azure_core::{Result, http::{Response, XmlFormat}};
-/// use time::Duration;
-/// use alternate_types::models::DurationXmlFormatHeaders;
-/// async fn example() -> Result<()> {
-///     let response: Response<Duration, XmlFormat> = unimplemented!();
-///     // Access response headers
-///     if let Some(effective_request_priority) = response.effective_request_priority()? {
-///         println!("x-ms-request-priority: {:?}", effective_request_priority);
-///     }
-///     Ok(())
-/// }
-/// ```
-pub trait DurationXmlFormatHeaders: private::Sealed {
-    fn effective_request_priority(&self) -> Result<Option<String>>;
-}
-
-impl DurationXmlFormatHeaders for Response<Duration, XmlFormat> {
-    fn effective_request_priority(&self) -> Result<Option<String>> {
-        Headers::get_optional_as(self.headers(), &REQUEST_PRIORITY)
-    }
-}
-
 /// Provides access to typed response headers for [`AlternateTypesClient::duration_xml_response()`](crate::generated::clients::AlternateTypesClient::duration_xml_response())
 ///
 /// # Examples
@@ -91,6 +64,33 @@ pub trait DurationXmlHeaders: private::Sealed {
 }
 
 impl DurationXmlHeaders for Response<DurationXml> {
+    fn effective_request_priority(&self) -> Result<Option<String>> {
+        Headers::get_optional_as(self.headers(), &REQUEST_PRIORITY)
+    }
+}
+
+/// Provides access to typed response headers for [`AlternateTypesClient::external_response()`](crate::generated::clients::AlternateTypesClient::external_response())
+///
+/// # Examples
+///
+/// ```no_run
+/// use azure_core::{Result, http::{Response, XmlFormat}};
+/// use time::Duration;
+/// use alternate_types::models::DurationXmlResponseHeaders;
+/// async fn example() -> Result<()> {
+///     let response: Response<Duration, XmlFormat> = unimplemented!();
+///     // Access response headers
+///     if let Some(effective_request_priority) = response.effective_request_priority()? {
+///         println!("x-ms-request-priority: {:?}", effective_request_priority);
+///     }
+///     Ok(())
+/// }
+/// ```
+pub trait DurationXmlResponseHeaders: private::Sealed {
+    fn effective_request_priority(&self) -> Result<Option<String>>;
+}
+
+impl DurationXmlResponseHeaders for Response<Duration, XmlFormat> {
     fn effective_request_priority(&self) -> Result<Option<String>> {
         Headers::get_optional_as(self.headers(), &REQUEST_PRIORITY)
     }
@@ -150,6 +150,33 @@ impl RootHandWrittenTypeHeaders for Response<RootHandWrittenType> {
     }
 }
 
+/// Provides access to typed response headers for [`AlternateTypesClient::root_handwritten_xml_response()`](crate::generated::clients::AlternateTypesClient::root_handwritten_xml_response())
+///
+/// # Examples
+///
+/// ```no_run
+/// use azure_core::{Result, http::{Response, XmlFormat}};
+/// use alternate_types::RootHandWrittenType;
+/// use alternate_types::models::RootHandWrittenTypeXmlHeaders;
+/// async fn example() -> Result<()> {
+///     let response: Response<RootHandWrittenType, XmlFormat> = unimplemented!();
+///     // Access response headers
+///     if let Some(effective_request_priority) = response.effective_request_priority()? {
+///         println!("x-ms-request-priority: {:?}", effective_request_priority);
+///     }
+///     Ok(())
+/// }
+/// ```
+pub trait RootHandWrittenTypeXmlHeaders: private::Sealed {
+    fn effective_request_priority(&self) -> Result<Option<String>>;
+}
+
+impl RootHandWrittenTypeXmlHeaders for Response<RootHandWrittenType, XmlFormat> {
+    fn effective_request_priority(&self) -> Result<Option<String>> {
+        Headers::get_optional_as(self.headers(), &REQUEST_PRIORITY)
+    }
+}
+
 mod private {
     use super::DurationXml;
     use crate::{models::HandWrittenType, RootHandWrittenType};
@@ -162,5 +189,6 @@ mod private {
     impl Sealed for Response<Duration> {}
     impl Sealed for Response<DurationXml> {}
     impl Sealed for Response<HandWrittenType> {}
+    impl Sealed for Response<RootHandWrittenType, XmlFormat> {}
     impl Sealed for Response<RootHandWrittenType> {}
 }
