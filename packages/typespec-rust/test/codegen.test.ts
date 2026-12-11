@@ -269,6 +269,7 @@ describe('typespec-rust: codegen', () => {
       new rust.Pager(crate, new rust.Response(crate, responseModel, 'JsonFormat'), 'nextLink')
     );
     method.strategy = new rust.PageableStrategyNextLink([nextLinkField]);
+    strictEqual(method.strategy.httpMethod, 'get');
     method.statusCodes = [];
     client.methods.push(method);
 

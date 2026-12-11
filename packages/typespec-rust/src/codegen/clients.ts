@@ -1535,7 +1535,7 @@ function getPageableMethodBody(indent: helpers.indentation, use: Use, client: ru
   use.addForType(helpers.unwrapType(method.returns.type));
 
   const paramGroups = getMethodParamGroup(method);
-  const nextLinkMethod = method.strategy?.kind === 'nextLink' ? method.strategy.httpMethod ?? 'get' : method.httpMethod;
+  const nextLinkMethod = method.strategy?.kind === 'nextLink' ? method.strategy.httpMethod : method.httpMethod;
   const separateNextLinkRequest = nextLinkMethod !== method.httpMethod;
   const nextLinkFields = method.strategy?.kind === 'nextLink' ? method.strategy.nextLinkPath : [];
   const initialPageVar = helpers.getUniqueVarName([...method.params, ...nextLinkFields], ['is_initial']);

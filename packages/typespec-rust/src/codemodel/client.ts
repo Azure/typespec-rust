@@ -286,7 +286,7 @@ export interface PageableStrategyNextLink {
   kind: 'nextLink';
 
   /** HTTP method for next-link requests; defaults to GET */
-  httpMethod?: HTTPMethod;
+  httpMethod: HTTPMethod;
 
   /**
    * the field path in the response that contains the next link URL.
