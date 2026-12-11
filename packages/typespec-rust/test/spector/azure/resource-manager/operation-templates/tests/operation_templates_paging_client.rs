@@ -43,11 +43,6 @@ async fn mark_as_pageable() {
     assert_eq!(item_count, 2);
 }
 
-// TODO: the generated `list_post_action_paging` pager always returns
-// `PagerResult::Done` and does not follow `nextLink`, so only the first page is
-// returned instead of both pages.
-// https://github.com/Azure/typespec-rust/issues/1029
-#[ignore = "generated postActionPaging pager does not follow nextLink"]
 #[tokio::test]
 async fn post_action_paging() {
     let client = common::create_client();
@@ -93,11 +88,6 @@ async fn post_action_paging() {
     assert_eq!(item_count, 2);
 }
 
-// TODO: the generated `list_post_action_paging` pager always returns
-// `PagerResult::Done` and does not follow `nextLink`, so only the first page is
-// returned instead of both pages.
-// https://github.com/Azure/typespec-rust/issues/1029
-#[ignore = "generated postActionPaging pager does not follow nextLink"]
 #[tokio::test]
 async fn post_action_paging_pages() {
     let client = common::create_client();

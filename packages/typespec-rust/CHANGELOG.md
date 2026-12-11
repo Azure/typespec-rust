@@ -6,6 +6,8 @@
 ### Bugs Fixed
 
 - Fixed response-header trait generation and doctest imports for response bodies mapped to external Rust types, including distinct traits for different formats.
+- Next-link pagers honor the continuation HTTP verb, using GET without the
+  initial POST body by default while preserving explicit POST continuations.
 - Data-plane long-running operations classify terminal monitors before validating
   continuation URLs, allowing missing or malformed unused body and header links
   without masking success, failure, or cancellation. Required final-result URLs

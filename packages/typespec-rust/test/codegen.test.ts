@@ -269,6 +269,7 @@ describe('typespec-rust: codegen', () => {
       new rust.Pager(crate, new rust.Response(crate, responseModel, 'JsonFormat'), 'nextLink')
     );
     method.strategy = new rust.PageableStrategyNextLink([nextLinkField]);
+    strictEqual(method.strategy.httpMethod, 'get');
     method.statusCodes = [];
     client.methods.push(method);
 
@@ -277,6 +278,54 @@ describe('typespec-rust: codegen', () => {
     strictEqual(clientContent.includes('struct WidgetClientListWidgetsPage {'), true);
     strictEqual(clientContent.includes('#[serde(rename = "@nextLink")]'), true);
     strictEqual(clientContent.includes('let res: WidgetClientListWidgetsPage = json::from_json(&body)?;'), true);
+  });
+
+  describe('next-link request verbs', () => {
+    for (const [initialVerb, nextVerb, nextLinkName] of [
+      ['post', 'get', 'next_link'],
+      ['post', 'post', 'next_link'],
+      ['get', 'post', 'next_link'],
+      ['get', 'get', 'next_link'],
+      ['post', 'get', 'is_initial'],
+    ] as const) {
+      it(`uses ${initialVerb} initially and ${nextVerb} for ${nextLinkName} links`, () => {
+        const crate = new rust.Crate('test_crate', '1.2.3', 'data-plane');
+        const client = createClient(crate, 'WidgetClient');
+        const options = createMethodOptionsStruct(
+          crate, 'WidgetClientListOptions', new rust.PagerOptions(crate, new rust.Lifetime('a'), 'nextLink')
+        );
+        const page = new rust.Model('WidgetPage', 'pub', rust.ModelFlags.Output, crate);
+        const items = new rust.ModelField('items', 'items', 'pub', new rust.Vector(new rust.StringType()), false);
+        items.flags = rust.ModelFieldFlags.PageItems;
+        const nextLink = new rust.ModelField(nextLinkName, 'nextLink', 'pub', new rust.Option(new rust.StringType()), true);
+        page.fields.push(items, nextLink);
+        crate.models.push(page);
+        const method = new rust.PageableMethod('list', 'WidgetClient.list', client, 'pub', options, initialVerb, '/widgets');
+        method.returns = new rust.Result(crate, new rust.Pager(crate, new rust.Response(crate, page, 'JsonFormat'), 'nextLink'));
+        method.strategy = new rust.PageableStrategyNextLink([nextLink], nextVerb);
+        method.statusCodes = [200];
+        if (initialVerb === 'post') {
+          method.params.push(new rust.BodyParameter('body', 'method', false, new rust.RequestContent(crate, new rust.StringType(), 'JsonFormat')));
+          method.params.push(new rust.HeaderScalarParameter('content_type', 'content-type', 'method', false, new rust.StringType()));
+        }
+        client.methods.push(method);
+
+        const content = getClientContent(crate, 'generated/clients/widget_client.rs');
+        strictEqual(content.includes(`Request::new(url, Method::${initialVerb === 'post' ? 'Post' : 'Get'})`), true);
+        if (initialVerb !== nextVerb) {
+          const initialPageVar = nextLinkName === 'is_initial' ? 'is_initial_0' : 'is_initial';
+          strictEqual(content.includes(`let ${initialPageVar} = matches!(&${nextLinkName}, PagerState::Initial);`), true);
+          strictEqual(content.includes(`if ${initialPageVar} {`), true);
+          const continuation = content.slice(content.indexOf('} else {'), content.indexOf('let pipeline = pipeline.clone();'));
+          strictEqual(continuation.includes(`Request::new(url, Method::${nextVerb === 'post' ? 'Post' : 'Get'})`), true);
+          strictEqual(continuation.includes('set_body'), false);
+          strictEqual(continuation.includes('content-type'), false);
+        } else {
+          strictEqual(content.includes('let is_initial'), false);
+        }
+        strictEqual(content.includes('request.set_body(body.clone());'), initialVerb === 'post');
+      });
+    }
   });
 
   describe('LRO output formats', () => {
