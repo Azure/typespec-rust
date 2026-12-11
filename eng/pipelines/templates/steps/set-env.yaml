@@ -16,9 +16,6 @@ steps:
       path: ${{ parameters.pnpmStorePath }}
     displayName: Cache pnpm store
 
-  - script: npm install -g cspell
-    displayName: Install cspell
-
   - pwsh: |
       $packageJson = Get-Content -Raw "$(TypeSpecRustPkgDir)/package.json" | ConvertFrom-Json
       npm install -g $packageJson.packageManager
