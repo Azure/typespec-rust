@@ -285,6 +285,9 @@ export interface PageableStrategyContinuationToken {
 export interface PageableStrategyNextLink {
   kind: 'nextLink';
 
+  /** HTTP method for next-link requests; defaults to GET */
+  httpMethod: HTTPMethod;
+
   /**
    * the field path in the response that contains the next link URL.
    * one entry at minimum. when the next link is nested in the response
@@ -867,8 +870,9 @@ export class PageableStrategyContinuationToken implements PageableStrategyContin
 }
 
 export class PageableStrategyNextLink implements PageableStrategyNextLink {
-  constructor(nextLinkPath: Array<types.ModelField>) {
+  constructor(nextLinkPath: Array<types.ModelField>, httpMethod: HTTPMethod = 'get') {
     this.kind = 'nextLink';
+    this.httpMethod = httpMethod;
     this.nextLinkPath = nextLinkPath;
     this.reinjectedParams = new Array<QueryCollectionParameter | QueryHashMapParameter | QueryScalarParameter>();
   }
