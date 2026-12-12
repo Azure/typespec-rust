@@ -22,7 +22,7 @@ export function emitHeaderTraitDocExample(trait: rust.ResponseHeadersTrait, inde
     indent = new helpers.indentation(0);
   }
 
-  let targetType: rust.ExternalType | rust.MarkerType | rust.Model;
+  let targetType: rust.ExternalType | rust.MarkerType | rust.Model | rust.ResponseUnion;
   let useFromHttp = 'http::Response';
   switch (trait.implFor.kind) {
     case 'asyncResponse':
@@ -38,6 +38,10 @@ export function emitHeaderTraitDocExample(trait: rust.ResponseHeadersTrait, inde
           break;
       }
       targetType = trait.implFor.content;
+      break;
+    case 'responseUnion':
+      useFromHttp = 'http::StatusCode';
+      targetType = trait.implFor;
       break;
   }
 

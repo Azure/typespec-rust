@@ -232,6 +232,9 @@ export function getTypeDeclaration(type: rust.Client | rust.ResponseHeadersTrait
     case 'pageIterator':
       return `PageIterator<${getTypeDeclaration(type.type)}>`;
     case 'pager': {
+      if (type.type.kind === 'responseUnion') {
+        return `ItemIterator<${getTypeDeclaration(type.type)}>`;
+      }
       let formatParam = '';
       if (type.type.format !== 'JsonFormat') {
         formatParam =  `, ${type.type.format}`;
@@ -271,6 +274,7 @@ export function getTypeDeclaration(type: rust.Client | rust.ResponseHeadersTrait
     case 'jsonValue':
     case 'offsetDateTime':
     case 'rawResponse':
+    case 'responseUnion':
     case 'responseHeadersTrait':
     case 'safeint':
     case 'tokenCredential':
@@ -509,7 +513,7 @@ export function unwrapType(type: rust.Type): rust.Type {
       return unwrapType(type.type);
     case 'pageIterator':
     case 'pager':
-      return unwrapType(type.type.content);
+      return type.type.kind === 'responseUnion' ? type.type : unwrapType(type.type.content);
     case 'poller':
       return unwrapType(type.type.content);
     default:

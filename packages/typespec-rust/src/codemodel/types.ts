@@ -16,7 +16,7 @@ export interface Docs {
 }
 
 /** SdkType defines types used in generated code but do not directly participate in serde */
-export type SdkType =  Arc | AsyncResponse | Box | ClientMethodOptions | ImplTrait | MarkerType | Option | PageIterator | Pager | PagerOptions | Poller | PollerOptions | RawResponse | RequestContent | Response | Result | Struct | TokenCredential | Unit;
+export type SdkType =  Arc | AsyncResponse | Box | ClientMethodOptions | ImplTrait | MarkerType | Option | PageIterator | Pager | PagerOptions | Poller | PollerOptions | RawResponse | RequestContent | Response | ResponseUnion | Result | Struct | TokenCredential | Unit;
 
 /** WireType defines types that go across the wire */
 export type WireType = Bytes | Decimal | DiscriminatedUnion | EncodedBytes | Enum | EnumValue | Etag | ExternalType | HashMap | JsonValue | Literal | Model | OffsetDateTime | RefBase | SafeInt | Scalar | Slice | StringSlice | StringType | UntaggedUnion | Url | Vector;
@@ -395,7 +395,7 @@ export interface PageIterator extends External {
   kind: 'pageIterator';
 
   /** the model containing the page of items */
-  type: Response<Model, ModelPayloadFormatType>;
+  type: Response<Model, ModelPayloadFormatType> | ResponseUnion;
 
   /** the type of continuation used by the pager */
   continuation: PagerContinuationKind;
@@ -406,7 +406,7 @@ export interface Pager extends External {
   kind: 'pager';
 
   /** the model containing the page of items */
-  type: Response<Model, ModelPayloadFormatType>;
+  type: Response<Model, ModelPayloadFormatType> | ResponseUnion;
 
   /** the type of continuation used by the pager */
   continuation: PagerContinuationKind;
@@ -505,8 +505,43 @@ export interface Response<T extends ResponseTypes = ResponseTypes, Format extend
   format: Format;
 }
 
+/** A response discriminated by its HTTP success status code. */
+export interface ResponseUnion {
+  kind: 'responseUnion';
+
+  /** the name of the response union */
+  name: string;
+
+  /** any docs for the type */
+  docs: Docs;
+
+  /** indicates the visibility of the type */
+  visibility: Visibility;
+
+  /** one or more distinct successful response shapes */
+  variants: Array<ResponseUnionVariant>;
+
+  /** the module containing the response union */
+  module: ModuleContainer;
+}
+
+/** A successful response shape and the status codes that select it. */
+export interface ResponseUnionVariant {
+  /** the name of the variant */
+  name: string;
+
+  /** the successful status codes selecting the variant */
+  statusCodes: Array<number>;
+
+  /** indicates whether the response contains a body */
+  hasBody: boolean;
+
+  /** the wrapped response */
+  response: AsyncResponse | Response;
+}
+
 /** ResultTypes defines the type constraint when creating a Result<T> */
-export type ResultTypes = AsyncResponse | PageIterator | Pager | Poller | Response;
+export type ResultTypes = AsyncResponse | PageIterator | Pager | Poller | Response | ResponseUnion;
 
 /** Result is a Rust Result<T> from azure_core */
 export interface Result<T extends ResultTypes = ResultTypes> extends External {
@@ -991,7 +1026,7 @@ export class Option<T> implements Option<T> {
 }
 
 export class PageIterator extends External implements PageIterator {
-  constructor(crate: Crate, type: Response<Model, ModelPayloadFormatType>, continuation: PagerContinuationKind) {
+  constructor(crate: Crate, type: Response<Model, ModelPayloadFormatType> | ResponseUnion, continuation: PagerContinuationKind) {
     super(crate, 'PageIterator', 'azure_core::http');
     this.kind = 'pageIterator';
     this.type = type;
@@ -1000,7 +1035,7 @@ export class PageIterator extends External implements PageIterator {
 }
 
 export class Pager extends External implements Pager {
-  constructor(crate: Crate, type: Response<Model, ModelPayloadFormatType>, continuation: PagerContinuationKind) {
+  constructor(crate: Crate, type: Response<Model, ModelPayloadFormatType> | ResponseUnion, continuation: PagerContinuationKind) {
     super(crate, 'Pager', 'azure_core::http');
     this.kind = 'pager';
     this.type = type;
@@ -1062,6 +1097,17 @@ export class Response<T, Format> extends External implements Response<T, Format>
     this.kind = 'response';
     this.content = content;
     this.format = format;
+  }
+}
+
+export class ResponseUnion implements ResponseUnion {
+  constructor(name: string, visibility: Visibility, module: ModuleContainer) {
+    this.kind = 'responseUnion';
+    this.name = name;
+    this.visibility = visibility;
+    this.module = module;
+    this.docs = {};
+    this.variants = new Array<ResponseUnionVariant>();
   }
 }
 

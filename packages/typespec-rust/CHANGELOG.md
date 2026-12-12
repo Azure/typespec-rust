@@ -6,6 +6,10 @@
 ### Bugs Fixed
 
 - Fixed response-header trait generation, imports, sealed implementations, and doctest examples for response bodies mapped to external Rust types, preserving names unless a qualified type/format collision requires disambiguation.
+- Dispatch distinct successful response shapes by HTTP status, and return
+  successful responses without a body without attempting deserialization.
+  Preserve authored type names when generated response types or header traits
+  would use the same name.
 - Next-link pagers honor the continuation HTTP verb, using GET without the
   initial POST body by default while preserving explicit POST continuations.
 - Data-plane long-running operations classify terminal monitors before validating
@@ -20,6 +24,8 @@
 
 ### Breaking Changes
 
+- Methods with distinct successful response shapes now return a response enum
+  containing the status-specific response, preserving status codes and headers.
 - Data-plane pollers now return an error when an applicable operation monitor has
   a missing or null status, instead of continuing to poll. This applies to initial
   and subsequent monitors, not unrelated initial resource responses. Invalid

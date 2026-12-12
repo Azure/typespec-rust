@@ -75,6 +75,9 @@ function emitModelDefinitions(module: rust.ModuleContainer, context: Context): h
       body += helpers.formatDocComment(model.docs);
       // marker types don't have any fields
       // and don't participate in serde.
+      if (/_\d+$/.test(model.name)) {
+        body += '#[allow(non_camel_case_types)]\n';
+      }
       body += '#[derive(SafeDebug)]\n';
       body += `${helpers.emitVisibility(model.visibility)}struct ${model.name};\n\n`;
       continue;

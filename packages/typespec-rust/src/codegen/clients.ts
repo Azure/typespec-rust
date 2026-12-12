@@ -635,17 +635,26 @@ function getHeaderTraitDocComment(indent: helpers.indentation, module: rust.Modu
   headerDocs += `${indent.get()}/// ## Response Headers\n`;
   headerDocs += `${indent.get()}///\n`;
   let returnType: string;
+  let returnTypePath: string;
   switch (method.returns.type.kind) {
     case 'asyncResponse':
     case 'response':
       returnType = method.returns.type.name;
+      returnTypePath = `azure_core::http::${returnType}`;
+      break;
+    case 'responseUnion':
+      returnType = method.returns.type.name;
+      returnTypePath = `${utils.buildImportPath(module, module)}::models::${returnType}`;
       break;
     default:
       // for pagers/pollers we want their generic type argument type name
       returnType = method.returns.type.type.name;
+      returnTypePath = method.returns.type.type.kind === 'responseUnion'
+        ? `${utils.buildImportPath(module, module)}::models::${returnType}`
+        : `azure_core::http::${returnType}`;
       break;
   }
-  headerDocs += `${indent.get()}/// The returned [${helpers.wrapInBackTicks(returnType)}](azure_core::http::${returnType}) implements the [${helpers.wrapInBackTicks(traitName)}] trait, which provides\n`;
+  headerDocs += `${indent.get()}/// The returned [${helpers.wrapInBackTicks(returnType)}](${returnTypePath}) implements the [${helpers.wrapInBackTicks(traitName)}] trait, which provides\n`;
   headerDocs += `${indent.get()}/// access to response headers. For example:\n`;
   headerDocs += `${indent.get()}///\n`;
   headerDocs += emitHeaderTraitDocExample(method.responseHeaders, indent);
@@ -1369,9 +1378,22 @@ function getAsyncMethodBody(indent: helpers.indentation, use: Use, client: rust.
     case 'response':
       pipelineMethod = 'send';
       break;
+    case 'responseUnion':
+      pipelineMethod = method.returns.type.variants.some(variant => variant.response.kind === 'asyncResponse') ? 'stream' : 'send';
+      break;
   }
   body += `${indent.get()}let rsp = self.pipeline.${pipelineMethod}(&ctx, &mut ${requestResult.requestVarName}, ${getPipelineOptions(indent, use, method)}).await?;\n`;
-  body += `${indent.get()}Ok(rsp.into())\n`;
+  if (method.returns.type.kind === 'responseUnion') {
+    body += `${indent.get()}Ok(match u16::from(rsp.status()) {\n`;
+    indent.push();
+    for (const variant of method.returns.type.variants) {
+      body += `${indent.get()}${variant.statusCodes.join(' | ')} => ${method.returns.type.name}::${variant.name}(rsp.into()),\n`;
+    }
+    body += `${indent.get()}_ => unreachable!("pipeline accepted a success status not described by the operation"),\n`;
+    body += `${indent.pop().get()}})\n`;
+  } else {
+    body += `${indent.get()}Ok(rsp.into())\n`;
+  }
   return body;
 }
 
@@ -1528,6 +1550,15 @@ function getLroMonitorHelperStruct(indent: helpers.indentation, use: Use, source
  * @returns the contents of the method body
  */
 function getPageableMethodBody(indent: helpers.indentation, use: Use, client: rust.Client, method: rust.PageableMethod): string {
+  const returnType = method.returns.type;
+  const responseUnion = (returnType.kind === 'pager' || returnType.kind === 'pageIterator')
+    && returnType.type.kind === 'responseUnion' ? returnType.type : undefined;
+  const iteratorTypeName = responseUnion && returnType.kind === 'pager' ? 'ItemIterator' : returnType.name;
+  const bodyVariant = responseUnion?.variants.find(variant => variant.hasBody);
+  if (responseUnion && responseUnion.variants.filter(variant => variant.hasBody).length !== 1) {
+    throw new CodegenError('UnsupportedTsp', `pageable method ${method.name} must have exactly one body response shape`);
+  }
+
   use.add('azure_core::http', 'Method', 'Request', 'Url');
   use.add('azure_core::http::pager', 'PagerResult', 'PagerState');
   use.add('azure_core', 'Result');
@@ -1569,7 +1600,7 @@ function getPageableMethodBody(indent: helpers.indentation, use: Use, client: ru
     switch (method.strategy.kind) {
       case 'continuationToken': {
         const reqTokenParam = method.strategy.requestToken.name;
-        body += `${indent.get()}Ok(${method.returns.type.name}::new(move |${reqTokenParam}: PagerState, pager_options| {\n`;
+        body += `${indent.get()}Ok(${iteratorTypeName}::new(move |${reqTokenParam}: PagerState, pager_options| {\n`;
         body += `${indent.push().get()}let ${method.strategy.requestToken.kind === 'queryScalar' ? 'mut ' : ''}url = first_url.clone();\n`;
         if (method.strategy.requestToken.kind === 'queryScalar') {
           // if the url already contains the token query param,
@@ -1592,7 +1623,7 @@ function getPageableMethodBody(indent: helpers.indentation, use: Use, client: ru
       case 'nextLink': {
         const nextLinkName = method.strategy.nextLinkPath[method.strategy.nextLinkPath.length - 1].name;
         const reinjectedParams = method.strategy.reinjectedParams;
-        body += `${indent.get()}Ok(${method.returns.type.name}::new(move |${nextLinkName}: PagerState, pager_options| {\n`;
+        body += `${indent.get()}Ok(${iteratorTypeName}::new(move |${nextLinkName}: PagerState, pager_options| {\n`;
         indent.push();
         if (separateNextLinkRequest) {
           body += `${indent.get()}let ${initialPageVar} = matches!(&${nextLinkName}, PagerState::Initial);\n`;
@@ -1645,7 +1676,7 @@ function getPageableMethodBody(indent: helpers.indentation, use: Use, client: ru
     }
   } else {
     // no next link when there's no strategy
-    body += `${indent.get()}Ok(${method.returns.type.name}::new(move |_: PagerState, pager_options| {\n`;
+    body += `${indent.get()}Ok(${iteratorTypeName}::new(move |_: PagerState, pager_options| {\n`;
     indent.push();
     cloneUrl = true;
     srcUrlVar = urlVar;
@@ -1654,7 +1685,7 @@ function getPageableMethodBody(indent: helpers.indentation, use: Use, client: ru
   // Pipeline::send() returns a RawResponse, so no reason to declare the type if not something else.
   let rspType = '';
   let rspInto = '';
-  if (method.strategy && method.strategy.kind === 'continuationToken' && method.strategy.responseToken.kind === 'responseHeaderScalar') {
+  if (!responseUnion && method.strategy && method.strategy.kind === 'continuationToken' && method.strategy.responseToken.kind === 'responseHeaderScalar') {
     // the continuation token comes from a response header. therefore,
     // we need a Response<T> so we have access to the header trait.
     use.addForType(method.returns.type.type);
@@ -1690,14 +1721,31 @@ function getPageableMethodBody(indent: helpers.indentation, use: Use, client: ru
   body += `async move {\n`;
   body += `${indent.push().get()}let rsp${rspType} = pipeline.send(&pager_options.context, &mut ${requestResult.requestVarName}, ${getPipelineOptions(indent, use, method)}).await?${rspInto};\n`;
 
+  if (responseUnion) {
+    use.add('azure_core::http', 'RawResponse');
+    for (const variant of responseUnion.variants.filter(variant => !variant.hasBody)) {
+      body += `${indent.get()}if [${variant.statusCodes.join(', ')}].contains(&u16::from(rsp.status())) {\n`;
+      body += `${indent.push().get()}return Ok(PagerResult::Done { response: ${responseUnion.name}::${variant.name}(rsp.into()) });\n`;
+      body += `${indent.pop().get()}}\n`;
+    }
+  }
+
   // check if we need to extract the next link field from the response model
   if (method.strategy && (method.strategy.kind === 'nextLink' || method.strategy.responseToken.kind === 'nextLink')) {
-    const bodyFormat = helpers.convertResponseFormat(method.returns.type.type.format);
+    const bodyFormat = getPageableBodyFormat(method);
     use.add('azure_core', bodyFormat, 'http::RawResponse');
     body += `${indent.get()}let (status, headers, body) = rsp.deconstruct();\n`;
     const deserialize = `${bodyFormat}::from_${bodyFormat}`;
     body += `${indent.get()}let res: ${pageableResponseHelperStruct?.typeName ?? helpers.getTypeDeclaration(helpers.unwrapType(method.returns.type))} = ${deserialize}(&body)?;\n`;
-    body += `${indent.get()}let rsp = RawResponse::from_bytes(status, headers, body).into();\n`;
+    const bodyResponseType = responseUnion && bodyVariant ? `: ${helpers.getTypeDeclaration(bodyVariant.response)}` : '';
+    if (responseUnion && bodyVariant) {
+      use.addForType(bodyVariant.response);
+    }
+    body += `${indent.get()}let rsp${bodyResponseType} = RawResponse::from_bytes(status, headers, body).into();\n`;
+  }
+
+  if (responseUnion && bodyVariant) {
+    body += `${indent.get()}let rsp = ${responseUnion.name}::${bodyVariant.name}(rsp);\n`;
   }
 
   if (method.strategy) {
@@ -1765,7 +1813,7 @@ function getPageableMethodBody(indent: helpers.indentation, use: Use, client: ru
     body += ')\n'; // end Ok
   } else {
     // non-continuation case, so we don't need to worry about next links, continuation tokens, etc...
-    body += `${indent.get()}Ok(PagerResult::Done { response: rsp.into() })\n`;
+    body += `${indent.get()}Ok(PagerResult::Done { response: ${responseUnion ? 'rsp' : 'rsp.into()'} })\n`;
   }
 
   if (method.strategy?.kind === 'nextLink') {
@@ -1776,6 +1824,26 @@ function getPageableMethodBody(indent: helpers.indentation, use: Use, client: ru
   body += `${indent.pop().get()}))`; // end Ok(Pager::new(
 
   return body;
+}
+
+function getPageableBodyFormat(method: rust.PageableMethod): helpers.ModelFormat {
+  const responseType = method.returns.type;
+  if (responseType.kind !== 'pager' && responseType.kind !== 'pageIterator') {
+    throw new CodegenError('InternalError', `pageable method ${method.name} has an unexpected return type`);
+  }
+  const response = responseType.type;
+  if (response.kind === 'responseUnion') {
+    const bodyResponse = response.variants.find(variant =>
+      variant.response.kind === 'response' && variant.response.format !== 'NoFormat');
+    if (!bodyResponse || bodyResponse.response.kind !== 'response') {
+      throw new CodegenError('InternalError', `pageable method ${method.name} has no modeled body response`);
+    }
+    if (bodyResponse.response.format !== 'JsonFormat' && bodyResponse.response.format !== 'XmlFormat') {
+      throw new CodegenError('InternalError', `pageable method ${method.name} has an unsupported body format`);
+    }
+    return helpers.convertResponseFormat(bodyResponse.response.format);
+  }
+  return helpers.convertResponseFormat(response.format);
 }
 
 /**
