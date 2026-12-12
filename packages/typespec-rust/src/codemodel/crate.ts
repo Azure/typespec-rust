@@ -91,6 +91,9 @@ interface ModuleBase {
 
   /** unions contains all of the union types for this module. can be empty */
   unions: Array<types.DiscriminatedUnion | types.UntaggedUnion>;
+
+  /** responseUnions contains HTTP response unions for this module. */
+  responseUnions: Array<types.ResponseUnion>;
 }
 
 class ModuleBase implements ModuleBase {
@@ -99,6 +102,7 @@ class ModuleBase implements ModuleBase {
     this.enums = new Array<types.Enum>();
     this.models = new Array<types.Model>();
     this.unions = new Array<types.DiscriminatedUnion | types.UntaggedUnion>();
+    this.responseUnions = new Array<types.ResponseUnion>();
   }
 }
 

@@ -3,7 +3,10 @@
 // Licensed under the MIT License. See License.txt in the project root for license information.
 
 use spector_azpreviewversion::{
-    models::{PreviewVersionClientListWidgetsOptions, UpdateWidgetColorRequest},
+    models::{
+        PreviewVersionClientGetWidgetResult, PreviewVersionClientListWidgetsOptions,
+        PreviewVersionClientUpdateWidgetColorResult, UpdateWidgetColorRequest,
+    },
     PreviewVersionClient, PreviewVersionClientOptions,
 };
 
@@ -11,6 +14,10 @@ use spector_azpreviewversion::{
 async fn get_widget() {
     let client = PreviewVersionClient::with_no_credential("http://localhost:3000", None).unwrap();
     let resp = client.get_widget("widget-123", None).await.unwrap();
+    let resp = match resp {
+        PreviewVersionClientGetWidgetResult::Ok(response) => response,
+        response => panic!("unexpected status {}", response.status()),
+    };
     let resp = resp.into_model().unwrap();
     assert_eq!(resp.color, Some("blue".to_string()));
     assert_eq!(resp.id, Some("widget-123".to_string()));
@@ -51,6 +58,10 @@ async fn update_widget_color() {
         .update_widget_color("widget-123", color_update.try_into().unwrap(), None)
         .await
         .unwrap();
+    let resp = match resp {
+        PreviewVersionClientUpdateWidgetColorResult::Ok(response) => response,
+        response => panic!("unexpected status {}", response.status()),
+    };
     let resp = resp.into_model().unwrap();
     assert_eq!(resp.color, Some("red".to_string()));
     assert_eq!(resp.id, Some("widget-123".to_string()));

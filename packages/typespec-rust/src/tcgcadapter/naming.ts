@@ -4,7 +4,61 @@
 *--------------------------------------------------------------------------------------------*/
 
 import * as tcgc from '@azure-tools/typespec-client-generator-core';
+import type { ResponseHeadersTrait } from '../codemodel/index.js';
 import * as utils from '../utils/utils.js';
+
+/** Assigns unique names to the response header traits re-exported by a single models module. */
+export function assignResponseHeaderTraitNames(responseTraits: Array<ResponseHeadersTrait>, usedNames: Array<string>): void {
+  const assignName = (candidates: Array<string>, traits: Array<ResponseHeadersTrait>): void => {
+    const name = utils.getUniqueName(usedNames, candidates);
+    usedNames.push(name);
+    traits.forEach(trait => trait.name = name);
+  };
+
+  const traits = new Map<string, Map<string, Array<ResponseHeadersTrait>>>();
+  for (const trait of responseTraits) {
+    const implFor = trait.implFor;
+    const type = implFor.kind === 'response' ? implFor.content : implFor.kind === 'asyncResponse' ? implFor.type : implFor;
+    const format = implFor.kind === 'response' ? implFor.format : implFor.kind === 'asyncResponse' ? 'AsyncResponse' : 'ResponseUnion';
+    const path = type.kind === 'marker' ? '' : utils.buildImportPath(trait.module, type.module);
+    const identity = `${format}:${path}::${type.name}`;
+    const baseName = `${type.name}Headers`;
+    let implementations = traits.get(baseName);
+    if (!implementations) {
+      implementations = new Map();
+      traits.set(baseName, implementations);
+    }
+    let matchingTraits = implementations.get(identity);
+    if (!matchingTraits) {
+      matchingTraits = [];
+      implementations.set(identity, matchingTraits);
+    }
+    matchingTraits.push(trait);
+  }
+
+  // Reserve direct <Type>Headers names before adding a format to any name.
+  const alternates = new Array<{ candidates: Array<string>; traits: Array<ResponseHeadersTrait> }>();
+  for (const [baseName, implementations] of [...traits.entries()].sort(([a], [b]) => utils.sortAscending(a, b))) {
+    if (implementations.size === 1) {
+      assignName([baseName], implementations.values().next().value!);
+      continue;
+    }
+
+    const typeName = baseName.slice(0, -'Headers'.length);
+    for (const [identity, matchingTraits] of [...implementations.entries()].sort(([a], [b]) => utils.sortAscending(a, b))) {
+      const format = identity.slice(0, identity.indexOf(':'));
+      if (format === 'JsonFormat' && !usedNames.includes(baseName)) {
+        assignName([baseName], matchingTraits);
+      } else {
+        const formatName = format.replace(/Format$/, '');
+        alternates.push({ candidates: [`${typeName}${formatName}Headers`, `${typeName}${formatName}ResponseHeaders`], traits: matchingTraits });
+      }
+    }
+  }
+  for (const { candidates, traits } of alternates) {
+    assignName(candidates, traits);
+  }
+}
 
 /**
  * if name is a reserved word, append the suffix and return the result, else return name.

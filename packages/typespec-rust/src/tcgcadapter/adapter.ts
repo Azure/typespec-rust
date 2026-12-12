@@ -146,6 +146,7 @@ export class Adapter {
   tcgcToCrate(): rust.Crate {
     this.adaptTypes();
     this.adaptClients();
+    this.disambiguateResponseTypeNames(this.crate);
 
     // Register before CodeGenerator sorts dependencies, including nested clients.
     const hasClients = (module: rust.ModuleContainer): boolean =>
@@ -155,6 +156,30 @@ export class Adapter {
     }
 
     return this.crate;
+  }
+
+  /** Allocates synthesized response names once all model exports in each module are known. */
+  private disambiguateResponseTypeNames(module: rust.ModuleContainer): void {
+    const methods = module.clients.flatMap(client => client.methods.filter(method => method.kind !== 'clientaccessor'));
+    const usedNames = [
+      ...module.models.filter(model => model.kind !== 'marker').map(model => model.name),
+      ...module.enums.map(type => type.name),
+      ...module.unions.map(type => type.name),
+      ...methods.flatMap(method => [
+        method.options.type.type.name,
+        ...method.params.flatMap(param => param.group ? [param.group.type.name] : []),
+      ]),
+    ];
+    for (const result of [...module.models.filter(model => model.kind === 'marker'), ...module.responseUnions]) {
+      result.name = utils.getUniqueName(usedNames, [result.name]);
+      usedNames.push(result.name);
+    }
+
+    naming.assignResponseHeaderTraitNames(methods.flatMap(method => method.responseHeaders ? [method.responseHeaders] : []), usedNames);
+
+    for (const subModule of module.subModules) {
+      this.disambiguateResponseTypeNames(subModule);
+    }
   }
 
   /** converts tcgc docs to formatted rust.Docs */
@@ -2238,11 +2263,13 @@ export class Adapter {
           // we can get here if the operation returns multiple status codes
           // and one of them doesn't return a body (e.g. a 200 and a 204)
           continue;
-        } else if (defaultContentType && defaultContentType !== httpResp.defaultContentType) {
+        } else if (method.kind === 'lro' && defaultContentType && defaultContentType !== httpResp.defaultContentType) {
           throw new AdapterError('InternalError', `method ${method.name} has conflicting content types`, method.__raw?.node);
         }
-        defaultContentType = httpResp.defaultContentType;
-        responseType = httpResp.type;
+        if (!defaultContentType) {
+          defaultContentType = httpResp.defaultContentType;
+          responseType = httpResp.type;
+        }
       }
 
       if (!defaultContentType) {
@@ -2265,6 +2292,116 @@ export class Adapter {
         }
       }
       return statusCodes;
+    };
+
+    const adaptResponseUnion = (): rust.ResponseUnion | undefined => {
+      if (method.kind === 'lro') {
+        return undefined;
+      }
+
+      const getTypeIdentity = (type: rust.Type): string => {
+        switch (type.kind) {
+          case 'model':
+          case 'discriminatedUnion':
+          case 'untaggedUnion':
+          case 'enum': {
+            const modules = new Array<string>();
+            let module: rust.ModuleContainer = type.module;
+            modules.unshift(module.name);
+            while (module.kind === 'module') {
+              module = module.parent;
+              modules.unshift(module.name);
+            }
+            return `${modules.join('::')}::${type.name}`;
+          }
+          case 'external':
+            return `${type.path}::${type.name}`;
+          case 'option':
+          case 'ref':
+          case 'slice':
+          case 'Vec':
+            return `${type.kind}<${getTypeIdentity(type.type)}>`;
+          case 'hashmap':
+            return `hashmap<${getTypeIdentity(type.type)}>`;
+          case 'scalar':
+            return `${type.kind}:${type.type}:${type.stringEncoding}`;
+          case 'encodedBytes':
+            return `${type.kind}:${type.encoding}:${type.slice}`;
+          default:
+            return type.kind;
+        }
+      };
+
+      const groups: Array<{ response: rust.Response | rust.AsyncResponse; statusCodes: Array<number>; hasBody: boolean }> = [];
+      for (const httpResp of method.operation.responses) {
+        const statusRange = httpResp.statusCodes;
+        const statusCodes = isHttpStatusCodeRange(statusRange)
+          ? Array.from({ length: statusRange.end - statusRange.start + 1 }, (_, index) => statusRange.start + index)
+          : [statusRange];
+        const hasBody = httpResp.type !== undefined && httpResp.defaultContentType !== undefined;
+        const format = httpResp.type && httpResp.defaultContentType
+          ? this.getPayloadFormatType(httpResp.type, httpResp.defaultContentType)
+          : 'NoFormat';
+
+        let response: rust.Response | rust.AsyncResponse;
+        if (format === 'BinaryFormat') {
+          response = new rust.AsyncResponse(this.crate, this.getUnitType());
+        } else {
+          const content = format === 'NoFormat'
+            ? this.getUnitType()
+            : this.typeToWireType(this.getType(httpResp.type!));
+          response = new rust.Response(this.crate, content, format);
+        }
+
+        const identity = `${hasBody}:${response.kind}:${response.kind === 'response'
+          ? `${getTypeIdentity(response.content)}:${response.format}`
+          : getTypeIdentity(response.type)}`;
+        const existing = groups.find(group => {
+          const groupIdentity = `${group.hasBody}:${group.response.kind}:${group.response.kind === 'response'
+            ? `${getTypeIdentity(group.response.content)}:${group.response.format}`
+            : getTypeIdentity(group.response.type)}`;
+          return groupIdentity === identity;
+        });
+        if (existing) {
+          existing.statusCodes.push(...statusCodes);
+        } else {
+          groups.push({ response, statusCodes, hasBody });
+        }
+      }
+
+      if (groups.length < 2) {
+        return undefined;
+      }
+
+      groups.sort((a, b) => Math.min(...a.statusCodes) - Math.min(...b.statusCodes));
+      const seenStatuses = new Set<number>();
+      for (const group of groups) {
+        for (const status of group.statusCodes) {
+          if (seenStatuses.has(status)) {
+            throw new AdapterError('UnsupportedTsp', `method ${method.name} has successful responses with overlapping status code ${status}`, method.__raw?.node);
+          }
+          seenStatuses.add(status);
+        }
+      }
+
+      const module = rustClient.module;
+      const responseUnion = new rust.ResponseUnion(`${rustClient.name}${utils.pascalCase(method.name, false)}Result`, rustMethod.visibility, module);
+      responseUnion.docs.summary = `The result of ${rustClient.name}::${methodName}().`;
+      const usedVariants = new Array<string>();
+      for (const group of groups) {
+        group.statusCodes = Array.from(new Set(group.statusCodes)).sort((a, b) => a - b);
+        const statusName = getStatusCodeVariantName(group.statusCodes[0]);
+        const variantName = utils.getUniqueName(usedVariants, [statusName]);
+        usedVariants.push(variantName);
+        responseUnion.variants.push({
+          name: variantName,
+          statusCodes: group.statusCodes,
+          hasBody: group.hasBody,
+          response: group.response,
+        });
+      }
+      module.responseUnions.push(responseUnion);
+      return responseUnion;
     };
 
     // add any response headers
@@ -2298,6 +2435,7 @@ export class Adapter {
     }
 
     const responseFormat = getResponseFormat();
+    const responseUnion = adaptResponseUnion();
 
     if (method.kind === 'paging') {
       if (responseFormat !== 'JsonFormat' && responseFormat !== 'XmlFormat') {
@@ -2306,11 +2444,16 @@ export class Adapter {
 
       // for paged methods, tcgc models method.response.type as an Array<T>.
       // however, we want the synthesized paged response envelope type instead.
-      const synthesizedType = method.operation.responses[0].type;
+      const pageResponse = method.operation.responses.find(response => response.type && response.defaultContentType);
+      const synthesizedType = pageResponse?.type;
       if (!synthesizedType) {
         throw new AdapterError('InternalError', `paged method ${method.name} has no synthesized response type`, method.__raw?.node);
       } else if (synthesizedType.kind !== 'model') {
         throw new AdapterError('UnsupportedTsp', `paged method ${method.name} synthesized response type has unexpected kind ${synthesizedType.kind}`, method.__raw?.node);
+      }
+      const pageResponseFormat = this.getPayloadFormatType(synthesizedType, pageResponse.defaultContentType!);
+      if (pageResponseFormat !== 'JsonFormat' && pageResponseFormat !== 'XmlFormat') {
+        throw new AdapterError('InternalError', `paged method ${method.name} unexpected response format ${pageResponseFormat}`, method.__raw?.node);
       }
 
       const synthesizedModel = this.getModel(synthesizedType, new Array<rust.Type>());
@@ -2330,7 +2473,7 @@ export class Adapter {
       for (const pageItemsSegment of method.pagingMetadata.pageItemsSegments) {
         const segment = pageItemsSegment;
         let serde: string;
-        switch (responseFormat) {
+        switch (pageResponseFormat) {
           case 'JsonFormat':
             if (segment.kind !== 'property' || !segment.serializationOptions.json) {
               throw new AdapterError('InternalError', `paged method ${method.name} is missing JSON serialization data`, method.__raw?.node);
@@ -2371,7 +2514,7 @@ export class Adapter {
         throw new AdapterError('InternalError', `failed to unwrap paged items for method ${method.name}`, method.__raw?.node);
       }
 
-      const pagedResponseType = new rust.Response(this.crate, synthesizedModel, responseFormat);
+      const pagedResponseType = responseUnion ?? new rust.Response(this.crate, synthesizedModel, pageResponseFormat);
 
       // default to nextLink. will update it as required when we have that info
       const continuationKind: rust.PagerContinuationKind = 'nextLink';
@@ -2448,6 +2591,8 @@ export class Adapter {
       if (this.crate.type !== 'azure-arm') {
         (rustMethod as rust.LroMethod).polling = this.adaptLroPollingStrategy(method, statusType);
       }
+    } else if (responseUnion) {
+      rustMethod.returns = new rust.Result(this.crate, responseUnion);
     } else if (method.response.type && responseFormat !== 'BinaryFormat') {
       const response = new rust.Response(this.crate, this.typeToWireType(this.getType(method.response.type)), responseFormat);
       rustMethod.returns = new rust.Result(this.crate, response);
@@ -2718,38 +2863,8 @@ export class Adapter {
       return undefined;
     }
 
-    /**
-     * recursively builds a name from the specified type.
-     * e.g. Vec<FooModel> would be VecFooModel etc.
-     * 
-     * @param type the type for which to build a name
-     * @returns the name
-     */
-    const recursiveTypeName = function (type: rust.MarkerType | rust.Option<rust.WireType> | rust.WireType): string {
-      switch (type.kind) {
-        case 'enum':
-        case 'marker':
-        case 'model':
-          return type.name;
-        case 'hashmap':
-          return `${type.name}${recursiveTypeName(type.type)}`;
-        case 'option':
-          return `Option${recursiveTypeName(type.type)}`;
-        case 'ref':
-          return `Ref${recursiveTypeName(type.type)}`;
-        case 'scalar':
-          return utils.capitalize(type.type);
-        case 'slice':
-          return `Slice${recursiveTypeName(type.type)}`;
-        case 'Vec':
-          return `${type.kind}${recursiveTypeName(type.type)}`;
-        default:
-          return utils.capitalize(type.kind);
-      }
-    };
-
     // response header traits are only ever for marker types and payloads
-    let implFor: rust.AsyncResponse<rust.MarkerType> | rust.Response<rust.MarkerType | rust.Model>;
+    let implFor: rust.AsyncResponse<rust.MarkerType> | rust.Response<rust.MarkerType | rust.Model> | rust.ResponseUnion;
     switch (method.returns.type.kind) {
       case 'pageIterator':
       case 'pager':
@@ -2766,6 +2881,9 @@ export class Adapter {
             throw new AdapterError('InternalError', `unexpected trait impl content kind ${method.returns.type.content.kind}`);
         }
         break;
+      case 'responseUnion':
+        implFor = method.returns.type;
+        break;
       case 'asyncResponse':
         switch (method.returns.type.type.kind) {
           case 'marker':
@@ -2777,11 +2895,9 @@ export class Adapter {
         break;
     }
 
-    const traitName = `${recursiveTypeName(implFor.kind === 'asyncResponse' ? implFor.type : implFor.content)}Headers`;
-
     // NOTE: the complete doc text will be emitted at codegen time
     const docs = `[\`${client.name}::${method.name}()\`](${utils.buildImportPath(client.module, client.module)}::clients::${client.name}::${method.name}())`;
-    const responseHeadersTrait = new rust.ResponseHeadersTrait(traitName, implFor, docs, method.visibility, client.module);
+    const responseHeadersTrait = new rust.ResponseHeadersTrait('', implFor, docs, method.visibility, client.module);
     responseHeadersTrait.headers.push(...responseHeaders);
 
     return responseHeadersTrait;
@@ -3419,6 +3535,22 @@ function hasClientNameDecorator(decorators: Array<tcgc.DecoratorInfo>): boolean 
  */
 function isHttpStatusCodeRange(statusCode: http.HttpStatusCodeRange | number): statusCode is http.HttpStatusCodeRange {
   return (<http.HttpStatusCodeRange>statusCode).start !== undefined;
+}
+
+function getStatusCodeVariantName(statusCode: number): string {
+  const standardNames: Record<number, string> = {
+    200: 'Ok',
+    201: 'Created',
+    202: 'Accepted',
+    203: 'NonAuthoritativeInformation',
+    204: 'NoContent',
+    205: 'ResetContent',
+    206: 'PartialContent',
+    207: 'MultiStatus',
+    208: 'AlreadyReported',
+    226: 'ImUsed',
+  };
+  return standardNames[statusCode] ?? `Status${statusCode}`;
 }
 
 /**

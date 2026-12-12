@@ -8,6 +8,7 @@
         "**/test-resources-post.ps1",
         "**/assets.json",
         ".config",
+        "packages/typespec-rust/.scripts/tspcompile.js",
         "packages/*/test/other/**/*.rs",
         "packages/*/test/spector/**/*.rs",
         "packages/*/test/sdk/**/*.rs",

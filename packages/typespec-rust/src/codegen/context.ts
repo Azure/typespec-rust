@@ -8,6 +8,22 @@ import * as helpers from './helpers.js';
 import { Use } from './use.js';
 import * as rust from '../codemodel/index.js';
 
+function findPageItemsField(model: rust.Model): rust.ModelField | undefined {
+  for (const field of model.fields) {
+    if (field.kind === 'additionalProperties' || (field.flags & rust.ModelFieldFlags.PageItems) === 0) {
+      continue;
+    }
+    if (field.type.kind === 'model') {
+      const nested = findPageItemsField(field.type);
+      if (nested) {
+        return nested;
+      }
+    }
+    return field;
+  }
+  return undefined;
+}
+
 /**
  * Context contains contextual information about how types are used.
  * It's an implementation detail of CodeGenerator and isn't intended
@@ -17,6 +33,7 @@ export class Context {
   private readonly bodyFormatForModels = new Map<rust.Model, helpers.ModelFormat>();
   private readonly tryFromForRequestTypes = new Map<string, rust.ModelPayloadFormatType>();
   private readonly pagedResponseTypes = new Set<rust.Model>();
+  private readonly pagedResponseUnions = new Set<rust.ResponseUnion>();
   private readonly lroStatusTypes = new Set<rust.Model>();
   private readonly lroResultTypes = new Map<rust.Model, rust.WireType>();
 
@@ -59,7 +76,16 @@ export class Context {
           continue;
         } else if (method.kind === 'pageable' && method.returns.type.kind === 'pager') {
           // impls are for pagers only (not page iterators)
-          this.pagedResponseTypes.add(method.returns.type.type.content);
+          if (method.returns.type.type.kind === 'responseUnion') {
+            this.pagedResponseUnions.add(method.returns.type.type);
+            for (const variant of method.returns.type.type.variants) {
+              if (variant.response.kind === 'response' && variant.response.content.kind === 'model') {
+                this.pagedResponseTypes.add(variant.response.content);
+              }
+            }
+          } else {
+            this.pagedResponseTypes.add(method.returns.type.type.content);
+          }
         } else if (method.kind === 'lro' && method.returns.type.kind === 'poller') {
           this.lroStatusTypes.add(method.returns.type.type.content);
 
@@ -88,12 +114,30 @@ export class Context {
         switch (method.returns.type.kind) {
           case 'pageIterator':
           case 'pager': {
-            recursiveAddBodyFormat(method.returns.type.type.content, helpers.convertResponseFormat(method.returns.type.type.format));
+            const responseType = method.returns.type.type;
+            if (responseType.kind === 'responseUnion') {
+              for (const variant of responseType.variants) {
+                if (variant.response.kind === 'response' && variant.response.content.kind === 'model'
+                  && (variant.response.format === 'JsonFormat' || variant.response.format === 'XmlFormat')) {
+                  recursiveAddBodyFormat(variant.response.content, helpers.convertResponseFormat(variant.response.format));
+                }
+              }
+            } else {
+              recursiveAddBodyFormat(responseType.content, helpers.convertResponseFormat(responseType.format));
+            }
             break;
           }
           case 'response': {
             if (method.returns.type.format !== 'NoFormat' && method.returns.type.format !== 'BinaryFormat') {
               recursiveAddBodyFormat(method.returns.type.content, helpers.convertResponseFormat(method.returns.type.format));
+            }
+            break;
+          }
+          case 'responseUnion': {
+            for (const variant of method.returns.type.variants) {
+              if (variant.response.kind === 'response' && (variant.response.format === 'JsonFormat' || variant.response.format === 'XmlFormat')) {
+                recursiveAddBodyFormat(variant.response.content, helpers.convertResponseFormat(variant.response.format));
+              }
             }
             break;
           }
@@ -261,6 +305,62 @@ export class Context {
     content += `${indent.pop().get()}}\n`; // end fn
     content += '}\n\n'; // end impl
 
+    return content;
+  }
+
+  getPageImplForResponseUnion(responseUnion: rust.ResponseUnion, use: Use): string | undefined {
+    if (!this.pagedResponseUnions.has(responseUnion)) {
+      return undefined;
+    }
+
+    const bodyVariants = responseUnion.variants.filter(variant => variant.hasBody);
+    if (bodyVariants.some(variant =>
+      variant.response.kind !== 'response' || variant.response.content.kind !== 'model')) {
+      throw new CodegenError('UnsupportedTsp', `pageable response union ${responseUnion.name} has an unsupported body response type`);
+    }
+    const itemFields = bodyVariants.map(variant => {
+      if (variant.response.kind !== 'response' || variant.response.content.kind !== 'model') {
+        throw new CodegenError('InternalError', `pageable response union ${responseUnion.name} has an invalid body variant`);
+      }
+      const field = findPageItemsField(variant.response.content);
+      if (!field) {
+        throw new CodegenError('InternalError', `didn't find page items field in model ${variant.response.content.name}`);
+      }
+      return { variant, field };
+    });
+
+    const firstItemField = itemFields[0]?.field;
+    if (!firstItemField) {
+      throw new CodegenError('InternalError', `pageable response union ${responseUnion.name} has no body variant`);
+    }
+    const itemType = helpers.unwrapType(firstItemField.type);
+    const itemTypeName = helpers.getTypeDeclaration(itemType);
+    if (itemFields.some(({ field }) => helpers.getTypeDeclaration(helpers.unwrapType(field.type)) !== itemTypeName)) {
+      throw new CodegenError('UnsupportedTsp', `pageable response union ${responseUnion.name} has incompatible page item types`);
+    }
+
+    use.addForType(responseUnion);
+    use.addForType(itemType);
+    use.add('async_trait', 'async_trait');
+    use.add('azure_core', 'Result');
+    use.add('azure_core::http::pager', 'Page');
+
+    const indent = new helpers.indentation();
+    let content = '#[async_trait]\n';
+    content += `impl Page for ${responseUnion.name} {\n`;
+    content += `${indent.get()}type Item = ${itemTypeName};\n`;
+    content += `${indent.get()}type IntoIter = Box<dyn Iterator<Item = Self::Item> + Send>;\n`;
+    content += `${indent.get()}async fn into_items(self) -> Result<Self::IntoIter> {\n`;
+    content += `${indent.push().get()}match self {\n`;
+    for (const { variant } of itemFields) {
+      content += `${indent.get()}Self::${variant.name}(response) => response.into_items().await.map(|items| Box::new(items) as Self::IntoIter),\n`;
+    }
+    for (const variant of responseUnion.variants.filter(variant => !variant.hasBody)) {
+      content += `${indent.get()}Self::${variant.name}(_) => Ok(Box::new(std::iter::empty()) as Self::IntoIter),\n`;
+    }
+    content += `${indent.pop().get()}}\n`;
+    content += `${indent.pop().get()}}\n`;
+    content += '}\n\n';
     return content;
   }
 

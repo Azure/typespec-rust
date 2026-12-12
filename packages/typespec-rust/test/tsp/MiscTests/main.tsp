@@ -2,6 +2,7 @@ import "@azure-tools/typespec-client-generator-core";
 import "@azure-tools/typespec-azure-core";
 import "@typespec/http";
 import "@typespec/xml";
+import "./response-unions.tsp";
 
 using Azure.ClientGenerator.Core;
 using TypeSpec.Http;

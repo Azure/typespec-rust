@@ -118,7 +118,7 @@ export class CodeGenerator {
         files.push({ name: `${dir}${modelsSubDir}/mod.rs`, content: emitModelsModRs(modelsModRS) })
       }
 
-      if (module.clients.length > 0 || module.enums.length > 0 || module.models.length > 0 || module.unions.length > 0) {
+      if (module.clients.length > 0 || module.enums.length > 0 || module.models.length > 0 || module.unions.length > 0 || module.responseUnions.length > 0) {
         files.push({ name: `${dir}${generatedSubDir}/mod.rs`, content: emitGeneratedModRs(module) });
       }
 
@@ -170,6 +170,10 @@ function sortContent(content: rust.ModuleContainer): void {
   for (const rustUnion of content.unions) {
     if (rustUnion.kind !== 'discriminatedUnion') continue;
     rustUnion.members.sort((a: rust.DiscriminatedUnionMember, b: rust.DiscriminatedUnionMember) => { return sortAscending(a.type.name, b.type.name); });
+  }
+  content.responseUnions.sort((a, b) => sortAscending(a.name, b.name));
+  for (const responseUnion of content.responseUnions) {
+    responseUnion.variants.sort((a, b) => sortAscending(a.name, b.name));
   }
 
   content.enums.sort((a: rust.Enum, b: rust.Enum) => { return sortAscending(a.name, b.name); });
