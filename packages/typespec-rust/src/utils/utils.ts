@@ -350,12 +350,13 @@ export function snakeCaseName(name: string): string {
  *
  * @param names the names that are already in use
  * @param candidates the candidate names in ascending order
+ * @param suffixSeparator the separator before a numeric suffix, defaulting to an underscore
  * @returns one of candidates or the last candidate with a suffix
  */
-export function getUniqueName(names: Array<string>, candidates: Array<string>): string {
+export function getUniqueName(names: Array<string>, candidates: Array<string>, suffixSeparator = '_'): string {
   let i = 0;
   while (true) {
-    const candidate = i < candidates.length ? candidates[i] : `${candidates[candidates.length - 1]}_${i - candidates.length}`;
+    const candidate = i < candidates.length ? candidates[i] : `${candidates[candidates.length - 1]}${suffixSeparator}${i - candidates.length}`;
     if (!names.includes(candidate)) {
       return candidate;
     }

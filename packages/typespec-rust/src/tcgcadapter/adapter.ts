@@ -13,6 +13,7 @@ import {reportDiagnostic, RustEmitterOptions} from '../lib.js';
 import * as utils from '../utils/utils.js';
 import * as tcgc from '@azure-tools/typespec-client-generator-core';
 import * as rust from '../codemodel/index.js';
+import { HeaderTypeScope } from '../codegen/headerTypeScope.js';
 import {FinalStateValue} from "@azure-tools/typespec-azure-core";
 
 /** ErrorCode defines the types of adapter errors */
@@ -180,6 +181,7 @@ export class Adapter {
     };
 
     const visitModule = (module: rust.ModuleContainer): void => {
+      const scope = new HeaderTypeScope(module);
       const traits = new Map<string, Map<string, Array<rust.ResponseHeadersTrait>>>();
       for (const client of module.clients) {
         for (const method of client.methods) {
@@ -193,6 +195,9 @@ export class Adapter {
 
           const implFor = trait.implFor;
           const responseType = implFor.kind === 'response' ? implFor.content : implFor.type;
+          if (responseType.kind === 'external' && scope.name(responseType) !== responseType.name) {
+            trait.name = `${scope.name(responseType)}Headers`;
+          }
           const format = implFor.kind === 'response' ? implFor.format : 'AsyncResponse';
           const identity = `${format}:${getTypeIdentity(responseType)}`;
           let implementations = traits.get(trait.name);
@@ -209,7 +214,7 @@ export class Adapter {
         }
       }
 
-      const usedNames = new Array<string>();
+      const usedNames = [...module.models, ...module.enums, ...module.unions].map(type => type.name);
       const conflicts = new Array<[string, Map<string, Array<rust.ResponseHeadersTrait>>]>();
       for (const [baseName, implementations] of traits) {
         if (implementations.size === 1) {

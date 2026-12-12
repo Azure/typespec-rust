@@ -66,7 +66,7 @@ describe('external response body headers', () => {
     expect(files.some(file => new RegExp(`struct\\s+${typeName}\\b`).test(file.content))).toBe(!!internalType);
   });
 
-  it.each([false, true])('uses a concise JSON name or symmetric fallback when reserved=%s', async reserved => {
+  it.each([false, true])('disambiguates qualified types in all header scopes when reserved=%s', async reserved => {
     const program = await compile(NodeHost, resolve('test/tsp/AlternateTypes/main.tsp'), { noEmit: true });
     expect(program.diagnostics.filter(d => d.severity === 'error')).toEqual([]);
     const adapter = await Adapter.create({
@@ -88,20 +88,81 @@ describe('external response body headers', () => {
       throw new Error('expected async method with response headers');
     }
 
-    const response = new rust.Response(crate, new rust.ExternalType(crate, 'Duration', 'other'), 'JsonFormat');
+    const external = new rust.ExternalType(crate, 'Duration', 'std::time');
+    const response = new rust.Response(crate, external, 'JsonFormat');
     const trait = new rust.ResponseHeadersTrait('DurationHeaders', response, '', 'pub', crate);
-    client.methods.push({ ...original, name: 'other_json_response', responseHeaders: trait });
+    client.methods.push({ ...original, name: 'std_json_response', responseHeaders: trait });
     if (reserved) {
       const method = client.methods.find(method => method.name === 'handwritten_response')!;
       if (method.kind !== 'async' || !method.responseHeaders) {
         throw new Error('expected async method with response headers');
       }
-      method.responseHeaders.name = 'DurationJsonHeaders';
+      method.responseHeaders.name = 'TimeDurationHeaders';
     }
 
     adapter['disambiguateResponseHeaderTraitNames']();
-    expect(trait.name).toBe('DurationHeaders');
-    expect(original.responseHeaders.name).toBe(reserved ? 'DurationJsonResponseHeaders' : 'DurationJsonHeaders');
+    expect(trait.name).toBe('StdTimeDurationHeaders');
+    expect(original.responseHeaders.name).toBe(reserved ? 'TimeDurationJsonHeaders' : 'TimeDurationHeaders');
+    expect(external.name).toBe('Duration');
+    expect(external.path).toBe('std::time');
+    const files = new CodeGenerator(crate).emitContent();
+    const headers = files.find(file => file.name.endsWith('models/header_traits.rs'))!.content;
+    const sealed = headers.slice(headers.indexOf('mod private'));
+    for (const [path, alias, traitName] of [
+      ['std::time', 'StdTimeDuration', trait.name],
+      ['time', 'TimeDuration', original.responseHeaders.name],
+    ]) {
+      expect(headers).toContain(`use ${path}::Duration as ${alias};`);
+      expect(sealed).toContain(`use ${path}::Duration as ${alias};`);
+      expect(headers).toContain(`impl ${traitName} for Response<${alias}>`);
+      expect(headers).toContain(`impl Sealed for Response<${alias}>`);
+      expect(headers).toContain(`/// use ${path}::Duration as ${alias};`);
+      expect(headers).toContain(`///     let response: Response<${alias}>`);
+    }
+    expect(headers).toContain('impl Sealed for Response<TimeDuration, XmlFormat>');
+    expect(headers).not.toContain('impl Sealed for Response<Duration>');
+    const clients = files.filter(file => file.name.includes('/clients/')).map(file => file.content).join('\n');
+    expect(clients).toContain('/// use std::time::Duration as StdTimeDuration;');
+    expect(clients).toContain('///     let response: Response<StdTimeDuration>');
+  });
+
+  it('keeps generated model names and qualifies colliding external header targets', async () => {
+    const program = await compile(NodeHost, resolve('test/tsp/AlternateTypes/main.tsp'), { noEmit: true });
+    const adapter = await Adapter.create({
+      program,
+      options: {
+        'crate-name': 'alternate_types',
+        'omit-constructors': false,
+        'overwrite-cargo-toml': false,
+        'overwrite-lib-rs': false,
+        'emit-error-traits': false,
+      },
+      emitterOutputDir: '',
+      perf: createPerfReporter(),
+    });
+    const crate = adapter.tcgcToCrate();
+    const client = crate.clients[0];
+    const method = client.methods.find(method => method.name === 'duration_xml_response')!;
+    if (method.kind !== 'async' || !method.responseHeaders) {
+      throw new Error('expected async method with response headers');
+    }
+    const model = crate.models.find(type => type.name === 'DurationXml')!;
+    const target = { ...model, name: 'Duration' };
+    crate.models.push(target, { ...model, name: 'TimeDuration' });
+    const response = new rust.Response(crate, target, 'JsonFormat');
+    const trait = new rust.ResponseHeadersTrait('DurationHeaders', response, '', 'pub', crate);
+    trait.headers = method.responseHeaders.headers;
+    client.methods.push({ ...method, name: 'generated_duration_response', responseHeaders: trait });
+    adapter['disambiguateResponseHeaderTraitNames']();
+    expect(target.name).toBe('Duration');
+    const headers = new CodeGenerator(crate).emitContent().find(file => file.name.endsWith('models/header_traits.rs'))!.content;
+    expect(headers).toContain('use time::Duration as TimeDuration0;');
+    expect(headers).toContain('impl DurationHeaders for Response<Duration>');
+    expect(headers).toContain('impl TimeDuration0Headers for Response<TimeDuration0>');
+    expect(headers).toContain('impl Sealed for Response<Duration>');
+    expect(headers).toContain('impl Sealed for Response<TimeDuration0>');
+    expect(headers).toContain('/// use time::Duration as TimeDuration0;');
+    expect(headers).toContain('///     let response: Response<TimeDuration0>');
   });
 });
 
