@@ -5,6 +5,7 @@
 
 ### Bugs Fixed
 
+- Fixed response-header trait generation, imports, sealed implementations, and doctest examples for response bodies mapped to external Rust types, preserving names unless a qualified type/format collision requires disambiguation.
 - Next-link pagers honor the continuation HTTP verb, using GET without the
   initial POST body by default while preserving explicit POST continuations.
 - Data-plane long-running operations classify terminal monitors before validating

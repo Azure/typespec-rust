@@ -13,6 +13,7 @@ import {reportDiagnostic, RustEmitterOptions} from '../lib.js';
 import * as utils from '../utils/utils.js';
 import * as tcgc from '@azure-tools/typespec-client-generator-core';
 import * as rust from '../codemodel/index.js';
+import { HeaderTypeScope } from '../codegen/headerTypeScope.js';
 import {FinalStateValue} from "@azure-tools/typespec-azure-core";
 
 /** ErrorCode defines the types of adapter errors */
@@ -146,6 +147,7 @@ export class Adapter {
   tcgcToCrate(): rust.Crate {
     this.adaptTypes();
     this.adaptClients();
+    this.disambiguateResponseHeaderTraitNames();
 
     // Register before CodeGenerator sorts dependencies, including nested clients.
     const hasClients = (module: rust.ModuleContainer): boolean =>
@@ -155,6 +157,101 @@ export class Adapter {
     }
 
     return this.crate;
+  }
+
+  private disambiguateResponseHeaderTraitNames(): void {
+    const getModulePath = (module: rust.ModuleContainer): string => {
+      const path = new Array<string>();
+      while (module.kind !== 'crate') {
+        path.unshift(module.name);
+        module = module.parent;
+      }
+      return path.join('::');
+    };
+
+    const getTypeIdentity = (type: rust.ExternalType | rust.MarkerType | rust.Model): string => {
+      switch (type.kind) {
+        case 'external':
+          return `${type.path}::${type.name}`;
+        case 'marker':
+          return type.name;
+        case 'model':
+          return `${getModulePath(type.module)}::${type.name}`;
+      }
+    };
+
+    const visitModule = (module: rust.ModuleContainer): void => {
+      const scope = new HeaderTypeScope(module);
+      const traits = new Map<string, Map<string, Array<rust.ResponseHeadersTrait>>>();
+      for (const client of module.clients) {
+        for (const method of client.methods) {
+          if (method.kind === 'clientaccessor') {
+            continue;
+          }
+          const trait = method.responseHeaders;
+          if (!trait) {
+            continue;
+          }
+
+          const implFor = trait.implFor;
+          const responseType = implFor.kind === 'response' ? implFor.content : implFor.type;
+          if (responseType.kind === 'external' && scope.name(responseType) !== responseType.name) {
+            trait.name = `${scope.name(responseType)}Headers`;
+          }
+          const format = implFor.kind === 'response' ? implFor.format : 'AsyncResponse';
+          const identity = `${format}:${getTypeIdentity(responseType)}`;
+          let implementations = traits.get(trait.name);
+          if (!implementations) {
+            implementations = new Map<string, Array<rust.ResponseHeadersTrait>>();
+            traits.set(trait.name, implementations);
+          }
+          let matchingTraits = implementations.get(identity);
+          if (!matchingTraits) {
+            matchingTraits = [];
+            implementations.set(identity, matchingTraits);
+          }
+          matchingTraits.push(trait);
+        }
+      }
+
+      const usedNames = [...module.models, ...module.enums, ...module.unions].map(type => type.name);
+      const conflicts = new Array<[string, Map<string, Array<rust.ResponseHeadersTrait>>]>();
+      for (const [baseName, implementations] of traits) {
+        if (implementations.size === 1) {
+          const name = utils.getUniqueName(usedNames, [baseName]);
+          usedNames.push(name);
+          implementations.values().next().value!.forEach(trait => trait.name = name);
+        } else {
+          conflicts.push([baseName, implementations]);
+        }
+      }
+
+      conflicts.sort(([a], [b]) => utils.sortAscending(a, b));
+      for (const [baseName, implementations] of conflicts) {
+        const typeName = baseName.replace(/Headers$/, '');
+        const orderedImplementations = Array.from(implementations.entries()).sort(([a], [b]) => {
+          const aIsJson = a.startsWith('JsonFormat:');
+          const bIsJson = b.startsWith('JsonFormat:');
+          return aIsJson === bIsJson ? utils.sortAscending(a, b) : aIsJson ? -1 : 1;
+        });
+        for (const [identity, matchingTraits] of orderedImplementations) {
+          const format = identity.substring(0, identity.indexOf(':'));
+          const formatName = format === 'JsonFormat' ? 'Json' : format.replace(/Format$/, '');
+          const candidates = format === 'JsonFormat'
+            ? [baseName, `${typeName}JsonHeaders`, `${typeName}JsonResponseHeaders`]
+            : [`${typeName}${formatName}Headers`, `${typeName}${formatName}ResponseHeaders`];
+          const name = utils.getUniqueName(usedNames, candidates);
+          usedNames.push(name);
+          matchingTraits.forEach(trait => trait.name = name);
+        }
+      }
+
+      for (const subModule of module.subModules) {
+        visitModule(subModule);
+      }
+    };
+
+    visitModule(this.crate);
   }
 
   /** converts tcgc docs to formatted rust.Docs */
@@ -2728,6 +2825,7 @@ export class Adapter {
     const recursiveTypeName = function (type: rust.MarkerType | rust.Option<rust.WireType> | rust.WireType): string {
       switch (type.kind) {
         case 'enum':
+        case 'external':
         case 'marker':
         case 'model':
           return type.name;
@@ -2749,7 +2847,7 @@ export class Adapter {
     };
 
     // response header traits are only ever for marker types and payloads
-    let implFor: rust.AsyncResponse<rust.MarkerType> | rust.Response<rust.MarkerType | rust.Model>;
+    let implFor: rust.AsyncResponse<rust.MarkerType> | rust.Response<rust.ExternalType | rust.MarkerType | rust.Model>;
     switch (method.returns.type.kind) {
       case 'pageIterator':
       case 'pager':
@@ -2758,9 +2856,10 @@ export class Adapter {
         break;
       case 'response':
         switch (method.returns.type.content.kind) {
+          case 'external':
           case 'marker':
           case 'model':
-            implFor = <rust.Response<rust.MarkerType | rust.Model>>method.returns.type;
+            implFor = <rust.Response<rust.ExternalType | rust.MarkerType | rust.Model>>method.returns.type;
             break;
           default:
             throw new AdapterError('InternalError', `unexpected trait impl content kind ${method.returns.type.content.kind}`);

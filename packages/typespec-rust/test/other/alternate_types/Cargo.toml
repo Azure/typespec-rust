@@ -11,6 +11,6 @@ rust-version.workspace = true
 default = ["azure_core/default"]
 
 [dependencies]
-azure_core = { workspace = true }
+azure_core = { workspace = true, features = ["xml"] }
 serde = { workspace = true }
 time = { workspace = true }
