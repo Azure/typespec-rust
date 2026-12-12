@@ -18,6 +18,122 @@ import { deepEqual, strictEqual } from 'assert';
 import { resolve } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 
+describe('status-code response unions', () => {
+  let crate: rust.Crate;
+  let files: ReturnType<CodeGenerator['emitContent']>;
+
+  beforeAll(async () => {
+    const program = await compile(NodeHost, resolve('test/tsp/response-unions/main.tsp'), { noEmit: true });
+    expect(program.diagnostics.filter(d => d.severity === 'error')).toEqual([]);
+    const options: RustEmitterOptions = {
+      'crate-name': 'response_unions',
+      'omit-constructors': false,
+      'overwrite-cargo-toml': false,
+      'overwrite-lib-rs': false,
+      'temp-omit-doc-links': false,
+      'emit-error-traits': false,
+    };
+    const adapter = await Adapter.create({ program, options, emitterOutputDir: '', perf: createPerfReporter() });
+    crate = adapter.tcgcToCrate();
+    files = new CodeGenerator(crate).emitContent();
+  });
+
+  it('adapts ordinary responses by status and preserves response headers', () => {
+    const method = crate.clients.flatMap(client => client.methods).find(method => method.name === 'get_widget');
+    if (!method || method.kind === 'clientaccessor' || method.returns.kind !== 'result') {
+      throw new Error('expected ordinary response method');
+    }
+    expect(method.returns.type.kind).toBe('responseUnion');
+    const client = files.find(file => file.name.endsWith('clients/response_unions_client.rs'))?.content ?? '';
+    expect(client).toContain('200 => ResponseUnionsClientGetWidgetResult_0::Ok(rsp.into())');
+    expect(client).toContain('204 => ResponseUnionsClientGetWidgetResult_0::NoContent(rsp.into())');
+    expect(client).toContain('crate::generated::models::ResponseUnionsClientGetWidgetResult_0');
+    const unions = files.find(file => file.name.endsWith('models/unions.rs'))?.content ?? '';
+    expect(unions).toContain('impl ResponseUnionsClientGetWidgetResult_0');
+    expect(unions).toContain('pub fn status(&self) -> StatusCode');
+    const headers = files.find(file => file.name.endsWith('models/header_traits.rs'))?.content ?? '';
+    expect(headers).toContain('impl ResponseUnionsClientGetWidgetResult_0Headers for ResponseUnionsClientGetWidgetResult_0');
+    expect(headers).toContain('self.headers()');
+  });
+
+  it('completes bodyless pageable responses before body deserialization', () => {
+    const method = crate.clients.flatMap(client => client.methods).find(method => method.name === 'list_widgets');
+    if (!method || method.kind === 'clientaccessor' || method.returns.kind !== 'result') {
+      throw new Error('expected pageable method');
+    }
+    expect(method.kind).toBe('pageable');
+    expect(method.returns.type.kind).toBe('pager');
+    if (method.returns.type.kind !== 'pager') {
+      throw new Error('expected pageable result');
+    }
+    expect(method.returns.type.type.kind).toBe('responseUnion');
+    const client = files.find(file => file.name.endsWith('clients/response_unions_client.rs'))?.content ?? '';
+    expect(client).toContain('Ok(ItemIterator::new(');
+    const noContent = client.indexOf('PagerResult::Done { response: ResponseUnionsClientListWidgetsResult::NoContent');
+    const deserialize = client.indexOf('json::from_json');
+    expect(noContent).toBeGreaterThanOrEqual(0);
+    expect(deserialize).toBeGreaterThan(noContent);
+    const unions = files.find(file => file.name.endsWith('models/unions.rs'))?.content ?? '';
+    expect(unions).toContain('impl Page for ResponseUnionsClientListWidgetsResult');
+  });
+
+  it('keeps same-shape multi-status responses on the existing response type', () => {
+    const method = crate.clients.flatMap(client => client.methods).find(method => method.name === 'get_same_shape');
+    if (!method || method.kind === 'clientaccessor' || method.returns.kind !== 'result') {
+      throw new Error('expected same-shape response method');
+    }
+    expect(method.returns.type.kind).toBe('response');
+    expect(method.statusCodes).toEqual([200, 206]);
+  });
+
+  it('discriminates distinct body-bearing response shapes by status', () => {
+    const method = crate.clients.flatMap(client => client.methods).find(method => method.name === 'get_different_shapes');
+    if (!method || method.kind === 'clientaccessor' || method.returns.kind !== 'result') {
+      throw new Error('expected distinct-shape response method');
+    }
+    expect(method.returns.type.kind).toBe('responseUnion');
+    const client = files.find(file => file.name.endsWith('clients/response_unions_client.rs'))?.content ?? '';
+    expect(client).toContain('201 => ResponseUnionsClientGetDifferentShapesResult_0::Created(rsp.into())');
+    expect(client).toContain('200 => ResponseUnionsClientGetDifferentShapesResult_0::Ok(rsp.into())');
+  });
+
+  it('preserves authored models when response enum, marker, and header trait names collide', () => {
+    const models = files.find(file => file.name.endsWith('models/models.rs'))?.content ?? '';
+    expect(models).toContain('struct ResponseUnionsClientGetDifferentShapesResult {');
+    expect(models).toContain('struct ResponseUnionsClientGetEmptyResult {');
+    expect(models).toContain('struct ResponseUnionsClientGetWidgetResultHeaders {');
+    expect(models).toContain('struct ResponseUnionsClientGetEmptyResult_0;');
+    const unions = files.find(file => file.name.endsWith('models/unions.rs'))?.content ?? '';
+    expect(unions).toContain('enum ResponseUnionsClientGetDifferentShapesResult_0');
+    expect(unions).toContain('Created(Response<ResponseUnionsClientGetDifferentShapesResult>)');
+    const headers = files.find(file => file.name.endsWith('models/header_traits.rs'))?.content ?? '';
+    expect(headers).toContain('impl ResponseUnionsClientGetWidgetResultHeaders_0 for Response<ResponseUnionsClientGetWidgetResult>');
+    expect(headers).toContain('impl ResponseUnionsClientGetEmptyResult_0Headers for Response<ResponseUnionsClientGetEmptyResult_0, NoFormat>');
+  });
+});
+
+describe('response header trait names', () => {
+  it.each([false, true])('prefers an authored type name to a format suffix (reverse order: %s)', reverse => {
+    const crate = new rust.Crate('test_crate', '0.1.0', 'data-plane');
+    const duration = new rust.Model('Duration', 'pub', rust.ModelFlags.Output, crate);
+    const durationXml = new rust.Model('DurationXml', 'pub', rust.ModelFlags.Output, crate);
+    const headerTrait = (model: rust.Model, format: rust.ModelPayloadFormatType) =>
+      new rust.ResponseHeadersTrait('', new rust.Response(crate, model, format), '', 'pub', crate);
+    const xmlTrait = headerTrait(duration, 'XmlFormat');
+    const jsonTrait = headerTrait(duration, 'JsonFormat');
+    const duplicateTrait = headerTrait(duration, 'JsonFormat');
+    const durationXmlTrait = headerTrait(durationXml, 'JsonFormat');
+    const traits = [xmlTrait, jsonTrait, duplicateTrait, durationXmlTrait];
+
+    naming.assignResponseHeaderTraitNames(reverse ? traits.reverse() : traits, [duration.name, durationXml.name]);
+
+    expect(durationXmlTrait.name).toBe('DurationXmlHeaders');
+    expect(xmlTrait.name).toBe('DurationXmlResponseHeaders');
+    expect(jsonTrait.name).toBe('DurationHeaders');
+    expect(duplicateTrait.name).toBe(jsonTrait.name);
+  });
+});
+
 describe('operation status response sources', () => {
   let crate: rust.Crate;
   let createAdapter: () => Promise<Adapter>;

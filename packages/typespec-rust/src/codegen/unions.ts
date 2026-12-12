@@ -30,7 +30,7 @@ export interface Unions {
  * @returns the union content or undefined
  */
 export function emitUnions(module: rust.ModuleContainer, context: Context): Unions {
-  if (module.unions.length === 0) {
+  if (module.unions.length === 0 && module.responseUnions.length === 0) {
     return {};
   }
 
@@ -103,6 +103,48 @@ export function emitUnions(module: rust.ModuleContainer, context: Context): Unio
 
     body += '}\n\n';
     entries.push({ name: rustUnion.name, body: body });
+  }
+
+  for (const responseUnion of module.responseUnions) {
+    visTracker.update(responseUnion.visibility);
+    let body = '';
+    const docs = helpers.formatDocComment(responseUnion.docs, true);
+    if (docs.length > 0) {
+      body += `${indent.get()}#[doc = r#"${docs.substring(0, docs.length - 1)}"#]\n`;
+    }
+
+    use.add('azure_core::http', 'headers::Headers', 'StatusCode');
+    if (/_\d+$/.test(responseUnion.name)) {
+      body += '#[allow(non_camel_case_types)]\n';
+    }
+    body += `#[non_exhaustive]\n${helpers.emitVisibility(responseUnion.visibility)}enum ${responseUnion.name} {\n`;
+    for (const variant of responseUnion.variants) {
+      use.addForType(variant.response);
+      const statusCodes = variant.statusCodes.join(', ');
+      body += `${indent.get()}/// Response for HTTP status code${variant.statusCodes.length === 1 ? '' : 's'} ${statusCodes}.\n`;
+      body += `${indent.get()}${variant.name}(${helpers.getTypeDeclaration(variant.response)}),\n`;
+    }
+    body += '}\n\n';
+
+    body += `impl ${responseUnion.name} {\n`;
+    body += `${indent.push().get()}pub fn status(&self) -> StatusCode {\n`;
+    body += `${indent.push().get()}match self {\n`;
+    for (const variant of responseUnion.variants) {
+      body += `${indent.get()}Self::${variant.name}(response) => response.status(),\n`;
+    }
+    body += `${indent.pop().get()}}\n`;
+    body += `${indent.pop().get()}}\n\n`;
+    body += `${indent.push().get()}pub fn headers(&self) -> &Headers {\n`;
+    body += `${indent.push().get()}match self {\n`;
+    for (const variant of responseUnion.variants) {
+      body += `${indent.get()}Self::${variant.name}(response) => response.headers(),\n`;
+    }
+    body += `${indent.pop().get()}}\n`;
+    body += `${indent.pop().get()}}\n`;
+    body += '}\n\n';
+    body += context.getPageImplForResponseUnion(responseUnion, use) ?? '';
+
+    entries.push({ name: responseUnion.name, body });
   }
 
   // Sort all entries alphabetically by name.

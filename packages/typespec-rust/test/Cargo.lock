@@ -1646,6 +1646,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "response_unions"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "azure_core",
+ "serde",
+]
+
+[[package]]
 name = "ring"
 version = "0.17.14"
 source = "registry+https://github.com/rust-lang/crates.io-index"

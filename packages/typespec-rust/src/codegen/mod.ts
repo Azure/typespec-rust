@@ -53,7 +53,7 @@ export function emitGeneratedModRs(module: rust.ModuleContainer): string {
     content += 'pub mod clients;\n';
   }
 
-  if (module.clients.find((client) => client.methods.find((method) => method.kind !== 'clientaccessor')) || module.enums.length > 0 || module.models.length > 0 || module.unions.length > 0) {
+  if (module.clients.find((client) => client.methods.find((method) => method.kind !== 'clientaccessor')) || module.enums.length > 0 || module.models.length > 0 || module.unions.length > 0 || module.responseUnions.length > 0) {
     content += pubModModels;
   }
 
@@ -99,7 +99,7 @@ export function emitModelsModRs(modules: Array<string>): string {
  */
 export function emitSubModRs(module: rust.SubModule): string {
   let content = helpers.contentPreamble();
-  if (module.clients.length > 0 || module.enums.length > 0 || module.models.length > 0 || module.unions.length > 0) {
+  if (module.clients.length > 0 || module.enums.length > 0 || module.models.length > 0 || module.unions.length > 0 || module.responseUnions.length > 0) {
     content += 'mod generated;\n';
     // a TSP namespace named `Models` at the crate root produces a sub-module whose
     // name collides with the crate-root `generated::models` brought in by the glob
@@ -133,5 +133,6 @@ function hasGeneratedModels(module: rust.ModuleContainer): boolean {
   return module.enums.length > 0
     || module.models.length > 0
     || module.unions.length > 0
+    || module.responseUnions.length > 0
     || module.clients.some((client) => client.methods.some((method) => method.kind !== 'clientaccessor'));
 }

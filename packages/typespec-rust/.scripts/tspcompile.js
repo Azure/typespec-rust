@@ -207,6 +207,9 @@ generate('pub_crate', pub_crate, 'test/other/pub_crate');
 const client_option = pkgRoot + 'test/tsp/ClientOption';
 generate('client_option', client_option, 'test/other/client_option');
 
+const response_unions = pkgRoot + 'test/tsp/response-unions';
+generate('response_unions', response_unions, 'test/other/response_unions');
+
 loopSpec(httpSpecsGroup, httpSpecs)
 loopSpec(azureHttpSpecsGroup, azureHttpSpecs)
 

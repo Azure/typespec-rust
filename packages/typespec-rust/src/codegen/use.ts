@@ -69,7 +69,7 @@ export class Use {
    * @param type the Rust type to add
    */
   addForType(type: rust.Client | rust.ResponseHeadersTrait | rust.Type): void {
-    const addForClientsOrCrossModule = (type: rust.DiscriminatedUnion | rust.Enum | rust.Model | rust.UntaggedUnion): boolean => {
+    const addForClientsOrCrossModule = (type: rust.DiscriminatedUnion | rust.Enum | rust.Model | rust.ResponseUnion | rust.UntaggedUnion): boolean => {
       if (this.scope === 'clients' || this.module !== type.module) {
         this.add(`${utils.buildImportPath(this.module, type.module)}::models`, type.name);
         return true;
@@ -87,6 +87,7 @@ export class Use {
         break;
       }
       case 'discriminatedUnion':
+      case 'responseUnion':
       case 'untaggedUnion':
         if (!addForClientsOrCrossModule(type) && this.scope !== 'unions') {
           this.add('super', type.name);
@@ -131,6 +132,15 @@ export class Use {
         break;
       case 'pageIterator':
       case 'pager':
+        if (type.type.kind === 'responseUnion') {
+          if (type.kind === 'pager') {
+            this.add('azure_core::http', 'ItemIterator');
+          } else {
+            this.add('azure_core::http', 'PageIterator');
+          }
+          this.addForType(type.type);
+          break;
+        }
         if (type.type.format !== 'JsonFormat') {
           // JsonFormat is the default so no need to bring it into scope
           this.add('azure_core::http', type.type.format);
@@ -164,7 +174,7 @@ export class Use {
         break;
     }
 
-    if (type.kind !== 'client') {
+    if (type.kind !== 'client' && !(type.kind === 'pager' && type.type.kind === 'responseUnion')) {
       if ((<rust.QualifiedType>type).name !== undefined && (<rust.QualifiedType>type).path !== undefined) {
         this.add((<rust.QualifiedType>type).path, (<rust.QualifiedType>type).name);
       }
