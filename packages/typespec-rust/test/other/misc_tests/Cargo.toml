@@ -16,5 +16,6 @@ azure_core = { workspace = true, features = ["xml"] }
 serde = { workspace = true }
 
 [dev-dependencies]
+futures = { workspace = true }
 serde_json = { workspace = true }
 tokio = { workspace = true }

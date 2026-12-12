@@ -5,8 +5,9 @@
 
 use super::{
     BlobLayout, BlobLayoutRange, ChatMessageContentItem, ChatMessageTextContentItem,
-    ChatRequestMessage, ChatRequestUserMessage, FixedBody, FoundWidgets, LiteralWithInvalidChar,
-    SharedOptionalBody, SpreadWithEnum, Widget,
+    ChatRequestMessage, ChatRequestUserMessage, CompletedWidgetJob, FixedBody, FoundWidgets,
+    LiteralWithInvalidChar, SharedOptionalBody, SpreadWithEnum, Widget, WidgetJob, WidgetPage,
+    WidgetsWithoutNextLink,
 };
 use async_trait::async_trait;
 use azure_core::{
@@ -33,6 +34,24 @@ impl Page for FoundWidgets {
     }
 }
 
+#[async_trait]
+impl Page for WidgetPage {
+    type Item = Widget;
+    type IntoIter = <Vec<Widget> as IntoIterator>::IntoIter;
+    async fn into_items(self) -> Result<Self::IntoIter> {
+        Ok(self.values.into_iter())
+    }
+}
+
+#[async_trait]
+impl Page for WidgetsWithoutNextLink {
+    type Item = Widget;
+    type IntoIter = <Vec<Widget> as IntoIterator>::IntoIter;
+    async fn into_items(self) -> Result<Self::IntoIter> {
+        Ok(self.values.into_iter())
+    }
+}
+
 impl From<ChatMessageTextContentItem> for ChatMessageContentItem {
     fn from(value: ChatMessageTextContentItem) -> Self {
         Self::ChatMessageTextContentItem(value)
@@ -42,6 +61,12 @@ impl From<ChatMessageTextContentItem> for ChatMessageContentItem {
 impl From<ChatRequestUserMessage> for ChatRequestMessage {
     fn from(value: ChatRequestUserMessage) -> Self {
         Self::ChatRequestUserMessage(value)
+    }
+}
+
+impl From<CompletedWidgetJob> for WidgetJob {
+    fn from(value: CompletedWidgetJob) -> Self {
+        Self::CompletedWidgetJob(value)
     }
 }
 

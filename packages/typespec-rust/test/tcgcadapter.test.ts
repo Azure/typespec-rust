@@ -23,10 +23,10 @@ describe('status-code response unions', () => {
   let files: ReturnType<CodeGenerator['emitContent']>;
 
   beforeAll(async () => {
-    const program = await compile(NodeHost, resolve('test/tsp/response-unions/main.tsp'), { noEmit: true });
+    const program = await compile(NodeHost, resolve('test/tsp/MiscTests/main.tsp'), { noEmit: true });
     expect(program.diagnostics.filter(d => d.severity === 'error')).toEqual([]);
     const options: RustEmitterOptions = {
-      'crate-name': 'response_unions',
+      'crate-name': 'misc_tests',
       'omit-constructors': false,
       'overwrite-cargo-toml': false,
       'overwrite-lib-rs': false,
@@ -44,15 +44,14 @@ describe('status-code response unions', () => {
       throw new Error('expected ordinary response method');
     }
     expect(method.returns.type.kind).toBe('responseUnion');
-    const client = files.find(file => file.name.endsWith('clients/response_unions_client.rs'))?.content ?? '';
-    expect(client).toContain('200 => ResponseUnionsClientGetWidgetResult_0::Ok(rsp.into())');
-    expect(client).toContain('204 => ResponseUnionsClientGetWidgetResult_0::NoContent(rsp.into())');
-    expect(client).toContain('crate::generated::models::ResponseUnionsClientGetWidgetResult_0');
+    const client = files.find(file => file.name.endsWith('clients/misc_tests_client.rs'))?.content ?? '';
+    expect(client).toContain('200 => MiscTestsClientGetWidgetResult_0::Ok(rsp.into())');
+    expect(client).toContain('204 => MiscTestsClientGetWidgetResult_0::NoContent(rsp.into())');
     const unions = files.find(file => file.name.endsWith('models/unions.rs'))?.content ?? '';
-    expect(unions).toContain('impl ResponseUnionsClientGetWidgetResult_0');
+    expect(unions).toContain('impl MiscTestsClientGetWidgetResult_0');
     expect(unions).toContain('pub fn status(&self) -> StatusCode');
     const headers = files.find(file => file.name.endsWith('models/header_traits.rs'))?.content ?? '';
-    expect(headers).toContain('impl ResponseUnionsClientGetWidgetResult_0Headers for ResponseUnionsClientGetWidgetResult_0');
+    expect(headers).toContain('impl MiscTestsClientGetWidgetResult_0Headers for MiscTestsClientGetWidgetResult_0');
     expect(headers).toContain('self.headers()');
   });
 
@@ -67,14 +66,15 @@ describe('status-code response unions', () => {
       throw new Error('expected pageable result');
     }
     expect(method.returns.type.type.kind).toBe('responseUnion');
-    const client = files.find(file => file.name.endsWith('clients/response_unions_client.rs'))?.content ?? '';
-    expect(client).toContain('Ok(ItemIterator::new(');
-    const noContent = client.indexOf('PagerResult::Done { response: ResponseUnionsClientListWidgetsResult::NoContent');
-    const deserialize = client.indexOf('json::from_json');
+    const client = files.find(file => file.name.endsWith('clients/misc_tests_client.rs'))?.content ?? '';
+    const body = client.slice(client.indexOf('pub fn list_widgets('));
+    expect(body).toContain('Ok(ItemIterator::new(');
+    const noContent = body.indexOf('PagerResult::Done { response: MiscTestsClientListWidgetsResult::NoContent');
+    const deserialize = body.indexOf('json::from_json');
     expect(noContent).toBeGreaterThanOrEqual(0);
     expect(deserialize).toBeGreaterThan(noContent);
     const unions = files.find(file => file.name.endsWith('models/unions.rs'))?.content ?? '';
-    expect(unions).toContain('impl Page for ResponseUnionsClientListWidgetsResult');
+    expect(unions).toContain('impl Page for MiscTestsClientListWidgetsResult');
   });
 
   it('keeps same-shape multi-status responses on the existing response type', () => {
@@ -92,23 +92,34 @@ describe('status-code response unions', () => {
       throw new Error('expected distinct-shape response method');
     }
     expect(method.returns.type.kind).toBe('responseUnion');
-    const client = files.find(file => file.name.endsWith('clients/response_unions_client.rs'))?.content ?? '';
-    expect(client).toContain('201 => ResponseUnionsClientGetDifferentShapesResult_0::Created(rsp.into())');
-    expect(client).toContain('200 => ResponseUnionsClientGetDifferentShapesResult_0::Ok(rsp.into())');
+    const client = files.find(file => file.name.endsWith('clients/misc_tests_client.rs'))?.content ?? '';
+    expect(client).toContain('201 => MiscTestsClientGetDifferentShapesResult_0::Created(rsp.into())');
+    expect(client).toContain('200 => MiscTestsClientGetDifferentShapesResult_0::Ok(rsp.into())');
+  });
+
+  it.each([
+    ['Untagged', 'WidgetOrCount', 'TextOrFlag'],
+    ['Discriminated', 'ChatRequestMessage', 'WidgetJob'],
+  ])('keeps distinct named %s union payloads in separate status variants', (operation, ok, created) => {
+    const unions = files.find(file => file.name.endsWith('models/unions.rs'))?.content ?? '';
+    const result = unions.split(`enum MiscTestsClientGet${operation}ShapesResult {`)[1]?.split('\n}')[0];
+    expect(result).toContain(`Ok(Response<${ok}>)`);
+    expect(result).toContain(`Created(Response<${created}>)`);
+    expect(result).toContain('NoContent(Response<(), NoFormat>)');
   });
 
   it('preserves authored models when response enum, marker, and header trait names collide', () => {
     const models = files.find(file => file.name.endsWith('models/models.rs'))?.content ?? '';
-    expect(models).toContain('struct ResponseUnionsClientGetDifferentShapesResult {');
-    expect(models).toContain('struct ResponseUnionsClientGetEmptyResult {');
-    expect(models).toContain('struct ResponseUnionsClientGetWidgetResultHeaders {');
-    expect(models).toContain('struct ResponseUnionsClientGetEmptyResult_0;');
+    expect(models).toContain('struct MiscTestsClientGetDifferentShapesResult {');
+    expect(models).toContain('struct MiscTestsClientGetEmptyResult {');
+    expect(models).toContain('struct MiscTestsClientGetWidgetResultHeaders {');
+    expect(models).toContain('struct MiscTestsClientGetEmptyResult_0;');
     const unions = files.find(file => file.name.endsWith('models/unions.rs'))?.content ?? '';
-    expect(unions).toContain('enum ResponseUnionsClientGetDifferentShapesResult_0');
-    expect(unions).toContain('Created(Response<ResponseUnionsClientGetDifferentShapesResult>)');
+    expect(unions).toContain('enum MiscTestsClientGetDifferentShapesResult_0');
+    expect(unions).toContain('Created(Response<MiscTestsClientGetDifferentShapesResult>)');
     const headers = files.find(file => file.name.endsWith('models/header_traits.rs'))?.content ?? '';
-    expect(headers).toContain('impl ResponseUnionsClientGetWidgetResultHeaders_0 for Response<ResponseUnionsClientGetWidgetResult>');
-    expect(headers).toContain('impl ResponseUnionsClientGetEmptyResult_0Headers for Response<ResponseUnionsClientGetEmptyResult_0, NoFormat>');
+    expect(headers).toContain('impl MiscTestsClientGetWidgetResultHeaders_0 for Response<MiscTestsClientGetWidgetResult>');
+    expect(headers).toContain('impl MiscTestsClientGetEmptyResult_0Headers for Response<MiscTestsClientGetEmptyResult_0, NoFormat>');
   });
 });
 

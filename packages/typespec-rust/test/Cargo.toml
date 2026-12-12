@@ -11,7 +11,6 @@ members = [
     "other/misc_tests",
     "other/pub_crate",
     "other/resource_manager",
-    "other/response_unions",
     "other/serde_tests",
     #"sdk/appconfiguration",
     "sdk/blob_storage",
