@@ -79,6 +79,11 @@ pub struct ChatRequestUserMessage {
 
 #[derive(Clone, Default, Deserialize, SafeDebug, Serialize)]
 #[non_exhaustive]
+#[serde(rename = "completed", tag = "kind")]
+pub struct CompletedWidgetJob {}
+
+#[derive(Clone, Default, Deserialize, SafeDebug, Serialize)]
+#[non_exhaustive]
 pub struct ContainsInvalidChars {
     #[serde(rename = "my.name", skip_serializing_if = "Option::is_none")]
     pub my_name: Option<String>,
@@ -147,6 +152,45 @@ pub struct MiscTestsClientAvoidDupeHeadersOneResult;
 /// Contains results for [`MiscTestsClient::avoid_dupe_headers_two()`](crate::generated::clients::MiscTestsClient::avoid_dupe_headers_two())
 #[derive(SafeDebug)]
 pub struct MiscTestsClientAvoidDupeHeadersTwoResult;
+
+#[derive(Clone, Default, Deserialize, SafeDebug, Serialize)]
+#[non_exhaustive]
+pub struct MiscTestsClientGetDifferentShapesResult {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub empty: Option<MiscTestsClientGetEmptyResult>,
+
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub headers: Option<MiscTestsClientGetWidgetResultHeaders>,
+
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+}
+
+#[derive(Clone, Default, Deserialize, SafeDebug, Serialize)]
+#[non_exhaustive]
+pub struct MiscTestsClientGetEmptyResult {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+}
+
+/// Contains results for [`MiscTestsClient::get_empty()`](crate::generated::clients::MiscTestsClient::get_empty())
+#[allow(non_camel_case_types)]
+#[derive(SafeDebug)]
+pub struct MiscTestsClientGetEmptyResult_0;
+
+#[derive(Clone, Default, Deserialize, SafeDebug, Serialize)]
+#[non_exhaustive]
+pub struct MiscTestsClientGetWidgetResult {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+}
+
+#[derive(Clone, Default, Deserialize, SafeDebug, Serialize)]
+#[non_exhaustive]
+pub struct MiscTestsClientGetWidgetResultHeaders {
+    #[serde(rename = "requestId", skip_serializing_if = "Option::is_none")]
+    pub request_id: Option<String>,
+}
 
 #[derive(Clone, Default, Deserialize, SafeDebug, Serialize)]
 pub struct OptionalBodyInputs {
@@ -226,9 +270,31 @@ pub(crate) struct UnknownDiscriminatedBaseNoSubTypesKind<'a> {
     pub name: &'a Option<String>,
 }
 
+#[derive(Serialize)]
+pub(crate) struct UnknownWidgetJobKind<'a> {
+    pub kind: &'a Option<String>,
+}
+
 #[derive(Clone, Default, Deserialize, SafeDebug, Serialize)]
 #[non_exhaustive]
 pub struct Widget {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
+}
+
+#[derive(Clone, Default, Deserialize, SafeDebug, Serialize)]
+#[non_exhaustive]
+pub struct WidgetPage {
+    #[serde(rename = "nextLink", skip_serializing_if = "Option::is_none")]
+    pub next_link: Option<String>,
+
+    #[serde(default)]
+    pub values: Vec<Widget>,
+}
+
+#[derive(Clone, Default, Deserialize, SafeDebug, Serialize)]
+#[non_exhaustive]
+pub struct WidgetsWithoutNextLink {
+    #[serde(default)]
+    pub values: Vec<Widget>,
 }

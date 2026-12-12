@@ -2308,6 +2308,8 @@ export class Adapter {
       const getTypeIdentity = (type: rust.Type): string => {
         switch (type.kind) {
           case 'model':
+          case 'discriminatedUnion':
+          case 'untaggedUnion':
           case 'enum': {
             const modules = new Array<string>();
             let module: rust.ModuleContainer = type.module;

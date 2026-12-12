@@ -8,6 +8,7 @@
 - Fixed response-header trait generation, imports, sealed implementations, and doctest examples for response bodies mapped to external Rust types, preserving names unless a qualified type/format collision requires disambiguation.
 - Dispatch distinct successful response shapes by HTTP status, and return
   successful responses without a body without attempting deserialization.
+  Keep binary responses streaming when other statuses use buffered responses.
   Preserve authored type names when generated response types or header traits
   would use the same name.
 - Next-link pagers honor the continuation HTTP verb, using GET without the

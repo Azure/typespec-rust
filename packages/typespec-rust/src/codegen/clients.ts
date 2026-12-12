@@ -1370,7 +1370,7 @@ function getAsyncMethodBody(indent: helpers.indentation, use: Use, client: rust.
   const requestResult = constructRequest(indent, use, method, paramGroups, false, urlVarName);
   body += requestResult.content;
 
-  let pipelineMethod: string;
+  let pipelineMethod: 'send' | 'stream';
   switch (method.returns.type.kind) {
     case 'asyncResponse':
       pipelineMethod = 'stream';
@@ -1382,12 +1382,14 @@ function getAsyncMethodBody(indent: helpers.indentation, use: Use, client: rust.
       pipelineMethod = method.returns.type.variants.some(variant => variant.response.kind === 'asyncResponse') ? 'stream' : 'send';
       break;
   }
-  body += `${indent.get()}let rsp = self.pipeline.${pipelineMethod}(&ctx, &mut ${requestResult.requestVarName}, ${getPipelineOptions(indent, use, method)}).await?;\n`;
+  body += `${indent.get()}let rsp = self.pipeline.${pipelineMethod}(&ctx, &mut ${requestResult.requestVarName}, ${getPipelineOptions(indent, use, method, pipelineMethod)}).await?;\n`;
   if (method.returns.type.kind === 'responseUnion') {
     body += `${indent.get()}Ok(match u16::from(rsp.status()) {\n`;
     indent.push();
     for (const variant of method.returns.type.variants) {
-      body += `${indent.get()}${variant.statusCodes.join(' | ')} => ${method.returns.type.name}::${variant.name}(rsp.into()),\n`;
+      const response = pipelineMethod === 'stream' && variant.response.kind === 'response'
+        ? 'rsp.try_into_raw_response().await?' : 'rsp';
+      body += `${indent.get()}${variant.statusCodes.join(' | ')} => ${method.returns.type.name}::${variant.name}(${response}.into()),\n`;
     }
     body += `${indent.get()}_ => unreachable!("pipeline accepted a success status not described by the operation"),\n`;
     body += `${indent.pop().get()}})\n`;
@@ -1722,7 +1724,6 @@ function getPageableMethodBody(indent: helpers.indentation, use: Use, client: ru
   body += `${indent.push().get()}let rsp${rspType} = pipeline.send(&pager_options.context, &mut ${requestResult.requestVarName}, ${getPipelineOptions(indent, use, method)}).await?${rspInto};\n`;
 
   if (responseUnion) {
-    use.add('azure_core::http', 'RawResponse');
     for (const variant of responseUnion.variants.filter(variant => !variant.hasBody)) {
       body += `${indent.get()}if [${variant.statusCodes.join(', ')}].contains(&u16::from(rsp.status())) {\n`;
       body += `${indent.push().get()}return Ok(PagerResult::Done { response: ${responseUnion.name}::${variant.name}(rsp.into()) });\n`;
@@ -1737,15 +1738,11 @@ function getPageableMethodBody(indent: helpers.indentation, use: Use, client: ru
     body += `${indent.get()}let (status, headers, body) = rsp.deconstruct();\n`;
     const deserialize = `${bodyFormat}::from_${bodyFormat}`;
     body += `${indent.get()}let res: ${pageableResponseHelperStruct?.typeName ?? helpers.getTypeDeclaration(helpers.unwrapType(method.returns.type))} = ${deserialize}(&body)?;\n`;
-    const bodyResponseType = responseUnion && bodyVariant ? `: ${helpers.getTypeDeclaration(bodyVariant.response)}` : '';
-    if (responseUnion && bodyVariant) {
-      use.addForType(bodyVariant.response);
-    }
-    body += `${indent.get()}let rsp${bodyResponseType} = RawResponse::from_bytes(status, headers, body).into();\n`;
+    body += `${indent.get()}let rsp = RawResponse::from_bytes(status, headers, body)${responseUnion ? '' : '.into()'};\n`;
   }
 
   if (responseUnion && bodyVariant) {
-    body += `${indent.get()}let rsp = ${responseUnion.name}::${bodyVariant.name}(rsp);\n`;
+    body += `${indent.get()}let rsp = ${responseUnion.name}::${bodyVariant.name}(rsp.into());\n`;
   }
 
   if (method.strategy) {
@@ -2470,20 +2467,13 @@ function nonCopyableType(type: rust.Type): boolean {
  * @param indent the indentation helper currently in scope
  * @param use the use statement builder currently in scope
  * @param method the method for which to construct the pipeline options
+ * @param pipelineMethod the pipeline call that receives the options
  * @returns the pipeline options text
  */
-function getPipelineOptions(indent: helpers.indentation, use: Use, method: ClientMethod): string {
+function getPipelineOptions(indent: helpers.indentation, use: Use, method: ClientMethod, pipelineMethod: 'send' | 'stream' = 'send'): string {
   let options = '';
   if (method.statusCodes.length != 0) {
-    let pipelineOptions: string;
-    switch (method.returns.type.kind) {
-      case 'asyncResponse':
-        pipelineOptions = 'PipelineStreamOptions';
-        break;
-      default:
-        pipelineOptions = 'PipelineSendOptions';
-        break;
-    }
+    const pipelineOptions = pipelineMethod === 'stream' ? 'PipelineStreamOptions' : 'PipelineSendOptions';
     use.add("azure_core::http", pipelineOptions);
     use.add("azure_core::error", "CheckSuccessOptions");
     options += `Some(${pipelineOptions} {\n`;

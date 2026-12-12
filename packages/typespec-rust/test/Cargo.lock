@@ -1284,6 +1284,7 @@ version = "0.2.0"
 dependencies = [
  "async-trait",
  "azure_core",
+ "futures",
  "serde",
  "serde_json",
  "tokio",
@@ -1643,15 +1644,6 @@ dependencies = [
  "wasm-bindgen-futures",
  "wasm-streams",
  "web-sys",
-]
-
-[[package]]
-name = "response_unions"
-version = "0.1.0"
-dependencies = [
- "async-trait",
- "azure_core",
- "serde",
 ]
 
 [[package]]
