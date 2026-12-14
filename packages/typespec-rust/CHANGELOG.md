@@ -1,7 +1,7 @@
 # Release History
 <!-- cspell:words Rustdoc -->
 
-## 0.43.0 (Unreleased)
+## 0.43.0 (2026-12-14)
 
 ### Bugs Fixed
 
