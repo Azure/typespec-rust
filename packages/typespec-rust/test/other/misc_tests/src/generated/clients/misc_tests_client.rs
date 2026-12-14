@@ -12,24 +12,36 @@ use crate::generated::models::{
     MiscTestsClientEtagHeaderParameterOptions, MiscTestsClientFindTheWidgetsOptions,
     MiscTestsClientFixedBodyOptions, MiscTestsClientFixedInputsOptions,
     MiscTestsClientFixedSpreadBodyOptions, MiscTestsClientGetArrayOfTypeOneOptions,
-    MiscTestsClientGetArrayOfTypeTwoOptions, MiscTestsClientGetDiscriminatedNoSubTypesOptions,
-    MiscTestsClientGetUnionsWithCyclesOptions, MiscTestsClientListBlobLayoutOptions,
-    MiscTestsClientLiteralWithInvalidCharOptions, MiscTestsClientOnlyFixedInputsOptions,
-    MiscTestsClientOptionalBodyInputsOptions, MiscTestsClientOptionalResponseInputsOptions,
-    MiscTestsClientParamGroupOptions, MiscTestsClientRequiredPathParamNoEmptyCheckOptions,
-    MiscTestsClientSharedOptionalBodyOptions, MiscTestsClientSharedOptionalResponseOptions,
-    MiscTestsClientSpreadParamWithEnumOptions, MiscTestsClientUngroupedFixedInputsOptions,
-    MiscTestsClientVariousExplodedQueryParamsOptions, MiscTestsClientWithClientParamsOptions,
-    MiscTestsClientWithOptionalClientQueryParamOptions, SharedOptionalBody, SharedOptionalResponse,
-    SpreadWithEnum,
+    MiscTestsClientGetArrayOfTypeTwoOptions, MiscTestsClientGetBinaryOrEmptyOptions,
+    MiscTestsClientGetBinaryOrEmptyResult, MiscTestsClientGetBinaryOrJsonOptions,
+    MiscTestsClientGetBinaryOrJsonResult, MiscTestsClientGetDifferentShapesOptions,
+    MiscTestsClientGetDifferentShapesResult_0, MiscTestsClientGetDiscriminatedNoSubTypesOptions,
+    MiscTestsClientGetDiscriminatedShapesOptions, MiscTestsClientGetDiscriminatedShapesResult,
+    MiscTestsClientGetEmptyOptions, MiscTestsClientGetEmptyResult_0,
+    MiscTestsClientGetSameShapeOptions, MiscTestsClientGetUnionsWithCyclesOptions,
+    MiscTestsClientGetUntaggedShapesOptions, MiscTestsClientGetUntaggedShapesResult,
+    MiscTestsClientGetWidgetOptions, MiscTestsClientGetWidgetResult,
+    MiscTestsClientGetWidgetResult_0, MiscTestsClientListBlobLayoutOptions,
+    MiscTestsClientListHeaderWidgetsOptions, MiscTestsClientListHeaderWidgetsResult,
+    MiscTestsClientListHeaderWidgetsResultHeaders, MiscTestsClientListSinglePageWidgetsOptions,
+    MiscTestsClientListSinglePageWidgetsResult, MiscTestsClientListWidgetsOptions,
+    MiscTestsClientListWidgetsResult, MiscTestsClientLiteralWithInvalidCharOptions,
+    MiscTestsClientOnlyFixedInputsOptions, MiscTestsClientOptionalBodyInputsOptions,
+    MiscTestsClientOptionalResponseInputsOptions, MiscTestsClientParamGroupOptions,
+    MiscTestsClientRequiredPathParamNoEmptyCheckOptions, MiscTestsClientSharedOptionalBodyOptions,
+    MiscTestsClientSharedOptionalResponseOptions, MiscTestsClientSpreadParamWithEnumOptions,
+    MiscTestsClientUngroupedFixedInputsOptions, MiscTestsClientVariousExplodedQueryParamsOptions,
+    MiscTestsClientWithClientParamsOptions, MiscTestsClientWithOptionalClientQueryParamOptions,
+    SharedOptionalBody, SharedOptionalResponse, SpreadWithEnum,
 };
 use azure_core::{
     error::CheckSuccessOptions,
     fmt::SafeDebug,
     http::{
         pager::{PagerContinuation, PagerResult, PagerState},
-        ClientOptions, Etag, Method, NoFormat, Pager, Pipeline, PipelineSendOptions, RawResponse,
-        Request, RequestContent, Response, Url, UrlExt, XmlFormat,
+        ClientOptions, Etag, ItemIterator, Method, NoFormat, PageIterator, Pager, Pipeline,
+        PipelineSendOptions, PipelineStreamOptions, RawResponse, Request, RequestContent, Response,
+        Url, UrlExt, XmlFormat,
     },
     json, tracing, xml, Result,
 };
@@ -523,6 +535,184 @@ impl MiscTestsClient {
     /// # Arguments
     ///
     /// * `options` - Optional parameters for the request.
+    ///
+    /// ## Response Headers
+    ///
+    /// The returned [`MiscTestsClientGetBinaryOrEmptyResult`](crate::generated::models::MiscTestsClientGetBinaryOrEmptyResult) implements the [`MiscTestsClientGetBinaryOrEmptyResultHeaders`] trait, which provides
+    /// access to response headers. For example:
+    ///
+    /// ```no_run
+    /// use azure_core::{Result, http::StatusCode};
+    /// use misc_tests::models::{MiscTestsClientGetBinaryOrEmptyResult, MiscTestsClientGetBinaryOrEmptyResultHeaders};
+    /// async fn example() -> Result<()> {
+    ///     let response: MiscTestsClientGetBinaryOrEmptyResult = unimplemented!();
+    ///     // Access response headers
+    ///     if let Some(request_id) = response.request_id()? {
+    ///         println!("x-ms-request-id: {:?}", request_id);
+    ///     }
+    ///     Ok(())
+    /// }
+    /// ```
+    ///
+    /// ### Available headers
+    /// * [`request_id`()](crate::generated::models::MiscTestsClientGetBinaryOrEmptyResultHeaders::request_id) - x-ms-request-id
+    ///
+    /// [`MiscTestsClientGetBinaryOrEmptyResultHeaders`]: crate::generated::models::MiscTestsClientGetBinaryOrEmptyResultHeaders
+    #[tracing::function("MiscTests.getBinaryOrEmpty")]
+    pub async fn get_binary_or_empty(
+        &self,
+        options: Option<MiscTestsClientGetBinaryOrEmptyOptions<'_>>,
+    ) -> Result<MiscTestsClientGetBinaryOrEmptyResult> {
+        let options = options.unwrap_or_default();
+        let ctx = options.method_options.context.to_borrowed();
+        let mut url = self.endpoint.clone();
+        url.append_path("/widgets/binary-or-empty");
+        let mut request = Request::new(url, Method::Get);
+        request.insert_header("accept", "application/octet-stream");
+        let rsp = self
+            .pipeline
+            .stream(
+                &ctx,
+                &mut request,
+                Some(PipelineStreamOptions {
+                    check_success: CheckSuccessOptions {
+                        success_codes: &[200, 204],
+                    },
+                    ..Default::default()
+                }),
+            )
+            .await?;
+        Ok(match u16::from(rsp.status()) {
+            204 => MiscTestsClientGetBinaryOrEmptyResult::NoContent(
+                rsp.try_into_raw_response().await?.into(),
+            ),
+            200 => MiscTestsClientGetBinaryOrEmptyResult::Ok(rsp.into()),
+            _ => unreachable!("pipeline accepted a success status not described by the operation"),
+        })
+    }
+
+    ///
+    /// # Arguments
+    ///
+    /// * `options` - Optional parameters for the request.
+    ///
+    /// ## Response Headers
+    ///
+    /// The returned [`MiscTestsClientGetBinaryOrJsonResult`](crate::generated::models::MiscTestsClientGetBinaryOrJsonResult) implements the [`MiscTestsClientGetBinaryOrJsonResultHeaders`] trait, which provides
+    /// access to response headers. For example:
+    ///
+    /// ```no_run
+    /// use azure_core::{Result, http::StatusCode};
+    /// use misc_tests::models::{MiscTestsClientGetBinaryOrJsonResult, MiscTestsClientGetBinaryOrJsonResultHeaders};
+    /// async fn example() -> Result<()> {
+    ///     let response: MiscTestsClientGetBinaryOrJsonResult = unimplemented!();
+    ///     // Access response headers
+    ///     if let Some(request_id) = response.request_id()? {
+    ///         println!("x-ms-request-id: {:?}", request_id);
+    ///     }
+    ///     Ok(())
+    /// }
+    /// ```
+    ///
+    /// ### Available headers
+    /// * [`request_id`()](crate::generated::models::MiscTestsClientGetBinaryOrJsonResultHeaders::request_id) - x-ms-request-id
+    ///
+    /// [`MiscTestsClientGetBinaryOrJsonResultHeaders`]: crate::generated::models::MiscTestsClientGetBinaryOrJsonResultHeaders
+    #[tracing::function("MiscTests.getBinaryOrJson")]
+    pub async fn get_binary_or_json(
+        &self,
+        options: Option<MiscTestsClientGetBinaryOrJsonOptions<'_>>,
+    ) -> Result<MiscTestsClientGetBinaryOrJsonResult> {
+        let options = options.unwrap_or_default();
+        let ctx = options.method_options.context.to_borrowed();
+        let mut url = self.endpoint.clone();
+        url.append_path("/widgets/binary-or-json");
+        let mut request = Request::new(url, Method::Get);
+        request.insert_header("accept", "application/octet-stream");
+        let rsp = self
+            .pipeline
+            .stream(
+                &ctx,
+                &mut request,
+                Some(PipelineStreamOptions {
+                    check_success: CheckSuccessOptions {
+                        success_codes: &[200, 201],
+                    },
+                    ..Default::default()
+                }),
+            )
+            .await?;
+        Ok(match u16::from(rsp.status()) {
+            201 => MiscTestsClientGetBinaryOrJsonResult::Created(
+                rsp.try_into_raw_response().await?.into(),
+            ),
+            200 => MiscTestsClientGetBinaryOrJsonResult::Ok(rsp.into()),
+            _ => unreachable!("pipeline accepted a success status not described by the operation"),
+        })
+    }
+
+    ///
+    /// # Arguments
+    ///
+    /// * `options` - Optional parameters for the request.
+    ///
+    /// ## Response Headers
+    ///
+    /// The returned [`MiscTestsClientGetDifferentShapesResult_0`](crate::generated::models::MiscTestsClientGetDifferentShapesResult_0) implements the [`MiscTestsClientGetDifferentShapesResult_0Headers`] trait, which provides
+    /// access to response headers. For example:
+    ///
+    /// ```no_run
+    /// use azure_core::{Result, http::StatusCode};
+    /// use misc_tests::models::{MiscTestsClientGetDifferentShapesResult_0, MiscTestsClientGetDifferentShapesResult_0Headers};
+    /// async fn example() -> Result<()> {
+    ///     let response: MiscTestsClientGetDifferentShapesResult_0 = unimplemented!();
+    ///     // Access response headers
+    ///     if let Some(request_id) = response.request_id()? {
+    ///         println!("x-ms-request-id: {:?}", request_id);
+    ///     }
+    ///     Ok(())
+    /// }
+    /// ```
+    ///
+    /// ### Available headers
+    /// * [`request_id`()](crate::generated::models::MiscTestsClientGetDifferentShapesResult_0Headers::request_id) - x-ms-request-id
+    ///
+    /// [`MiscTestsClientGetDifferentShapesResult_0Headers`]: crate::generated::models::MiscTestsClientGetDifferentShapesResult_0Headers
+    #[tracing::function("MiscTests.getDifferentShapes")]
+    pub async fn get_different_shapes(
+        &self,
+        options: Option<MiscTestsClientGetDifferentShapesOptions<'_>>,
+    ) -> Result<MiscTestsClientGetDifferentShapesResult_0> {
+        let options = options.unwrap_or_default();
+        let ctx = options.method_options.context.to_borrowed();
+        let mut url = self.endpoint.clone();
+        url.append_path("/widgets/different-shapes");
+        let mut request = Request::new(url, Method::Get);
+        request.insert_header("accept", "application/json");
+        let rsp = self
+            .pipeline
+            .send(
+                &ctx,
+                &mut request,
+                Some(PipelineSendOptions {
+                    check_success: CheckSuccessOptions {
+                        success_codes: &[200, 201],
+                    },
+                    ..Default::default()
+                }),
+            )
+            .await?;
+        Ok(match u16::from(rsp.status()) {
+            201 => MiscTestsClientGetDifferentShapesResult_0::Created(rsp.into()),
+            200 => MiscTestsClientGetDifferentShapesResult_0::Ok(rsp.into()),
+            _ => unreachable!("pipeline accepted a success status not described by the operation"),
+        })
+    }
+
+    ///
+    /// # Arguments
+    ///
+    /// * `options` - Optional parameters for the request.
     #[tracing::function("MiscTests.getDiscriminatedNoSubTypes")]
     pub async fn get_discriminated_no_sub_types(
         &self,
@@ -542,6 +732,172 @@ impl MiscTestsClient {
                 Some(PipelineSendOptions {
                     check_success: CheckSuccessOptions {
                         success_codes: &[200],
+                    },
+                    ..Default::default()
+                }),
+            )
+            .await?;
+        Ok(rsp.into())
+    }
+
+    ///
+    /// # Arguments
+    ///
+    /// * `options` - Optional parameters for the request.
+    ///
+    /// ## Response Headers
+    ///
+    /// The returned [`MiscTestsClientGetDiscriminatedShapesResult`](crate::generated::models::MiscTestsClientGetDiscriminatedShapesResult) implements the [`MiscTestsClientGetDiscriminatedShapesResultHeaders`] trait, which provides
+    /// access to response headers. For example:
+    ///
+    /// ```no_run
+    /// use azure_core::{Result, http::StatusCode};
+    /// use misc_tests::models::{MiscTestsClientGetDiscriminatedShapesResult, MiscTestsClientGetDiscriminatedShapesResultHeaders};
+    /// async fn example() -> Result<()> {
+    ///     let response: MiscTestsClientGetDiscriminatedShapesResult = unimplemented!();
+    ///     // Access response headers
+    ///     if let Some(request_id) = response.request_id()? {
+    ///         println!("x-ms-request-id: {:?}", request_id);
+    ///     }
+    ///     Ok(())
+    /// }
+    /// ```
+    ///
+    /// ### Available headers
+    /// * [`request_id`()](crate::generated::models::MiscTestsClientGetDiscriminatedShapesResultHeaders::request_id) - x-ms-request-id
+    ///
+    /// [`MiscTestsClientGetDiscriminatedShapesResultHeaders`]: crate::generated::models::MiscTestsClientGetDiscriminatedShapesResultHeaders
+    #[tracing::function("MiscTests.getDiscriminatedShapes")]
+    pub async fn get_discriminated_shapes(
+        &self,
+        options: Option<MiscTestsClientGetDiscriminatedShapesOptions<'_>>,
+    ) -> Result<MiscTestsClientGetDiscriminatedShapesResult> {
+        let options = options.unwrap_or_default();
+        let ctx = options.method_options.context.to_borrowed();
+        let mut url = self.endpoint.clone();
+        url.append_path("/widgets/discriminated-shapes");
+        let mut request = Request::new(url, Method::Get);
+        request.insert_header("accept", "application/json");
+        let rsp = self
+            .pipeline
+            .send(
+                &ctx,
+                &mut request,
+                Some(PipelineSendOptions {
+                    check_success: CheckSuccessOptions {
+                        success_codes: &[200, 201, 204],
+                    },
+                    ..Default::default()
+                }),
+            )
+            .await?;
+        Ok(match u16::from(rsp.status()) {
+            201 => MiscTestsClientGetDiscriminatedShapesResult::Created(rsp.into()),
+            204 => MiscTestsClientGetDiscriminatedShapesResult::NoContent(rsp.into()),
+            200 => MiscTestsClientGetDiscriminatedShapesResult::Ok(rsp.into()),
+            _ => unreachable!("pipeline accepted a success status not described by the operation"),
+        })
+    }
+
+    ///
+    /// # Arguments
+    ///
+    /// * `options` - Optional parameters for the request.
+    ///
+    /// ## Response Headers
+    ///
+    /// The returned [`Response`](azure_core::http::Response) implements the [`MiscTestsClientGetEmptyResult_0Headers`] trait, which provides
+    /// access to response headers. For example:
+    ///
+    /// ```no_run
+    /// use azure_core::{Result, http::{Response, NoFormat}};
+    /// use misc_tests::models::{MiscTestsClientGetEmptyResult_0, MiscTestsClientGetEmptyResult_0Headers};
+    /// async fn example() -> Result<()> {
+    ///     let response: Response<MiscTestsClientGetEmptyResult_0, NoFormat> = unimplemented!();
+    ///     // Access response headers
+    ///     if let Some(request_id) = response.request_id()? {
+    ///         println!("x-ms-request-id: {:?}", request_id);
+    ///     }
+    ///     Ok(())
+    /// }
+    /// ```
+    ///
+    /// ### Available headers
+    /// * [`request_id`()](crate::generated::models::MiscTestsClientGetEmptyResult_0Headers::request_id) - x-ms-request-id
+    ///
+    /// [`MiscTestsClientGetEmptyResult_0Headers`]: crate::generated::models::MiscTestsClientGetEmptyResult_0Headers
+    #[tracing::function("MiscTests.getEmpty")]
+    pub async fn get_empty(
+        &self,
+        options: Option<MiscTestsClientGetEmptyOptions<'_>>,
+    ) -> Result<Response<MiscTestsClientGetEmptyResult_0, NoFormat>> {
+        let options = options.unwrap_or_default();
+        let ctx = options.method_options.context.to_borrowed();
+        let mut url = self.endpoint.clone();
+        url.append_path("/widgets/empty");
+        let mut request = Request::new(url, Method::Get);
+        let rsp = self
+            .pipeline
+            .send(
+                &ctx,
+                &mut request,
+                Some(PipelineSendOptions {
+                    check_success: CheckSuccessOptions {
+                        success_codes: &[204],
+                    },
+                    ..Default::default()
+                }),
+            )
+            .await?;
+        Ok(rsp.into())
+    }
+
+    ///
+    /// # Arguments
+    ///
+    /// * `options` - Optional parameters for the request.
+    ///
+    /// ## Response Headers
+    ///
+    /// The returned [`Response`](azure_core::http::Response) implements the [`MiscTestsClientGetWidgetResultHeaders_0`] trait, which provides
+    /// access to response headers. For example:
+    ///
+    /// ```no_run
+    /// use azure_core::{Result, http::Response};
+    /// use misc_tests::models::{MiscTestsClientGetWidgetResult, MiscTestsClientGetWidgetResultHeaders_0};
+    /// async fn example() -> Result<()> {
+    ///     let response: Response<MiscTestsClientGetWidgetResult> = unimplemented!();
+    ///     // Access response headers
+    ///     if let Some(request_id) = response.request_id()? {
+    ///         println!("x-ms-request-id: {:?}", request_id);
+    ///     }
+    ///     Ok(())
+    /// }
+    /// ```
+    ///
+    /// ### Available headers
+    /// * [`request_id`()](crate::generated::models::MiscTestsClientGetWidgetResultHeaders_0::request_id) - x-ms-request-id
+    ///
+    /// [`MiscTestsClientGetWidgetResultHeaders_0`]: crate::generated::models::MiscTestsClientGetWidgetResultHeaders_0
+    #[tracing::function("MiscTests.getSameShape")]
+    pub async fn get_same_shape(
+        &self,
+        options: Option<MiscTestsClientGetSameShapeOptions<'_>>,
+    ) -> Result<Response<MiscTestsClientGetWidgetResult>> {
+        let options = options.unwrap_or_default();
+        let ctx = options.method_options.context.to_borrowed();
+        let mut url = self.endpoint.clone();
+        url.append_path("/widgets/same-shape");
+        let mut request = Request::new(url, Method::Get);
+        request.insert_header("accept", "application/json");
+        let rsp = self
+            .pipeline
+            .send(
+                &ctx,
+                &mut request,
+                Some(PipelineSendOptions {
+                    check_success: CheckSuccessOptions {
+                        success_codes: &[200, 206],
                     },
                     ..Default::default()
                 }),
@@ -579,6 +935,132 @@ impl MiscTestsClient {
             )
             .await?;
         Ok(rsp.into())
+    }
+
+    ///
+    /// # Arguments
+    ///
+    /// * `options` - Optional parameters for the request.
+    ///
+    /// ## Response Headers
+    ///
+    /// The returned [`MiscTestsClientGetUntaggedShapesResult`](crate::generated::models::MiscTestsClientGetUntaggedShapesResult) implements the [`MiscTestsClientGetUntaggedShapesResultHeaders`] trait, which provides
+    /// access to response headers. For example:
+    ///
+    /// ```no_run
+    /// use azure_core::{Result, http::StatusCode};
+    /// use misc_tests::models::{MiscTestsClientGetUntaggedShapesResult, MiscTestsClientGetUntaggedShapesResultHeaders};
+    /// async fn example() -> Result<()> {
+    ///     let response: MiscTestsClientGetUntaggedShapesResult = unimplemented!();
+    ///     // Access response headers
+    ///     if let Some(request_id) = response.request_id()? {
+    ///         println!("x-ms-request-id: {:?}", request_id);
+    ///     }
+    ///     Ok(())
+    /// }
+    /// ```
+    ///
+    /// ### Available headers
+    /// * [`request_id`()](crate::generated::models::MiscTestsClientGetUntaggedShapesResultHeaders::request_id) - x-ms-request-id
+    ///
+    /// [`MiscTestsClientGetUntaggedShapesResultHeaders`]: crate::generated::models::MiscTestsClientGetUntaggedShapesResultHeaders
+    #[tracing::function("MiscTests.getUntaggedShapes")]
+    pub async fn get_untagged_shapes(
+        &self,
+        options: Option<MiscTestsClientGetUntaggedShapesOptions<'_>>,
+    ) -> Result<MiscTestsClientGetUntaggedShapesResult> {
+        let options = options.unwrap_or_default();
+        let ctx = options.method_options.context.to_borrowed();
+        let mut url = self.endpoint.clone();
+        url.append_path("/widgets/untagged-shapes");
+        let mut request = Request::new(url, Method::Get);
+        request.insert_header("accept", "application/json");
+        let rsp = self
+            .pipeline
+            .send(
+                &ctx,
+                &mut request,
+                Some(PipelineSendOptions {
+                    check_success: CheckSuccessOptions {
+                        success_codes: &[200, 201, 204],
+                    },
+                    ..Default::default()
+                }),
+            )
+            .await?;
+        Ok(match u16::from(rsp.status()) {
+            201 => MiscTestsClientGetUntaggedShapesResult::Created(rsp.into()),
+            204 => MiscTestsClientGetUntaggedShapesResult::NoContent(rsp.into()),
+            200 => MiscTestsClientGetUntaggedShapesResult::Ok(rsp.into()),
+            _ => unreachable!("pipeline accepted a success status not described by the operation"),
+        })
+    }
+
+    ///
+    /// # Arguments
+    ///
+    /// * `options` - Optional parameters for the request.
+    ///
+    /// ## Response Headers
+    ///
+    /// The returned [`MiscTestsClientGetWidgetResult_0`](crate::generated::models::MiscTestsClientGetWidgetResult_0) implements the [`MiscTestsClientGetWidgetResult_0Headers`] trait, which provides
+    /// access to response headers. For example:
+    ///
+    /// ```no_run
+    /// use azure_core::{Result, http::StatusCode};
+    /// use misc_tests::models::{MiscTestsClientGetWidgetResult_0, MiscTestsClientGetWidgetResult_0Headers};
+    /// async fn example() -> Result<()> {
+    ///     let response: MiscTestsClientGetWidgetResult_0 = unimplemented!();
+    ///     // Access response headers
+    ///     if let Some(request_id) = response.request_id()? {
+    ///         println!("x-ms-request-id: {:?}", request_id);
+    ///     }
+    ///     Ok(())
+    /// }
+    /// ```
+    ///
+    /// ### Available headers
+    /// * [`request_id`()](crate::generated::models::MiscTestsClientGetWidgetResult_0Headers::request_id) - x-ms-request-id
+    ///
+    /// [`MiscTestsClientGetWidgetResult_0Headers`]: crate::generated::models::MiscTestsClientGetWidgetResult_0Headers
+    #[tracing::function("MiscTests.getWidget")]
+    pub async fn get_widget(
+        &self,
+        id: &str,
+        options: Option<MiscTestsClientGetWidgetOptions<'_>>,
+    ) -> Result<MiscTestsClientGetWidgetResult_0> {
+        if id.is_empty() {
+            return Err(azure_core::Error::with_message(
+                azure_core::error::ErrorKind::Other,
+                "parameter id cannot be empty",
+            ));
+        }
+        let options = options.unwrap_or_default();
+        let ctx = options.method_options.context.to_borrowed();
+        let mut url = self.endpoint.clone();
+        let mut path = String::from("/widgets/{id}");
+        path = path.replace("{id}", id);
+        url.append_path(&path);
+        let mut request = Request::new(url, Method::Get);
+        request.insert_header("accept", "application/json");
+        let rsp = self
+            .pipeline
+            .send(
+                &ctx,
+                &mut request,
+                Some(PipelineSendOptions {
+                    check_success: CheckSuccessOptions {
+                        success_codes: &[200, 204],
+                    },
+                    ..Default::default()
+                }),
+            )
+            .await?;
+        Ok(match u16::from(rsp.status()) {
+            204 => MiscTestsClientGetWidgetResult_0::NoContent(rsp.into()),
+            200 => MiscTestsClientGetWidgetResult_0::Ok(rsp.into()),
+            _ => unreachable!("pipeline accepted a success status not described by the operation"),
+        })
     }
 
     ///
@@ -631,6 +1113,254 @@ impl MiscTestsClient {
                                 response: rsp,
                                 continuation: PagerContinuation::Link(
                                     first_url.join(next.as_ref())?,
+                                ),
+                            },
+                            _ => PagerResult::Done { response: rsp },
+                        })
+                    }
+                })
+            },
+            Some(options.method_options),
+        ))
+    }
+
+    ///
+    /// # Arguments
+    ///
+    /// * `options` - Optional parameters for the request.
+    ///
+    /// ## Response Headers
+    ///
+    /// The returned [`MiscTestsClientListHeaderWidgetsResult`](crate::generated::models::MiscTestsClientListHeaderWidgetsResult) implements the [`MiscTestsClientListHeaderWidgetsResultHeaders`] trait, which provides
+    /// access to response headers. For example:
+    ///
+    /// ```no_run
+    /// use azure_core::{Result, http::StatusCode};
+    /// use misc_tests::models::{MiscTestsClientListHeaderWidgetsResult, MiscTestsClientListHeaderWidgetsResultHeaders};
+    /// async fn example() -> Result<()> {
+    ///     let response: MiscTestsClientListHeaderWidgetsResult = unimplemented!();
+    ///     // Access response headers
+    ///     if let Some(next_token) = response.next_token()? {
+    ///         println!("x-ms-next-token: {:?}", next_token);
+    ///     }
+    ///     if let Some(request_id) = response.request_id()? {
+    ///         println!("x-ms-request-id: {:?}", request_id);
+    ///     }
+    ///     Ok(())
+    /// }
+    /// ```
+    ///
+    /// ### Available headers
+    /// * [`next_token`()](crate::generated::models::MiscTestsClientListHeaderWidgetsResultHeaders::next_token) - x-ms-next-token
+    /// * [`request_id`()](crate::generated::models::MiscTestsClientListHeaderWidgetsResultHeaders::request_id) - x-ms-request-id
+    ///
+    /// [`MiscTestsClientListHeaderWidgetsResultHeaders`]: crate::generated::models::MiscTestsClientListHeaderWidgetsResultHeaders
+    #[tracing::function("MiscTests.listHeaderWidgets")]
+    pub fn list_header_widgets(
+        &self,
+        options: Option<MiscTestsClientListHeaderWidgetsOptions<'_>>,
+    ) -> Result<PageIterator<MiscTestsClientListHeaderWidgetsResult>> {
+        let options = options.unwrap_or_default().into_owned();
+        let pipeline = self.pipeline.clone();
+        let mut first_url = self.endpoint.clone();
+        first_url.append_path("/widgets/header-pages");
+        let mut query_builder = first_url.query_builder();
+        if let Some(cursor) = options.cursor.as_ref() {
+            query_builder.set_pair("cursor", cursor);
+        }
+        query_builder.build();
+        Ok(PageIterator::new(
+            move |cursor: PagerState, pager_options| {
+                let mut url = first_url.clone();
+                if let PagerState::More(cursor) = cursor {
+                    let mut query_builder = url.query_builder();
+                    query_builder.set_pair("cursor", cursor.as_ref());
+                    query_builder.build();
+                }
+                let mut request = Request::new(url, Method::Get);
+                request.insert_header("accept", "application/json");
+                let pipeline = pipeline.clone();
+                Box::pin(async move {
+                    let rsp = pipeline
+                        .send(
+                            &pager_options.context,
+                            &mut request,
+                            Some(PipelineSendOptions {
+                                check_success: CheckSuccessOptions {
+                                    success_codes: &[200, 204],
+                                },
+                                ..Default::default()
+                            }),
+                        )
+                        .await?;
+                    if [204].contains(&u16::from(rsp.status())) {
+                        return Ok(PagerResult::Done {
+                            response: MiscTestsClientListHeaderWidgetsResult::NoContent(rsp.into()),
+                        });
+                    }
+                    let rsp = MiscTestsClientListHeaderWidgetsResult::Ok(rsp.into());
+                    Ok(match rsp.next_token()? {
+                        Some(next_token) if !next_token.is_empty() => PagerResult::More {
+                            response: rsp,
+                            continuation: PagerContinuation::Token(next_token),
+                        },
+                        _ => PagerResult::Done { response: rsp },
+                    })
+                })
+            },
+            Some(options.method_options),
+        ))
+    }
+
+    ///
+    /// # Arguments
+    ///
+    /// * `options` - Optional parameters for the request.
+    ///
+    /// ## Response Headers
+    ///
+    /// The returned [`MiscTestsClientListSinglePageWidgetsResult`](crate::generated::models::MiscTestsClientListSinglePageWidgetsResult) implements the [`MiscTestsClientListSinglePageWidgetsResultHeaders`] trait, which provides
+    /// access to response headers. For example:
+    ///
+    /// ```no_run
+    /// use azure_core::{Result, http::StatusCode};
+    /// use misc_tests::models::{MiscTestsClientListSinglePageWidgetsResult, MiscTestsClientListSinglePageWidgetsResultHeaders};
+    /// async fn example() -> Result<()> {
+    ///     let response: MiscTestsClientListSinglePageWidgetsResult = unimplemented!();
+    ///     // Access response headers
+    ///     if let Some(request_id) = response.request_id()? {
+    ///         println!("x-ms-request-id: {:?}", request_id);
+    ///     }
+    ///     Ok(())
+    /// }
+    /// ```
+    ///
+    /// ### Available headers
+    /// * [`request_id`()](crate::generated::models::MiscTestsClientListSinglePageWidgetsResultHeaders::request_id) - x-ms-request-id
+    ///
+    /// [`MiscTestsClientListSinglePageWidgetsResultHeaders`]: crate::generated::models::MiscTestsClientListSinglePageWidgetsResultHeaders
+    #[tracing::function("MiscTests.listSinglePageWidgets")]
+    pub fn list_single_page_widgets(
+        &self,
+        options: Option<MiscTestsClientListSinglePageWidgetsOptions<'_>>,
+    ) -> Result<ItemIterator<MiscTestsClientListSinglePageWidgetsResult>> {
+        let options = options.unwrap_or_default().into_owned();
+        let pipeline = self.pipeline.clone();
+        let mut url = self.endpoint.clone();
+        url.append_path("/widgets/single-page");
+        Ok(ItemIterator::new(
+            move |_: PagerState, pager_options| {
+                let mut request = Request::new(url.clone(), Method::Get);
+                request.insert_header("accept", "application/json");
+                let pipeline = pipeline.clone();
+                Box::pin(async move {
+                    let rsp = pipeline
+                        .send(
+                            &pager_options.context,
+                            &mut request,
+                            Some(PipelineSendOptions {
+                                check_success: CheckSuccessOptions {
+                                    success_codes: &[200, 204],
+                                },
+                                ..Default::default()
+                            }),
+                        )
+                        .await?;
+                    if [204].contains(&u16::from(rsp.status())) {
+                        return Ok(PagerResult::Done {
+                            response: MiscTestsClientListSinglePageWidgetsResult::NoContent(
+                                rsp.into(),
+                            ),
+                        });
+                    }
+                    let rsp = MiscTestsClientListSinglePageWidgetsResult::Ok(rsp.into());
+                    Ok(PagerResult::Done { response: rsp })
+                })
+            },
+            Some(options.method_options),
+        ))
+    }
+
+    ///
+    /// # Arguments
+    ///
+    /// * `options` - Optional parameters for the request.
+    ///
+    /// ## Response Headers
+    ///
+    /// The returned [`MiscTestsClientListWidgetsResult`](crate::generated::models::MiscTestsClientListWidgetsResult) implements the [`MiscTestsClientListWidgetsResultHeaders`] trait, which provides
+    /// access to response headers. For example:
+    ///
+    /// ```no_run
+    /// use azure_core::{Result, http::StatusCode};
+    /// use misc_tests::models::{MiscTestsClientListWidgetsResult, MiscTestsClientListWidgetsResultHeaders};
+    /// async fn example() -> Result<()> {
+    ///     let response: MiscTestsClientListWidgetsResult = unimplemented!();
+    ///     // Access response headers
+    ///     if let Some(request_id) = response.request_id()? {
+    ///         println!("x-ms-request-id: {:?}", request_id);
+    ///     }
+    ///     Ok(())
+    /// }
+    /// ```
+    ///
+    /// ### Available headers
+    /// * [`request_id`()](crate::generated::models::MiscTestsClientListWidgetsResultHeaders::request_id) - x-ms-request-id
+    ///
+    /// [`MiscTestsClientListWidgetsResultHeaders`]: crate::generated::models::MiscTestsClientListWidgetsResultHeaders
+    #[tracing::function("MiscTests.listWidgets")]
+    pub fn list_widgets(
+        &self,
+        options: Option<MiscTestsClientListWidgetsOptions<'_>>,
+    ) -> Result<ItemIterator<MiscTestsClientListWidgetsResult>> {
+        let options = options.unwrap_or_default().into_owned();
+        let pipeline = self.pipeline.clone();
+        let mut first_url = self.endpoint.clone();
+        first_url.append_path("/widgets");
+        #[derive(serde::Deserialize)]
+        struct MiscTestsClientListWidgetsPage {
+            #[serde(rename = "nextLink")]
+            next_link: Option<String>,
+        }
+
+        Ok(ItemIterator::new(
+            move |next_link: PagerState, pager_options| {
+                let url = match next_link {
+                    PagerState::More(next_link) => next_link.try_into().expect("expected Url"),
+                    PagerState::Initial => first_url.clone(),
+                };
+                let mut request = Request::new(url, Method::Get);
+                request.insert_header("accept", "application/json");
+                let pipeline = pipeline.clone();
+                Box::pin({
+                    let first_url = first_url.clone();
+                    async move {
+                        let rsp = pipeline
+                            .send(
+                                &pager_options.context,
+                                &mut request,
+                                Some(PipelineSendOptions {
+                                    check_success: CheckSuccessOptions {
+                                        success_codes: &[200, 204],
+                                    },
+                                    ..Default::default()
+                                }),
+                            )
+                            .await?;
+                        if [204].contains(&u16::from(rsp.status())) {
+                            return Ok(PagerResult::Done {
+                                response: MiscTestsClientListWidgetsResult::NoContent(rsp.into()),
+                            });
+                        }
+                        let (status, headers, body) = rsp.deconstruct();
+                        let res: MiscTestsClientListWidgetsPage = json::from_json(&body)?;
+                        let rsp = RawResponse::from_bytes(status, headers, body);
+                        let rsp = MiscTestsClientListWidgetsResult::Ok(rsp.into());
+                        Ok(match res.next_link {
+                            Some(next_link) if !next_link.is_empty() => PagerResult::More {
+                                response: rsp,
+                                continuation: PagerContinuation::Link(
+                                    first_url.join(next_link.as_ref())?,
                                 ),
                             },
                             _ => PagerResult::Done { response: rsp },

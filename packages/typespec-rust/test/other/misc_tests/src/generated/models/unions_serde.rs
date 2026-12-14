@@ -5,8 +5,9 @@
 
 use super::{
     ChatMessageContentItem, ChatMessageTextContentItem, ChatRequestMessage, ChatRequestUserMessage,
-    DiscriminatedBaseNoSubTypes, UnknownChatMessageContentItemType, UnknownChatRequestMessageRole,
-    UnknownDiscriminatedBaseNoSubTypesKind,
+    CompletedWidgetJob, DiscriminatedBaseNoSubTypes, UnknownChatMessageContentItemType,
+    UnknownChatRequestMessageRole, UnknownDiscriminatedBaseNoSubTypesKind, UnknownWidgetJobKind,
+    WidgetJob,
 };
 use serde::{Serialize, Serializer};
 
@@ -57,6 +58,22 @@ impl Serialize for DiscriminatedBaseNoSubTypes {
                     &UnknownDiscriminatedBaseNoSubTypesKind { kind, name },
                     serializer,
                 )
+            }
+        }
+    }
+}
+
+impl Serialize for WidgetJob {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: Serializer,
+    {
+        match self {
+            WidgetJob::CompletedWidgetJob(completed_widget_job) => {
+                CompletedWidgetJob::serialize(completed_widget_job, serializer)
+            }
+            WidgetJob::UnknownKind { kind } => {
+                UnknownWidgetJobKind::serialize(&UnknownWidgetJobKind { kind }, serializer)
             }
         }
     }

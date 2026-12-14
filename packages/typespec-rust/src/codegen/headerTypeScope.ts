@@ -15,7 +15,7 @@ export class HeaderTypeScope {
   constructor(module: rust.ModuleContainer) {
     const types = new Array<rust.ExternalType>();
     const reservedNames = ['Result', 'Response', 'AsyncResponse', 'HeaderName', 'Headers', 'Sealed', 'JsonFormat', 'XmlFormat', 'NoFormat'];
-    reservedNames.push(...module.models.map(type => type.name), ...module.enums.map(type => type.name), ...module.unions.map(type => type.name));
+    reservedNames.push(...[...module.models, ...module.enums, ...module.unions, ...module.responseUnions].map(type => type.name));
     const collect = (type: rust.Type): void => {
       if (type.kind === 'external') {
         types.push(type);

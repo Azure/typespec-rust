@@ -7,5 +7,7 @@ mod method_options;
 #[allow(clippy::module_inception)]
 mod models;
 mod models_impl;
+mod unions;
 pub use method_options::*;
 pub use models::*;
+pub use unions::*;

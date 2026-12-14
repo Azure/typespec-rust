@@ -129,7 +129,10 @@ export function emitHeaderTraits(module: rust.ModuleContainer): helpers.Module |
 
   const use = new Use(module, 'modelsOther');
   use.add('azure_core', 'Result');
-  use.add('azure_core::http', 'headers::HeaderName', 'Response');
+  use.add('azure_core::http', 'headers::HeaderName');
+  if (traits.some(trait => trait.implFor.kind === 'response')) {
+    use.add('azure_core::http', 'Response');
+  }
 
   const indent = new helpers.indentation();
 
@@ -156,6 +159,9 @@ export function emitHeaderTraits(module: rust.ModuleContainer): helpers.Module |
       body += `/// # Examples\n`;
       body += `///\n`;
       body += emitHeaderTraitDocExample(trait, undefined, scope);
+    }
+    if (/_\d/.test(trait.name)) {
+      body += '#[allow(non_camel_case_types)]\n';
     }
     body += `${helpers.emitVisibility(trait.visibility)}trait ${trait.name}: private::Sealed {\n`;
     for (const header of trait.headers) {
@@ -259,7 +265,9 @@ function getSealedImpls(module: rust.ModuleContainer, traitDefs: Array<rust.Resp
   // required in this mod are already in scope within our parent mod.
   const use = new Use(module, 'modelsOther');
   const indent = new helpers.indentation();
-  use.add('azure_core::http', 'Response');
+  if (traitDefs.some(trait => trait.implFor.kind === 'response')) {
+    use.add('azure_core::http', 'Response');
+  }
 
   const implsFor = new Array<string>();
   for (const traitDef of traitDefs) {

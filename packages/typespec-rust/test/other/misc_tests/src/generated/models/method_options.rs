@@ -118,6 +118,27 @@ pub struct MiscTestsClientGetArrayOfTypeTwoOptions<'a> {
     pub method_options: ClientMethodOptions<'a>,
 }
 
+/// Options to be passed to [`MiscTestsClient::get_binary_or_empty()`](crate::generated::clients::MiscTestsClient::get_binary_or_empty())
+#[derive(Clone, Default, SafeDebug)]
+pub struct MiscTestsClientGetBinaryOrEmptyOptions<'a> {
+    /// Allows customization of the method call.
+    pub method_options: ClientMethodOptions<'a>,
+}
+
+/// Options to be passed to [`MiscTestsClient::get_binary_or_json()`](crate::generated::clients::MiscTestsClient::get_binary_or_json())
+#[derive(Clone, Default, SafeDebug)]
+pub struct MiscTestsClientGetBinaryOrJsonOptions<'a> {
+    /// Allows customization of the method call.
+    pub method_options: ClientMethodOptions<'a>,
+}
+
+/// Options to be passed to [`MiscTestsClient::get_different_shapes()`](crate::generated::clients::MiscTestsClient::get_different_shapes())
+#[derive(Clone, Default, SafeDebug)]
+pub struct MiscTestsClientGetDifferentShapesOptions<'a> {
+    /// Allows customization of the method call.
+    pub method_options: ClientMethodOptions<'a>,
+}
+
 /// Options to be passed to [`MiscTestsClient::get_discriminated_no_sub_types()`](crate::generated::clients::MiscTestsClient::get_discriminated_no_sub_types())
 #[derive(Clone, Default, SafeDebug)]
 pub struct MiscTestsClientGetDiscriminatedNoSubTypesOptions<'a> {
@@ -125,9 +146,44 @@ pub struct MiscTestsClientGetDiscriminatedNoSubTypesOptions<'a> {
     pub method_options: ClientMethodOptions<'a>,
 }
 
+/// Options to be passed to [`MiscTestsClient::get_discriminated_shapes()`](crate::generated::clients::MiscTestsClient::get_discriminated_shapes())
+#[derive(Clone, Default, SafeDebug)]
+pub struct MiscTestsClientGetDiscriminatedShapesOptions<'a> {
+    /// Allows customization of the method call.
+    pub method_options: ClientMethodOptions<'a>,
+}
+
+/// Options to be passed to [`MiscTestsClient::get_empty()`](crate::generated::clients::MiscTestsClient::get_empty())
+#[derive(Clone, Default, SafeDebug)]
+pub struct MiscTestsClientGetEmptyOptions<'a> {
+    /// Allows customization of the method call.
+    pub method_options: ClientMethodOptions<'a>,
+}
+
+/// Options to be passed to [`MiscTestsClient::get_same_shape()`](crate::generated::clients::MiscTestsClient::get_same_shape())
+#[derive(Clone, Default, SafeDebug)]
+pub struct MiscTestsClientGetSameShapeOptions<'a> {
+    /// Allows customization of the method call.
+    pub method_options: ClientMethodOptions<'a>,
+}
+
 /// Options to be passed to [`MiscTestsClient::get_unions_with_cycles()`](crate::generated::clients::MiscTestsClient::get_unions_with_cycles())
 #[derive(Clone, Default, SafeDebug)]
 pub struct MiscTestsClientGetUnionsWithCyclesOptions<'a> {
+    /// Allows customization of the method call.
+    pub method_options: ClientMethodOptions<'a>,
+}
+
+/// Options to be passed to [`MiscTestsClient::get_untagged_shapes()`](crate::generated::clients::MiscTestsClient::get_untagged_shapes())
+#[derive(Clone, Default, SafeDebug)]
+pub struct MiscTestsClientGetUntaggedShapesOptions<'a> {
+    /// Allows customization of the method call.
+    pub method_options: ClientMethodOptions<'a>,
+}
+
+/// Options to be passed to [`MiscTestsClient::get_widget()`](crate::generated::clients::MiscTestsClient::get_widget())
+#[derive(Clone, Default, SafeDebug)]
+pub struct MiscTestsClientGetWidgetOptions<'a> {
     /// Allows customization of the method call.
     pub method_options: ClientMethodOptions<'a>,
 }
@@ -143,6 +199,66 @@ impl MiscTestsClientListBlobLayoutOptions<'_> {
     /// Transforms this [`MiscTestsClientListBlobLayoutOptions`] into a new [`MiscTestsClientListBlobLayoutOptions`] that owns the underlying data, cloning it if necessary.
     pub fn into_owned(self) -> MiscTestsClientListBlobLayoutOptions<'static> {
         MiscTestsClientListBlobLayoutOptions {
+            method_options: PagerOptions {
+                context: self.method_options.context.into_owned(),
+                ..self.method_options
+            },
+        }
+    }
+}
+
+/// Options to be passed to [`MiscTestsClient::list_header_widgets()`](crate::generated::clients::MiscTestsClient::list_header_widgets())
+#[derive(Clone, Default, SafeDebug)]
+pub struct MiscTestsClientListHeaderWidgetsOptions<'a> {
+    pub cursor: Option<String>,
+
+    /// Allows customization of the method call.
+    pub method_options: PagerOptions<'a>,
+}
+
+impl MiscTestsClientListHeaderWidgetsOptions<'_> {
+    /// Transforms this [`MiscTestsClientListHeaderWidgetsOptions`] into a new [`MiscTestsClientListHeaderWidgetsOptions`] that owns the underlying data, cloning it if necessary.
+    pub fn into_owned(self) -> MiscTestsClientListHeaderWidgetsOptions<'static> {
+        MiscTestsClientListHeaderWidgetsOptions {
+            cursor: self.cursor,
+            method_options: PagerOptions {
+                context: self.method_options.context.into_owned(),
+                ..self.method_options
+            },
+        }
+    }
+}
+
+/// Options to be passed to [`MiscTestsClient::list_single_page_widgets()`](crate::generated::clients::MiscTestsClient::list_single_page_widgets())
+#[derive(Clone, Default, SafeDebug)]
+pub struct MiscTestsClientListSinglePageWidgetsOptions<'a> {
+    /// Allows customization of the method call.
+    pub method_options: PagerOptions<'a>,
+}
+
+impl MiscTestsClientListSinglePageWidgetsOptions<'_> {
+    /// Transforms this [`MiscTestsClientListSinglePageWidgetsOptions`] into a new [`MiscTestsClientListSinglePageWidgetsOptions`] that owns the underlying data, cloning it if necessary.
+    pub fn into_owned(self) -> MiscTestsClientListSinglePageWidgetsOptions<'static> {
+        MiscTestsClientListSinglePageWidgetsOptions {
+            method_options: PagerOptions {
+                context: self.method_options.context.into_owned(),
+                ..self.method_options
+            },
+        }
+    }
+}
+
+/// Options to be passed to [`MiscTestsClient::list_widgets()`](crate::generated::clients::MiscTestsClient::list_widgets())
+#[derive(Clone, Default, SafeDebug)]
+pub struct MiscTestsClientListWidgetsOptions<'a> {
+    /// Allows customization of the method call.
+    pub method_options: PagerOptions<'a>,
+}
+
+impl MiscTestsClientListWidgetsOptions<'_> {
+    /// Transforms this [`MiscTestsClientListWidgetsOptions`] into a new [`MiscTestsClientListWidgetsOptions`] that owns the underlying data, cloning it if necessary.
+    pub fn into_owned(self) -> MiscTestsClientListWidgetsOptions<'static> {
+        MiscTestsClientListWidgetsOptions {
             method_options: PagerOptions {
                 context: self.method_options.context.into_owned(),
                 ..self.method_options
