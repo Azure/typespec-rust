@@ -17,6 +17,10 @@ pub struct CrateAlternateType {
 
 #[derive(Clone, Default, Deserialize, SafeDebug, Serialize)]
 #[non_exhaustive]
+pub struct DurationXml {}
+
+#[derive(Clone, Default, Deserialize, SafeDebug, Serialize)]
+#[non_exhaustive]
 pub struct ExternalType {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub thing: Option<Duration>,

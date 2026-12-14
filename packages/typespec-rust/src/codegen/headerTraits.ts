@@ -4,6 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { emitHeaderTraitDocExample } from './docTests.js';
+import { HeaderTypeScope } from './headerTypeScope.js';
 import { CodegenError } from './errors.js';
 import * as helpers from './helpers.js';
 import { Use } from './use.js';
@@ -39,6 +40,7 @@ export function emitHeaderTraits(module: rust.ModuleContainer): helpers.Module |
   if (srcTraits.size === 0) {
     return undefined;
   }
+  const scope = new HeaderTypeScope(module);
 
   const headers = new Array<rust.ResponseHeader>();
   const traits = new Array<rust.ResponseHeadersTrait>();
@@ -106,7 +108,7 @@ export function emitHeaderTraits(module: rust.ModuleContainer): helpers.Module |
           throw new CodegenError('InternalError', `unhandled literal type ${typeof type.value}`);
       }
     } else {
-      return helpers.getTypeDeclaration(type);
+      return scope.declaration(type);
     }
   };
 
@@ -153,17 +155,17 @@ export function emitHeaderTraits(module: rust.ModuleContainer): helpers.Module |
       body += `///\n`;
       body += `/// # Examples\n`;
       body += `///\n`;
-      body += emitHeaderTraitDocExample(trait);
+      body += emitHeaderTraitDocExample(trait, undefined, scope);
     }
     body += `${helpers.emitVisibility(trait.visibility)}trait ${trait.name}: private::Sealed {\n`;
     for (const header of trait.headers) {
-      use.addForType(header.type);
+      scope.add(use, header.type);
       body += `${indent.get()}${getHeaderMethodName(header)};\n`;
     }
     body += '}\n\n';
 
-    use.addForType(trait.implFor);
-    body += `impl ${trait.name} for ${helpers.getTypeDeclaration(trait.implFor)} {\n`;
+    scope.add(use, trait.implFor);
+    body += `impl ${trait.name} for ${scope.declaration(trait.implFor)} {\n`;
     for (const header of trait.headers) {
       body += helpers.formatDocComment(header.docs);
       body += `${indent.get()}${getHeaderMethodName(header)} {\n`;
@@ -176,7 +178,7 @@ export function emitHeaderTraits(module: rust.ModuleContainer): helpers.Module |
   let content = helpers.contentPreamble();
   content += use.text();
   content += body;
-  content += getSealedImpls(module, traits);
+  content += getSealedImpls(module, traits, scope);
 
   return {
     name: 'header_traits',
@@ -249,9 +251,10 @@ function getHeaderDeserialization(indent: helpers.indentation, use: Use, header:
  * 
  * @param module the module being processed
  * @param traitDefs the trait definitions to seal
+ * @param scope the type aliases used by the containing module
  * @returns the private mod definition
  */
-function getSealedImpls(module: rust.ModuleContainer, traitDefs: Array<rust.ResponseHeadersTrait>): string {
+function getSealedImpls(module: rust.ModuleContainer, traitDefs: Array<rust.ResponseHeadersTrait>, scope: HeaderTypeScope): string {
   // we set nestedModAssumesTypesInParentScope to true as all of the types
   // required in this mod are already in scope within our parent mod.
   const use = new Use(module, 'modelsOther');
@@ -260,8 +263,8 @@ function getSealedImpls(module: rust.ModuleContainer, traitDefs: Array<rust.Resp
 
   const implsFor = new Array<string>();
   for (const traitDef of traitDefs) {
-    use.addForType(traitDef.implFor);
-    implsFor.push(`impl Sealed for ${helpers.getTypeDeclaration(traitDef.implFor)} {}`);
+    scope.add(use, traitDef.implFor);
+    implsFor.push(`impl Sealed for ${scope.declaration(traitDef.implFor)} {}`);
   }
 
   implsFor.sort();

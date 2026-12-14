@@ -44,9 +44,15 @@ pnpm build
 ## Coding Standards
 
 - Prefer public TCGC metadata and exported APIs over `__raw` access. Use `__raw` only when no supported alternative exists, and explain why it is necessary.
+- Pass generated identifiers through the shared collision-avoidance helper. Preserve existing names when unambiguous, and base collision decisions on the full target type and format.
 - All files must end with a newline character.
 - The emitter automatically runs `cargo fmt` post-codegen if the Rust toolset is installed.
 - Spell checking from the repo root: `cspell -c .vscode/cspell.json .` must succeed before committing.
+
+## Validation
+
+- Changes that break public APIs in `packages/typespec-rust/test/sdk/` require manual review. Additions are generally fine, but generated API changes must not be accepted as incidental regeneration.
+- Automated reviews must flag breaking public API changes under `packages/typespec-rust/test/sdk/` for human review as high severity.
 
 ## CI Pipeline
 

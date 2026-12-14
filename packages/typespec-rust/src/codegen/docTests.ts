@@ -4,6 +4,7 @@
 *--------------------------------------------------------------------------------------------*/
 
 import * as helpers from './helpers.js';
+import { HeaderTypeScope } from './headerTypeScope.js';
 import * as rust from '../codemodel/index.js';
 import * as utils from '../utils/utils.js';
 
@@ -12,15 +13,16 @@ import * as utils from '../utils/utils.js';
  * 
  * @param trait the trait for which to emit the examples
  * @param indent the indentation helper in scope or undefined for no indentation
+ * @param scope the type aliases used by the containing module
  * @returns the examples text
  */
-export function emitHeaderTraitDocExample(trait: rust.ResponseHeadersTrait, indent?: helpers.indentation): string {
+export function emitHeaderTraitDocExample(trait: rust.ResponseHeadersTrait, indent?: helpers.indentation, scope = new HeaderTypeScope(trait.module)): string {
   if (!indent) {
     // missing indent means no indentation
     indent = new helpers.indentation(0);
   }
 
-  let targetType: rust.MarkerType | rust.Model;
+  let targetType: rust.ExternalType | rust.MarkerType | rust.Model;
   let useFromHttp = 'http::Response';
   switch (trait.implFor.kind) {
     case 'asyncResponse':
@@ -44,7 +46,12 @@ export function emitHeaderTraitDocExample(trait: rust.ResponseHeadersTrait, inde
   headerDocs += `${indent.get()}/// use azure_core::{Result, ${useFromHttp}};\n`;
 
   const crateName = helpers.getCrate(trait.module).name;
-  if (targetType.kind !== 'model' || targetType.module === trait.module) {
+  if (targetType.kind === 'external') {
+    const path = targetType.path.replace(/^crate(::|$)/, `${crateName}$1`);
+    const alias = scope.name(targetType);
+    headerDocs += `${indent.get()}/// use ${path}::${targetType.name}${alias !== targetType.name ? ` as ${alias}` : ''};\n`;
+    headerDocs += `${indent.get()}/// use ${utils.buildImportPath(trait.module, trait.module, crateName)}::models::${trait.name};\n`;
+  } else if (targetType.kind !== 'model' || targetType.module === trait.module) {
     // this is either a marker type or a model in the same module as the trait.
     // either way, we can combine them into a single import statement.
     headerDocs += `${indent.get()}/// use ${utils.buildImportPath(trait.module, trait.module, crateName)}::models::{${helpers.getTypeDeclaration(targetType)}, ${trait.name}};\n`;
@@ -58,7 +65,7 @@ export function emitHeaderTraitDocExample(trait: rust.ResponseHeadersTrait, inde
   }
 
   headerDocs += `${indent.get()}/// async fn example() -> Result<()> {\n`;
-  headerDocs += `${indent.get()}///     let response: ${helpers.getTypeDeclaration(trait.implFor)} = unimplemented!();\n`;
+  headerDocs += `${indent.get()}///     let response: ${scope.declaration(trait.implFor)} = unimplemented!();\n`;
   headerDocs += `${indent.get()}///     // Access response headers\n`;
 
   // show first 3 headers as examples

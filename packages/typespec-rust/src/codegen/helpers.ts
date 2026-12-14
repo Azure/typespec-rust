@@ -644,28 +644,8 @@ export function emitBackTicks(count: number): string {
  * @returns one of candidates or the last candidate with a suffix
  */
 export function getUniqueVarName(params: Array<{ name: string }>, candidates: Array<string>): string {
-  let i = 0;
-  while (true) {
-    // if all the candidates have been exhausted
-    // then append the count to the last one.
-    // we subtract the length to start at zero.
-    const candidate = i < candidates.length ? candidates[i] : `${candidates[candidates.length - 1]}_${i - candidates.length}`;
-
-    let collides = false;
-    for (const param of params) {
-      // we include optional params since we will "if let Some(param.name)" them
-      if (param.name === candidate) {
-        collides = true;
-        break;
-      }
-    }
-
-    if (!collides) {
-      return candidate;
-    }
-
-    ++i;
-  }
+  // we include optional params since we will "if let Some(param.name)" them
+  return utils.getUniqueName(params.map(param => param.name), candidates);
 }
 
 /** narrows param to the applicable path parameter type within the conditional block */

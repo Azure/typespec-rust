@@ -7,16 +7,23 @@ use crate::{
     generated::models::{
         AlternateTypesClientBodyWithExternalTypeOptions,
         AlternateTypesClientBodyWithHandwrittenTypeOptions,
+        AlternateTypesClientDurationXmlResponseOptions,
         AlternateTypesClientExternalHeaderParamOptions,
+        AlternateTypesClientExternalJsonResponseOptions,
+        AlternateTypesClientExternalResponseOptions,
+        AlternateTypesClientHandwrittenResponseOptions,
+        AlternateTypesClientRootHandwrittenResponseOptions,
+        AlternateTypesClientRootHandwrittenXmlResponseOptions, DurationXml,
     },
     models::HandWrittenType,
+    RootHandWrittenType,
 };
 use azure_core::{
     error::CheckSuccessOptions,
     fmt::SafeDebug,
     http::{
         ClientOptions, Method, NoFormat, Pipeline, PipelineSendOptions, Request, RequestContent,
-        Response, Url, UrlExt,
+        Response, Url, UrlExt, XmlFormat,
     },
     tracing, Result,
 };
@@ -143,6 +150,60 @@ impl AlternateTypesClient {
     /// # Arguments
     ///
     /// * `options` - Optional parameters for the request.
+    ///
+    /// ## Response Headers
+    ///
+    /// The returned [`Response`](azure_core::http::Response) implements the [`DurationXmlHeaders`] trait, which provides
+    /// access to response headers. For example:
+    ///
+    /// ```no_run
+    /// use azure_core::{Result, http::Response};
+    /// use alternate_types::models::{DurationXml, DurationXmlHeaders};
+    /// async fn example() -> Result<()> {
+    ///     let response: Response<DurationXml> = unimplemented!();
+    ///     // Access response headers
+    ///     if let Some(effective_request_priority) = response.effective_request_priority()? {
+    ///         println!("x-ms-request-priority: {:?}", effective_request_priority);
+    ///     }
+    ///     Ok(())
+    /// }
+    /// ```
+    ///
+    /// ### Available headers
+    /// * [`effective_request_priority`()](crate::generated::models::DurationXmlHeaders::effective_request_priority) - x-ms-request-priority
+    ///
+    /// [`DurationXmlHeaders`]: crate::generated::models::DurationXmlHeaders
+    #[tracing::function("AlternateTypes.durationXmlResponse")]
+    pub async fn duration_xml_response(
+        &self,
+        options: Option<AlternateTypesClientDurationXmlResponseOptions<'_>>,
+    ) -> Result<Response<DurationXml>> {
+        let options = options.unwrap_or_default();
+        let ctx = options.method_options.context.to_borrowed();
+        let mut url = self.endpoint.clone();
+        url.append_path("/duration-xml-response");
+        let mut request = Request::new(url, Method::Get);
+        request.insert_header("accept", "application/json");
+        let rsp = self
+            .pipeline
+            .send(
+                &ctx,
+                &mut request,
+                Some(PipelineSendOptions {
+                    check_success: CheckSuccessOptions {
+                        success_codes: &[200],
+                    },
+                    ..Default::default()
+                }),
+            )
+            .await?;
+        Ok(rsp.into())
+    }
+
+    ///
+    /// # Arguments
+    ///
+    /// * `options` - Optional parameters for the request.
     #[tracing::function("AlternateTypes.externalHeaderParam")]
     pub async fn external_header_param(
         &self,
@@ -163,6 +224,281 @@ impl AlternateTypesClient {
                 Some(PipelineSendOptions {
                     check_success: CheckSuccessOptions {
                         success_codes: &[204],
+                    },
+                    ..Default::default()
+                }),
+            )
+            .await?;
+        Ok(rsp.into())
+    }
+
+    ///
+    /// # Arguments
+    ///
+    /// * `options` - Optional parameters for the request.
+    ///
+    /// ## Response Headers
+    ///
+    /// The returned [`Response`](azure_core::http::Response) implements the [`DurationHeaders`] trait, which provides
+    /// access to response headers. For example:
+    ///
+    /// ```no_run
+    /// use azure_core::{Result, http::Response};
+    /// use time::Duration;
+    /// use alternate_types::models::DurationHeaders;
+    /// async fn example() -> Result<()> {
+    ///     let response: Response<Duration> = unimplemented!();
+    ///     // Access response headers
+    ///     if let Some(effective_request_priority) = response.effective_request_priority()? {
+    ///         println!("x-ms-request-priority: {:?}", effective_request_priority);
+    ///     }
+    ///     Ok(())
+    /// }
+    /// ```
+    ///
+    /// ### Available headers
+    /// * [`effective_request_priority`()](crate::generated::models::DurationHeaders::effective_request_priority) - x-ms-request-priority
+    ///
+    /// [`DurationHeaders`]: crate::generated::models::DurationHeaders
+    #[tracing::function("AlternateTypes.externalJsonResponse")]
+    pub async fn external_json_response(
+        &self,
+        options: Option<AlternateTypesClientExternalJsonResponseOptions<'_>>,
+    ) -> Result<Response<Duration>> {
+        let options = options.unwrap_or_default();
+        let ctx = options.method_options.context.to_borrowed();
+        let mut url = self.endpoint.clone();
+        url.append_path("/external-json-response");
+        let mut request = Request::new(url, Method::Get);
+        request.insert_header("accept", "application/json");
+        let rsp = self
+            .pipeline
+            .send(
+                &ctx,
+                &mut request,
+                Some(PipelineSendOptions {
+                    check_success: CheckSuccessOptions {
+                        success_codes: &[200],
+                    },
+                    ..Default::default()
+                }),
+            )
+            .await?;
+        Ok(rsp.into())
+    }
+
+    ///
+    /// # Arguments
+    ///
+    /// * `options` - Optional parameters for the request.
+    ///
+    /// ## Response Headers
+    ///
+    /// The returned [`Response`](azure_core::http::Response) implements the [`DurationXmlResponseHeaders`] trait, which provides
+    /// access to response headers. For example:
+    ///
+    /// ```no_run
+    /// use azure_core::{Result, http::{Response, XmlFormat}};
+    /// use time::Duration;
+    /// use alternate_types::models::DurationXmlResponseHeaders;
+    /// async fn example() -> Result<()> {
+    ///     let response: Response<Duration, XmlFormat> = unimplemented!();
+    ///     // Access response headers
+    ///     if let Some(effective_request_priority) = response.effective_request_priority()? {
+    ///         println!("x-ms-request-priority: {:?}", effective_request_priority);
+    ///     }
+    ///     Ok(())
+    /// }
+    /// ```
+    ///
+    /// ### Available headers
+    /// * [`effective_request_priority`()](crate::generated::models::DurationXmlResponseHeaders::effective_request_priority) - x-ms-request-priority
+    ///
+    /// [`DurationXmlResponseHeaders`]: crate::generated::models::DurationXmlResponseHeaders
+    #[tracing::function("AlternateTypes.externalResponse")]
+    pub async fn external_response(
+        &self,
+        options: Option<AlternateTypesClientExternalResponseOptions<'_>>,
+    ) -> Result<Response<Duration, XmlFormat>> {
+        let options = options.unwrap_or_default();
+        let ctx = options.method_options.context.to_borrowed();
+        let mut url = self.endpoint.clone();
+        url.append_path("/external-response");
+        let mut request = Request::new(url, Method::Get);
+        request.insert_header("accept", "application/xml");
+        let rsp = self
+            .pipeline
+            .send(
+                &ctx,
+                &mut request,
+                Some(PipelineSendOptions {
+                    check_success: CheckSuccessOptions {
+                        success_codes: &[200],
+                    },
+                    ..Default::default()
+                }),
+            )
+            .await?;
+        Ok(rsp.into())
+    }
+
+    ///
+    /// # Arguments
+    ///
+    /// * `options` - Optional parameters for the request.
+    ///
+    /// ## Response Headers
+    ///
+    /// The returned [`Response`](azure_core::http::Response) implements the [`HandWrittenTypeHeaders`] trait, which provides
+    /// access to response headers. For example:
+    ///
+    /// ```no_run
+    /// use azure_core::{Result, http::Response};
+    /// use alternate_types::models::HandWrittenType;
+    /// use alternate_types::models::HandWrittenTypeHeaders;
+    /// async fn example() -> Result<()> {
+    ///     let response: Response<HandWrittenType> = unimplemented!();
+    ///     // Access response headers
+    ///     if let Some(effective_request_priority) = response.effective_request_priority()? {
+    ///         println!("x-ms-request-priority: {:?}", effective_request_priority);
+    ///     }
+    ///     Ok(())
+    /// }
+    /// ```
+    ///
+    /// ### Available headers
+    /// * [`effective_request_priority`()](crate::generated::models::HandWrittenTypeHeaders::effective_request_priority) - x-ms-request-priority
+    ///
+    /// [`HandWrittenTypeHeaders`]: crate::generated::models::HandWrittenTypeHeaders
+    #[tracing::function("AlternateTypes.handwrittenResponse")]
+    pub async fn handwritten_response(
+        &self,
+        options: Option<AlternateTypesClientHandwrittenResponseOptions<'_>>,
+    ) -> Result<Response<HandWrittenType>> {
+        let options = options.unwrap_or_default();
+        let ctx = options.method_options.context.to_borrowed();
+        let mut url = self.endpoint.clone();
+        url.append_path("/handwritten-response");
+        let mut request = Request::new(url, Method::Get);
+        request.insert_header("accept", "application/json");
+        let rsp = self
+            .pipeline
+            .send(
+                &ctx,
+                &mut request,
+                Some(PipelineSendOptions {
+                    check_success: CheckSuccessOptions {
+                        success_codes: &[200],
+                    },
+                    ..Default::default()
+                }),
+            )
+            .await?;
+        Ok(rsp.into())
+    }
+
+    ///
+    /// # Arguments
+    ///
+    /// * `options` - Optional parameters for the request.
+    ///
+    /// ## Response Headers
+    ///
+    /// The returned [`Response`](azure_core::http::Response) implements the [`RootHandWrittenTypeHeaders`] trait, which provides
+    /// access to response headers. For example:
+    ///
+    /// ```no_run
+    /// use azure_core::{Result, http::Response};
+    /// use alternate_types::RootHandWrittenType;
+    /// use alternate_types::models::RootHandWrittenTypeHeaders;
+    /// async fn example() -> Result<()> {
+    ///     let response: Response<RootHandWrittenType> = unimplemented!();
+    ///     // Access response headers
+    ///     if let Some(effective_request_priority) = response.effective_request_priority()? {
+    ///         println!("x-ms-request-priority: {:?}", effective_request_priority);
+    ///     }
+    ///     Ok(())
+    /// }
+    /// ```
+    ///
+    /// ### Available headers
+    /// * [`effective_request_priority`()](crate::generated::models::RootHandWrittenTypeHeaders::effective_request_priority) - x-ms-request-priority
+    ///
+    /// [`RootHandWrittenTypeHeaders`]: crate::generated::models::RootHandWrittenTypeHeaders
+    #[tracing::function("AlternateTypes.rootHandwrittenResponse")]
+    pub async fn root_handwritten_response(
+        &self,
+        options: Option<AlternateTypesClientRootHandwrittenResponseOptions<'_>>,
+    ) -> Result<Response<RootHandWrittenType>> {
+        let options = options.unwrap_or_default();
+        let ctx = options.method_options.context.to_borrowed();
+        let mut url = self.endpoint.clone();
+        url.append_path("/root-handwritten-response");
+        let mut request = Request::new(url, Method::Get);
+        request.insert_header("accept", "application/json");
+        let rsp = self
+            .pipeline
+            .send(
+                &ctx,
+                &mut request,
+                Some(PipelineSendOptions {
+                    check_success: CheckSuccessOptions {
+                        success_codes: &[200],
+                    },
+                    ..Default::default()
+                }),
+            )
+            .await?;
+        Ok(rsp.into())
+    }
+
+    ///
+    /// # Arguments
+    ///
+    /// * `options` - Optional parameters for the request.
+    ///
+    /// ## Response Headers
+    ///
+    /// The returned [`Response`](azure_core::http::Response) implements the [`RootHandWrittenTypeXmlHeaders`] trait, which provides
+    /// access to response headers. For example:
+    ///
+    /// ```no_run
+    /// use azure_core::{Result, http::{Response, XmlFormat}};
+    /// use alternate_types::RootHandWrittenType;
+    /// use alternate_types::models::RootHandWrittenTypeXmlHeaders;
+    /// async fn example() -> Result<()> {
+    ///     let response: Response<RootHandWrittenType, XmlFormat> = unimplemented!();
+    ///     // Access response headers
+    ///     if let Some(effective_request_priority) = response.effective_request_priority()? {
+    ///         println!("x-ms-request-priority: {:?}", effective_request_priority);
+    ///     }
+    ///     Ok(())
+    /// }
+    /// ```
+    ///
+    /// ### Available headers
+    /// * [`effective_request_priority`()](crate::generated::models::RootHandWrittenTypeXmlHeaders::effective_request_priority) - x-ms-request-priority
+    ///
+    /// [`RootHandWrittenTypeXmlHeaders`]: crate::generated::models::RootHandWrittenTypeXmlHeaders
+    #[tracing::function("AlternateTypes.rootHandwrittenXmlResponse")]
+    pub async fn root_handwritten_xml_response(
+        &self,
+        options: Option<AlternateTypesClientRootHandwrittenXmlResponseOptions<'_>>,
+    ) -> Result<Response<RootHandWrittenType, XmlFormat>> {
+        let options = options.unwrap_or_default();
+        let ctx = options.method_options.context.to_borrowed();
+        let mut url = self.endpoint.clone();
+        url.append_path("/root-handwritten-xml-response");
+        let mut request = Request::new(url, Method::Get);
+        request.insert_header("accept", "application/xml");
+        let rsp = self
+            .pipeline
+            .send(
+                &ctx,
+                &mut request,
+                Some(PipelineSendOptions {
+                    check_success: CheckSuccessOptions {
+                        success_codes: &[200],
                     },
                     ..Default::default()
                 }),
