@@ -2282,7 +2282,7 @@ export class Adapter {
         return 'NoFormat';
       }
 
-      return this.getPayloadFormatType(responseType, defaultContentType);
+      return this.getPayloadFormatType(responseType, defaultContentType, true);
     };
 
     const getStatusCodes = function (httpOp: tcgc.SdkHttpOperation): Array<number> {
@@ -2346,7 +2346,7 @@ export class Adapter {
           : [statusRange];
         const hasBody = httpResp.type !== undefined && httpResp.defaultContentType !== undefined;
         const format = httpResp.type && httpResp.defaultContentType
-          ? this.getPayloadFormatType(httpResp.type, httpResp.defaultContentType)
+          ? this.getPayloadFormatType(httpResp.type, httpResp.defaultContentType, true)
           : 'NoFormat';
 
         let response: rust.Response | rust.AsyncResponse;
@@ -2457,7 +2457,7 @@ export class Adapter {
       } else if (synthesizedType.kind !== 'model') {
         throw new AdapterError('UnsupportedTsp', `paged method ${method.name} synthesized response type has unexpected kind ${synthesizedType.kind}`, method.__raw?.node);
       }
-      const pageResponseFormat = this.getPayloadFormatType(synthesizedType, pageResponse.defaultContentType!);
+      const pageResponseFormat = this.getPayloadFormatType(synthesizedType, pageResponse.defaultContentType!, true);
       if (pageResponseFormat !== 'JsonFormat' && pageResponseFormat !== 'XmlFormat') {
         throw new AdapterError('InternalError', `paged method ${method.name} unexpected response format ${pageResponseFormat}`, method.__raw?.node);
       }
@@ -3354,14 +3354,24 @@ export class Adapter {
   }
 
   /**
-   * determines the payload format type from serializationOptions on the type, falling
-   * back to inspecting the defaultContentType when serializationOptions isn't available.
+   * determines the payload format type from serializationOptions on the type, or
+   * from the content type when preferred or when serializationOptions isn't available.
    *
    * @param type the SDK type associated with the payload, if available
    * @param defaultContentType the value of the Accept or Content-Type header
+   * @param preferContentType whether the content type identifies a specific response
    * @returns a payload format type
    */
-  private getPayloadFormatType(type: tcgc.SdkType | undefined, defaultContentType: string): rust.PayloadFormatType {
+  private getPayloadFormatType(type: tcgc.SdkType | undefined, defaultContentType: string, preferContentType = false): rust.PayloadFormatType {
+    if (preferContentType && !(type?.kind === 'bytes' && type.encode === 'bytes')) {
+      if (defaultContentType.match(/json/i)) {
+        return 'JsonFormat';
+      } else if (defaultContentType.match(/xml/i)) {
+        this.crate.addDependency(new rust.CrateDependency('azure_core', ['xml']));
+        return 'XmlFormat';
+      }
+    }
+
     if (type?.kind === 'model') {
       const opts = type.serializationOptions;
       if (opts.json) {

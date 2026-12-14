@@ -59,7 +59,7 @@ export class Context {
           // already processed this model
           return;
         }
-        throw new CodegenError('InternalError', `found conflicting body formats for model ${type.name}`);
+        throw new CodegenError('UnsupportedTsp', `model ${type.name} cannot be used with both JSON and XML body formats`);
       }
 
       this.bodyFormatForModels.set(type, format);

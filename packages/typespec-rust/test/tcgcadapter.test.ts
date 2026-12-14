@@ -234,6 +234,52 @@ describe('status-code response unions', () => {
     expect(method.statusCodes).toEqual([200, 206]);
   });
 
+  it('retains the declared format of each status and diagnoses incompatible model formats', async () => {
+    const program = await compile(NodeHost, resolve('test/tsp/MiscTests/response-formats.tsp'), { noEmit: true });
+    expect(program.diagnostics.filter(d => d.severity === 'error')).toEqual([]);
+    const adapter = await Adapter.create({
+      program,
+      options: {
+        'crate-name': 'response_formats',
+        'omit-constructors': false,
+        'overwrite-cargo-toml': false,
+        'overwrite-lib-rs': false,
+        'emit-error-traits': false,
+      },
+      emitterOutputDir: '',
+      perf: createPerfReporter(),
+    });
+    const crate = adapter.tcgcToCrate();
+    const method = crate.clients.flatMap(client => client.methods).find(method => method.name === 'get_widget');
+    if (!method || method.kind !== 'async' || method.returns.type.kind !== 'responseUnion') {
+      throw new Error('expected response union');
+    }
+    expect(method.returns.type.variants.map(variant => ({
+      statusCodes: variant.statusCodes,
+      format: variant.response.kind === 'response' ? variant.response.format : undefined,
+    }))).toEqual([
+      { statusCodes: [200], format: 'JsonFormat' },
+      { statusCodes: [201], format: 'XmlFormat' },
+    ]);
+    expect(() => new CodeGenerator(crate)).toThrow('model Widget cannot be used with both JSON and XML body formats');
+    try {
+      new CodeGenerator(crate);
+    } catch (error) {
+      expect(error).toMatchObject({ code: 'UnsupportedTsp' });
+    }
+
+    for (const client of crate.clients) {
+      client.methods = client.methods.filter(candidate => candidate !== method);
+    }
+    const files = new CodeGenerator(crate).emitContent();
+    const unions = files.find(file => file.name.endsWith('models/unions.rs'))?.content ?? '';
+    expect(unions).toContain('Ok(Response<Widget>)');
+    expect(unions).toContain('Created(Response<XmlWidget, XmlFormat>)');
+    const client = files.find(file => file.name.endsWith('clients/response_formats_client.rs'))?.content ?? '';
+    expect(client).toContain('200 => ResponseFormatsClientGetDifferentWidgetsResult::Ok(rsp.into())');
+    expect(client).toContain('201 => ResponseFormatsClientGetDifferentWidgetsResult::Created(rsp.into())');
+  });
+
   it('discriminates distinct body-bearing response shapes by status', () => {
     const method = crate.clients.flatMap(client => client.methods).find(method => method.name === 'get_different_shapes');
     if (!method || method.kind === 'clientaccessor' || method.returns.kind !== 'result') {

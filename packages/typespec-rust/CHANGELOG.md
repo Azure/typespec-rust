@@ -9,6 +9,8 @@
 - Dispatch distinct successful response shapes by HTTP status, and return
   successful responses without a body without attempting deserialization.
   Keep binary responses streaming when other statuses use buffered responses.
+  Preserve each status's declared JSON or XML format; diagnose models used with
+  both formats, which cannot yet be emitted safely.
   Preserve authored type names when generated response types or header traits
   would use the same name.
 - Next-link pagers honor the continuation HTTP verb, using GET without the
