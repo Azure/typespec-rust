@@ -442,7 +442,10 @@ impl CollidingLocalsClient {
         Ok(Pager::new(
             move |next_link: PagerState, pager_options| {
                 let url = match next_link {
-                    PagerState::More(next_link) => next_link.try_into().expect("expected Url"),
+                    PagerState::More(next_link) => match Url::try_from(next_link) {
+                        Ok(url) => url,
+                        Err(err) => return Box::pin(std::future::ready(Err(err))),
+                    },
                     PagerState::Initial => first_url.clone(),
                 };
                 let mut core_req_0 = Request::new(url, Method::Get);

@@ -1633,38 +1633,31 @@ function getPageableMethodBody(indent: helpers.indentation, use: Use, client: ru
         body += `${indent.get()}let url = ` + helpers.buildMatch(indent, nextLinkName, [{
           pattern: `PagerState::More(${nextLinkName})`,
           body: (indent) => {
-            const cloneNextLink = `${indent.get()}let mut ${nextLinkName}: Url = ${nextLinkName}.try_into().expect("expected Url");\n`;
-            let content = '';
-            let hasQueryBuilder = false;
-            let needsTryInto = true;
-            if (paramGroups.apiVersion && paramGroups.apiVersion.kind === 'queryScalar') {
-              content += cloneNextLink;
-              hasQueryBuilder = true;
-              needsTryInto = false;
-              use.add('azure_core::http', 'UrlExt');
-              content += `${indent.get()}let mut query_builder = ${nextLinkName}.query_builder();\n`;
-              content += `${indent.get()}query_builder.set_pair("${paramGroups.apiVersion.key}", &${paramGroups.apiVersion.name});\n`;
-            } else if (reinjectedParams.length > 0) {
-              // if we didn't try_into above, we'll need to do it for this case
-              needsTryInto = false;
-              content += cloneNextLink;
+            const url = helpers.buildMatch(indent, `Url::try_from(${nextLinkName})`, [{
+              pattern: 'Ok(url)',
+              body: indent => `${indent.get()}url\n`,
+            }, {
+              pattern: 'Err(err)',
+              body: indent => `${indent.get()}return Box::pin(std::future::ready(Err(err)))\n`,
+            }]);
+            const apiVersion = paramGroups.apiVersion;
+            if (apiVersion?.kind !== 'queryScalar' && reinjectedParams.length === 0) {
+              return `${indent.get()}${url}\n`;
             }
 
-            // add query params for reinjection
-            if (reinjectedParams.length > 0 && !hasQueryBuilder) {
-              hasQueryBuilder = true;
-              use.add('azure_core::http', 'UrlExt');
-              content += `${indent.get()}let mut query_builder = ${nextLinkName}.query_builder();\n`;
+            use.add('azure_core::http', 'UrlExt');
+            let content = `${indent.get()}let mut ${nextLinkName} = ${url};\n`;
+            content += `${indent.get()}let mut query_builder = ${nextLinkName}.query_builder();\n`;
+            if (apiVersion?.kind === 'queryScalar') {
+              content += `${indent.get()}query_builder.set_pair("${apiVersion.key}", &${apiVersion.name});\n`;
             }
             for (const reinjectedParam of reinjectedParams) {
               content += getParamValueHelper(indent, reinjectedParam, () => {
                 return `${indent.get()}query_builder.set_pair("${reinjectedParam.key}", ${getHeaderPathQueryParamValue(use, reinjectedParam, false, false)});\n`;
               });
             }
-            if (hasQueryBuilder) {
-              content += `${indent.get()}query_builder.build();\n`;
-            }
-            content += `${indent.get()}${nextLinkName}${needsTryInto ? '.try_into().expect("expected Url")' : ''}\n`;
+            content += `${indent.get()}query_builder.build();\n`;
+            content += `${indent.get()}${nextLinkName}\n`;
             return content;
           }
         }, {

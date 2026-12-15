@@ -1,6 +1,13 @@
 # Release History
 <!-- cspell:words Rustdoc -->
 
+## 0.43.1 (Unreleased)
+
+### Bugs Fixed
+
+- Generated next-link pagers return a URL conversion error instead of panicking
+  when resuming from a continuation that is not a valid URL.
+
 ## 0.43.0 (2026-12-14)
 
 ### Bugs Fixed

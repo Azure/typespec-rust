@@ -77,7 +77,10 @@ impl PageableServerDrivenPaginationClient {
         Ok(Pager::new(
             move |next: PagerState, pager_options| {
                 let url = match next {
-                    PagerState::More(next) => next.try_into().expect("expected Url"),
+                    PagerState::More(next) => match Url::try_from(next) {
+                        Ok(url) => url,
+                        Err(err) => return Box::pin(std::future::ready(Err(err))),
+                    },
                     PagerState::Initial => first_url.clone(),
                 };
                 let mut request = Request::new(url, Method::Get);
@@ -139,7 +142,10 @@ impl PageableServerDrivenPaginationClient {
         Ok(Pager::new(
             move |next: PagerState, pager_options| {
                 let url = match next {
-                    PagerState::More(next) => next.try_into().expect("expected Url"),
+                    PagerState::More(next) => match Url::try_from(next) {
+                        Ok(url) => url,
+                        Err(err) => return Box::pin(std::future::ready(Err(err))),
+                    },
                     PagerState::Initial => first_url.clone(),
                 };
                 let mut request = Request::new(url, Method::Get);
@@ -207,7 +213,10 @@ impl PageableServerDrivenPaginationClient {
         Ok(Pager::new(
             move |next: PagerState, pager_options| {
                 let url = match next {
-                    PagerState::More(next) => next.try_into().expect("expected Url"),
+                    PagerState::More(next) => match Url::try_from(next) {
+                        Ok(url) => url,
+                        Err(err) => return Box::pin(std::future::ready(Err(err))),
+                    },
                     PagerState::Initial => first_url.clone(),
                 };
                 let mut request = Request::new(url, Method::Get);

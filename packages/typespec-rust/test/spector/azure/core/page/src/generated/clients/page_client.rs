@@ -114,7 +114,10 @@ impl PageClient {
             move |next_link: PagerState, pager_options| {
                 let url = match next_link {
                     PagerState::More(next_link) => {
-                        let mut next_link: Url = next_link.try_into().expect("expected Url");
+                        let mut next_link = match Url::try_from(next_link) {
+                            Ok(url) => url,
+                            Err(err) => return Box::pin(std::future::ready(Err(err))),
+                        };
                         let mut query_builder = next_link.query_builder();
                         query_builder.set_pair("api-version", &api_version);
                         query_builder.build();
@@ -187,7 +190,10 @@ impl PageClient {
             move |next_link: PagerState, pager_options| {
                 let url = match next_link {
                     PagerState::More(next_link) => {
-                        let mut next_link: Url = next_link.try_into().expect("expected Url");
+                        let mut next_link = match Url::try_from(next_link) {
+                            Ok(url) => url,
+                            Err(err) => return Box::pin(std::future::ready(Err(err))),
+                        };
                         let mut query_builder = next_link.query_builder();
                         query_builder.set_pair("api-version", &api_version);
                         query_builder.build();
@@ -263,7 +269,10 @@ impl PageClient {
             move |next_link: PagerState, pager_options| {
                 let url = match next_link {
                     PagerState::More(next_link) => {
-                        let mut next_link: Url = next_link.try_into().expect("expected Url");
+                        let mut next_link = match Url::try_from(next_link) {
+                            Ok(url) => url,
+                            Err(err) => return Box::pin(std::future::ready(Err(err))),
+                        };
                         let mut query_builder = next_link.query_builder();
                         if let Some(include_pending) = options.include_pending {
                             query_builder.set_pair("includePending", include_pending.to_string());
@@ -345,7 +354,10 @@ impl PageClient {
                 let is_initial = matches!(&next_link, PagerState::Initial);
                 let url = match next_link {
                     PagerState::More(next_link) => {
-                        let mut next_link: Url = next_link.try_into().expect("expected Url");
+                        let mut next_link = match Url::try_from(next_link) {
+                            Ok(url) => url,
+                            Err(err) => return Box::pin(std::future::ready(Err(err))),
+                        };
                         let mut query_builder = next_link.query_builder();
                         query_builder.set_pair("api-version", &api_version);
                         query_builder.build();
@@ -422,7 +434,10 @@ impl PageClient {
         Ok(Pager::new(
             move |next_link: PagerState, pager_options| {
                 let url = match next_link {
-                    PagerState::More(next_link) => next_link.try_into().expect("expected Url"),
+                    PagerState::More(next_link) => match Url::try_from(next_link) {
+                        Ok(url) => url,
+                        Err(err) => return Box::pin(std::future::ready(Err(err))),
+                    },
                     PagerState::Initial => first_url.clone(),
                 };
                 let mut request = Request::new(url, Method::Get);

@@ -588,7 +588,10 @@ impl FakesClient {
         Ok(Pager::new(
             move |next_link: PagerState, pager_options| {
                 let url = match next_link {
-                    PagerState::More(next_link) => next_link.try_into().expect("expected Url"),
+                    PagerState::More(next_link) => match Url::try_from(next_link) {
+                        Ok(url) => url,
+                        Err(err) => return Box::pin(std::future::ready(Err(err))),
+                    },
                     PagerState::Initial => first_url.clone(),
                 };
                 let mut request = Request::new(url, Method::Get);
@@ -666,7 +669,10 @@ impl FakesClient {
             move |next_link: PagerState, pager_options| {
                 let is_initial = matches!(&next_link, PagerState::Initial);
                 let url = match next_link {
-                    PagerState::More(next_link) => next_link.try_into().expect("expected Url"),
+                    PagerState::More(next_link) => match Url::try_from(next_link) {
+                        Ok(url) => url,
+                        Err(err) => return Box::pin(std::future::ready(Err(err))),
+                    },
                     PagerState::Initial => first_url.clone(),
                 };
                 let mut request = if is_initial {
