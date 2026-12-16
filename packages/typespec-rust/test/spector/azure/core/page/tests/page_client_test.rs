@@ -2,15 +2,34 @@
 //
 // Licensed under the MIT License. See License.txt in the project root for license information.
 
+use azure_core::{
+    error::ErrorKind,
+    http::pager::{PagerContinuation, PagerOptions},
+};
 use futures::StreamExt;
 use spector_corepage::{
     models::{
-        ListItemInputBody, ListItemInputExtensibleEnum,
+        ListItemInputBody, ListItemInputExtensibleEnum, PageClientListWithPageOptions,
         PageClientListWithParameterizedNextLinkOptions, PageClientListWithParametersOptions,
         PagedUser, UserListResults,
     },
     PageClient,
 };
+
+#[tokio::test]
+async fn invalid_next_link_returns_conversion_error() {
+    let client = PageClient::with_no_credential("http://localhost:3000", None).unwrap();
+    let mut pager = client
+        .list_with_page(Some(PageClientListWithPageOptions {
+            method_options: PagerOptions {
+                continuation: Some(PagerContinuation::Token(String::new())),
+                ..Default::default()
+            },
+        }))
+        .unwrap();
+    let err = pager.next().await.unwrap().unwrap_err();
+    assert!(matches!(err.kind(), ErrorKind::DataConversion));
+}
 
 #[tokio::test]
 async fn list_with_parameterized_next_link() {

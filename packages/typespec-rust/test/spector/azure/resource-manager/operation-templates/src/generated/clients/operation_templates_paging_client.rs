@@ -231,7 +231,10 @@ impl OperationTemplatesPagingClient {
                 let is_initial = matches!(&next_link, PagerState::Initial);
                 let url = match next_link {
                     PagerState::More(next_link) => {
-                        let mut next_link: Url = next_link.try_into().expect("expected Url");
+                        let mut next_link = match Url::try_from(next_link) {
+                            Ok(url) => url,
+                            Err(err) => return Box::pin(std::future::ready(Err(err))),
+                        };
                         let mut query_builder = next_link.query_builder();
                         query_builder.set_pair("api-version", &api_version);
                         query_builder.build();
