@@ -15,38 +15,38 @@ importers:
   .:
     dependencies:
       '@azure-tools/typespec-autorest':
-        specifier: ~0.74.0
-        version: 0.74.0(cdb02a1a28f3e2b671749c5e49c17a6f)
+        specifier: ~0.75.0
+        version: 0.75.0(333a3364520a7487cc9ad46cb9353c5b)
       '@azure-tools/typespec-client-generator-core':
-        specifier: ~0.74.0
-        version: 0.74.0(da95eef96232d367f55abd2114a671f5)
+        specifier: ~0.75.1
+        version: 0.75.1(4f6cb17c999e2e70744c938dec076c75)
       '@typespec/compiler':
-        specifier: ~1.18.0
-        version: 1.18.1(@types/node@22.20.5)
+        specifier: ~1.19.0
+        version: 1.19.0(@types/node@22.20.5)
       '@typespec/events':
-        specifier: ~0.88.0
-        version: 0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))
+        specifier: ~0.89.0
+        version: 0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))
       '@typespec/http':
-        specifier: ~1.18.0
-        version: 1.18.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5)))
+        specifier: ~1.19.0
+        version: 1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5)))
       '@typespec/openapi':
-        specifier: ~1.18.0
-        version: 1.18.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/http@1.18.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))))
+        specifier: ~1.19.0
+        version: 1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/http@1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))))
       '@typespec/rest':
-        specifier: ~0.88.0
-        version: 0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/http@1.18.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))))
+        specifier: ~0.89.0
+        version: 0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/http@1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))))
       '@typespec/sse':
-        specifier: ~0.88.0
-        version: 0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/events@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5)))(@typespec/http@1.18.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))))(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5)))
+        specifier: ~0.89.0
+        version: 0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/events@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5)))(@typespec/http@1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5)))
       '@typespec/streams':
-        specifier: ~0.88.0
-        version: 0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))
+        specifier: ~0.89.0
+        version: 0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))
       '@typespec/versioning':
-        specifier: ~0.88.0
-        version: 0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))
+        specifier: ~0.89.0
+        version: 0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))
       '@typespec/xml':
-        specifier: ~0.88.0
-        version: 0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))
+        specifier: ~0.89.0
+        version: 0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))
       linkifyjs:
         specifier: ^4.4.0
         version: 4.4.0
@@ -61,17 +61,17 @@ importers:
         version: 7.2.5
     devDependencies:
       '@azure-tools/azure-http-specs':
-        specifier: 0.1.0-alpha.47
-        version: 0.1.0-alpha.47(44c947ee7c102fa753875ae84d81ad73)
+        specifier: 0.1.0-alpha.48
+        version: 0.1.0-alpha.48(87a0310e8227eda95de24ba67c4dac11)
       '@azure-tools/typespec-azure-core':
-        specifier: ~0.74.0
-        version: 0.74.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/http@1.18.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))))(@typespec/rest@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/http@1.18.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5)))))
+        specifier: ~0.75.0
+        version: 0.75.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/http@1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))))(@typespec/rest@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/http@1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5)))))
       '@azure-tools/typespec-azure-resource-manager':
-        specifier: ~0.74.0
-        version: 0.74.0(df7d1c1174d70a579f4eca78bcf63d44)
+        specifier: ~0.75.0
+        version: 0.75.0(87e12eb22dd34d469affbac98c0bdc15)
       '@azure-tools/typespec-azure-rulesets':
-        specifier: ~0.74.0
-        version: 0.74.0(@azure-tools/typespec-azure-core@0.74.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/http@1.18.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))))(@typespec/rest@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/http@1.18.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))))))(@azure-tools/typespec-azure-resource-manager@0.74.0(df7d1c1174d70a579f4eca78bcf63d44))(@azure-tools/typespec-client-generator-core@0.74.0(da95eef96232d367f55abd2114a671f5))(@typespec/compiler@1.18.1(@types/node@22.20.5))
+        specifier: ~0.75.0
+        version: 0.75.0(@azure-tools/typespec-azure-core@0.75.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/http@1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))))(@typespec/rest@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/http@1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))))))(@azure-tools/typespec-azure-resource-manager@0.75.0(87e12eb22dd34d469affbac98c0bdc15))(@azure-tools/typespec-client-generator-core@0.75.1(4f6cb17c999e2e70744c938dec076c75))(@typespec/compiler@1.19.0(@types/node@22.20.5))
       '@eslint/js':
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.16.0)
@@ -82,11 +82,11 @@ importers:
         specifier: ^5.0.6
         version: 5.0.6
       '@typespec/http-specs':
-        specifier: 0.1.0-alpha.46
-        version: 0.1.0-alpha.46(c5177f6e1a72f34f522ad5d85b079bea)
+        specifier: 0.1.0-alpha.47
+        version: 0.1.0-alpha.47(5c5b5c7cc33740c46af32369448e6110)
       '@typespec/spector':
-        specifier: 0.1.0-alpha.31
-        version: 0.1.0-alpha.31(@types/node@22.20.5)(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5)))
+        specifier: 0.1.0-alpha.32
+        version: 0.1.0-alpha.32(@types/node@22.20.5)(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5)))
       '@vitest/coverage-v8':
         specifier: ^5.0.5
         version: 5.1.2(vitest@5.1.2)
@@ -108,41 +108,41 @@ importers:
 
 packages:
 
-  '@azure-tools/azure-http-specs@0.1.0-alpha.47':
-    resolution: {integrity: sha512-+TiakqWGB6CSxeSR6pJuAKGh+onggF566xrheKQ3wpytuKXSpV7Xf5CZ9U0YNXLqeeJFXX1CM9I7dwoxmXwJiA==}
+  '@azure-tools/azure-http-specs@0.1.0-alpha.48':
+    resolution: {integrity: sha512-0cDJW3rf4FckbmFh4ekxl8DVJpm/o1/gPofTG3Rtj2EGuJWAsFjdvCUumBcKoWC4Ioa2MAz9L6WyFMbxKKH5rA==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
-      '@azure-tools/typespec-azure-core': ^0.74.0
-      '@typespec/compiler': ^1.18.0
-      '@typespec/http': ^1.18.0
-      '@typespec/rest': ^0.88.0
-      '@typespec/versioning': ^0.88.0
-      '@typespec/xml': ^0.88.0
+      '@azure-tools/typespec-azure-core': ^0.75.0
+      '@typespec/compiler': ^1.19.0
+      '@typespec/http': ^1.19.0
+      '@typespec/rest': ^0.89.0
+      '@typespec/versioning': ^0.89.0
+      '@typespec/xml': ^0.89.0
 
-  '@azure-tools/typespec-autorest@0.74.0':
-    resolution: {integrity: sha512-KrWwnITMChp2lriZOR8QpvkE3zdphU3p6NKO/41iVokIMc9+DGxnDgB5Eitp0x4QGxVV4qH9lZTS8epjeVntsQ==}
+  '@azure-tools/typespec-autorest@0.75.0':
+    resolution: {integrity: sha512-7xhA7S0esmvE5evmxaavM8SKJ7Obtxcqlv/RvRMRXS+myL6BkO5IcniO7QpClMF6EswfebBHygofZo93Z0kbTQ==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
-      '@azure-tools/typespec-azure-core': ^0.74.0
-      '@azure-tools/typespec-azure-resource-manager': ^0.74.0
-      '@azure-tools/typespec-client-generator-core': ^0.74.0
-      '@typespec/compiler': ^1.18.0
-      '@typespec/http': ^1.18.0
-      '@typespec/openapi': ^1.18.0
-      '@typespec/rest': ^0.88.0
-      '@typespec/versioning': ^0.88.0
-      '@typespec/xml': ^0.88.0
+      '@azure-tools/typespec-azure-core': ^0.75.0
+      '@azure-tools/typespec-azure-resource-manager': ^0.75.0
+      '@azure-tools/typespec-client-generator-core': ^0.75.0
+      '@typespec/compiler': ^1.19.0
+      '@typespec/http': ^1.19.0
+      '@typespec/openapi': ^1.19.0
+      '@typespec/rest': ^0.89.0
+      '@typespec/versioning': ^0.89.0
+      '@typespec/xml': ^0.89.0
     peerDependenciesMeta:
       '@typespec/xml':
         optional: true
 
-  '@azure-tools/typespec-azure-core@0.74.0':
-    resolution: {integrity: sha512-Kuq5mOLXkRZ3+qP/OIjT5oxwjt/GBKGB8lnCVCrPZUy4/nxe7lj6QAMBt9sdoVZgYn91kxiqfmyOrqs8/550xQ==}
+  '@azure-tools/typespec-azure-core@0.75.0':
+    resolution: {integrity: sha512-J9xbklA6m96MmWJ4BkG2KrrIL52ZiYFg/4c42PGt6G3YuFieYG4wBha0sDWH6iJVPPN69et2BNiCsuyP2FEJXg==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
-      '@typespec/compiler': ^1.18.0
-      '@typespec/http': ^1.18.0
-      '@typespec/rest': ^0.88.0
+      '@typespec/compiler': ^1.19.0
+      '@typespec/http': ^1.19.0
+      '@typespec/rest': ^0.89.0
 
   '@azure-tools/typespec-azure-examples@0.3.0':
     resolution: {integrity: sha512-PrkR9QktwD1N3J/QqqZrwlRtHpK8y/dykxvLHu8/QqhfikS/BLPP7ZU7NGMm9M5l6nd04P/t60H7gC6+12OOzw==}
@@ -154,40 +154,41 @@ packages:
       '@typespec/compiler':
         optional: true
 
-  '@azure-tools/typespec-azure-resource-manager@0.74.0':
-    resolution: {integrity: sha512-qhSsSjgBCP7y5ZfwX5mdiO6UISkRJFDJ4FFA9m/o1vFdo6DNYrSue37lGFGPxhd2M0s/B/m9Cs4Ktt0EzX258A==}
+  '@azure-tools/typespec-azure-resource-manager@0.75.0':
+    resolution: {integrity: sha512-2uvCTsUrnjuaRzBTElyLfjGadFQx2Carxj5vPU5W7tXmfXOxPjXi0m/PnaLzAYKDeZ4R9CjAgEaJpmHz3sN/pw==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
-      '@azure-tools/typespec-azure-core': ^0.74.0
-      '@typespec/compiler': ^1.18.0
-      '@typespec/http': ^1.18.0
-      '@typespec/openapi': ^1.18.0
-      '@typespec/rest': ^0.88.0
-      '@typespec/versioning': ^0.88.0
+      '@azure-tools/typespec-azure-core': ^0.75.0
+      '@typespec/compiler': ^1.19.0
+      '@typespec/http': ^1.19.0
+      '@typespec/openapi': ^1.19.0
+      '@typespec/rest': ^0.89.0
+      '@typespec/versioning': ^0.89.0
 
-  '@azure-tools/typespec-azure-rulesets@0.74.0':
-    resolution: {integrity: sha512-CsaHm04nvt1Ns7BCHJlPy6uylvRPg8BLa2QcUBPMnK4ZqQXaQR8qGZze8cMMS5wesSdy7+E7yNTikK+vK404Fw==}
+  '@azure-tools/typespec-azure-rulesets@0.75.0':
+    resolution: {integrity: sha512-IfkBgcR38OGaf6hGnhsFWv54rMOVrinI45Bi8Lf9jERCTtlUTM6K6ocQwLIW3JPwje3clFT5vzgt1qW9Rts28g==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
-      '@azure-tools/typespec-azure-core': ^0.74.0
-      '@azure-tools/typespec-azure-resource-manager': ^0.74.0
-      '@azure-tools/typespec-client-generator-core': ^0.74.0
-      '@typespec/compiler': ^1.18.0
+      '@azure-tools/typespec-azure-core': ^0.75.0
+      '@azure-tools/typespec-azure-resource-manager': ^0.75.0
+      '@azure-tools/typespec-client-generator-core': ^0.75.0
+      '@typespec/compiler': ^1.19.0
 
-  '@azure-tools/typespec-client-generator-core@0.74.0':
-    resolution: {integrity: sha512-jB35DAKDVNm/HQoJkHc37j66NDeeueXLdgyr6L7auzBcQsB53xaO+qIq99KyvXrdSTeKTluhbGHgqxZdplIIjA==}
+  '@azure-tools/typespec-client-generator-core@0.75.1':
+    resolution: {integrity: sha512-7nvhenMgRYx7A3y+Bz9J32y2Nov49U99xzboP3gBhIcJ+AaCm2zQGcb4flXTdnMjNRpRD4cueYIiKFvkh8GW3w==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
-      '@azure-tools/typespec-azure-core': ^0.74.0
-      '@typespec/compiler': ^1.18.0
-      '@typespec/events': ^0.88.0
-      '@typespec/http': ^1.18.0
-      '@typespec/openapi': ^1.18.0
-      '@typespec/rest': ^0.88.0
-      '@typespec/sse': ^0.88.0
-      '@typespec/streams': ^0.88.0
-      '@typespec/versioning': ^0.88.0
-      '@typespec/xml': ^0.88.0
+      '@azure-tools/typespec-azure-core': ^0.75.0
+      '@azure-tools/typespec-azure-resource-manager': ^0.75.0
+      '@typespec/compiler': ^1.19.0
+      '@typespec/events': ^0.89.0
+      '@typespec/http': ^1.19.0
+      '@typespec/openapi': ^1.19.0
+      '@typespec/rest': ^0.89.0
+      '@typespec/sse': ^0.89.0
+      '@typespec/streams': ^0.89.0
+      '@typespec/versioning': ^0.89.0
+      '@typespec/xml': ^0.89.0
 
   '@azure/abort-controller@2.2.0':
     resolution: {integrity: sha512-fNAjWnA/nZ2jz31kxR/AqRaUT8ewHBw/WuBIosK0moMy1C9e5ValbDfFdIxJzVOOYaYkV/b2F1S4H/aHiqfVQg==}
@@ -197,8 +198,8 @@ packages:
     resolution: {integrity: sha512-IUZydyTUkDnYdstOW9pFOOUQlBjAepK5teihDE3x6yxsPJs/hsAaaYpeGxdxrgtOiJbBKSjKW7MDk7AEhb4LRg==}
     engines: {node: '>=22.0.0'}
 
-  '@azure/core-client@1.11.1':
-    resolution: {integrity: sha512-2QygG2F76ZpMP2eMztiJvAiFMu71M9rDeU7vO/QKg5Css7MgM4frUOslFjhVjRhbGaCNPtz/S8M6y46/fFKVuQ==}
+  '@azure/core-client@1.11.2':
+    resolution: {integrity: sha512-ajuIU1aMoTs/ERYrKnIqQrV5Vz3RL8mwDC5RdedIXUvR7pi6cWzeYmt0LfNz6+W91CuCO4WJG0zA6+PhU1X+hw==}
     engines: {node: '>=22.0.0'}
 
   '@azure/core-http-compat@2.5.0':
@@ -220,8 +221,8 @@ packages:
     resolution: {integrity: sha512-/shnJ+ooO8WPxDhPEeI/2oRQuubn16gZ6CvlbpWbEswZfzwI9tI/sMAHmF3x1LuQ9yZYXfLW3TjzGMLEC5blKg==}
     engines: {node: '>=22.0.0'}
 
-  '@azure/core-rest-pipeline@1.25.0':
-    resolution: {integrity: sha512-bMs8ekJLjX8wPV+9IPBges1SLPyuDtE9g5gLDWOpxzKcoOFQnpLGkbcT1tdw3FaAmDS1gnPmMmJ6y/T5B96kIA==}
+  '@azure/core-rest-pipeline@1.25.1':
+    resolution: {integrity: sha512-fTIA3CAm/cdODqiXkO6jYOIkU2Ylld7vq65KGc70gTwl12sLQsC8v7I5t6tp2N2CfUONzZBXyeFw7KEu6Ks2zg==}
     engines: {node: '>=22.0.0'}
 
   '@azure/core-tracing@1.4.0':
@@ -232,8 +233,8 @@ packages:
     resolution: {integrity: sha512-9n2pWK61veAuN0V20t9lOuoV4CFMdyAZ1ygZzvBGk/pBBJRib/PjL9PLXa/aI2CcPpyHfqVsxxqLCYl6uZlfDw==}
     engines: {node: '>=22.0.0'}
 
-  '@azure/core-xml@1.6.0':
-    resolution: {integrity: sha512-e7lX/dk//F6Qf7BB6PTY4+p2yuOQtyOeHGyapYHNwqSp2OnYpwQt49A/Nin2XmKBQ69pwagR4k/lQBq8lbHQkA==}
+  '@azure/core-xml@1.6.1':
+    resolution: {integrity: sha512-u+SvC+010CAdbqfGJki2Ppk8LVReOpSRM/xbNqHe53IXgXEWkq4lJkCw3cBvHN8OtGAusQ2eI/AGfFmreaHFRw==}
     engines: {node: '>=22.0.0'}
 
   '@azure/identity@4.14.1':
@@ -244,16 +245,16 @@ packages:
     resolution: {integrity: sha512-rbAE25KUfjU/s3XHUdJgceoCP5dEOpMx85J04kF+QMdta73XkuG9JGHHinch+XIoKpBdqljin+KqURpJriSzLA==}
     engines: {node: '>=22.0.0'}
 
-  '@azure/msal-browser@5.28.0':
-    resolution: {integrity: sha512-f3yY518Z++x3ZogCbcLK6vnABgpxc8rAKGKtQibcUJKAVU9gamgh5mNAPJIRwduzXQvO2xtHx/gtmPz8iuZ8+w==}
+  '@azure/msal-browser@5.31.1':
+    resolution: {integrity: sha512-DUthLEckBls+DlmJ0gHGJCNx/DH6uPup81v6l9jH1DIz8KPiMuPXfA4Ri4hGel7bwqkvHQW1Ln0vJqfZOQdmbQ==}
     engines: {node: '>=0.8.0'}
 
-  '@azure/msal-common@16.16.0':
-    resolution: {integrity: sha512-EZgd8h5nczsdRAQAgXA0A0pC5L/zj43n1jePXvUMgdwXMbH2zhb7b7Hp+Oe7ZOODK/sch2x+soD6FOrtgUbx/w==}
+  '@azure/msal-common@16.18.0':
+    resolution: {integrity: sha512-s8KSGftv9kpQDD4RpOPTdsyK3SjSIKdCNDfAjeWOQAKi/EkNZ0Bk9ePZS+rUdYXXSSuQH5n992+zOZFP60W+uw==}
     engines: {node: '>=0.8.0'}
 
-  '@azure/msal-node@7.2.0':
-    resolution: {integrity: sha512-Y87VJsMWF4jiqLqq8XYLb1o+rGc/HacwS3Zydi3bDtaVm5Sa8FlB7YrKrBFKRIYj27RJXAaDkErImMAqtM10Pg==}
+  '@azure/msal-node@7.2.4':
+    resolution: {integrity: sha512-zJxXVdSuWgog5ZVKGfS/OqZqKGkNu/N55xHlyGYvwJzjgWJWqCg0zy9meOCa7CFG1npTGdX4bvtNS/zZ7tQdzg==}
     engines: {node: '>=20'}
 
   '@azure/storage-blob@12.34.0':
@@ -264,8 +265,8 @@ packages:
     resolution: {integrity: sha512-bttzuhQiCIwrkzjPDA+AtAR7dg19L/CC6ztcqJ5LfvWpXuys9mHp0UQ0udYnoUvv9SCT9KTR5kqFvFr0e6k0lQ==}
     engines: {node: '>=22.0.0'}
 
-  '@babel/code-frame@8.0.6':
-    resolution: {integrity: sha512-uMHhvmDmwFiLuiozaoRYTZHqMFuu3fem/X9JY78lohAuLoh8LSGGC8JqUzo2cVuBsBxkjMZNk56CE7ock8Xxkw==}
+  '@babel/code-frame@8.1.5':
+    resolution: {integrity: sha512-17l1zOyhEd2QopJWkvr3vhg0r5ocqchm3vGfSYx2ehswZe3TWPwggvv/5YymwNWi5ZXwq/9R/PisbCtQDY9v+A==}
     engines: {node: ^22.18.0 || >=24.11.0}
 
   '@babel/helper-string-parser@7.29.15':
@@ -276,8 +277,8 @@ packages:
     resolution: {integrity: sha512-qehxGkRj55h/ff8EMaJ+cYhyaKlHIxqYDn682wQD7RNp9UujOQsHog2uS0r2vzr4pW+sXf90NeeayjcNaX3fFg==}
     engines: {node: '>=6.9.0'}
 
-  '@babel/helper-validator-identifier@8.0.6':
-    resolution: {integrity: sha512-HYx0YmuchRxRSpnjvcNffnPS8DCauKNmnumIuHG3jnQAVewRA7kfJGwF13ayEpSZs7s4R/oBH4eppuXcAQd5JQ==}
+  '@babel/helper-validator-identifier@8.1.5':
+    resolution: {integrity: sha512-NRlPW1cWEuh3BRjDsro0vFFjKyqRKP4Xkan1CDcYu5igr4mXgnQ3xjWRTBl7gXyEX3UUvZl1MBbPPdqsTvPflg==}
     engines: {node: ^22.18.0 || >=24.11.0}
 
   '@babel/parser@7.29.15':
@@ -367,16 +368,12 @@ packages:
     resolution: {integrity: sha512-bV0Tgo9K4hfPCek+aMAn81RppFKv2ySDQeMoSZuvTASywNTnVJCArCZE2FWqpvIatKu7VMRLWlR1EazvVhDyhQ==}
     engines: {node: '>=18.18'}
 
-  '@inquirer/ansi@2.0.10':
-    resolution: {integrity: sha512-dwrc+1aqVZpHNkNDswXGtn1typ+Pxpo5FHZRyBw1le7onEJUkPUkYOY1FIFC1LvFMYUqqLuWBwElhAmencL7MQ==}
+  '@inquirer/ansi@2.1.2':
+    resolution: {integrity: sha512-gs91nc/KlpNAEWKdSrxZ+Sqwv/IxWMXvGkORdr0gmAz1eDre1o9Y7RCusRMS78TvUyNGiy+nPjQpIsMk2FDZfg==}
     engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
 
-  '@inquirer/ansi@2.1.1':
-    resolution: {integrity: sha512-WwCc5T9554vU/M3W6mztOJvZK/5RgMwQsGlSZSZpKA/H2IfsTWIPdn1WiS8+HHjhe3H0IsmQCXUlDbvGM6vvuA==}
-    engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
-
-  '@inquirer/checkbox@5.2.8':
-    resolution: {integrity: sha512-NY/S1EalQhlonqhwwsarrcnkH7s9ByQuvjWYdk1jB2Gb9EPQJjKkhCTWjM3yQ0UpHaLm1XbIL89b+32G8rhO5w==}
+  '@inquirer/checkbox@5.3.2':
+    resolution: {integrity: sha512-UQTVHrlPwCqr2nLYXkGIAphFWKus1RawUpflWTrDZHXmo33DHFGLJIrAoyWQXcsDB9HrbZglIZdepgqUx1QP0Q==}
     engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
     peerDependencies:
       '@types/node': '>=18'
@@ -384,8 +381,8 @@ packages:
       '@types/node':
         optional: true
 
-  '@inquirer/checkbox@5.3.1':
-    resolution: {integrity: sha512-AWb8O1kl/olRQt0fReEIlu8iCn8qaQ0OEIffeFsMrfhIlVSz/ud1EeeBhWnm057xhRqD+kYVD7Fk2X9Bk/oW6w==}
+  '@inquirer/confirm@6.4.2':
+    resolution: {integrity: sha512-4vqBFW+CLfZRwfA5DHAPMvpR3KA7JEoWEpiqkQFAEKKodc60R5I4P2Cus0dKP5hQokkhzvp3plGuhqHY0gvq7A==}
     engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
     peerDependencies:
       '@types/node': '>=18'
@@ -393,52 +390,21 @@ packages:
       '@types/node':
         optional: true
 
-  '@inquirer/confirm@6.3.5':
-    resolution: {integrity: sha512-BJ59BOyURiZiAxdr9AuRu38/k+rV+DcTIM2fUF/c/BXrab6H8zMZTTOl3LgkSJH96Xob2vOJxDiBkHiz32Xx2w==}
+  '@inquirer/core@12.1.2':
+    resolution: {integrity: sha512-nKOyNA7cimSDAxFP0P4kl4cOpt1FsGghAlh/PQBoHoz4tKmg9PWhlGD2OEJMuZevR3g8X4SVNrIo7Z6iRzCC4Q==}
     engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
     peerDependencies:
       '@types/node': '>=18'
     peerDependenciesMeta:
       '@types/node':
         optional: true
-
-  '@inquirer/confirm@6.4.1':
-    resolution: {integrity: sha512-ZLvGnS/+OtditM3RxULWDI3FVl3lR8mvh1ljZ8GCK8XKyfjI6Fq+ni6/2gbbH6n3gj6tinfNbE3QPplZ/xNVtQ==}
-    engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
-    peerDependencies:
-      '@types/node': '>=18'
-    peerDependenciesMeta:
-      '@types/node':
-        optional: true
-
-  '@inquirer/core@12.0.6':
-    resolution: {integrity: sha512-5yxn2LsJ8Tu4ei2a+yNkmFRhM/cb+JMEsEs/AW6CCOnBnpMy4IjYiPMFyHtYq8weOmlTyqqCx40y0DsD7OsEPw==}
-    engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
-    peerDependencies:
-      '@types/node': '>=18'
-    peerDependenciesMeta:
-      '@types/node':
-        optional: true
-
-  '@inquirer/core@12.1.1':
-    resolution: {integrity: sha512-JrVSjoB/+B4le+A/0GyZGv/oIK30KgGNUA0eVtEMNQLUmdpizfyXM0zglUZnwTtHLjpKGRlU/q6Iv5z2GYQw9w==}
-    engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
-    peerDependencies:
-      '@types/node': '>=18'
-    peerDependenciesMeta:
-      '@types/node':
-        optional: true
-
-  '@inquirer/figures@2.0.10':
-    resolution: {integrity: sha512-51elrUJV3jZpvD0ygz8+U10Kc6+Lzqln+/tYmnbhy6jo5oXpE6hMCcv+OTBC0enwJXsb3JIuT3VtEinRNCSK2A==}
-    engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
 
   '@inquirer/figures@2.1.1':
     resolution: {integrity: sha512-63AOoKi9Wlsd1G+X5dKRg15GzN/WIEf0VghxHkcVn9JswideMlwq40qJMAO3II6JyhpDZPmi3CmVKjwOSYBAmA==}
     engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
 
-  '@inquirer/input@5.1.9':
-    resolution: {integrity: sha512-2Vd5T7lTxfgJMpAd3aOu6bQpbUnCU7tBgvTQIZkP/7juJzmRmTM2t5XfOCuirFduWLTSJI/WZp32Cq1E01TVeg==}
+  '@inquirer/input@5.2.2':
+    resolution: {integrity: sha512-/W3n9NkzbwfVKU+4wcV49WFXHJJ30+vTlcc5XRxerf/I5Y/jrjcZhfz5OKTxM27mo7iT9XCWWQk+jVRFu+UTWw==}
     engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
     peerDependencies:
       '@types/node': '>=18'
@@ -446,8 +412,8 @@ packages:
       '@types/node':
         optional: true
 
-  '@inquirer/input@5.2.1':
-    resolution: {integrity: sha512-HvxWvTZ+Yn7Ad0HJ6C4ajlLWL+cEIPMPjwkcqythTxu4nxwvFSNkEpBQJbnhSW3zbEi0JQ84I93CRsCz9P/opw==}
+  '@inquirer/select@5.3.2':
+    resolution: {integrity: sha512-Qr0NmSK4s0iAhPqTh8vOQOzotgilsQAAHUAJ6mR/NYp9sQjUaz384KoV9XriovyALHPcjoVJq6AbLFvAXdBhLQ==}
     engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
     peerDependencies:
       '@types/node': '>=18'
@@ -455,45 +421,14 @@ packages:
       '@types/node':
         optional: true
 
-  '@inquirer/select@5.2.8':
-    resolution: {integrity: sha512-BklkkAAOpjdCfuQw5fVGcDuhKxA7T1iBpn6b2JUvDDdkIsO3Ftlg+WnWUCVpkUBFagL2o036OFW+xL4lC9wIPw==}
+  '@inquirer/type@4.3.2':
+    resolution: {integrity: sha512-8qv52TJcz1pUvUcZ4VFJ2xSQQEI3DVbCUJFfVORQ6qAqgb8XaUuNZaZ6ET3D8p9ZBv2dWvNAKPamXNYk+o2vig==}
     engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
     peerDependencies:
       '@types/node': '>=18'
     peerDependenciesMeta:
       '@types/node':
         optional: true
-
-  '@inquirer/select@5.3.1':
-    resolution: {integrity: sha512-V5LBhmayDvTJwcY0ADCyikptINrzSr+SIsoflkWovVTJ3qETyVhyX96hfFgy80jK8YaUe/wjTb9to3oPaw5VyQ==}
-    engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
-    peerDependencies:
-      '@types/node': '>=18'
-    peerDependenciesMeta:
-      '@types/node':
-        optional: true
-
-  '@inquirer/type@4.2.1':
-    resolution: {integrity: sha512-lDkPsnv5M5CcYB2T1qTc3dobNTPkVr4DU3Ic2Q6SW8/qVRHgvzdRdmVZ6YqG9Ag1aJTeMsLU0s0WPRh3CZWDQQ==}
-    engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
-    peerDependencies:
-      '@types/node': '>=18'
-    peerDependenciesMeta:
-      '@types/node':
-        optional: true
-
-  '@inquirer/type@4.3.1':
-    resolution: {integrity: sha512-WzfM7UPG5F8fhKPey5pTkAZQrGcGjOHbm6YLotuDdiuAkXEHiHSZh59yNeZs4RyrMHcZEZrl+GOcuLzzfLKJqg==}
-    engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
-    peerDependencies:
-      '@types/node': '>=18'
-    peerDependenciesMeta:
-      '@types/node':
-        optional: true
-
-  '@isaacs/fs-minipass@4.0.1':
-    resolution: {integrity: sha512-wgm9Ehl2jpeqP3zw/7mo3kRHFp5MEDhqAdwy1fTGkHAwnkGOVsgpvQhL8B5n1qlb01jV3n/bI0ZfZp5lWA1k4w==}
-    engines: {node: '>=18.0.0'}
 
   '@isaacs/nonrecursive-glob-match@1.1.0':
     resolution: {integrity: sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==}
@@ -655,11 +590,11 @@ packages:
   '@types/node@22.20.5':
     resolution: {integrity: sha512-U2+DNr+wSjpsTS/wZGYHq7GcwfuSmKiKvoPvK22zwTlRhU91yOniN4qRR5KhIjvif7ysw/dz/hKmfDH0Ris4aA==}
 
-  '@types/node@25.9.9':
-    resolution: {integrity: sha512-b4e2xxj/yMeT2hNlD6x7zNFiQK2Dlmkb9CQ6v3/1G2RezKN4YS2lcEv8lzGm1mhs4f2lM4yNAMI/zUDBZBBt7w==}
+  '@types/node@25.9.12':
+    resolution: {integrity: sha512-49uWGmIcvfuuEnFIm83Pn7MGcDvdY8UQ3v3DF4O0ouWbElWTaT/HudacSntQwFrnLAgiMoKtXEVV5dFC+DZ2cQ==}
 
-  '@types/node@26.6.6':
-    resolution: {integrity: sha512-MzQj+8Kx3XI40OmUAE6Qoh58ZMNstNNMwn2nfd3qWsfe7nDNSqJNzes4njhz6AHwrSHOffSLwXU6yb474Q4aog==}
+  '@types/node@26.6.11':
+    resolution: {integrity: sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==}
 
   '@types/semver@7.8.0':
     resolution: {integrity: sha512-1mAINjtQCXXeLkJ9ehXkwOcBpqtLxiVtKhpUf83DdRNdQKV0iXZpaHYqRr7nj+wvxuJzoAmAwXI+sCNMv1CzLQ==}
@@ -734,57 +669,52 @@ packages:
     resolution: {integrity: sha512-mbCddXd+jm7hfx7w2YU64/Av4/NqqeG3GoRZgxPcgoTxYjhrcfJRw9ULch71SS4G+Q3bOXFhRvPqjguN0Hyp5w==}
     hasBin: true
 
-  '@typespec/compiler@1.18.0':
-    resolution: {integrity: sha512-1KdfK2rVLtBKB+VaoDPUDFr9k/tNH7HqytJHJIMT8GouoDCCCA6Una8M4wBbc2T/J9/79EM+tqVHIXrO/c8V8Q==}
+  '@typespec/compiler@1.19.0':
+    resolution: {integrity: sha512-kO8maPI28uG0pCU5mNK0aC5YOCn3VE7rUl00neR2zW7FpJjLzY+kBfy88Z6Lop/CQs57DOrGXKla1TIoyfoq3w==}
     engines: {node: '>=22.0.0'}
     hasBin: true
 
-  '@typespec/compiler@1.18.1':
-    resolution: {integrity: sha512-AaUZHly46lO1EsHDB6hWDRi5mwsd1JiX3BzXaTB3w5g1w2S3HjiGx7oH/ZxiIlrOaWpR4z4VJ4Jk7RVYRxtIcA==}
-    engines: {node: '>=22.0.0'}
-    hasBin: true
-
-  '@typespec/events@0.88.0':
-    resolution: {integrity: sha512-DaHp76AQBhIdqBrQjcclQMoWc8iEzL3fVo4laxIxEpybyK3JpJu8Jyu7yofM5MB/YwzUKrK9wVOpx/tUCa4fqQ==}
+  '@typespec/events@0.89.0':
+    resolution: {integrity: sha512-697PqnUv+vtNBK3lb2EHXILjenz9o+RpOkIHjf/RHNMDFeP8F6xGrbgAdSWnqYnLGrG1przE/WpchPvDrqHe+w==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
-      '@typespec/compiler': ^1.18.0
+      '@typespec/compiler': ^1.19.0
 
-  '@typespec/http-specs@0.1.0-alpha.46':
-    resolution: {integrity: sha512-/1qONuX5B2hMsd+qmKdRoFDJKwKE4k7BVeArAXx6CI4YIXSIdHjsw8kDy1AZjJ8yp0rZfgCD6n6C4xTZJ/ONJA==}
+  '@typespec/http-specs@0.1.0-alpha.47':
+    resolution: {integrity: sha512-S7nXvKSNMO1Flo9OZratR5j2YPtcTU/9fAFCA5duv9f1ls/sDNTF7mCg37kdpHLlo8wXzg90OZjzDrq865RKdQ==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
-      '@typespec/compiler': ^1.18.0
-      '@typespec/events': ^0.88.0
-      '@typespec/http': ^1.18.0
-      '@typespec/rest': ^0.88.0
-      '@typespec/sse': ^0.88.0
-      '@typespec/versioning': ^0.88.0
-      '@typespec/xml': ^0.88.0
+      '@typespec/compiler': ^1.19.0
+      '@typespec/events': ^0.89.0
+      '@typespec/http': ^1.19.0
+      '@typespec/rest': ^0.89.0
+      '@typespec/sse': ^0.89.0
+      '@typespec/versioning': ^0.89.0
+      '@typespec/xml': ^0.89.0
 
-  '@typespec/http@1.18.0':
-    resolution: {integrity: sha512-5RmsHcfJYIEKanRQDNYs4kRQQBtVDW46sCNdpbG1fgORzqjEP/Nkx+jFRHW99RlLwcAzX5VbrzM2TgzNCmcPfg==}
+  '@typespec/http@1.19.0':
+    resolution: {integrity: sha512-6g8iEFGpUkWmB0ySaHpnJTSM6fdstfXl0hzpyxckA6JaQq55pe3ZRzUH4D8KBtgDyFO5aCN9TrwDKn0JOmvBSg==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
-      '@typespec/compiler': ^1.18.0
-      '@typespec/streams': ^0.88.0
+      '@typespec/compiler': ^1.19.0
+      '@typespec/streams': ^0.89.0
     peerDependenciesMeta:
       '@typespec/streams':
         optional: true
 
-  '@typespec/openapi@1.18.0':
-    resolution: {integrity: sha512-b8zEqdZLqM2G6J0J0iACRfibVgVavBYib9qEqXkcJQSxT4QRKELMoa0LYia+qzmVwETq3is6xc6CcEU7RD/1JQ==}
+  '@typespec/openapi@1.19.0':
+    resolution: {integrity: sha512-tv201UnB3IaYKA86o3PR+njsTvUs8x51ZzHsSMHvjqbNYcskOVuIUHlZ7pSEGZg0pRRpbJfgjrL5fDpZ3/KlVg==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
-      '@typespec/compiler': ^1.18.0
-      '@typespec/http': ^1.18.0
+      '@typespec/compiler': ^1.19.0
+      '@typespec/http': ^1.19.0
 
-  '@typespec/rest@0.88.0':
-    resolution: {integrity: sha512-xWJ+bZ5AEe+PGrzyjqBamaBqpgdCHDygJIPX9HP9NAFfwPoompuMV1WqohDEkH7htFs06vECWQ+UeX8cU5bcwg==}
+  '@typespec/rest@0.89.0':
+    resolution: {integrity: sha512-f5vqD/3ggE82UR7cw6ojfPAgo3VqkW/j6uL+3VzpthLNR6ZM0rhwpUYisXFE1i2P7qYP1Xj3sLxkYp0vaxx7yg==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
-      '@typespec/compiler': ^1.18.0
-      '@typespec/http': ^1.18.0
+      '@typespec/compiler': ^1.19.0
+      '@typespec/http': ^1.19.0
 
   '@typespec/spec-api@0.1.0-alpha.17':
     resolution: {integrity: sha512-HJn5uNarzrR0pYfpdmle26mET70/8HYZJPorjw40FCALdlyr1+d03j5wCDz0Ec+LBOPM77BsYY7PDHpembUu+A==}
@@ -794,42 +724,41 @@ packages:
     resolution: {integrity: sha512-Ljnum8JncwejLERWxfSh8hZHRsHb+ZDuekvQgkVAyVWJ5e58QEwW6rVOC3+9SegVnwI0N0QVm9w6sB/e7ZxM7Q==}
     engines: {node: '>=22.0.0'}
 
-  '@typespec/spector@0.1.0-alpha.31':
-    resolution: {integrity: sha512-oVt+mzNj4FaN1QrsJwTqosWjOh2kt3Q3uTxWBahQjY4i2Hl5EzsH0jZEHpqmlBSgpBcdfc0okR0ZlUPpiu+Vpw==}
+  '@typespec/spector@0.1.0-alpha.32':
+    resolution: {integrity: sha512-V6cw89V9PoJCEz2n4xW/FR/uGaL8WSdwWrEBhWMPbxen80LPCXrQR9V/g4gV9jj3iNM9VfGxOHSXLL0r7/upZg==}
     engines: {node: '>=22.0.0'}
     hasBin: true
 
-  '@typespec/sse@0.88.0':
-    resolution: {integrity: sha512-urDijWfLLMjEenUmoZ6xYnv2kWHwyWPt7dgwTuXQSIgd81yp5f3PzbsTR5GPdy2OXkQOjpS+xhWEuc/lrN0DIA==}
+  '@typespec/sse@0.89.0':
+    resolution: {integrity: sha512-waKKkak2T9fg1rLp+PMbjWgcUPQZdQtiK/n0bCHjuMA+g0urQUGlSjI7jzJNX7XVW3pQehvcWJpsoDlZhosM7A==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
-      '@typespec/compiler': ^1.18.0
-      '@typespec/events': ^0.88.0
-      '@typespec/http': ^1.18.0
-      '@typespec/streams': ^0.88.0
+      '@typespec/compiler': ^1.19.0
+      '@typespec/events': ^0.89.0
+      '@typespec/http': ^1.19.0
+      '@typespec/streams': ^0.89.0
 
-  '@typespec/streams@0.88.0':
-    resolution: {integrity: sha512-LS4xQmATeNo6A3FXsLee/2y0a/gy64vwfU2XRVp7lHomqYsBDCxgdXXi8RAFQjWhlxLcKthb0mKE8ih4AsV7vw==}
+  '@typespec/streams@0.89.0':
+    resolution: {integrity: sha512-6K2ZSkbwWOVQJMFfM86Fyt6StQU0+9JaIZofRB/amawdN6qG1/2311tfH0PcIBAyod1RlYBnD7Ztr1QrWfQbmg==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
-      '@typespec/compiler': ^1.18.0
+      '@typespec/compiler': ^1.19.0
 
-  '@typespec/ts-http-runtime@0.3.10':
-    resolution: {integrity: sha512-vddvvtZ7sejSlCv+OIkn2ztjB1O31Fc2JsxI/YK725r3elXXlF/J3o3lbXJFRhoeWRWK1tjdZ+GTi6Fdtrp+EA==}
+  '@typespec/ts-http-runtime@0.3.11':
+    resolution: {integrity: sha512-KZlacW7zFdcIOAcpNiV5U9fy0Tfgw7xdEc4rVyuUtQS+UR1Sn32PXuAz+AJ70Y0yzTWh62/pEEpFmWUJl6YySw==}
     engines: {node: '>=22.0.0'}
-    deprecated: A newer version 0.3.11 has been published.
 
-  '@typespec/versioning@0.88.0':
-    resolution: {integrity: sha512-XhPJ4ItiqPwmpgo3esDKEbRU5UA5YRrNpWpyCdhFC/XYCJLUxXYHak392Yb1LzNjvseqjGNf/FXM2W03FhghKA==}
-    engines: {node: '>=22.0.0'}
-    peerDependencies:
-      '@typespec/compiler': ^1.18.0
-
-  '@typespec/xml@0.88.0':
-    resolution: {integrity: sha512-SEWLR9yaMHzA+AlDZoHsm4lpVq2lATbN9WYZAd1MRT26m/oX2JFQBq/cVZUawMQWPDDAz1c3Xn9JRWtv3KJSzA==}
+  '@typespec/versioning@0.89.0':
+    resolution: {integrity: sha512-qjaYAOfiND6tUXWstyuLPFWAo/+kPsWNilizG0ht0w43y7zLGDA1jKzaEGbEXjzHN11goDQqDh/TwDAiuCbWpA==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
-      '@typespec/compiler': ^1.18.0
+      '@typespec/compiler': ^1.19.0
+
+  '@typespec/xml@0.89.0':
+    resolution: {integrity: sha512-bO5BWhTL9nBxYghnJA2W2cUAnKfyWOPJ2r+9TO9fLSZ0MLWPqw4ZgZ8+hX/Fp5N7X+Kiq5yZcSc33NYdg/O1GQ==}
+    engines: {node: '>=22.0.0'}
+    peerDependencies:
+      '@typespec/compiler': ^1.19.0
 
   '@vitest/coverage-v8@5.1.2':
     resolution: {integrity: sha512-VG0JLv0T4kr1fR6QAfe8PTou+Frc4t0u4j+oKgDH3djJpFawzBfGyX14/z56NXoCTNem3OEphzCJhc4DkE62xQ==}
@@ -887,9 +816,9 @@ packages:
     engines: {node: '>=0.4.0'}
     hasBin: true
 
-  agent-base@9.0.0:
-    resolution: {integrity: sha512-TQf59BsZnytt8GdJKLPfUZ54g/iaUL2OWDSFCCvMOhsHduDQxO8xC4PNeyIkVcA5KwL2phPSv0douC0fgWzmnA==}
-    engines: {node: '>= 20'}
+  agent-base@7.1.4:
+    resolution: {integrity: sha512-MnA+YT8fwfJPgBx3m60MNqakm30XOkyIoH1y6huTQvC0PwZG7ki8NacLBcrPbNoo8vEZy7Jpuk7+jMO+CUovTQ==}
+    engines: {node: '>= 14'}
 
   ajv-formats@3.0.1:
     resolution: {integrity: sha512-8iUql50EUR+uUcdRQ3HDqa6EVyo3docL8g5WJ3FNcWmu62IbkGUue/pEyLBW8VGKKucTPgqeks4fIU1DA4yowQ==}
@@ -990,10 +919,6 @@ packages:
   change-case@5.4.4:
     resolution: {integrity: sha512-HRQyTk2/YPEkt9TnUPbOpr64Uw3KOicFWPVBb+xiHvd6eBx/qPr9xqfBFDT8P2vWsvvz4jbEkfDe71W3VyNu2w==}
 
-  chownr@3.0.0:
-    resolution: {integrity: sha512-+IxzY9BZOQd/XuYPRmrvEVjF/nqj5kgT4kEq7VofrDoM1MxoRjEWkrCC3EtLi59TVawxTAn+orJwFQcrqEN1+g==}
-    engines: {node: '>=18'}
-
   cli-width@4.1.0:
     resolution: {integrity: sha512-ouuZd4/dm2Sw5Gmqy6bGyNNNe1qt9RpmxveLSO7KcgsTnU7RXfsw+/bukWGo1abgBiMAic068rclZsO4IWmmxQ==}
     engines: {node: '>= 12'}
@@ -1082,8 +1007,8 @@ packages:
   emoji-regex@10.6.0:
     resolution: {integrity: sha512-toUI84YS5YmxW219erniWD0CIVOo46xGKColeNQRgOzDorgBi1v4D71/OFzgD9GO2UGKIv1C3Sp8DAn0+j5w7A==}
 
-  encodeurl@2.0.1:
-    resolution: {integrity: sha512-Ev/hIyePLZtpL98x562lvPtenrUfGr0lfaf44HFZ+hDEwso7ccV9QAZrEVLg0hxNAzygaAFxy2dYaAKKM0G06A==}
+  encodeurl@2.0.3:
+    resolution: {integrity: sha512-mIteYONiEfc4xWf2F1WXovh1c8npzS00vNeiUPdwFF+QlVJni+gNvpQltLMQhob8rew/bWWc/bGTuUr0EUGt0w==}
     engines: {node: '>= 0.8'}
 
   env-paths@4.0.0:
@@ -1195,14 +1120,14 @@ packages:
   fast-uri@3.1.5:
     resolution: {integrity: sha512-gHwA1O9LDIcKunMKhObS/HimwtehO1nPUECKAu5TpKgaO19fcWEl4bliWe1jWxVFvIXztJjjQ4L8XQ1EU9f7Jw==}
 
-  fast-wrap-ansi@0.2.2:
-    resolution: {integrity: sha512-7F2Fl+TjRSenLqlU3UjSH0iyqopqoZIu7eZVpEirP2g1GtWa2G/ecEmBdgz31+Mxr+ELclgg6sokpSFIQiZ02Q==}
+  fast-wrap-ansi@0.2.4:
+    resolution: {integrity: sha512-JOeD2reFcbgF7Qz7OXH6wZ+BQUGGJYvMBjYl6wGJHhAe2sLahOawXXMYdoV37pGZnjp/RY5d5XFijOgO20CWMw==}
 
-  fast-xml-builder@1.3.1:
-    resolution: {integrity: sha512-pIM/1n3ntFXKYrUZwW7QCK0gAW7XY+wzj1YMIV3tLDvPj/V+zTGJK5e3/4WJfwj0qWw2ElNXiTixda/R+3YSug==}
+  fast-xml-builder@1.3.2:
+    resolution: {integrity: sha512-OX91VSlShLPDgRZV7tk/YQ4l8tT75QziF5Ixg8g4PFbCVPjuTWwN+yQfAxLJ0dufJpprdOd6HlM74Jhd39TcBQ==}
 
-  fast-xml-parser@5.12.0:
-    resolution: {integrity: sha512-/pXxRBtwxY9w8z7YbgsvIPPcPvFDsTbIkWwTQJhzNJPokj+TbN6ftmcv4j/pEQDvOCNnKGDzuk5Bo2oogIOiFg==}
+  fast-xml-parser@5.12.1:
+    resolution: {integrity: sha512-wR8dO/fx+z8C5exuem1e7BKOWvjsuzvjS/tvA/Xu3Z1zQqJGcXrPzXbcAiaMgp2KjreEROcTkmnnisrcmJ2hYQ==}
     hasBin: true
 
   fdir@6.5.0:
@@ -1307,13 +1232,13 @@ packages:
     resolution: {integrity: sha512-4FbRdAX+bSdmo4AUFuS0WNiPz8NgFt+r8ThgNWmlrjQjt1Q7ZR9+zTlce2859x4KSXrwIsaeTqDoKQmtP8pLmQ==}
     engines: {node: '>= 0.8'}
 
-  http-proxy-agent@9.1.0:
-    resolution: {integrity: sha512-2NxoveTT58mjYT4n3RPTEfCZGLMbidoO8XEieXfpSYxu+PQJ1qpx4ypwH6N+uF9twBPIvRRgvkvW5HUTYWENig==}
-    engines: {node: '>= 20'}
+  http-proxy-agent@7.0.2:
+    resolution: {integrity: sha512-T1gkAiYYDWYx3V5Bmyu7HcfcvL7mUrTWiM6yOfa3PIphViJ/gFPbvidQ+veqSOHci/PxBcDabeUNCzpOODJZig==}
+    engines: {node: '>= 14'}
 
-  https-proxy-agent@9.1.0:
-    resolution: {integrity: sha512-ag87y7cJJ9/3+GxFr8Oy4O5faDsGRGnBGsJj/YjOSsSx/5eadKLYTMPlzuR6obgoCDDm0abAAZitXXQkMOPSpA==}
-    engines: {node: '>= 20'}
+  https-proxy-agent@7.0.6:
+    resolution: {integrity: sha512-vK9P5/iUfdl95AI+JVyUuIcVtd4ofvtrOr3HNtM2yxC9bnMbEdp3x01OhQNnjb8IJYi38VlTE3mBXwcfvywuSw==}
+    engines: {node: '>= 14'}
 
   iconv-lite@0.7.3:
     resolution: {integrity: sha512-IKXpvIzjnC9XTAUbVBcMfGS0EPaIXtW6v+zr+RRp+hqULEpo0owZax6wyRwPOJbWbzjYspQwusTsfVr0ifh4uQ==}
@@ -1397,8 +1322,8 @@ packages:
   json-stable-stringify-without-jsonify@1.0.1:
     resolution: {integrity: sha512-Bdboy+l7tA3OGW6FjyFHWkP5LuByj1Tk33Ljyq0axyzdk9//JSi2u3fP1QSmd1KNwq6VOKYGlAu87CisVir6Pw==}
 
-  json-with-bigint@3.5.12:
-    resolution: {integrity: sha512-uwbF/wSSuOgC7qqlq27Xp5B6a2MHVug3t0idZdTqu0JnlFvgJuH7ju+KAk/J06C7GfhoYy2gnb9wz2INqcne7w==}
+  json-with-bigint@3.5.13:
+    resolution: {integrity: sha512-kNq8c0VHwiWTX8JjrEWtav+XbzVp4Du/Oiv5gYoz43fU9f42FNi8JXpNnqC+FHfu54VSxsfrJ+1ObKcQ2r5DGQ==}
 
   jsonwebtoken@9.0.3:
     resolution: {integrity: sha512-MT/xP0CrubFRNLNKvxJ2BYfy53Zkm++5bX9dtuPbqAeQpTVe0MQTFhao8+Cp//EmJp244xt6Drw/GVEGCUj40g==}
@@ -1569,14 +1494,6 @@ packages:
     resolution: {integrity: sha512-GGZfWn3zoRfFgA8C/jQuw2NYC9NRF8T9NpQARab2t1QDZg5zTnfOMtq/1RzIVv0/L5AAdtEZOguGVfQYCws6bQ==}
     engines: {node: 20 || >=22}
 
-  minipass@7.1.3:
-    resolution: {integrity: sha512-tEBHqDnIoM/1rXME1zgka9g6Q2lcoCkxHLuc7ODJ5BxbP5d4c2Z5cGgtXAku59200Cx7diuHTOYfSBD8n6mm8A==}
-    engines: {node: '>=16 || 14 >=14.17'}
-
-  minizlib@3.1.0:
-    resolution: {integrity: sha512-KZxYo1BUkWD2TVFLr0MQoM8vUUigWD3LlD83a/75BqC+4qE0Hb1Vo5v1FgcfaNXvfXzr+5EhQ6ing/CaBijTlw==}
-    engines: {node: '>= 18'}
-
   morgan@1.12.1:
     resolution: {integrity: sha512-tljKC0ex20AjO58Ob/eZ53JloycbVswbVNCHx6V6VLGzqt/w8dIynVGL0G8qVjNKwiA7sYSogCrN6QtJ82IV+g==}
     engines: {node: '>= 0.8.0'}
@@ -1615,8 +1532,8 @@ packages:
     resolution: {integrity: sha512-8Ofs/AUQh8MaEcrlq5xOX0CQ9ypTF5dl78mjlMNfOK08fzpgTHQRQPBxcPlEtIw0yRpws+Zo/3r+5WRby7u3Gg==}
     engines: {node: '>= 0.6'}
 
-  object-inspect@1.13.4:
-    resolution: {integrity: sha512-W67iLl4J2EXEGTbfeHCffrjDfitvLANg0UlX3wFUUSTx92KXRFegMHUVgSqE+wvhAbi4WqjGg9czysTV2Epbew==}
+  object-inspect@1.14.0:
+    resolution: {integrity: sha512-IVgHNlp/jwQX271+Xzoq9LZNTWXxZK+cEOrGBOBxXNbn7fapnZ+Ts6TVMgNOuAezwG2wdtnMX97tTPK6VEnuOQ==}
     engines: {node: '>= 0.4'}
 
   obug@3.0.0:
@@ -1699,28 +1616,14 @@ packages:
     resolution: {integrity: sha512-vkcDPrRZo1QZLbn5RLGPpg/WmIQ65qoWWhcGKf/b5eplkkarX0m9z8ppCat4mlOqUsWpyNuYgO3VRyrYHSzX5g==}
     engines: {node: '>= 0.8.0'}
 
-  prettier@3.10.1:
-    resolution: {integrity: sha512-70vp3ZUYoPlFbF9uiTdXHUUCGEIp7d4+6p+8DYbkm2jP7x/3i/paXVF6dopSI3zd/CEitrZN1rc4i85xWmmXlg==}
-    engines: {node: '>=14'}
-    hasBin: true
-
-  prettier@3.9.10:
-    resolution: {integrity: sha512-skGHTH1Yb9QvaTC4hWnRTzEYtCpApF0UMBPz+t/0ZPzP8ihefo/btKd+QA7pUE0fEwA1SbS/NmhyEcstdXOIdA==}
+  prettier@3.10.2:
+    resolution: {integrity: sha512-VQGIFOC0JNYLvfT57+Tre9wvgpc1Njx0JcnTDwRD6IFQGPTfPMghvi2A7gSwa/I0emKTK4KpBIN4mWYHyCDNDQ==}
     engines: {node: '>=14'}
     hasBin: true
 
   proxy-addr@2.0.8:
     resolution: {integrity: sha512-5nnx0yGyVUcY6t9RnWcARWtwT9F1D8O9rt08htPvnd49W1IgZtmLkhu9WfMzQj1cFxjHIO6connUNVW5k7AVyQ==}
     engines: {node: '>= 0.10'}
-
-  proxy-agent-negotiate@1.1.0:
-    resolution: {integrity: sha512-N8IBcM3UgCVzz2L2Lqv8DVntDnnC8/hiV4nEDUPkqq72TPUgYWjQc+bdZlBPZK9LzPAvOY//gAt0S0DApoOXWQ==}
-    engines: {node: '>= 20'}
-    peerDependencies:
-      kerberos: ^2.0.0
-    peerDependenciesMeta:
-      kerberos:
-        optional: true
 
   punycode@2.3.1:
     resolution: {integrity: sha512-vYt7UD1U9Wg6138shLtLOvdAu+8DsC/ilFtEVHcH+wydcSpNE20AfSOduf6MkRFahL5FY7X1oU7nKVZFtfq8Fg==}
@@ -1755,8 +1658,8 @@ packages:
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
 
-  router@2.2.0:
-    resolution: {integrity: sha512-nLTrUKm2UyiL7rlhapu/Zl45FwNgkZGaCpZbIHajDYgwlJCOzLSk+cIPAnsEqV955GjILJnKbdQC1nVPz+gAYQ==}
+  router@2.3.0:
+    resolution: {integrity: sha512-bpowRfGjEPe8t9R6fJIzhwmyCGAXwKvxBUsgJm+bJukwdcWmUXbMo7p22w7aYmQBPQTUMNqMV39YX0kMou3z8w==}
     engines: {node: '>= 18'}
 
   run-applescript@7.1.0:
@@ -1861,25 +1764,15 @@ packages:
   strnum@2.5.1:
     resolution: {integrity: sha512-UM4nTLWzQiDBseVxUGxN0wJzIk0UU89Qi7pKXz9qISo+lhviJikTuikBsK/oFRlpvYHvSdz0TVoLyQ+sEpYwxA==}
 
-  tar@7.5.22:
-    resolution: {integrity: sha512-MFO/QzvtAOmJbkhOaCTvbGcFN9L9b+JunIsDwaKljSOdcLMea3NJ1k9Usz/rjdfSXTq4dfzfeS7W4p4YOAAHeA==}
-    engines: {node: '>=18'}
-
-  tar@8.0.4:
-    resolution: {integrity: sha512-efl2GHJOnqAV5jVrxbM8T3KrLyCAdcwtqF7tJOEJAe1S8rUJSkGrPu6nSZLJP6/KE7U2hDpMcktnKLx3iPwcZQ==}
+  tar@8.1.5:
+    resolution: {integrity: sha512-59kJNNa8gqGzB/R+qFijxZx6HY0ItDoEutkEG9BY00b4vbJ9F3QdP4jLg9LkP6sG0fPSBL9wVSCrEhFRHEbjaA==}
     engines: {node: '>=22'}
-
-  temporal-polyfill@1.0.8:
-    resolution: {integrity: sha512-RCCGa0GddT099XG49ijdD0tDf86L8vfuZun1+JyJiO4Y2NP9PACQsG0OnvNPXwVLisdvhr/zqL2nhKQmXXx08A==}
 
   temporal-polyfill@1.0.9:
     resolution: {integrity: sha512-DPZZyb4Q8fwVUtWCN0Ugj4ZEHC0BfNHJxqRkNKpCSC9A0m7KowVRBz6mq8SjVvafMG+f7y8uioOICCNmj+j84Q==}
 
   temporal-spec@1.0.1:
     resolution: {integrity: sha512-wxVoanmDeavXie1vu2JaQ3WIc3JZnWAOYFBsJyATaVsXsycKYUflGsyBmrRSnoCpZJpwPyr38VpgSUlQ8CbFxg==}
-
-  temporal-utils@1.0.4:
-    resolution: {integrity: sha512-4mAcgbWlaxe+gn23gk8g0iHxCVGVOhKzSCfF5HM3lfvH8BdT+/pBmH/R/E4CrIse+koUgs8ThkPzCLnui6Fi8w==}
 
   temporal-utils@1.0.5:
     resolution: {integrity: sha512-8gRTzLbYDO3e4riWZ+wbKQ70Q8A5j8EI7fpSPgni151f/dDg26mPwfin1d/xk0TssDGuPE3hNfUwWsZf9DZi3A==}
@@ -2053,16 +1946,9 @@ packages:
       jsdom:
         optional: true
 
-  vscode-jsonrpc@10.0.0:
-    resolution: {integrity: sha512-USSfxg0vDIpTQqlQBGxF3mBARyoS8cU7LHLpbYNh6dOJt32dlskxPWB0Irrh5TllTmyf7oNLAvqDqzklbwwnpA==}
-    engines: {node: '>=14.17.0'}
-
   vscode-jsonrpc@10.0.2:
     resolution: {integrity: sha512-U6K7wa1t8jTZf7eoHJLKSNdHE0oi9r/+/4TSXWPSLQ2FSQVMYLR5TvzQHrYjwW/lLjq0eTm+pi8vWz4jSV7o4w==}
     engines: {node: '>=14.17.0'}
-
-  vscode-languageserver-protocol@3.18.5:
-    resolution: {integrity: sha512-FW4fBMzZ99N8xeob4py0l050wgCoRgTpEq5Xcsb9lM1bc29UKGR/wSV+4knaqFxssFHajy7OzNiKP/m3U1ZEuA==}
 
   vscode-languageserver-protocol@3.18.7:
     resolution: {integrity: sha512-5oItSZDTTehe0zXzwJCFUMso6RfUb2FWVTFfQxAesV3nTbkY1hjW3O6q8872M9TACEXFcALaU5xU37sGudYI8g==}
@@ -2070,15 +1956,8 @@ packages:
   vscode-languageserver-textdocument@1.0.16:
     resolution: {integrity: sha512-qeNEuOi9a3qkqRf7Gfez2WL2VwlBTLCNekHBGO9kxPVUp9XuY15yfTJ9jwvOwKI0I2MhUUfZq95NSp+LK1CLQg==}
 
-  vscode-languageserver-types@3.18.5:
-    resolution: {integrity: sha512-kPd6+JQNz3HMJvjKlqUxERSlZHAntl/aGpsk7ImwIh0ewDKDcjgAEyVSYciPiOJD3ftbK9IrfiqUeTZLSbCizw==}
-
   vscode-languageserver-types@3.18.6:
     resolution: {integrity: sha512-DEDtik4YupS+nOg4JxqJ2H5ec/m4tTD9a5mGcBVGYkQKZQo1AIF3ZToiP8+A0kUzyhyqX5dMnPDEnhtmzts7GA==}
-
-  vscode-languageserver@11.0.0:
-    resolution: {integrity: sha512-dOyMIyq0PNVJhTkj+FZoi3H8N3WffNSZEepfbQT+x2E16x1ONPacSx00DoVRqyVKO7PN35ixj/l2RQwQmStkNg==}
-    hasBin: true
 
   vscode-languageserver@11.0.2:
     resolution: {integrity: sha512-H9kpIzliLfhF+zWpixEQErHqcLzu2dC4iWL4Wdvls0WVWRfsEABntsAInZvJ8eikmftjIeQiASWgR9Gt/2eGuQ==}
@@ -2109,17 +1988,13 @@ packages:
     resolution: {integrity: sha512-c16PKLIRxBYpR3jSWsdS7SFp0COm5SOQdiFjY818dYFHJbMGuLBszpF07LBWmOS1uzrHa9VGdynsEgoeKy0oOQ==}
     engines: {node: '>=20'}
 
-  xml-naming@0.3.0:
-    resolution: {integrity: sha512-ghig2TBE/H11aOVgmahA3MhimvkBr6JIYknH/Dhdk10nXwdbIqBJsbfMxpvFPG8bAw77gN29aQWvKpmVoPlvPQ==}
+  xml-naming@0.3.1:
+    resolution: {integrity: sha512-EJ9yNAfjrIz2z7chbVlj4CD3HkPxXNPD6U6LzhKEfIFlRmEHtl7CN6C0qdPGL4hplTuj2wePPgIZN8aklE/2Og==}
     engines: {node: '>=16.0.0'}
 
   y18n@5.0.8:
     resolution: {integrity: sha512-0pfFzegeDWJHJIAmTLRP2DwHjdF5s7jo9tuztdQxAhINCdvS+3nGINqPd00AphqJR/0LhANUS6/+7SCb98YOfA==}
     engines: {node: '>=10'}
-
-  yallist@5.0.0:
-    resolution: {integrity: sha512-YgvUTfwqyc7UXVMrB+SImsVYSmTS8X/tSrtdNZMImM+n7+QTriRXyXim0mBrTXNeqzVF0KWGgHPeiyViFFrNDw==}
-    engines: {node: '>=18'}
 
   yaml@2.9.1:
     resolution: {integrity: sha512-3NxN8+78OdzbT7C/WjGsyfPAtJaN3FNDsWxv7Y7mcDsT/oOmgW8BpyQQFFBnvZE3j9Y2Sdz1ULFLezL7Eb2yFw==}
@@ -2130,8 +2005,8 @@ packages:
     resolution: {integrity: sha512-rwu/ClNdSMpkSrUb+d6BRsSkLUq1fmfsY6TOpYzTwvwkg1/NRG85KBy3kq++A8LKQwX6lsu+aWad+2khvuXrqw==}
     engines: {node: ^20.19.0 || ^22.12.0 || >=23}
 
-  yargs@18.2.0:
-    resolution: {integrity: sha512-9OpKOLeaoNFecEp7P6iYbzze/5CqWoH7N3SMs/6y1XF4nMvFMspEGZzJ6uFi9MmQwXhyzqYoSEKO3tvA3Z/o2w==}
+  yargs@18.2.1:
+    resolution: {integrity: sha512-0jkW1G4tKoGBS83KX29iv8yjnnfWi2mpl/llURSvX+ldzzowcb7yfhGNWtoInymcYjRSqh1n/ZfcuJZoc/fZfQ==}
     engines: {node: ^20.19.0 || ^22.12.0 || >=23}
 
   yocto-queue@0.1.0:
@@ -2140,128 +2015,84 @@ packages:
 
 snapshots:
 
-  '@azure-tools/azure-http-specs@0.1.0-alpha.47(44c947ee7c102fa753875ae84d81ad73)':
+  '@azure-tools/azure-http-specs@0.1.0-alpha.48(87a0310e8227eda95de24ba67c4dac11)':
     dependencies:
-      '@azure-tools/typespec-azure-core': 0.74.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/http@1.18.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))))(@typespec/rest@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/http@1.18.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5)))))
-      '@typespec/compiler': 1.18.1(@types/node@22.20.5)
-      '@typespec/http': 1.18.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5)))
-      '@typespec/rest': 0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/http@1.18.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))))
+      '@azure-tools/typespec-azure-core': 0.75.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/http@1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))))(@typespec/rest@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/http@1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5)))))
+      '@typespec/compiler': 1.19.0(@types/node@22.20.5)
+      '@typespec/http': 1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5)))
+      '@typespec/rest': 0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/http@1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))))
       '@typespec/spec-api': 0.1.0-alpha.17
-      '@typespec/spector': 0.1.0-alpha.31(@types/node@22.20.5)(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5)))
-      '@typespec/versioning': 0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))
-      '@typespec/xml': 0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))
+      '@typespec/spector': 0.1.0-alpha.32(@types/node@22.20.5)(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5)))
+      '@typespec/versioning': 0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))
+      '@typespec/xml': 0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))
     transitivePeerDependencies:
       - '@types/node'
       - '@typespec/streams'
-      - kerberos
       - supports-color
 
-  '@azure-tools/typespec-autorest@0.74.0(cdb02a1a28f3e2b671749c5e49c17a6f)':
+  '@azure-tools/typespec-autorest@0.75.0(333a3364520a7487cc9ad46cb9353c5b)':
     dependencies:
-      '@azure-tools/typespec-azure-core': 0.74.0(@typespec/compiler@1.18.0(@types/node@22.20.5))(@typespec/http@1.18.0(@typespec/compiler@1.18.0(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5))))(@typespec/rest@0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5))(@typespec/http@1.18.0(@typespec/compiler@1.18.0(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5)))))
-      '@azure-tools/typespec-azure-examples': 0.3.0(@typespec/compiler@1.18.0(@types/node@22.20.5))
-      '@azure-tools/typespec-azure-resource-manager': 0.74.0(acbb27652f11446edc5c1670bdc2e72b)
-      '@azure-tools/typespec-client-generator-core': 0.74.0(2c640c667d36c0ef044766f6d4dfad92)
-      '@typespec/compiler': 1.18.0(@types/node@22.20.5)
-      '@typespec/http': 1.18.0(@typespec/compiler@1.18.0(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5)))
-      '@typespec/openapi': 1.18.0(@typespec/compiler@1.18.0(@types/node@22.20.5))(@typespec/http@1.18.0(@typespec/compiler@1.18.0(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5))))
-      '@typespec/rest': 0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5))(@typespec/http@1.18.0(@typespec/compiler@1.18.0(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5))))
-      '@typespec/versioning': 0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5))
+      '@azure-tools/typespec-azure-core': 0.75.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/http@1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))))(@typespec/rest@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/http@1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5)))))
+      '@azure-tools/typespec-azure-examples': 0.3.0(@typespec/compiler@1.19.0(@types/node@22.20.5))
+      '@azure-tools/typespec-azure-resource-manager': 0.75.0(87e12eb22dd34d469affbac98c0bdc15)
+      '@azure-tools/typespec-client-generator-core': 0.75.1(4f6cb17c999e2e70744c938dec076c75)
+      '@typespec/compiler': 1.19.0(@types/node@22.20.5)
+      '@typespec/http': 1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5)))
+      '@typespec/openapi': 1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/http@1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))))
+      '@typespec/rest': 0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/http@1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))))
+      '@typespec/versioning': 0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))
       yaml: 2.9.1
     optionalDependencies:
-      '@typespec/xml': 0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5))
+      '@typespec/xml': 0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))
 
-  '@azure-tools/typespec-azure-core@0.74.0(@typespec/compiler@1.18.0(@types/node@22.20.5))(@typespec/http@1.18.0(@typespec/compiler@1.18.0(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5))))(@typespec/rest@0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5))(@typespec/http@1.18.0(@typespec/compiler@1.18.0(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5)))))':
+  '@azure-tools/typespec-azure-core@0.75.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/http@1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))))(@typespec/rest@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/http@1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5)))))':
     dependencies:
-      '@typespec/compiler': 1.18.0(@types/node@22.20.5)
-      '@typespec/http': 1.18.0(@typespec/compiler@1.18.0(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5)))
-      '@typespec/rest': 0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5))(@typespec/http@1.18.0(@typespec/compiler@1.18.0(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5))))
+      '@typespec/compiler': 1.19.0(@types/node@22.20.5)
+      '@typespec/http': 1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5)))
+      '@typespec/rest': 0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/http@1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))))
 
-  '@azure-tools/typespec-azure-core@0.74.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/http@1.18.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))))(@typespec/rest@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/http@1.18.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5)))))':
-    dependencies:
-      '@typespec/compiler': 1.18.1(@types/node@22.20.5)
-      '@typespec/http': 1.18.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5)))
-      '@typespec/rest': 0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/http@1.18.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))))
-
-  '@azure-tools/typespec-azure-examples@0.3.0(@typespec/compiler@1.18.0(@types/node@22.20.5))':
+  '@azure-tools/typespec-azure-examples@0.3.0(@typespec/compiler@1.19.0(@types/node@22.20.5))':
     dependencies:
       ajv: 8.20.0
       ajv-formats: 3.0.1(ajv@8.20.0)
       picocolors: 1.1.1
       yaml: 2.9.1
-      yargs: 18.2.0
+      yargs: 18.2.1
     optionalDependencies:
-      '@typespec/compiler': 1.18.0(@types/node@22.20.5)
+      '@typespec/compiler': 1.19.0(@types/node@22.20.5)
 
-  '@azure-tools/typespec-azure-examples@0.3.0(@typespec/compiler@1.18.1(@types/node@22.20.5))':
+  '@azure-tools/typespec-azure-resource-manager@0.75.0(87e12eb22dd34d469affbac98c0bdc15)':
     dependencies:
-      ajv: 8.20.0
-      ajv-formats: 3.0.1(ajv@8.20.0)
-      picocolors: 1.1.1
-      yaml: 2.9.1
-      yargs: 18.2.0
-    optionalDependencies:
-      '@typespec/compiler': 1.18.1(@types/node@22.20.5)
-
-  '@azure-tools/typespec-azure-resource-manager@0.74.0(acbb27652f11446edc5c1670bdc2e72b)':
-    dependencies:
-      '@azure-tools/typespec-azure-core': 0.74.0(@typespec/compiler@1.18.0(@types/node@22.20.5))(@typespec/http@1.18.0(@typespec/compiler@1.18.0(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5))))(@typespec/rest@0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5))(@typespec/http@1.18.0(@typespec/compiler@1.18.0(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5)))))
-      '@typespec/compiler': 1.18.0(@types/node@22.20.5)
-      '@typespec/http': 1.18.0(@typespec/compiler@1.18.0(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5)))
-      '@typespec/openapi': 1.18.0(@typespec/compiler@1.18.0(@types/node@22.20.5))(@typespec/http@1.18.0(@typespec/compiler@1.18.0(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5))))
-      '@typespec/rest': 0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5))(@typespec/http@1.18.0(@typespec/compiler@1.18.0(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5))))
-      '@typespec/versioning': 0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5))
+      '@azure-tools/typespec-azure-core': 0.75.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/http@1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))))(@typespec/rest@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/http@1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5)))))
+      '@typespec/compiler': 1.19.0(@types/node@22.20.5)
+      '@typespec/http': 1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5)))
+      '@typespec/openapi': 1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/http@1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))))
+      '@typespec/rest': 0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/http@1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))))
+      '@typespec/versioning': 0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))
       change-case: 5.4.4
       pluralize: 8.0.0
 
-  '@azure-tools/typespec-azure-resource-manager@0.74.0(df7d1c1174d70a579f4eca78bcf63d44)':
+  '@azure-tools/typespec-azure-rulesets@0.75.0(@azure-tools/typespec-azure-core@0.75.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/http@1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))))(@typespec/rest@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/http@1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))))))(@azure-tools/typespec-azure-resource-manager@0.75.0(87e12eb22dd34d469affbac98c0bdc15))(@azure-tools/typespec-client-generator-core@0.75.1(4f6cb17c999e2e70744c938dec076c75))(@typespec/compiler@1.19.0(@types/node@22.20.5))':
     dependencies:
-      '@azure-tools/typespec-azure-core': 0.74.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/http@1.18.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))))(@typespec/rest@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/http@1.18.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5)))))
-      '@typespec/compiler': 1.18.1(@types/node@22.20.5)
-      '@typespec/http': 1.18.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5)))
-      '@typespec/openapi': 1.18.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/http@1.18.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))))
-      '@typespec/rest': 0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/http@1.18.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))))
-      '@typespec/versioning': 0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))
-      change-case: 5.4.4
-      pluralize: 8.0.0
+      '@azure-tools/typespec-azure-core': 0.75.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/http@1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))))(@typespec/rest@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/http@1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5)))))
+      '@azure-tools/typespec-azure-resource-manager': 0.75.0(87e12eb22dd34d469affbac98c0bdc15)
+      '@azure-tools/typespec-client-generator-core': 0.75.1(4f6cb17c999e2e70744c938dec076c75)
+      '@typespec/compiler': 1.19.0(@types/node@22.20.5)
 
-  '@azure-tools/typespec-azure-rulesets@0.74.0(@azure-tools/typespec-azure-core@0.74.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/http@1.18.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))))(@typespec/rest@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/http@1.18.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))))))(@azure-tools/typespec-azure-resource-manager@0.74.0(df7d1c1174d70a579f4eca78bcf63d44))(@azure-tools/typespec-client-generator-core@0.74.0(da95eef96232d367f55abd2114a671f5))(@typespec/compiler@1.18.1(@types/node@22.20.5))':
+  '@azure-tools/typespec-client-generator-core@0.75.1(4f6cb17c999e2e70744c938dec076c75)':
     dependencies:
-      '@azure-tools/typespec-azure-core': 0.74.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/http@1.18.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))))(@typespec/rest@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/http@1.18.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5)))))
-      '@azure-tools/typespec-azure-resource-manager': 0.74.0(df7d1c1174d70a579f4eca78bcf63d44)
-      '@azure-tools/typespec-client-generator-core': 0.74.0(da95eef96232d367f55abd2114a671f5)
-      '@typespec/compiler': 1.18.1(@types/node@22.20.5)
-
-  '@azure-tools/typespec-client-generator-core@0.74.0(2c640c667d36c0ef044766f6d4dfad92)':
-    dependencies:
-      '@azure-tools/typespec-azure-core': 0.74.0(@typespec/compiler@1.18.0(@types/node@22.20.5))(@typespec/http@1.18.0(@typespec/compiler@1.18.0(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5))))(@typespec/rest@0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5))(@typespec/http@1.18.0(@typespec/compiler@1.18.0(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5)))))
-      '@azure-tools/typespec-azure-examples': 0.3.0(@typespec/compiler@1.18.0(@types/node@22.20.5))
-      '@typespec/compiler': 1.18.0(@types/node@22.20.5)
-      '@typespec/events': 0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5))
-      '@typespec/http': 1.18.0(@typespec/compiler@1.18.0(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5)))
-      '@typespec/openapi': 1.18.0(@typespec/compiler@1.18.0(@types/node@22.20.5))(@typespec/http@1.18.0(@typespec/compiler@1.18.0(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5))))
-      '@typespec/rest': 0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5))(@typespec/http@1.18.0(@typespec/compiler@1.18.0(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5))))
-      '@typespec/sse': 0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5))(@typespec/events@0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5)))(@typespec/http@1.18.0(@typespec/compiler@1.18.0(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5))))(@typespec/streams@0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5)))
-      '@typespec/streams': 0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5))
-      '@typespec/versioning': 0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5))
-      '@typespec/xml': 0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5))
-      change-case: 5.4.4
-      pluralize: 8.0.0
-      yaml: 2.9.1
-
-  '@azure-tools/typespec-client-generator-core@0.74.0(da95eef96232d367f55abd2114a671f5)':
-    dependencies:
-      '@azure-tools/typespec-azure-core': 0.74.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/http@1.18.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))))(@typespec/rest@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/http@1.18.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5)))))
-      '@azure-tools/typespec-azure-examples': 0.3.0(@typespec/compiler@1.18.1(@types/node@22.20.5))
-      '@typespec/compiler': 1.18.1(@types/node@22.20.5)
-      '@typespec/events': 0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))
-      '@typespec/http': 1.18.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5)))
-      '@typespec/openapi': 1.18.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/http@1.18.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))))
-      '@typespec/rest': 0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/http@1.18.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))))
-      '@typespec/sse': 0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/events@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5)))(@typespec/http@1.18.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))))(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5)))
-      '@typespec/streams': 0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))
-      '@typespec/versioning': 0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))
-      '@typespec/xml': 0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))
+      '@azure-tools/typespec-azure-core': 0.75.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/http@1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))))(@typespec/rest@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/http@1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5)))))
+      '@azure-tools/typespec-azure-examples': 0.3.0(@typespec/compiler@1.19.0(@types/node@22.20.5))
+      '@azure-tools/typespec-azure-resource-manager': 0.75.0(87e12eb22dd34d469affbac98c0bdc15)
+      '@typespec/compiler': 1.19.0(@types/node@22.20.5)
+      '@typespec/events': 0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))
+      '@typespec/http': 1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5)))
+      '@typespec/openapi': 1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/http@1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))))
+      '@typespec/rest': 0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/http@1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))))
+      '@typespec/sse': 0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/events@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5)))(@typespec/http@1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5)))
+      '@typespec/streams': 0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))
+      '@typespec/versioning': 0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))
+      '@typespec/xml': 0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))
       change-case: 5.4.4
       pluralize: 8.0.0
       yaml: 2.9.1
@@ -2276,27 +2107,25 @@ snapshots:
       '@azure/core-util': 1.14.0
       tslib: 2.9.1
     transitivePeerDependencies:
-      - kerberos
       - supports-color
 
-  '@azure/core-client@1.11.1':
+  '@azure/core-client@1.11.2':
     dependencies:
       '@azure/abort-controller': 2.2.0
       '@azure/core-auth': 1.11.0
-      '@azure/core-rest-pipeline': 1.25.0
+      '@azure/core-rest-pipeline': 1.25.1
       '@azure/core-tracing': 1.4.0
       '@azure/core-util': 1.14.0
       '@azure/logger': 1.4.0
       tslib: 2.9.1
     transitivePeerDependencies:
-      - kerberos
       - supports-color
 
-  '@azure/core-http-compat@2.5.0(@azure/core-client@1.11.1)(@azure/core-rest-pipeline@1.25.0)':
+  '@azure/core-http-compat@2.5.0(@azure/core-client@1.11.2)(@azure/core-rest-pipeline@1.25.1)':
     dependencies:
       '@azure/abort-controller': 2.2.0
-      '@azure/core-client': 1.11.1
-      '@azure/core-rest-pipeline': 1.25.0
+      '@azure/core-client': 1.11.2
+      '@azure/core-rest-pipeline': 1.25.1
 
   '@azure/core-lro@2.7.2':
     dependencies:
@@ -2305,7 +2134,6 @@ snapshots:
       '@azure/logger': 1.4.0
       tslib: 2.9.1
     transitivePeerDependencies:
-      - kerberos
       - supports-color
 
   '@azure/core-paging@1.7.0':
@@ -2314,17 +2142,16 @@ snapshots:
 
   '@azure/core-process@1.0.0': {}
 
-  '@azure/core-rest-pipeline@1.25.0':
+  '@azure/core-rest-pipeline@1.25.1':
     dependencies:
       '@azure/abort-controller': 2.2.0
       '@azure/core-auth': 1.11.0
       '@azure/core-tracing': 1.4.0
       '@azure/core-util': 1.14.0
       '@azure/logger': 1.4.0
-      '@typespec/ts-http-runtime': 0.3.10
+      '@typespec/ts-http-runtime': 0.3.11
       tslib: 2.9.1
     transitivePeerDependencies:
-      - kerberos
       - supports-color
 
   '@azure/core-tracing@1.4.0':
@@ -2334,81 +2161,77 @@ snapshots:
   '@azure/core-util@1.14.0':
     dependencies:
       '@azure/abort-controller': 2.2.0
-      '@typespec/ts-http-runtime': 0.3.10
+      '@typespec/ts-http-runtime': 0.3.11
       tslib: 2.9.1
     transitivePeerDependencies:
-      - kerberos
       - supports-color
 
-  '@azure/core-xml@1.6.0':
+  '@azure/core-xml@1.6.1':
     dependencies:
-      fast-xml-parser: 5.12.0
+      fast-xml-parser: 5.12.1
       tslib: 2.9.1
 
   '@azure/identity@4.14.1':
     dependencies:
       '@azure/abort-controller': 2.2.0
       '@azure/core-auth': 1.11.0
-      '@azure/core-client': 1.11.1
+      '@azure/core-client': 1.11.2
       '@azure/core-process': 1.0.0
-      '@azure/core-rest-pipeline': 1.25.0
+      '@azure/core-rest-pipeline': 1.25.1
       '@azure/core-tracing': 1.4.0
       '@azure/core-util': 1.14.0
       '@azure/logger': 1.4.0
-      '@azure/msal-browser': 5.28.0
-      '@azure/msal-node': 7.2.0
+      '@azure/msal-browser': 5.31.1
+      '@azure/msal-node': 7.2.4
       open: 11.0.4
       tslib: 2.9.1
     transitivePeerDependencies:
-      - kerberos
       - supports-color
 
   '@azure/logger@1.4.0':
     dependencies:
-      '@typespec/ts-http-runtime': 0.3.10
+      '@typespec/ts-http-runtime': 0.3.11
       tslib: 2.9.1
     transitivePeerDependencies:
-      - kerberos
       - supports-color
 
-  '@azure/msal-browser@5.28.0':
+  '@azure/msal-browser@5.31.1':
     dependencies:
-      '@azure/msal-common': 16.16.0
+      '@azure/msal-common': 16.18.0
 
-  '@azure/msal-common@16.16.0': {}
+  '@azure/msal-common@16.18.0': {}
 
-  '@azure/msal-node@7.2.0':
+  '@azure/msal-node@7.2.4':
     dependencies:
-      '@azure/msal-common': 16.16.0
+      '@azure/msal-common': 16.18.0
       jsonwebtoken: 9.0.3
 
   '@azure/storage-blob@12.34.0':
     dependencies:
       '@azure/abort-controller': 2.2.0
       '@azure/core-auth': 1.11.0
-      '@azure/core-client': 1.11.1
-      '@azure/core-http-compat': 2.5.0(@azure/core-client@1.11.1)(@azure/core-rest-pipeline@1.25.0)
+      '@azure/core-client': 1.11.2
+      '@azure/core-http-compat': 2.5.0(@azure/core-client@1.11.2)(@azure/core-rest-pipeline@1.25.1)
       '@azure/core-lro': 2.7.2
       '@azure/core-paging': 1.7.0
-      '@azure/core-rest-pipeline': 1.25.0
+      '@azure/core-rest-pipeline': 1.25.1
       '@azure/core-tracing': 1.4.0
       '@azure/core-util': 1.14.0
-      '@azure/core-xml': 1.6.0
+      '@azure/core-xml': 1.6.1
       '@azure/logger': 1.4.0
-      '@azure/storage-common': 12.5.0(@azure/core-client@1.11.1)
+      '@azure/storage-common': 12.5.0(@azure/core-client@1.11.2)
       apache-arrow: 21.2.0
       events: 3.3.0
       tslib: 2.9.1
     transitivePeerDependencies:
-      - kerberos
       - supports-color
 
-  '@azure/storage-common@12.5.0(@azure/core-client@1.11.1)':
+  '@azure/storage-common@12.5.0(@azure/core-client@1.11.2)':
     dependencies:
       '@azure/abort-controller': 2.2.0
       '@azure/core-auth': 1.11.0
-      '@azure/core-http-compat': 2.5.0(@azure/core-client@1.11.1)(@azure/core-rest-pipeline@1.25.0)
-      '@azure/core-rest-pipeline': 1.25.0
+      '@azure/core-http-compat': 2.5.0(@azure/core-client@1.11.2)(@azure/core-rest-pipeline@1.25.1)
+      '@azure/core-rest-pipeline': 1.25.1
       '@azure/core-tracing': 1.4.0
       '@azure/core-util': 1.14.0
       '@azure/logger': 1.4.0
@@ -2416,19 +2239,18 @@ snapshots:
       tslib: 2.9.1
     transitivePeerDependencies:
       - '@azure/core-client'
-      - kerberos
       - supports-color
 
-  '@babel/code-frame@8.0.6':
+  '@babel/code-frame@8.1.5':
     dependencies:
-      '@babel/helper-validator-identifier': 8.0.6
+      '@babel/helper-validator-identifier': 8.1.5
       js-tokens: 10.0.2
 
   '@babel/helper-string-parser@7.29.15': {}
 
   '@babel/helper-validator-identifier@7.29.7': {}
 
-  '@babel/helper-validator-identifier@8.0.6': {}
+  '@babel/helper-validator-identifier@8.1.5': {}
 
   '@babel/parser@7.29.15':
     dependencies:
@@ -2519,114 +2341,58 @@ snapshots:
 
   '@humanwhocodes/retry@0.4.3': {}
 
-  '@inquirer/ansi@2.0.10': {}
+  '@inquirer/ansi@2.1.2': {}
 
-  '@inquirer/ansi@2.1.1': {}
-
-  '@inquirer/checkbox@5.2.8(@types/node@22.20.5)':
+  '@inquirer/checkbox@5.3.2(@types/node@22.20.5)':
     dependencies:
-      '@inquirer/ansi': 2.0.10
-      '@inquirer/core': 12.0.6(@types/node@22.20.5)
-      '@inquirer/figures': 2.0.10
-      '@inquirer/type': 4.2.1(@types/node@22.20.5)
-    optionalDependencies:
-      '@types/node': 22.20.5
-
-  '@inquirer/checkbox@5.3.1(@types/node@22.20.5)':
-    dependencies:
-      '@inquirer/ansi': 2.1.1
-      '@inquirer/core': 12.1.1(@types/node@22.20.5)
+      '@inquirer/ansi': 2.1.2
+      '@inquirer/core': 12.1.2(@types/node@22.20.5)
       '@inquirer/figures': 2.1.1
-      '@inquirer/type': 4.3.1(@types/node@22.20.5)
+      '@inquirer/type': 4.3.2(@types/node@22.20.5)
     optionalDependencies:
       '@types/node': 22.20.5
 
-  '@inquirer/confirm@6.3.5(@types/node@22.20.5)':
+  '@inquirer/confirm@6.4.2(@types/node@22.20.5)':
     dependencies:
-      '@inquirer/core': 12.0.6(@types/node@22.20.5)
-      '@inquirer/type': 4.2.1(@types/node@22.20.5)
+      '@inquirer/core': 12.1.2(@types/node@22.20.5)
+      '@inquirer/type': 4.3.2(@types/node@22.20.5)
     optionalDependencies:
       '@types/node': 22.20.5
 
-  '@inquirer/confirm@6.4.1(@types/node@22.20.5)':
+  '@inquirer/core@12.1.2(@types/node@22.20.5)':
     dependencies:
-      '@inquirer/core': 12.1.1(@types/node@22.20.5)
-      '@inquirer/type': 4.3.1(@types/node@22.20.5)
-    optionalDependencies:
-      '@types/node': 22.20.5
-
-  '@inquirer/core@12.0.6(@types/node@22.20.5)':
-    dependencies:
-      '@inquirer/ansi': 2.0.10
-      '@inquirer/figures': 2.0.10
-      '@inquirer/type': 4.2.1(@types/node@22.20.5)
-      cli-width: 4.1.0
-      fast-wrap-ansi: 0.2.2
-      mute-stream: 3.0.0
-      signal-exit: 4.1.0
-    optionalDependencies:
-      '@types/node': 22.20.5
-
-  '@inquirer/core@12.1.1(@types/node@22.20.5)':
-    dependencies:
-      '@inquirer/ansi': 2.1.1
+      '@inquirer/ansi': 2.1.2
       '@inquirer/figures': 2.1.1
-      '@inquirer/type': 4.3.1(@types/node@22.20.5)
+      '@inquirer/type': 4.3.2(@types/node@22.20.5)
       cli-width: 4.1.0
       fast-string-width: 3.0.2
-      fast-wrap-ansi: 0.2.2
+      fast-wrap-ansi: 0.2.4
       mute-stream: 3.0.0
       signal-exit: 4.1.0
     optionalDependencies:
       '@types/node': 22.20.5
-
-  '@inquirer/figures@2.0.10': {}
 
   '@inquirer/figures@2.1.1': {}
 
-  '@inquirer/input@5.1.9(@types/node@22.20.5)':
+  '@inquirer/input@5.2.2(@types/node@22.20.5)':
     dependencies:
-      '@inquirer/core': 12.0.6(@types/node@22.20.5)
-      '@inquirer/type': 4.2.1(@types/node@22.20.5)
+      '@inquirer/core': 12.1.2(@types/node@22.20.5)
+      '@inquirer/type': 4.3.2(@types/node@22.20.5)
     optionalDependencies:
       '@types/node': 22.20.5
 
-  '@inquirer/input@5.2.1(@types/node@22.20.5)':
+  '@inquirer/select@5.3.2(@types/node@22.20.5)':
     dependencies:
-      '@inquirer/core': 12.1.1(@types/node@22.20.5)
-      '@inquirer/type': 4.3.1(@types/node@22.20.5)
-    optionalDependencies:
-      '@types/node': 22.20.5
-
-  '@inquirer/select@5.2.8(@types/node@22.20.5)':
-    dependencies:
-      '@inquirer/ansi': 2.0.10
-      '@inquirer/core': 12.0.6(@types/node@22.20.5)
-      '@inquirer/figures': 2.0.10
-      '@inquirer/type': 4.2.1(@types/node@22.20.5)
-    optionalDependencies:
-      '@types/node': 22.20.5
-
-  '@inquirer/select@5.3.1(@types/node@22.20.5)':
-    dependencies:
-      '@inquirer/ansi': 2.1.1
-      '@inquirer/core': 12.1.1(@types/node@22.20.5)
+      '@inquirer/ansi': 2.1.2
+      '@inquirer/core': 12.1.2(@types/node@22.20.5)
       '@inquirer/figures': 2.1.1
-      '@inquirer/type': 4.3.1(@types/node@22.20.5)
+      '@inquirer/type': 4.3.2(@types/node@22.20.5)
     optionalDependencies:
       '@types/node': 22.20.5
 
-  '@inquirer/type@4.2.1(@types/node@22.20.5)':
+  '@inquirer/type@4.3.2(@types/node@22.20.5)':
     optionalDependencies:
       '@types/node': 22.20.5
-
-  '@inquirer/type@4.3.1(@types/node@22.20.5)':
-    optionalDependencies:
-      '@types/node': 22.20.5
-
-  '@isaacs/fs-minipass@4.0.1':
-    dependencies:
-      minipass: 7.1.3
 
   '@isaacs/nonrecursive-glob-match@1.1.0': {}
 
@@ -2735,11 +2501,11 @@ snapshots:
     dependencies:
       undici-types: 6.21.0
 
-  '@types/node@25.9.9':
+  '@types/node@25.9.12':
     dependencies:
       undici-types: 7.24.6
 
-  '@types/node@26.6.6':
+  '@types/node@26.6.11':
     dependencies:
       undici-types: 8.9.0
 
@@ -2846,115 +2612,70 @@ snapshots:
     dependencies:
       '@typescript/old': typescript@6.0.3
 
-  '@typespec/compiler@1.18.0(@types/node@22.20.5)':
+  '@typespec/compiler@1.19.0(@types/node@22.20.5)':
     dependencies:
-      '@babel/code-frame': 8.0.6
-      '@inquirer/checkbox': 5.2.8(@types/node@22.20.5)
-      '@inquirer/confirm': 6.3.5(@types/node@22.20.5)
-      '@inquirer/input': 5.1.9(@types/node@22.20.5)
-      '@inquirer/select': 5.2.8(@types/node@22.20.5)
+      '@babel/code-frame': 8.1.5
+      '@inquirer/checkbox': 5.3.2(@types/node@22.20.5)
+      '@inquirer/confirm': 6.4.2(@types/node@22.20.5)
+      '@inquirer/input': 5.2.2(@types/node@22.20.5)
+      '@inquirer/select': 5.3.2(@types/node@22.20.5)
       ajv: 8.20.0
       change-case: 5.4.4
       env-paths: 4.0.0
       is-unicode-supported: 2.1.0
       mustache: 4.2.0
       picocolors: 1.1.1
-      prettier: 3.9.10
+      prettier: 3.10.2
       semver: 7.8.6
-      tar: 7.5.22
-      temporal-polyfill: 1.0.8
-      vscode-languageserver: 11.0.0
-      vscode-languageserver-textdocument: 1.0.16
-      yaml: 2.9.1
-      yargs: 18.2.0
-    transitivePeerDependencies:
-      - '@types/node'
-
-  '@typespec/compiler@1.18.1(@types/node@22.20.5)':
-    dependencies:
-      '@babel/code-frame': 8.0.6
-      '@inquirer/checkbox': 5.3.1(@types/node@22.20.5)
-      '@inquirer/confirm': 6.4.1(@types/node@22.20.5)
-      '@inquirer/input': 5.2.1(@types/node@22.20.5)
-      '@inquirer/select': 5.3.1(@types/node@22.20.5)
-      ajv: 8.20.0
-      change-case: 5.4.4
-      env-paths: 4.0.0
-      is-unicode-supported: 2.1.0
-      mustache: 4.2.0
-      picocolors: 1.1.1
-      prettier: 3.10.1
-      semver: 7.8.6
-      tar: 8.0.4
+      tar: 8.1.5
       temporal-polyfill: 1.0.9
       vscode-languageserver: 11.0.2
       vscode-languageserver-textdocument: 1.0.16
       yaml: 2.9.1
-      yargs: 18.2.0
+      yargs: 18.2.1
     transitivePeerDependencies:
       - '@types/node'
 
-  '@typespec/events@0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5))':
+  '@typespec/events@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))':
     dependencies:
-      '@typespec/compiler': 1.18.0(@types/node@22.20.5)
+      '@typespec/compiler': 1.19.0(@types/node@22.20.5)
 
-  '@typespec/events@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))':
+  '@typespec/http-specs@0.1.0-alpha.47(5c5b5c7cc33740c46af32369448e6110)':
     dependencies:
-      '@typespec/compiler': 1.18.1(@types/node@22.20.5)
-
-  '@typespec/http-specs@0.1.0-alpha.46(c5177f6e1a72f34f522ad5d85b079bea)':
-    dependencies:
-      '@typespec/compiler': 1.18.1(@types/node@22.20.5)
-      '@typespec/events': 0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))
-      '@typespec/http': 1.18.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5)))
-      '@typespec/rest': 0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/http@1.18.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))))
+      '@typespec/compiler': 1.19.0(@types/node@22.20.5)
+      '@typespec/events': 0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))
+      '@typespec/http': 1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5)))
+      '@typespec/rest': 0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/http@1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))))
       '@typespec/spec-api': 0.1.0-alpha.17
-      '@typespec/spector': 0.1.0-alpha.31(@types/node@22.20.5)(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5)))
-      '@typespec/sse': 0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/events@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5)))(@typespec/http@1.18.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))))(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5)))
-      '@typespec/versioning': 0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))
-      '@typespec/xml': 0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))
+      '@typespec/spector': 0.1.0-alpha.32(@types/node@22.20.5)(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5)))
+      '@typespec/sse': 0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/events@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5)))(@typespec/http@1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5)))
+      '@typespec/versioning': 0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))
+      '@typespec/xml': 0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))
     transitivePeerDependencies:
       - '@types/node'
       - '@typespec/streams'
-      - kerberos
       - supports-color
 
-  '@typespec/http@1.18.0(@typespec/compiler@1.18.0(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5)))':
+  '@typespec/http@1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5)))':
     dependencies:
-      '@typespec/compiler': 1.18.0(@types/node@22.20.5)
+      '@typespec/compiler': 1.19.0(@types/node@22.20.5)
     optionalDependencies:
-      '@typespec/streams': 0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5))
+      '@typespec/streams': 0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))
 
-  '@typespec/http@1.18.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5)))':
+  '@typespec/openapi@1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/http@1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))))':
     dependencies:
-      '@typespec/compiler': 1.18.1(@types/node@22.20.5)
-    optionalDependencies:
-      '@typespec/streams': 0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))
+      '@typespec/compiler': 1.19.0(@types/node@22.20.5)
+      '@typespec/http': 1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5)))
 
-  '@typespec/openapi@1.18.0(@typespec/compiler@1.18.0(@types/node@22.20.5))(@typespec/http@1.18.0(@typespec/compiler@1.18.0(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5))))':
+  '@typespec/rest@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/http@1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))))':
     dependencies:
-      '@typespec/compiler': 1.18.0(@types/node@22.20.5)
-      '@typespec/http': 1.18.0(@typespec/compiler@1.18.0(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5)))
-
-  '@typespec/openapi@1.18.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/http@1.18.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))))':
-    dependencies:
-      '@typespec/compiler': 1.18.1(@types/node@22.20.5)
-      '@typespec/http': 1.18.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5)))
-
-  '@typespec/rest@0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5))(@typespec/http@1.18.0(@typespec/compiler@1.18.0(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5))))':
-    dependencies:
-      '@typespec/compiler': 1.18.0(@types/node@22.20.5)
-      '@typespec/http': 1.18.0(@typespec/compiler@1.18.0(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5)))
-
-  '@typespec/rest@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/http@1.18.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))))':
-    dependencies:
-      '@typespec/compiler': 1.18.1(@types/node@22.20.5)
-      '@typespec/http': 1.18.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5)))
+      '@typespec/compiler': 1.19.0(@types/node@22.20.5)
+      '@typespec/http': 1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5)))
 
   '@typespec/spec-api@0.1.0-alpha.17':
     dependencies:
       express: 5.3.0
-      fast-xml-parser: 5.12.0
+      fast-xml-parser: 5.12.1
     transitivePeerDependencies:
       - supports-color
 
@@ -2962,22 +2683,21 @@ snapshots:
     dependencies:
       '@azure/identity': 4.14.1
       '@azure/storage-blob': 12.34.0
-      '@types/node': 26.6.6
+      '@types/node': 26.6.11
       '@types/semver': 7.8.0
       semver: 7.8.6
     transitivePeerDependencies:
-      - kerberos
       - supports-color
 
-  '@typespec/spector@0.1.0-alpha.31(@types/node@22.20.5)(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5)))':
+  '@typespec/spector@0.1.0-alpha.32(@types/node@22.20.5)(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5)))':
     dependencies:
       '@azure/identity': 4.14.1
-      '@typespec/compiler': 1.18.1(@types/node@22.20.5)
-      '@typespec/http': 1.18.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5)))
-      '@typespec/rest': 0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/http@1.18.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))))
+      '@typespec/compiler': 1.19.0(@types/node@22.20.5)
+      '@typespec/http': 1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5)))
+      '@typespec/rest': 0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/http@1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))))
       '@typespec/spec-api': 0.1.0-alpha.17
       '@typespec/spec-coverage-sdk': 0.1.0-alpha.17
-      '@typespec/versioning': 0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))
+      '@typespec/versioning': 0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))
       ajv: 8.20.0
       express: 5.3.0
       micromatch: 4.0.8
@@ -2985,59 +2705,38 @@ snapshots:
       multer: 2.5.0
       picocolors: 1.1.1
       yaml: 2.9.1
-      yargs: 18.2.0
+      yargs: 18.2.1
     transitivePeerDependencies:
       - '@types/node'
       - '@typespec/streams'
-      - kerberos
       - supports-color
 
-  '@typespec/sse@0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5))(@typespec/events@0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5)))(@typespec/http@1.18.0(@typespec/compiler@1.18.0(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5))))(@typespec/streams@0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5)))':
+  '@typespec/sse@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/events@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5)))(@typespec/http@1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5)))':
     dependencies:
-      '@typespec/compiler': 1.18.0(@types/node@22.20.5)
-      '@typespec/events': 0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5))
-      '@typespec/http': 1.18.0(@typespec/compiler@1.18.0(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5)))
-      '@typespec/streams': 0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5))
+      '@typespec/compiler': 1.19.0(@types/node@22.20.5)
+      '@typespec/events': 0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))
+      '@typespec/http': 1.19.0(@typespec/compiler@1.19.0(@types/node@22.20.5))(@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5)))
+      '@typespec/streams': 0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))
 
-  '@typespec/sse@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/events@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5)))(@typespec/http@1.18.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))))(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5)))':
+  '@typespec/streams@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))':
     dependencies:
-      '@typespec/compiler': 1.18.1(@types/node@22.20.5)
-      '@typespec/events': 0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))
-      '@typespec/http': 1.18.0(@typespec/compiler@1.18.1(@types/node@22.20.5))(@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5)))
-      '@typespec/streams': 0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))
+      '@typespec/compiler': 1.19.0(@types/node@22.20.5)
 
-  '@typespec/streams@0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5))':
+  '@typespec/ts-http-runtime@0.3.11':
     dependencies:
-      '@typespec/compiler': 1.18.0(@types/node@22.20.5)
-
-  '@typespec/streams@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))':
-    dependencies:
-      '@typespec/compiler': 1.18.1(@types/node@22.20.5)
-
-  '@typespec/ts-http-runtime@0.3.10':
-    dependencies:
-      http-proxy-agent: 9.1.0
-      https-proxy-agent: 9.1.0
+      http-proxy-agent: 7.0.2
+      https-proxy-agent: 7.0.6
       tslib: 2.9.1
     transitivePeerDependencies:
-      - kerberos
       - supports-color
 
-  '@typespec/versioning@0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5))':
+  '@typespec/versioning@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))':
     dependencies:
-      '@typespec/compiler': 1.18.0(@types/node@22.20.5)
+      '@typespec/compiler': 1.19.0(@types/node@22.20.5)
 
-  '@typespec/versioning@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))':
+  '@typespec/xml@0.89.0(@typespec/compiler@1.19.0(@types/node@22.20.5))':
     dependencies:
-      '@typespec/compiler': 1.18.1(@types/node@22.20.5)
-
-  '@typespec/xml@0.88.0(@typespec/compiler@1.18.0(@types/node@22.20.5))':
-    dependencies:
-      '@typespec/compiler': 1.18.0(@types/node@22.20.5)
-
-  '@typespec/xml@0.88.0(@typespec/compiler@1.18.1(@types/node@22.20.5))':
-    dependencies:
-      '@typespec/compiler': 1.18.1(@types/node@22.20.5)
+      '@typespec/compiler': 1.19.0(@types/node@22.20.5)
 
   '@vitest/coverage-v8@5.1.2(vitest@5.1.2)':
     dependencies:
@@ -3099,7 +2798,7 @@ snapshots:
 
   acorn@8.19.0: {}
 
-  agent-base@9.0.0: {}
+  agent-base@7.1.4: {}
 
   ajv-formats@3.0.1(ajv@8.20.0):
     optionalDependencies:
@@ -3127,9 +2826,9 @@ snapshots:
 
   apache-arrow@21.2.0:
     dependencies:
-      '@types/node': 25.9.9
+      '@types/node': 25.9.12
       flatbuffers: 25.9.23
-      json-with-bigint: 3.5.12
+      json-with-bigint: 3.5.13
       tslib: 2.9.1
 
   append-field@1.0.0: {}
@@ -3210,8 +2909,6 @@ snapshots:
 
   change-case@5.4.4: {}
 
-  chownr@3.0.0: {}
-
   cli-width@4.1.0: {}
 
   cliui@9.0.1:
@@ -3275,7 +2972,7 @@ snapshots:
 
   emoji-regex@10.6.0: {}
 
-  encodeurl@2.0.1: {}
+  encodeurl@2.0.3: {}
 
   env-paths@4.0.0:
     dependencies:
@@ -3381,7 +3078,7 @@ snapshots:
       cookie-signature: 1.2.2
       debug: 4.4.3
       depd: 2.0.0
-      encodeurl: 2.0.1
+      encodeurl: 2.0.3
       escape-html: 1.0.3
       etag: 1.8.1
       finalhandler: 2.1.1
@@ -3395,7 +3092,7 @@ snapshots:
       proxy-addr: 2.0.8
       qs: 6.17.1
       range-parser: 1.3.0
-      router: 2.2.0
+      router: 2.3.0
       send: 1.2.1
       serve-static: 2.2.1
       statuses: 2.0.2
@@ -3418,23 +3115,23 @@ snapshots:
 
   fast-uri@3.1.5: {}
 
-  fast-wrap-ansi@0.2.2:
+  fast-wrap-ansi@0.2.4:
     dependencies:
       fast-string-width: 3.0.2
 
-  fast-xml-builder@1.3.1:
+  fast-xml-builder@1.3.2:
     dependencies:
       path-expression-matcher: 1.6.2
-      xml-naming: 0.3.0
+      xml-naming: 0.3.1
 
-  fast-xml-parser@5.12.0:
+  fast-xml-parser@5.12.1:
     dependencies:
       '@nodable/entities': 3.1.0
-      fast-xml-builder: 1.3.1
+      fast-xml-builder: 1.3.2
       is-unsafe: 2.0.3
       path-expression-matcher: 1.6.2
       strnum: 2.5.1
-      xml-naming: 0.3.0
+      xml-naming: 0.3.1
 
   fdir@6.5.0(picomatch@4.0.7):
     optionalDependencies:
@@ -3455,7 +3152,7 @@ snapshots:
   finalhandler@2.1.1:
     dependencies:
       debug: 4.4.3
-      encodeurl: 2.0.1
+      encodeurl: 2.0.3
       escape-html: 1.0.3
       on-finished: 2.4.2
       parseurl: 1.3.3
@@ -3537,22 +3234,18 @@ snapshots:
       statuses: 2.0.2
       toidentifier: 1.0.1
 
-  http-proxy-agent@9.1.0:
+  http-proxy-agent@7.0.2:
     dependencies:
-      agent-base: 9.0.0
+      agent-base: 7.1.4
       debug: 4.4.3
-      proxy-agent-negotiate: 1.1.0
     transitivePeerDependencies:
-      - kerberos
       - supports-color
 
-  https-proxy-agent@9.1.0:
+  https-proxy-agent@7.0.6:
     dependencies:
-      agent-base: 9.0.0
+      agent-base: 7.1.4
       debug: 4.4.3
-      proxy-agent-negotiate: 1.1.0
     transitivePeerDependencies:
-      - kerberos
       - supports-color
 
   iconv-lite@0.7.3:
@@ -3607,7 +3300,7 @@ snapshots:
 
   json-stable-stringify-without-jsonify@1.0.1: {}
 
-  json-with-bigint@3.5.12: {}
+  json-with-bigint@3.5.13: {}
 
   jsonwebtoken@9.0.3:
     dependencies:
@@ -3756,12 +3449,6 @@ snapshots:
       '@isaacs/nonrecursive-glob-match': 1.1.0
       brace-expansion: 5.1.4
 
-  minipass@7.1.3: {}
-
-  minizlib@3.1.0:
-    dependencies:
-      minipass: 7.1.3
-
   morgan@1.12.1:
     dependencies:
       basic-auth: 2.0.1
@@ -3794,7 +3481,7 @@ snapshots:
 
   negotiator@1.0.0: {}
 
-  object-inspect@1.13.4: {}
+  object-inspect@1.14.0: {}
 
   obug@3.0.0: {}
 
@@ -3864,16 +3551,12 @@ snapshots:
 
   prelude-ls@1.2.1: {}
 
-  prettier@3.10.1: {}
-
-  prettier@3.9.10: {}
+  prettier@3.10.2: {}
 
   proxy-addr@2.0.8:
     dependencies:
       forwarded: 0.2.0
       ipaddr.js: 1.9.1
-
-  proxy-agent-negotiate@1.1.0: {}
 
   punycode@2.3.1: {}
 
@@ -3924,7 +3607,7 @@ snapshots:
       '@rolldown/binding-win32-arm64-msvc': 1.0.0-rc.17
       '@rolldown/binding-win32-x64-msvc': 1.0.0-rc.17
 
-  router@2.2.0:
+  router@2.3.0:
     dependencies:
       debug: 4.4.3
       depd: 2.0.0
@@ -3947,7 +3630,7 @@ snapshots:
   send@1.2.1:
     dependencies:
       debug: 4.4.3
-      encodeurl: 2.0.1
+      encodeurl: 2.0.3
       escape-html: 1.0.3
       etag: 1.8.1
       fresh: 2.0.0
@@ -3962,7 +3645,7 @@ snapshots:
 
   serve-static@2.2.1:
     dependencies:
-      encodeurl: 2.0.1
+      encodeurl: 2.0.3
       escape-html: 1.0.3
       parseurl: 1.3.3
       send: 1.2.1
@@ -3980,27 +3663,27 @@ snapshots:
   side-channel-list@1.0.1:
     dependencies:
       es-errors: 1.3.0
-      object-inspect: 1.13.4
+      object-inspect: 1.14.0
 
   side-channel-map@1.0.1:
     dependencies:
       call-bound: 1.0.4
       es-errors: 1.3.0
       get-intrinsic: 1.3.0
-      object-inspect: 1.13.4
+      object-inspect: 1.14.0
 
   side-channel-weakmap@1.0.2:
     dependencies:
       call-bound: 1.0.4
       es-errors: 1.3.0
       get-intrinsic: 1.3.0
-      object-inspect: 1.13.4
+      object-inspect: 1.14.0
       side-channel-map: 1.0.1
 
   side-channel@1.1.1:
     dependencies:
       es-errors: 1.3.0
-      object-inspect: 1.13.4
+      object-inspect: 1.14.0
       side-channel-list: 1.0.1
       side-channel-map: 1.0.1
       side-channel-weakmap: 1.0.2
@@ -4049,20 +3732,7 @@ snapshots:
     dependencies:
       anynum: 1.0.1
 
-  tar@7.5.22:
-    dependencies:
-      '@isaacs/fs-minipass': 4.0.1
-      chownr: 3.0.0
-      minipass: 7.1.3
-      minizlib: 3.1.0
-      yallist: 5.0.0
-
-  tar@8.0.4: {}
-
-  temporal-polyfill@1.0.8:
-    dependencies:
-      temporal-spec: 1.0.1
-      temporal-utils: 1.0.4
+  tar@8.1.5: {}
 
   temporal-polyfill@1.0.9:
     dependencies:
@@ -4070,8 +3740,6 @@ snapshots:
       temporal-utils: 1.0.5
 
   temporal-spec@1.0.1: {}
-
-  temporal-utils@1.0.4: {}
 
   temporal-utils@1.0.5: {}
 
@@ -4182,14 +3850,7 @@ snapshots:
     transitivePeerDependencies:
       - msw
 
-  vscode-jsonrpc@10.0.0: {}
-
   vscode-jsonrpc@10.0.2: {}
-
-  vscode-languageserver-protocol@3.18.5:
-    dependencies:
-      vscode-jsonrpc: 10.0.0
-      vscode-languageserver-types: 3.18.5
 
   vscode-languageserver-protocol@3.18.7:
     dependencies:
@@ -4198,13 +3859,7 @@ snapshots:
 
   vscode-languageserver-textdocument@1.0.16: {}
 
-  vscode-languageserver-types@3.18.5: {}
-
   vscode-languageserver-types@3.18.6: {}
-
-  vscode-languageserver@11.0.0:
-    dependencies:
-      vscode-languageserver-protocol: 3.18.5
 
   vscode-languageserver@11.0.2:
     dependencies:
@@ -4231,17 +3886,15 @@ snapshots:
       is-wsl: 3.1.1
       powershell-utils: 0.2.1
 
-  xml-naming@0.3.0: {}
+  xml-naming@0.3.1: {}
 
   y18n@5.0.8: {}
-
-  yallist@5.0.0: {}
 
   yaml@2.9.1: {}
 
   yargs-parser@22.0.0: {}
 
-  yargs@18.2.0:
+  yargs@18.2.1:
     dependencies:
       cliui: 9.0.1
       escalade: 3.2.0
